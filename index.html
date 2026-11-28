@@ -72,6 +72,29 @@
   </script>
 
   <style>
+    /* Responsive Root Typography Scaling & Optimal Mobile Experience */
+    html {
+      font-size: 16px;
+    }
+
+    @media screen and (max-width: 1024px) {
+      html {
+        font-size: 14.5px; /* Tablet iPad / Android Tab */
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      html {
+        font-size: 13.5px; /* Smartphone */
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      html {
+        font-size: 12.75px; /* Compact Mobile Screen */
+      }
+    }
+
     /* Styling Dasar Anti-AI & Human-Crafted Aesthetic */
     html,
     body {
@@ -90,7 +113,7 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* Mencegah iOS Safari Auto-Zoom Mengganggu saat Tap Input */
+    /* Input & Form Responsif Proporsional Tanpa Terlalu Besar di HP */
     @media screen and (max-width: 768px) {
 
       input[type="text"],
@@ -101,7 +124,44 @@
       input[type="search"],
       select,
       textarea {
-        font-size: 16px !important;
+        font-size: 13px !important;
+        padding-top: 0.45rem !important;
+        padding-bottom: 0.45rem !important;
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+        line-height: 1.35 !important;
+        touch-action: manipulation;
+      }
+
+      /* Compact padding for tables on mobile */
+      table th,
+      table td {
+        padding: 0.45rem 0.55rem !important;
+        font-size: 0.78rem !important;
+      }
+
+      /* Stat cards proporsional & tidak kebesaran di HP */
+      .stat-card-3d {
+        padding: 0.85rem !important;
+        border-radius: 1rem !important;
+      }
+
+      /* Compact Main Container Padding di Layar Ponsel */
+      main {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        padding-top: 0.75rem !important;
+        padding-bottom: 5.5rem !important;
+      }
+    }
+
+    /* Nonaktifkan 3D tilt berat pada tablet & HP agar performa mulus dan bebas lag */
+    @media screen and (max-width: 1024px) {
+      .perspective-grid {
+        perspective: none !important;
+      }
+      .stat-card-3d {
+        transform: none !important;
       }
     }
 
@@ -709,9 +769,9 @@
                   SIDENRENG RAPPANG (JENJANG SRMA)</strong>. Cerdas Bersama Tumbuh Setara, Bersaudara dan Saling
                 Menjaga.
               </p>
-              <div class="pt-2 flex flex-wrap items-center gap-3">
+              <div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <button onclick="navigateMenu('dashboard')"
-                  class="bg-white hover:bg-slate-100 text-[#071524] font-black text-xs sm:text-sm px-6 py-3 rounded-full sm:rounded-xl shadow-xl hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 border border-white">
+                  class="bg-white hover:bg-slate-100 text-[#071524] font-black text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 border border-white">
                   <span>Buka Dashboard Utama</span>
                   <svg class="w-4 h-4 text-maroon-700 font-bold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
@@ -720,7 +780,7 @@
                   </svg>
                 </button>
                 <button onclick="navigateMenu('siswa')"
-                  class="bg-gradient-to-r from-maroon-700 via-rose-800 to-red-800 hover:from-maroon-800 hover:to-red-900 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full sm:rounded-xl transition-all border border-rose-500/40 shadow-lg shadow-maroon/30 transform hover:-translate-y-0.5">
+                  class="bg-gradient-to-r from-maroon-700 via-rose-800 to-red-800 hover:from-maroon-800 hover:to-red-900 text-white font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl transition-all border border-rose-500/40 shadow-lg shadow-maroon/30 transform hover:-translate-y-0.5">
                   Direktori Data Siswa
                 </button>
               </div>
@@ -839,28 +899,34 @@
           </div>
         </div>
 
-        <!-- Banner / Kartu Sorotan Wali Asuh & Wali Asrama Sedang Piket / Shift Aktif (Pusat Komando Keasramaan) -->
+        <!-- Banner / Kartu Sorotan Wali Asuh & Wali Asrama Sedang Piket / Shift Aktif (Pusat Komando Keasramaan - Navy Neon Modern) -->
         <div
-          class="bg-gradient-to-r from-[#050D17] via-[#091B2C] to-[#1C050B] rounded-2xl p-4 sm:p-6 text-white shadow-2xl border border-slate-700/60 space-y-3 relative overflow-hidden">
+          class="bg-gradient-to-br from-[#0B2545] via-[#103D6D] to-[#0A2240] rounded-2xl p-4 sm:p-5 text-white shadow-xl shadow-cyan-950/40 border-2 border-cyan-400/80 ring-1 ring-cyan-300/40 space-y-3 relative overflow-hidden">
+          <!-- Aksen Garis Neon Cyan Atas -->
           <div
-            class="h-[2px] w-full absolute top-0 left-0 bg-gradient-to-r from-maroon-600 via-rose-500 via-50% to-navy-500">
+            class="h-[3px] w-full absolute top-0 left-0 bg-gradient-to-r from-cyan-400 via-sky-300 via-50% to-cyan-500 shadow-[0_0_15px_rgba(34,211,238,0.9)]">
           </div>
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-white/10">
-            <div class="flex items-center space-x-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <h3 class="font-bold text-sm sm:text-base text-amber-300">Wali Asuh & Wali Asrama Sedang Piket / Shift
-                Aktif</h3>
+          <!-- Ambience Glow Lembut Neon di Latar Belakang -->
+          <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-cyan-400/20 relative z-10">
+            <div class="flex items-center space-x-2 flex-wrap gap-y-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)] animate-pulse"></span>
+              <h3 class="font-extrabold text-sm sm:text-base text-white tracking-tight drop-shadow-sm flex items-center gap-1.5">
+                <span>Wali Asuh & Wali Asrama Sedang Piket / Shift Aktif</span>
+              </h3>
               <span id="shiftHariIniBadge"
-                class="text-xs bg-white/10 px-2.5 py-0.5 rounded-full font-mono text-slate-200">Hari Ini</span>
+                class="text-xs bg-cyan-950/80 border border-cyan-400/50 px-2.5 py-0.5 rounded-full font-mono text-cyan-200 font-bold shadow-sm">Hari Ini</span>
             </div>
             <span
-              class="text-[11px] text-emerald-300 font-semibold bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-0.5 rounded-full flex items-center space-x-1 self-start sm:self-auto">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping mr-1"></span>
+              class="text-[11px] text-emerald-300 font-bold bg-emerald-950/80 border border-emerald-400/60 px-3 py-1 rounded-full flex items-center space-x-1.5 self-start sm:self-auto shadow-[0_0_10px_rgba(16,185,129,0.35)]">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping mr-1"></span>
               <span>Sesi Sedang Bertugas</span>
             </span>
           </div>
           <!-- Grid Wali Asuh & Wali Asrama Piket Hari Ini -->
-          <div id="piketHariIniGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
+          <div id="piketHariIniGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-1 relative z-10">
             <!-- Render Otomatis via JS -->
           </div>
         </div>
@@ -1226,20 +1292,23 @@
           </div>
 
           <!-- Diagram Persentase Siswa Sakit di Asrama Berdasarkan Gender -->
-          <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-4">
+          <div
+            class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div>
                   <h3 class="text-sm font-extrabold text-slate-900 flex items-center space-x-1.5">
                     <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                      </path>
                     </svg>
                     <span>Persentase Siswa Sakit di Asrama</span>
                   </h3>
                   <p class="text-[11px] text-slate-500">Distribusi gender siswa sakit terhadap total siswa</p>
                 </div>
-                <span class="inline-flex items-center text-[10px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
+                <span
+                  class="inline-flex items-center text-[10px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
                   <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mr-1 animate-pulse"></span>
                   <span>Sakit Aktif</span>
                 </span>
@@ -1250,9 +1319,11 @@
                 <div class="relative w-36 h-36">
                   <canvas id="chartSakitGender"></canvas>
                   <!-- Center Cutout Text -->
-                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+                  <div
+                    class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
                     <span id="chartSakitCenterTotal" class="text-2xl font-black text-rose-600 leading-none">0</span>
-                    <span class="text-[8px] text-slate-400 font-extrabold uppercase tracking-wider mt-0.5">Siswa Sakit</span>
+                    <span class="text-[8px] text-slate-400 font-extrabold uppercase tracking-wider mt-0.5">Siswa
+                      Sakit</span>
                     <span id="chartSakitCenterPct" class="text-[10px] font-bold text-slate-700 mt-0.5">0%</span>
                   </div>
                 </div>
@@ -1285,7 +1356,8 @@
                     </div>
                   </div>
                   <div class="w-full bg-blue-200/50 rounded-full h-1.5 overflow-hidden">
-                    <div id="distSakitLBar" class="bg-blue-600 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    <div id="distSakitLBar" class="bg-blue-600 h-1.5 rounded-full transition-all duration-500"
+                      style="width: 0%"></div>
                   </div>
                 </div>
 
@@ -1302,7 +1374,8 @@
                     </div>
                   </div>
                   <div class="w-full bg-rose-200/50 rounded-full h-1.5 overflow-hidden">
-                    <div id="distSakitPBar" class="bg-rose-600 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    <div id="distSakitPBar" class="bg-rose-600 h-1.5 rounded-full transition-all duration-500"
+                      style="width: 0%"></div>
                   </div>
                 </div>
               </div>
@@ -1971,7 +2044,8 @@
           <div class="flex items-center space-x-2">
             <button id="btnToggleRekapIzin" onclick="toggleIzinRekapView()"
               class="bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5">
-              <svg id="iconToggleRekapIzin" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg id="iconToggleRekapIzin" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
                 </path>
@@ -2165,7 +2239,7 @@
                     KABUPATEN SIDENRENG RAPPANG</h2>
                   <p class="text-xs font-bold text-slate-700 uppercase">JENJANG SRMA &bull; SISTEM INFORMASI DIGITAL
                     e-SIWALI</p>
-                  <p class="text-[10px] text-slate-500">Alamat: Kabupaten Sidenreng Rappang, Sulawesi Selatan</p>
+                  <p class="text-[10px] text-slate-500">Alamat: Jl. Poros Sidrap - enrekang Desa Mario Kec. Kulo Kab. Sidenreng Rappang, Sulawesi Selatan</p>
                 </div>
               </div>
               <div class="w-full h-[1.5px] bg-slate-900 mt-2 mb-0.5"></div>
@@ -2211,8 +2285,9 @@
                 <p id="rekapIzinTglCetakText">Sidenreng Rappang, 26 November 2026</p>
                 <p class="font-bold">Petugas Piket / Wali Asrama</p>
                 <div class="h-16"></div>
-                <p id="rekapIzinNamaPetugas" class="font-bold underline">( .................................................... )</p>
-                <p class="text-[10px] text-slate-500">e-SIWALI SRT Sidrap</p>
+                <p id="rekapIzinNamaPetugas" class="font-bold underline">(
+                  .................................................... )</p>
+                <p class="text-[10px] text-slate-500">e-SIWALI Sekolah Rakyat Kab. Sidenreng Rappang</p>
               </div>
             </div>
           </div>
@@ -2230,7 +2305,8 @@
           <div class="flex items-center space-x-2">
             <button id="btnToggleRekapSakit" onclick="togglePenangananRekapView()"
               class="bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5">
-              <svg id="iconToggleRekapSakit" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg id="iconToggleRekapSakit" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
                 </path>
@@ -2445,7 +2521,7 @@
                     KABUPATEN SIDENRENG RAPPANG</h2>
                   <p class="text-xs font-bold text-slate-700 uppercase">JENJANG SRMA &bull; SISTEM INFORMASI DIGITAL
                     e-SIWALI</p>
-                  <p class="text-[10px] text-slate-500">Alamat: Kabupaten Sidenreng Rappang, Sulawesi Selatan</p>
+                  <p class="text-[10px] text-slate-500">Alamat: Jl. Poros Sidrap - Enrekang Desa Mario Kec. Kulo Kab. Sidenreng Rappang, Sulawesi Selatan</p>
                 </div>
               </div>
               <div class="w-full h-[1.5px] bg-slate-900 mt-2 mb-0.5"></div>
@@ -2491,8 +2567,9 @@
                 <p id="rekapSakitTglCetakText">Sidenreng Rappang, 26 November 2026</p>
                 <p class="font-bold">Petugas Kesehatan / Wali Asrama</p>
                 <div class="h-16"></div>
-                <p id="rekapSakitNamaPetugas" class="font-bold underline">( .................................................... )</p>
-                <p class="text-[10px] text-slate-500">e-SIWALI SRT Sidrap</p>
+                <p id="rekapSakitNamaPetugas" class="font-bold underline">(
+                  .................................................... )</p>
+                <p class="text-[10px] text-slate-500">e-SIWALI SR Kab. Sidenreng Rappang</p>
               </div>
             </div>
           </div>
@@ -3252,7 +3329,8 @@
                 <li>Dilarang memindahtangankan, merusak, mencoret, atau menyalahgunakan kartu ini kepada pihak lain.
                 </li>
                 <li>Apabila kartu hilang atau rusak, segera melapor ke bagian Pengasuhan / Wali Asrama.</li>
-                <li>Barangsiapa menemukan kartu ini dimohon mengembalikan ke Sekretariat Pengasuhan Asrama SRT Sidrap.
+                <li>Barangsiapa menemukan kartu ini dimohon mengembalikan ke Sekretariat Asrama Sekolah Rakyat Kab.
+                  Sidenreng Rappang.
                 </li>
               </ol>
             </div>
@@ -3873,7 +3951,8 @@
         <div class="flex items-center space-x-2.5">
           <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shadow-inner">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+              </path>
             </svg>
           </div>
           <div>
@@ -3881,22 +3960,26 @@
             <p class="text-[11px] text-slate-500">Sinkronisasi Otomatis ke Izin Pulang Darurat/Sakit</p>
           </div>
         </div>
-        <button onclick="closeModalRujukFaskes()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
+        <button onclick="closeModalRujukFaskes()"
+          class="text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
       </div>
 
       <!-- Alert Notifikasi Cerdas -->
-      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start space-x-2.5 text-xs text-amber-900">
+      <div
+        class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start space-x-2.5 text-xs text-amber-900">
         <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
         <div class="leading-relaxed">
-          <span class="font-bold">Perubahan Status Otomatis:</span> Siswa akan otomatis dikeluarkan dari <strong>Jumlah Siswa Sakit di Asrama</strong> dan didaftarkan pada <strong>Izin Pulang Darurat/Sakit</strong>.
+          <span class="font-bold">Perubahan Status Otomatis:</span> Siswa akan otomatis dikeluarkan dari <strong>Jumlah
+            Siswa Sakit di Asrama</strong> dan didaftarkan pada <strong>Izin Pulang Darurat/Sakit</strong>.
         </div>
       </div>
 
       <form id="formRujukFaskes" onsubmit="event.preventDefault(); submitRujukFaskes();" class="space-y-3.5 text-xs">
         <input type="hidden" id="rujukIdSakit">
-        
+
         <!-- Info Ringkas Siswa -->
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
           <div class="flex justify-between items-center">
@@ -3942,7 +4025,8 @@
 
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Estimasi Durasi / Batas Waktu Rujukan</label>
-          <input type="text" id="rujukBatasWaktu" placeholder="Hingga Penanganan Faskes Selesai" value="Hingga Penanganan Faskes Selesai"
+          <input type="text" id="rujukBatasWaktu" placeholder="Hingga Penanganan Faskes Selesai"
+            value="Hingga Penanganan Faskes Selesai"
             class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:ring-1 focus:ring-rose-600">
         </div>
 
@@ -3957,7 +4041,10 @@
             class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">Batal</button>
           <button type="submit" id="btnSubmitRujuk"
             class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-md transition flex items-center space-x-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+              </path>
+            </svg>
             <span>Konfirmasi Rujuk ke Faskes</span>
           </button>
         </div>
@@ -6555,11 +6642,11 @@
       if (piketAktif.length === 0) {
         container.innerHTML =
           '<div class="col-span-full py-6 px-4 text-center text-slate-300 text-xs bg-white/5 rounded-xl border border-white/10 space-y-1">' +
-          '<div class="flex items-center justify-center space-x-2 text-amber-300 font-semibold">' +
-          '<svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' +
+          '<div class="flex items-center justify-center space-x-2 text-amber-300 font-bold">' +
+          '<svg class="w-4 h-4 text-amber-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' +
           '<span>Tidak ada wali asuh / wali asrama dengan shift aktif pada jam saat ini (' + timeStr + ' WITA)</span>' +
           '</div>' +
-          '<p class="text-[11px] text-slate-400">Tampilan akan otomatis diperbarui dan menampilkan wali piket begitu jam sesi shift berikutnya dimulai.</p>' +
+          '<p class="text-[11px] text-cyan-200/80">Sistem mendeteksi jadwal secara real-time. Kartu piket akan otomatis muncul begitu jadwal sesi shift berikutnya tiba.</p>' +
           '</div>';
         return;
       }
@@ -6569,11 +6656,15 @@
         const jab = resolveJabatanWali(item);
         const isAsuh = jab.toLowerCase().indexOf('asuh') !== -1;
         const badgeColor = isAsuh
-          ? 'bg-gradient-to-r from-maroon to-red-600 text-white shadow-sm ring-1 ring-white/20'
-          : 'bg-gradient-to-r from-indigo-500 to-indigo-700 text-white shadow-sm ring-1 ring-white/20';
+          ? 'bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white shadow-sm ring-1 ring-red-400/30'
+          : 'bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white shadow-sm ring-1 ring-blue-400/30';
 
-        const statusPill = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500 text-white shadow-sm ring-1 ring-emerald-300">' +
-          '<span class="w-1.5 h-1.5 rounded-full bg-white mr-1 animate-ping"></span>Sedang Piket</span>';
+        const topBarColor = isAsuh
+          ? 'from-red-500 via-rose-500 to-red-600'
+          : 'from-blue-500 via-indigo-500 to-cyan-500';
+
+        const statusPill = '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-50 text-emerald-700 border border-emerald-300 shadow-sm">' +
+          '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 animate-ping"></span>Sedang Piket</span>';
 
         // Cari no WA dari master wali jika ada
         let waBtn = '';
@@ -6582,32 +6673,37 @@
           if (w && w.noWhatsApp) {
             const cleanWa = w.noWhatsApp.replace(/[^0-9]/g, '');
             const waNum = cleanWa.startsWith('0') ? '62' + cleanWa.substring(1) : cleanWa;
-            waBtn = '<a href="https://wa.me/' + waNum + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] flex items-center space-x-1 shadow-sm transition">' +
-              '<svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.079-2.115-.508-1.709-.705-2.812-2.45-2.898-2.564-.084-.114-.693-.923-.693-1.758 0-.834.436-1.246.592-1.417.156-.171.341-.214.455-.214.114 0 .228.001.328.006.106.006.248-.04.388.297.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.114-.087.185-.173.285-.085.1-.18.223-.257.3-.085.085-.174.177-.075.347.099.171.442.73 1.01 1.236.73.65 1.346.852 1.536.947.19.095.301.079.414-.05.114-.129.489-.571.619-.766.13-.195.26-.163.436-.098.177.065 1.122.529 1.314.625.192.096.32.143.367.224.048.081.048.471-.096.876z"/></svg>' +
+            waBtn = '<a href="https://wa.me/' + waNum + '" target="_blank" rel="noopener noreferrer" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-[10.5px] flex items-center space-x-1.5 shadow-md shadow-emerald-500/25 transition active:scale-95 group/btn">' +
+              '<svg class="w-3.5 h-3.5 fill-current group-hover/btn:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.079-2.115-.508-1.709-.705-2.812-2.45-2.898-2.564-.084-.114-.693-.923-.693-1.758 0-.834.436-1.246.592-1.417.156-.171.341-.214.455-.214.114 0 .228.001.328.006.106.006.248-.04.388.297.144.347.491 1.2.534 1.288.043.088.072.19.014.305-.058.114-.087.185-.173.285-.085.1-.18.223-.257.3-.085.085-.174.177-.075.347.099.171.442.73 1.01 1.236.73.65 1.346.852 1.536.947.19.095.301.079.414-.05.114-.129.489-.571.619-.766.13-.195.26-.163.436-.098.177.065 1.122.529 1.314.625.192.096.32.143.367.224.048.081.048.471-.096.876z"/></svg>' +
               '<span>Hubungi</span></a>';
           }
         }
 
         const card = document.createElement('div');
-        card.className = 'bg-white/15 backdrop-blur-md rounded-xl p-3 border-2 border-emerald-400/60 shadow-lg shadow-emerald-500/10 space-y-2 ring-1 ring-emerald-400/30';
+        card.className = 'bg-white rounded-xl p-3.5 shadow-lg shadow-cyan-950/20 border-2 border-cyan-100 hover:border-cyan-400 transition-all duration-200 hover:-translate-y-0.5 space-y-2.5 relative overflow-hidden group';
 
         card.innerHTML =
-          '<div class="flex items-center justify-between">' +
-          '<span class="text-[9px] font-black px-2.5 py-0.5 rounded-full ' + badgeColor + ' uppercase tracking-wider">' + jab + '</span>' +
-          '<div class="flex items-center space-x-1.5">' +
+          '<div class="h-1 w-full absolute top-0 left-0 bg-gradient-to-r ' + topBarColor + '"></div>' +
+          '<div class="flex items-center justify-between gap-1">' +
+          '<span class="text-[9.5px] font-black px-2.5 py-0.5 rounded-md ' + badgeColor + ' uppercase tracking-wider">' + jab + '</span>' +
+          '<div class="flex items-center space-x-1.5 flex-wrap">' +
           statusPill +
-          '<span class="text-[10px] text-amber-300 font-semibold">' + (item.shift || 'Shift') + '</span>' +
+          '<span class="text-[9.5px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">' + (item.shift || 'Shift') + '</span>' +
           '</div>' +
           '</div>' +
-          '<div>' +
-          '<h4 class="font-extrabold text-xs sm:text-sm text-white truncate">' + item.namaPetugas + '</h4>' +
-          '<p class="text-[10px] text-slate-300 flex items-center space-x-1 mt-0.5">' +
-          '<span>📍 ' + (item.areaAsrama || 'Asrama') + '</span>' +
-          (item.tanggal ? '<span class="text-slate-400 text-[9px]">• ' + item.tanggal + '</span>' : '') +
-          '</p>' +
+          '<div class="pt-0.5">' +
+          '<h4 class="font-extrabold text-sm sm:text-base text-slate-900 group-hover:text-blue-700 transition truncate tracking-tight">' + item.namaPetugas + '</h4>' +
+          '<div class="text-[11px] text-slate-500 font-medium flex items-center space-x-1.5 mt-0.5">' +
+          '<span class="inline-flex items-center text-slate-700 font-semibold">' +
+          '<svg class="w-3.5 h-3.5 text-rose-500 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>' +
+          (item.areaAsrama || 'Asrama') + '</span>' +
+          (item.tanggal ? '<span class="text-slate-400 font-mono text-[10px]">• ' + item.tanggal + '</span>' : '') +
           '</div>' +
-          '<div class="pt-2 border-t border-white/10 flex items-center justify-between">' +
-          '<span class="text-[10px] text-slate-300 italic truncate max-w-[150px]" title="' + (item.keterangan || '-') + '">' + (item.keterangan || 'Piket Normal') + '</span>' +
+          '</div>' +
+          '<div class="pt-2 border-t border-slate-100 flex items-center justify-between">' +
+          '<span class="text-[10.5px] text-slate-500 italic truncate max-w-[140px] flex items-center gap-1" title="' + (item.keterangan || '-') + '">' +
+          '<svg class="w-3 h-3 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>' +
+          (item.keterangan || 'Piket Normal') + '</span>' +
           waBtn +
           '</div>';
         container.appendChild(card);
@@ -9546,13 +9642,13 @@
 
         let aksiHtml = '<span class="text-xs text-slate-400 font-medium">-</span>';
         if (isSakit && !isSembuh && !isDirujuk) {
-          aksiHtml = 
+          aksiHtml =
             '<div class="flex items-center justify-center space-x-1.5">' +
-              '<button onclick="tandaiSembuhById(\'' + item.id + '\')" title="Tandai Siswa Sudah Sembuh" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold shadow-sm transition">Tandai Sembuh</button>' +
-              '<button onclick="bukaModalRujukFaskes(\'' + item.id + '\')" title="Rujuk Siswa ke Fasilitas Kesehatan / RS" class="px-2 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded text-xs font-semibold shadow-sm transition inline-flex items-center space-x-1">' +
-                '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>' +
-                '<span>Rujuk ke Faskes</span>' +
-              '</button>' +
+            '<button onclick="tandaiSembuhById(\'' + item.id + '\')" title="Tandai Siswa Sudah Sembuh" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold shadow-sm transition">Tandai Sembuh</button>' +
+            '<button onclick="bukaModalRujukFaskes(\'' + item.id + '\')" title="Rujuk Siswa ke Fasilitas Kesehatan / RS" class="px-2 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded text-xs font-semibold shadow-sm transition inline-flex items-center space-x-1">' +
+            '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>' +
+            '<span>Rujuk ke Faskes</span>' +
+            '</button>' +
             '</div>';
         } else if (isDirujuk) {
           aksiHtml = '<span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">Dalam Perawatan Faskes</span>';
@@ -9871,7 +9967,7 @@
 
     function bukaModalRujukFaskes(idSakit) {
       if (!appState.cache.sakit) return;
-      const item = appState.cache.sakit.find(function(it) {
+      const item = appState.cache.sakit.find(function (it) {
         return String(it.id).trim() === String(idSakit).trim();
       });
       if (!item) {
@@ -9933,7 +10029,7 @@
         waliAsramaPiket: petugas
       };
 
-      callBackend('apiRujukKeFaskes', payload, function(res) {
+      callBackend('apiRujukKeFaskes', payload, function (res) {
         btn.disabled = false;
         btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg><span>Konfirmasi Rujuk ke Faskes</span>';
 
@@ -9943,7 +10039,7 @@
 
           // 1. Update status pada cache sakit
           if (appState.cache.sakit) {
-            const item = appState.cache.sakit.find(function(it) {
+            const item = appState.cache.sakit.find(function (it) {
               return String(it.id).trim() === String(idSakit).trim();
             });
             if (item) {
@@ -9955,7 +10051,7 @@
 
           // 2. Update status siswa pada cache siswa & tabel Siswa & QR
           if (appState.cache.siswa) {
-            const target = appState.cache.siswa.find(function(s) {
+            const target = appState.cache.siswa.find(function (s) {
               const matchNisn = res.nisn && String(s.nisn).trim() === String(res.nisn).trim();
               const matchNama = res.nama && String(s.nama).trim().toLowerCase() === String(res.nama).trim().toLowerCase();
               return matchNisn || matchNama;
@@ -9968,11 +10064,11 @@
 
           // 3. Tambahkan catatan ke cache izin secara langsung
           if (appState.cache.izin) {
-            const sItem = (appState.cache.sakit || []).find(function(it) {
+            const sItem = (appState.cache.sakit || []).find(function (it) {
               return String(it.id).trim() === String(idSakit).trim();
             });
             const newIzin = {
-              noSurat: res.noSurat || ('SIPK - 001/wawa.SRT-Sidrap/XI/2026'),
+              noSurat: res.noSurat || ('SIPK - 001/wawa.SR-Kab.Sidrap/XI/2026'),
               jenisIzin: 'Izin Pulang Darurat/Sakit',
               nisn: res.nisn || (sItem ? sItem.nisn : ''),
               nama: res.nama || (sItem ? sItem.nama : ''),
@@ -10013,7 +10109,7 @@
         } else {
           showToast(res ? res.message : 'Gagal memproses rujukan ke faskes.', 'error');
         }
-      }, function() {
+      }, function () {
         btn.disabled = false;
         btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg><span>Konfirmasi Rujuk ke Faskes</span>';
       });
@@ -10121,7 +10217,7 @@
         petugas: appState.currentUser ? appState.currentUser.namaLengkap : 'Wali Asuh'
       };
 
-      callBackend('apiSavePelanggaran', data, function(res) {
+      callBackend('apiSavePelanggaran', data, function (res) {
         btn.disabled = false;
         btn.innerText = 'Simpan Catatan';
         if (res && res.success) {
@@ -10132,7 +10228,7 @@
         } else {
           showToast(res ? res.message : 'Gagal.', 'error');
         }
-      }, function() {
+      }, function () {
         btn.disabled = false;
         btn.innerText = 'Simpan Catatan';
       });
@@ -10163,7 +10259,7 @@
     }
 
     function fetchKebutuhanInventarisData() {
-      callBackend('apiGetKebutuhanDanInventaris', undefined, function(res) {
+      callBackend('apiGetKebutuhanDanInventaris', undefined, function (res) {
         if (res && res.success) {
           appState.cache.kebutuhan = res.kebutuhan;
           appState.cache.inventaris = res.inventaris;
@@ -10183,7 +10279,7 @@
         } else {
           const isAsramaOrAdmin = appState.currentUser && (appState.currentUser.role.toLowerCase() === 'admin' || appState.currentUser.role.toLowerCase().indexOf('asrama') !== -1);
 
-          listK.forEach(function(item) {
+          listK.forEach(function (item) {
             const isDiterima = (item.status || '').toLowerCase().indexOf('diterima') !== -1;
             const statusBadge = isDiterima
               ? '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">Sudah Diterima</span>'
@@ -10196,7 +10292,7 @@
 
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-slate-50 transition';
-            tr.innerHTML = 
+            tr.innerHTML =
               '<td class="py-2.5 px-4 font-bold text-slate-800">' + item.namaBarang + '</td>' +
               '<td class="py-2.5 px-3 font-semibold text-slate-900">' + item.jumlah + ' Unit</td>' +
               '<td class="py-2.5 px-3 font-mono text-slate-600">Rp ' + Number(item.estimasiHarga || 0).toLocaleString('id-ID') + '</td>' +
@@ -10219,7 +10315,7 @@
         } else {
           const isAsramaOrAdmin = appState.currentUser && (appState.currentUser.role.toLowerCase() === 'admin' || appState.currentUser.role.toLowerCase().indexOf('asrama') !== -1);
 
-          listInv.forEach(function(item, idx) {
+          listInv.forEach(function (item, idx) {
             const foto = item.fotoBarang || 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=300';
             let editBtn = '';
             if (isAsramaOrAdmin) {
@@ -10228,11 +10324,11 @@
 
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-slate-50 transition';
-            tr.innerHTML = 
+            tr.innerHTML =
               '<td class="py-2.5 px-3 font-mono font-bold text-navy">' + item.noBarang + '</td>' +
               '<td class="py-2.5 px-4 flex items-center space-x-3">' +
-                '<img src="' + foto + '" class="w-10 h-10 object-cover rounded border border-slate-200">' +
-                '<div><span class="font-bold text-slate-900">' + item.namaBarang + '</span></div>' +
+              '<img src="' + foto + '" class="w-10 h-10 object-cover rounded border border-slate-200">' +
+              '<div><span class="font-bold text-slate-900">' + item.namaBarang + '</span></div>' +
               '</td>' +
               '<td class="py-2.5 px-2 font-bold text-slate-800">' + item.jumlah + ' Unit</td>' +
               '<td class="py-2.5 px-3 font-semibold text-emerald-700">' + item.kondisi + '</td>' +
@@ -10266,7 +10362,7 @@
       btn.disabled = true;
       btn.innerText = 'Menyimpan...';
 
-      callBackend('apiSaveKebutuhan', data, function(res) {
+      callBackend('apiSaveKebutuhan', data, function (res) {
         btn.disabled = false;
         btn.innerText = 'Ajukan Usulan';
         if (res && res.success) {
@@ -10277,7 +10373,7 @@
         } else {
           showToast(res ? res.message : 'Gagal.', 'error');
         }
-      }, function() {
+      }, function () {
         btn.disabled = false;
         btn.innerText = 'Ajukan Usulan';
       });
@@ -10306,7 +10402,7 @@
       btn.innerText = 'Menyimpan...';
 
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = function (e) {
         const payload = {
           idKebutuhan: document.getElementById('terimaIdKebutuhan').value,
           jumlahDiterima: document.getElementById('terimaJumlah').value,
@@ -10316,7 +10412,7 @@
           petugas: appState.currentUser ? appState.currentUser.namaLengkap : 'Wali Asrama'
         };
 
-        callBackend('apiTerimaKebutuhanKeInventaris', payload, function(res) {
+        callBackend('apiTerimaKebutuhanKeInventaris', payload, function (res) {
           btn.disabled = false;
           btn.innerText = 'Terima & Registrasi Aset';
           if (res && res.success) {
@@ -10328,7 +10424,7 @@
           } else {
             showToast(res ? res.message : 'Gagal registrasi barang.', 'error');
           }
-        }, function() {
+        }, function () {
           btn.disabled = false;
           btn.innerText = 'Terima & Registrasi Aset';
         });
@@ -10365,7 +10461,7 @@
       btn.disabled = true;
       btn.innerText = 'Menyimpan...';
 
-      callBackend('apiUpdateInventaris', data, function(res) {
+      callBackend('apiUpdateInventaris', data, function (res) {
         btn.disabled = false;
         btn.innerText = 'Simpan Perubahan';
         if (res && res.success) {
@@ -10376,7 +10472,7 @@
         } else {
           showToast(res ? res.message : 'Gagal.', 'error');
         }
-      }, function() {
+      }, function () {
         btn.disabled = false;
         btn.innerText = 'Simpan Perubahan';
       });
@@ -10410,7 +10506,7 @@
       btn.disabled = true;
       btn.innerText = 'Menyimpan...';
 
-      callBackend('apiUpdateSettings', data, function(res) {
+      callBackend('apiUpdateSettings', data, function (res) {
         btn.disabled = false;
         btn.innerText = 'Simpan & Sinkronkan';
         if (res && res.success) {
@@ -10421,7 +10517,7 @@
         } else {
           showToast(res ? res.message : 'Gagal.', 'error');
         }
-      }, function() {
+      }, function () {
         btn.disabled = false;
         btn.innerText = 'Simpan & Sinkronkan';
       });
@@ -10445,7 +10541,7 @@
       printArea.appendChild(contentHolder);
       document.body.appendChild(printArea);
       window.print();
-      setTimeout(function() {
+      setTimeout(function () {
         if (printArea.parentNode) printArea.parentNode.removeChild(printArea);
       }, 500);
     }
@@ -10464,9 +10560,9 @@
       toast.innerHTML = '<span>' + message + '</span>';
 
       container.appendChild(toast);
-      setTimeout(function() {
+      setTimeout(function () {
         toast.style.opacity = '0';
-        setTimeout(function() {
+        setTimeout(function () {
           if (toast.parentNode) toast.parentNode.removeChild(toast);
         }, 300);
       }, 3500);
@@ -10477,7 +10573,7 @@
      * Aktif otomatis jika file HTML dibuka di luar iframe Google Apps Script
      */
     function simulateBackendLocally(fn, args, cb) {
-      setTimeout(function() {
+      setTimeout(function () {
         if (fn === 'apiGetInitialData') {
           cb({
             success: true,
@@ -10544,4 +10640,5 @@
   </script>
 
 </body>
+
 </html>
