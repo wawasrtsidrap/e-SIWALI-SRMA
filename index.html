@@ -71,7 +71,161 @@
     }
   </script>
 
+  <script>
+    /* Inisialisasi Tema Instan Sebelum DOM Selesai (Anti-Flicker Engine) */
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('esiwali_system_theme') || 'academic';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
+    /* =========================================================================
+       THEME ENGINE STYLES (5 TEMA RESMI e-SIWALI KHUSUS AKUN ADMIN)
+       ========================================================================= */
+
+    /* 1. TEMA: ROYAL ACADEMIC LUXURY (Default Resmi SRMA) */
+    [data-theme="academic"] body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+
+    /* 2. TEMA: NAVY NEON EXECUTIVE (Dark Mode Command Center) */
+    [data-theme="neon"] body {
+      background-color: #030812 !important;
+      color: #F1F5F9 !important;
+    }
+    [data-theme="neon"] header {
+      background: linear-gradient(90deg, #020610 0%, #061528 50%, #020610 100%) !important;
+      border-color: rgba(34, 211, 238, 0.3) !important;
+    }
+    [data-theme="neon"] aside {
+      background: linear-gradient(180deg, #020610 0%, #061325 50%, #020610 100%) !important;
+      border-color: rgba(34, 211, 238, 0.25) !important;
+    }
+    [data-theme="neon"] .bg-white {
+      background-color: #091322 !important;
+      color: #F1F5F9 !important;
+      border-color: rgba(34, 211, 238, 0.22) !important;
+    }
+    [data-theme="neon"] .bg-slate-50,
+    [data-theme="neon"] .bg-gray-50,
+    [data-theme="neon"] .bg-slate-100 {
+      background-color: #050E1A !important;
+      color: #E2E8F0 !important;
+    }
+    [data-theme="neon"] .text-slate-800,
+    [data-theme="neon"] .text-slate-900,
+    [data-theme="neon"] .text-gray-900,
+    [data-theme="neon"] .text-gray-800 {
+      color: #F8FAFC !important;
+    }
+    [data-theme="neon"] .text-slate-600,
+    [data-theme="neon"] .text-slate-500 {
+      color: #94A3B8 !important;
+    }
+    [data-theme="neon"] .border-slate-100,
+    [data-theme="neon"] .border-slate-200,
+    [data-theme="neon"] .border-slate-300 {
+      border-color: rgba(34, 211, 238, 0.2) !important;
+    }
+    [data-theme="neon"] input:not([type="checkbox"]):not([type="radio"]),
+    [data-theme="neon"] select,
+    [data-theme="neon"] textarea {
+      background-color: #050E1A !important;
+      color: #F8FAFC !important;
+      border-color: rgba(34, 211, 238, 0.35) !important;
+    }
+
+    /* 3. TEMA: EMERALD ISLAMIC (Asrama Hijau Harmoni) */
+    [data-theme="emerald"] body {
+      background-color: #F0FDF4 !important;
+      color: #064E3B !important;
+    }
+    [data-theme="emerald"] header {
+      background: linear-gradient(90deg, #022019 0%, #064E3B 50%, #022019 100%) !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+    }
+    [data-theme="emerald"] aside {
+      background: linear-gradient(180deg, #021C16 0%, #064E3B 50%, #021813 100%) !important;
+      border-color: rgba(16, 185, 129, 0.3) !important;
+    }
+    [data-theme="emerald"] .top-accent-bar {
+      background: linear-gradient(90deg, #10B981, #34D399, #059669) !important;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.7) !important;
+    }
+
+    /* 4. TEMA: MAROON ARISTOCRAT (Heritage Seragam SRMA) */
+    [data-theme="maroon"] body {
+      background-color: #FFF5F5 !important;
+      color: #4C0519 !important;
+    }
+    [data-theme="maroon"] header {
+      background: linear-gradient(90deg, #1C0309 0%, #4A0E17 50%, #1C0309 100%) !important;
+      border-color: rgba(244, 63, 94, 0.35) !important;
+    }
+    [data-theme="maroon"] aside {
+      background: linear-gradient(180deg, #1A0308 0%, #4A0E17 50%, #140206 100%) !important;
+      border-color: rgba(244, 63, 94, 0.3) !important;
+    }
+    [data-theme="maroon"] .top-accent-bar {
+      background: linear-gradient(90deg, #F43F5E, #E11D48, #BE123C) !important;
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.7) !important;
+    }
+
+    /* 5. TEMA: MIDNIGHT AMETHYST (Cyber Tech & Deep Violet) */
+    [data-theme="amethyst"] body {
+      background-color: #090514 !important;
+      color: #F3E8FF !important;
+    }
+    [data-theme="amethyst"] header {
+      background: linear-gradient(90deg, #07020E 0%, #1E0A38 50%, #07020E 100%) !important;
+      border-color: rgba(168, 85, 247, 0.35) !important;
+    }
+    [data-theme="amethyst"] aside {
+      background: linear-gradient(180deg, #07020E 0%, #1B0933 50%, #06020C 100%) !important;
+      border-color: rgba(168, 85, 247, 0.3) !important;
+    }
+    [data-theme="amethyst"] .top-accent-bar {
+      background: linear-gradient(90deg, #A855F7, #C084FC, #9333EA) !important;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.7) !important;
+    }
+    [data-theme="amethyst"] .bg-white {
+      background-color: #120824 !important;
+      color: #F3E8FF !important;
+      border-color: rgba(168, 85, 247, 0.25) !important;
+    }
+    [data-theme="amethyst"] .bg-slate-50,
+    [data-theme="amethyst"] .bg-gray-50,
+    [data-theme="amethyst"] .bg-slate-100 {
+      background-color: #0C0418 !important;
+      color: #E9D5FF !important;
+    }
+    [data-theme="amethyst"] .text-slate-800,
+    [data-theme="amethyst"] .text-slate-900,
+    [data-theme="amethyst"] .text-gray-900,
+    [data-theme="amethyst"] .text-gray-800 {
+      color: #FAF5FF !important;
+    }
+    [data-theme="amethyst"] .text-slate-600,
+    [data-theme="amethyst"] .text-slate-500 {
+      color: #C084FC !important;
+    }
+    [data-theme="amethyst"] .border-slate-100,
+    [data-theme="amethyst"] .border-slate-200,
+    [data-theme="amethyst"] .border-slate-300 {
+      border-color: rgba(168, 85, 247, 0.2) !important;
+    }
+    [data-theme="amethyst"] input:not([type="checkbox"]):not([type="radio"]),
+    [data-theme="amethyst"] select,
+    [data-theme="amethyst"] textarea {
+      background-color: #0C0418 !important;
+      color: #FAF5FF !important;
+      border-color: rgba(168, 85, 247, 0.35) !important;
+    }
+
     /* Responsive Root Typography Scaling & Optimal Mobile Experience */
     html {
       font-size: 16px;
@@ -79,19 +233,22 @@
 
     @media screen and (max-width: 1024px) {
       html {
-        font-size: 14.5px; /* Tablet iPad / Android Tab */
+        font-size: 14.5px;
+        /* Tablet iPad / Android Tab */
       }
     }
 
     @media screen and (max-width: 768px) {
       html {
-        font-size: 13.5px; /* Smartphone */
+        font-size: 13.5px;
+        /* Smartphone */
       }
     }
 
     @media screen and (max-width: 480px) {
       html {
-        font-size: 12.75px; /* Compact Mobile Screen */
+        font-size: 12.75px;
+        /* Compact Mobile Screen */
       }
     }
 
@@ -160,6 +317,7 @@
       .perspective-grid {
         perspective: none !important;
       }
+
       .stat-card-3d {
         transform: none !important;
       }
@@ -517,6 +675,13 @@
         </svg>
         <span class="truncate">Kebutuhan Asrama</span>
       </button>
+
+      <!-- 9. Pengaturan Tema Website (Khusus Akun Admin) -->
+      <button onclick="openModalThemeSettings()" id="nav-tema-admin"
+        class="nav-btn hidden w-full px-3 py-2.5 rounded-xl transition-all duration-200 flex items-center space-x-3 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-bold border border-amber-400/30 mt-2 shadow-sm">
+        <span class="w-6 h-6 rounded-lg bg-amber-500/25 flex items-center justify-center text-xs flex-shrink-0 shadow-sm">🎨</span>
+        <span class="truncate">Ganti Tema (Admin)</span>
+      </button>
     </div>
 
     <!-- Footer Sidebar -->
@@ -608,6 +773,12 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               </div>
             </div>
+            <!-- Tombol Ganti Tema Khusus Admin di Header -->
+            <button id="btnThemeAdminHeader" onclick="openModalThemeSettings()" title="Pusat Pengaturan Tema Website (Khusus Admin)"
+              class="hidden bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-950 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl transition-all border border-amber-400/40 text-[10px] sm:text-[10.5px] font-bold items-center space-x-1 sm:space-x-1.5 flex-shrink-0 shadow-sm active:scale-95">
+              <span>🎨</span>
+              <span class="hidden sm:inline">Tema</span>
+            </button>
             <button onclick="doLogout()" title="Keluar dari Sesi"
               class="bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white p-1 sm:p-1.5 rounded-xl transition-all ml-0.5 sm:ml-1 border border-red-500/30 flex items-center justify-center flex-shrink-0"
               aria-label="Logout">
@@ -714,6 +885,13 @@
               d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
           </svg>
           <span>8. Rencana Kebutuhan Asrama</span>
+        </button>
+
+        <!-- 9. Pengaturan Tema Website (Khusus Akun Admin di Mobile) -->
+        <button onclick="openModalThemeSettings()" id="mobnav-tema-admin"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-amber-300 font-bold hidden items-center space-x-3 bg-amber-500/15 border border-amber-400/30 shadow-sm mt-2">
+          <span class="w-6 h-6 rounded-lg bg-amber-500/25 flex items-center justify-center text-xs">🎨</span>
+          <span>9. Ganti Tema Website (Admin)</span>
         </button>
       </div>
     </header>
@@ -896,6 +1074,15 @@
               </svg>
               <span>Pengaturan Logo & Instansi</span>
             </button>
+            <button id="btnThemeAdmin" onclick="openModalThemeSettings()"
+              class="hidden bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xs px-3 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5 border border-amber-300/40">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 21a4 4 0 01-4-4 4 4 0 014-4h2v8H7zm0 0h10a4 4 0 004-4 4 4 0 00-4-4h-2v8h2zm0-8a4 4 0 01-4-4 4 4 0 014-4h2v8H7zm0 0h10a4 4 0 004-4 4 4 0 00-4-4h-2v8h2z">
+                </path>
+              </svg>
+              <span>🎨 Ganti Tema Sistem</span>
+            </button>
           </div>
         </div>
 
@@ -907,17 +1094,23 @@
             class="h-[3px] w-full absolute top-0 left-0 bg-gradient-to-r from-cyan-400 via-sky-300 via-50% to-cyan-500 shadow-[0_0_15px_rgba(34,211,238,0.9)]">
           </div>
           <!-- Ambience Glow Lembut Neon di Latar Belakang -->
-          <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none">
+          </div>
+          <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-blue-500/15 blur-3xl pointer-events-none">
+          </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-cyan-400/20 relative z-10">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2.5 border-b border-cyan-400/20 relative z-10">
             <div class="flex items-center space-x-2 flex-wrap gap-y-1">
-              <span class="w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)] animate-pulse"></span>
-              <h3 class="font-extrabold text-sm sm:text-base text-white tracking-tight drop-shadow-sm flex items-center gap-1.5">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)] animate-pulse"></span>
+              <h3
+                class="font-extrabold text-sm sm:text-base text-white tracking-tight drop-shadow-sm flex items-center gap-1.5">
                 <span>Wali Asuh & Wali Asrama Sedang Piket / Shift Aktif</span>
               </h3>
               <span id="shiftHariIniBadge"
-                class="text-xs bg-cyan-950/80 border border-cyan-400/50 px-2.5 py-0.5 rounded-full font-mono text-cyan-200 font-bold shadow-sm">Hari Ini</span>
+                class="text-xs bg-cyan-950/80 border border-cyan-400/50 px-2.5 py-0.5 rounded-full font-mono text-cyan-200 font-bold shadow-sm">Hari
+                Ini</span>
             </div>
             <span
               class="text-[11px] text-emerald-300 font-bold bg-emerald-950/80 border border-emerald-400/60 px-3 py-1 rounded-full flex items-center space-x-1.5 self-start sm:self-auto shadow-[0_0_10px_rgba(16,185,129,0.35)]">
@@ -2239,7 +2432,8 @@
                     KABUPATEN SIDENRENG RAPPANG</h2>
                   <p class="text-xs font-bold text-slate-700 uppercase">JENJANG SRMA &bull; SISTEM INFORMASI DIGITAL
                     e-SIWALI</p>
-                  <p class="text-[10px] text-slate-500">Alamat: Jl. Poros Sidrap - enrekang Desa Mario Kec. Kulo Kab. Sidenreng Rappang, Sulawesi Selatan</p>
+                  <p class="text-[10px] text-slate-500">Alamat: Jl. Poros Sidrap - enrekang Desa Mario Kec. Kulo Kab.
+                    Sidenreng Rappang, Sulawesi Selatan</p>
                 </div>
               </div>
               <div class="w-full h-[1.5px] bg-slate-900 mt-2 mb-0.5"></div>
@@ -2278,7 +2472,7 @@
                 <p>Mengetahui,</p>
                 <p class="font-bold">Koordinator Pengasuhan & Keasramaan</p>
                 <div class="h-16"></div>
-                <p class="font-bold underline">( .................................................... )</p>
+                <p class="font-bold underline">( ............................ )</p>
                 <p class="text-[10px] text-slate-500">NIP/SK: Pengasuhan Asrama</p>
               </div>
               <div class="text-center w-56">
@@ -2286,7 +2480,7 @@
                 <p class="font-bold">Petugas Piket / Wali Asrama</p>
                 <div class="h-16"></div>
                 <p id="rekapIzinNamaPetugas" class="font-bold underline">(
-                  .................................................... )</p>
+                  ............................ )</p>
                 <p class="text-[10px] text-slate-500">e-SIWALI Sekolah Rakyat Kab. Sidenreng Rappang</p>
               </div>
             </div>
@@ -2521,7 +2715,8 @@
                     KABUPATEN SIDENRENG RAPPANG</h2>
                   <p class="text-xs font-bold text-slate-700 uppercase">JENJANG SRMA &bull; SISTEM INFORMASI DIGITAL
                     e-SIWALI</p>
-                  <p class="text-[10px] text-slate-500">Alamat: Jl. Poros Sidrap - Enrekang Desa Mario Kec. Kulo Kab. Sidenreng Rappang, Sulawesi Selatan</p>
+                  <p class="text-[10px] text-slate-500">Alamat: Jl. Poros Sidrap - Enrekang Desa Mario Kec. Kulo Kab.
+                    Sidenreng Rappang, Sulawesi Selatan</p>
                 </div>
               </div>
               <div class="w-full h-[1.5px] bg-slate-900 mt-2 mb-0.5"></div>
@@ -2558,17 +2753,17 @@
             <div class="mt-8 pt-4 flex justify-between items-start text-xs text-slate-800">
               <div class="text-center w-56">
                 <p>Mengetahui,</p>
-                <p class="font-bold">Koordinator Pengasuhan & Keasramaan</p>
+                <p class="font-bold">Koordinator Wali Asuh & Wali Asrama</p>
                 <div class="h-16"></div>
-                <p class="font-bold underline">( .................................................... )</p>
-                <p class="text-[10px] text-slate-500">NIP/SK: Pengasuhan Asrama</p>
+                <p class="font-bold underline">( ............................ )</p>
+                <p class="text-[10px] text-slate-500">NIP. </p>
               </div>
               <div class="text-center w-56">
                 <p id="rekapSakitTglCetakText">Sidenreng Rappang, 26 November 2026</p>
                 <p class="font-bold">Petugas Kesehatan / Wali Asrama</p>
                 <div class="h-16"></div>
                 <p id="rekapSakitNamaPetugas" class="font-bold underline">(
-                  .................................................... )</p>
+                  ............................ )</p>
                 <p class="text-[10px] text-slate-500">e-SIWALI SR Kab. Sidenreng Rappang</p>
               </div>
             </div>
@@ -2803,6 +2998,61 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PUSAT PENGATURAN TEMA SISTEM (EKSKLUSIF KHUSUS AKUN ADMIN) -->
+  <!-- ===================================================================== -->
+  <div id="modalPengaturanTema"
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div
+      class="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-cyan-400/40 space-y-4 my-auto relative overflow-hidden">
+      <!-- Glow ambient aksen atas -->
+      <div class="h-1.5 w-full absolute top-0 left-0 bg-gradient-to-r from-amber-400 via-orange-500 to-amber-600"></div>
+
+      <!-- Header Modal -->
+      <div class="flex justify-between items-start pb-3 border-b border-slate-100">
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center text-white text-lg shadow-md ring-2 ring-amber-300/40 flex-shrink-0">
+            🎨
+          </div>
+          <div>
+            <h3 class="font-black text-base sm:text-lg text-slate-900 tracking-tight flex items-center gap-1.5">
+              <span>Pusat Pengaturan Tema Website</span>
+              <span class="text-[9px] font-black uppercase bg-amber-500 text-white px-2 py-0.5 rounded-full">Khusus Admin</span>
+            </h3>
+            <p class="text-[11px] text-slate-500 font-medium">Pilih salah satu dari 5 tema visual keren untuk seluruh antarmuka e-SIWALI</p>
+          </div>
+        </div>
+        <button onclick="closeModalThemeSettings()"
+          class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors text-xl font-bold leading-none">&times;</button>
+      </div>
+
+      <!-- Notice Administrator -->
+      <div
+        class="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/5 p-3 rounded-2xl border border-amber-400/30 flex items-center space-x-2.5 text-xs text-amber-900">
+        <span class="text-base flex-shrink-0">👑</span>
+        <div class="leading-tight">
+          <span class="font-extrabold text-amber-950 block">Hak Akses Eksklusif Administrator:</span>
+          <span class="text-[11px] text-amber-800">Tema yang Anda klik di sini otomatis diterapkan secara real-time dan disimpan permanen sebagai tema default sistem bagi semua pengunjung website.</span>
+        </div>
+      </div>
+
+      <!-- Grid 5 Pilihan Tema Sistem -->
+      <div id="themeOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[58vh] overflow-y-auto pr-1 custom-scrollbar">
+        <!-- Render otomatis via JS renderThemeOptions() -->
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-[11px] text-slate-400 italic">Pilihan tema otomatis tersimpan di memori browser.</span>
+        <button onclick="closeModalThemeSettings()"
+          class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-md hover:shadow-lg active:scale-95">
+          Selesai & Simpan
+        </button>
+      </div>
     </div>
   </div>
 
@@ -3328,7 +3578,7 @@
                 <li>Wajib dibawa pada saat presensi harian (11 sesi), perizinan keluar/pulang, dan kegiatan asrama.</li>
                 <li>Dilarang memindahtangankan, merusak, mencoret, atau menyalahgunakan kartu ini kepada pihak lain.
                 </li>
-                <li>Apabila kartu hilang atau rusak, segera melapor ke bagian Pengasuhan / Wali Asrama.</li>
+                <li>Apabila kartu hilang atau rusak, segera melapor ke Wali Asuh / Wali Asrama.</li>
                 <li>Barangsiapa menemukan kartu ini dimohon mengembalikan ke Sekretariat Asrama Sekolah Rakyat Kab.
                   Sidenreng Rappang.
                 </li>
@@ -3343,7 +3593,7 @@
                     Rappang</span></p>
                 <p class="text-slate-400 mt-0.5">Status: <span class="text-emerald-400 font-bold uppercase">Resmi &
                     Terverifikasi</span></p>
-                <p class="text-amber-300 font-bold text-[7px] mt-1 tracking-wider">PENGASUHAN SISWA SRMA</p>
+                <p class="text-amber-300 font-bold text-[7px] mt-1 tracking-wider">CERDAS BERSAMA TUMBUH SETARA</p>
               </div>
               <div class="flex flex-col items-center">
                 <div class="bg-white p-1 rounded-xl shadow border border-slate-200">
@@ -3809,14 +4059,14 @@
             <p class="font-semibold text-slate-700">Penjemput / Pengantar,</p>
             <div class="h-16"></div>
             <p id="suratTtdPenjemput" class="font-bold underline text-slate-900">
-              .......................................</p>
+              ............................</p>
           </div>
           <div>
             <p class="text-[11px] text-slate-500">Mengetahui,</p>
             <p class="font-semibold text-slate-700">Wali Asuh Piket</p>
             <div class="h-14"></div>
             <p id="suratTtdWaliAsuh" class="font-bold underline text-slate-900">
-              .......................................</p>
+              ............................</p>
           </div>
           <div>
             <p class="text-[11px] text-slate-500">Sidenreng Rappang, <span id="suratTanggalCetak">-</span></p>
@@ -4623,6 +4873,9 @@
 
     // Inisialisasi Saat Halaman Dimuat
     document.addEventListener('DOMContentLoaded', function () {
+      // Inisialisasi Tema Sistem Aktif
+      initSystemTheme();
+
       // Set input tanggal hari ini secara default sesuai zona WITA (Sulawesi Selatan - UTC+8)
       const today = getWitaDateIso();
       const absTgl = document.getElementById('absensiTanggalInput');
@@ -5918,6 +6171,10 @@
 
       // Tampilkan tombol aksi sesuai role
       toggleBtn('btnSettingsAdmin', isAdmin);
+      toggleBtn('btnThemeAdmin', isAdmin);
+      toggleBtn('btnThemeAdminHeader', isAdmin);
+      toggleBtn('nav-tema-admin', isAdmin);
+      toggleBtn('mobnav-tema-admin', isAdmin);
       toggleBtn('btnQuickChangeBanner', isAdmin);
       toggleBtn('btnKelolaUserAdmin', isAdmin);
       toggleBtn('btnTambahWali', isAdmin);
@@ -8822,7 +9079,7 @@
       }
       const petugasEl = document.getElementById('rekapIzinNamaPetugas');
       if (petugasEl) {
-        petugasEl.innerText = '( .................................................... )';
+        petugasEl.innerText = '( ............................ )';
       }
 
       // 4. Render Baris Tabel Rekapitulasi Izin
@@ -9351,256 +9608,6 @@
       btn.disabled = true;
       btn.innerText = 'Menerbitkan...';
 
-      const payload = {
-        jenisIzin: jenis,
-        nisn: s.nisn || '',
-        nama: s.nama,
-        jenisKelamin: s.jenisKelamin,
-        noKamar: s.noKamar || '-',
-        waktuIzin: getFormattedCurrentTime(),
-        batasWaktu: formattedBatasWaktu,
-        namaPenjemput: document.getElementById('izinPenjemput') ? document.getElementById('izinPenjemput').value : '-',
-        hubungan: document.getElementById('izinHubungan') ? document.getElementById('izinHubungan').value : '-',
-        waliAsuhPiket: document.getElementById('izinWaliAsuhPiket') ? document.getElementById('izinWaliAsuhPiket').value : '-',
-        waliAsramaPiket: document.getElementById('izinWaliAsramaPiket') ? document.getElementById('izinWaliAsramaPiket').value : '-',
-        fotoBukti1Base64: foto1Data,
-        fotoBukti2Base64: foto2Data,
-        petugas: appState.currentUser ? appState.currentUser.namaLengkap : 'Petugas Piket'
-      };
-
-      const processFoto2 = function () {
-        if (payload.fotoBukti2Base64) {
-          btn.innerText = 'Menerbitkan...';
-          sendIzinPayload(payload, btn);
-        } else if (file2 && file2.files && file2.files[0]) {
-          btn.innerText = 'Mengompres Foto 2...';
-          compressImageFile(file2.files[0], 1000, 1000, 0.78, function (base64_2) {
-            payload.fotoBukti2Base64 = base64_2;
-            btn.innerText = 'Menerbitkan...';
-            sendIzinPayload(payload, btn);
-          });
-        } else {
-          btn.innerText = 'Menerbitkan...';
-          sendIzinPayload(payload, btn);
-        }
-      };
-
-      if (payload.fotoBukti1Base64) {
-        processFoto2();
-      } else if (file1 && file1.files && file1.files[0]) {
-        btn.innerText = 'Mengompres Foto 1...';
-        compressImageFile(file1.files[0], 1000, 1000, 0.78, function (base64_1) {
-          payload.fotoBukti1Base64 = base64_1;
-          processFoto2();
-        });
-      } else {
-        processFoto2();
-      }
-    }
-
-    function sendIzinPayload(payload, btn) {
-      callBackend('apiSaveIzin', payload, function (res) {
-        btn.disabled = false;
-        btn.innerText = 'Terbitkan & Simpan';
-        if (res && res.success) {
-          closeModalTambahIzin();
-          showToast(res.message, 'success');
-          if (res.metrics) {
-            appState.metrics = res.metrics;
-            renderMetrics(res.metrics);
-          }
-          invalidateLocalCache('izin');
-          invalidateLocalCache('siswa');
-          invalidateLocalCache('initialData');
-          appState.cache.izin = null;
-          appState.cache.siswa = null;
-          fetchIzinData();
-          fetchSiswaData();
-          fetchInitialData();
-        } else {
-          showToast(res ? res.message : 'Gagal.', 'error');
-        }
-      }, function () {
-        btn.disabled = false;
-        btn.innerText = 'Terbitkan & Simpan';
-      });
-    }
-
-    function openVerifikasiKembaliModal(noSurat) {
-      const item = appState.cache.izin ? appState.cache.izin.find(function (i) { return i.noSurat === noSurat; }) : null;
-      document.getElementById('verifNoSurat').value = noSurat;
-      document.getElementById('verifNoSuratLabel').innerText = noSurat;
-      if (document.getElementById('verifNamaSiswaLabel')) {
-        document.getElementById('verifNamaSiswaLabel').innerText = item ? item.nama : '-';
-      }
-      if (document.getElementById('verifWaktuRealtimeLabel')) {
-        document.getElementById('verifWaktuRealtimeLabel').innerText = getFormattedCurrentTime();
-      }
-      clearIzinPhotoSlot('verifFotoFile');
-      document.getElementById('modalVerifikasiKembali').classList.remove('hidden');
-    }
-
-    function closeModalVerifikasiKembali() {
-      closeIzinCameraModal();
-      document.getElementById('modalVerifikasiKembali').classList.add('hidden');
-    }
-
-    function submitVerifikasiKembali() {
-      const noSurat = document.getElementById('verifNoSurat').value;
-      const fileInput = document.getElementById('verifFotoFile');
-      const photoFromCamera = (appState.tempIzinPhotos && appState.tempIzinPhotos['verifFotoFile']) ? appState.tempIzinPhotos['verifFotoFile'] : '';
-
-      if (!photoFromCamera && (!fileInput || !fileInput.files || !fileInput.files[0])) {
-        showToast('Ambil foto via kamera atau pilih berkas foto kedatangan fisik terlebih dahulu.', 'error');
-        return;
-      }
-
-      const btn = document.getElementById('btnSaveVerifikasi');
-      btn.disabled = true;
-      btn.innerText = 'Menyimpan...';
-
-      const doSendVerifikasi = function (fotoBase64) {
-        const petugas = appState.currentUser ? appState.currentUser.namaLengkap : 'Piket Asrama';
-
-        callBackend('apiVerifikasiKedatangan', [noSurat, fotoBase64, petugas], function (res) {
-          btn.disabled = false;
-          btn.innerText = 'Simpan & Ubah Hadir di Asrama';
-          if (res && res.success) {
-            closeModalVerifikasiKembali();
-            clearIzinPhotoSlot('verifFotoFile');
-            showToast(res.message, 'success');
-            if (res.metrics) {
-              appState.metrics = res.metrics;
-              renderMetrics(res.metrics);
-            }
-            invalidateLocalCache('izin');
-            invalidateLocalCache('siswa');
-            invalidateLocalCache('initialData');
-            appState.cache.izin = null;
-            appState.cache.siswa = null;
-            fetchIzinData();
-            fetchSiswaData();
-            fetchInitialData();
-          } else {
-            showToast(res ? res.message : 'Gagal verifikasi.', 'error');
-          }
-        }, function () {
-          btn.disabled = false;
-          btn.innerText = 'Simpan & Ubah Hadir di Asrama';
-        });
-      };
-
-      if (photoFromCamera) {
-        doSendVerifikasi(photoFromCamera);
-      } else {
-        btn.innerText = 'Mengompres Foto...';
-        compressImageFile(fileInput.files[0], 1000, 1000, 0.78, function (fotoBase64) {
-          btn.innerText = 'Menyimpan...';
-          doSendVerifikasi(fotoBase64);
-        });
-      }
-    }
-
-    function previewSuratIzinByNoSurat(noSurat) {
-      const item = appState.cache.izin.find(function (i) { return i.noSurat === noSurat; });
-      if (!item) return;
-
-      document.getElementById('suratNoSurat').innerText = item.noSurat;
-      document.getElementById('suratNamaSiswa').innerText = item.nama;
-      document.getElementById('suratNisnKamar').innerText = item.nisn + ' / ' + (item.jenisKelamin || '-') + ' / ' + (item.noKamar || '-');
-      document.getElementById('suratJenis').innerText = item.jenisIzin;
-      document.getElementById('suratWaktuKeluar').innerText = item.waktuIzin;
-      document.getElementById('suratBatasKembali').innerText = item.batasWaktu;
-      document.getElementById('suratPenjemput').innerText = (item.namaPenjemput || '-') + (item.hubungan ? ' - ' + item.hubungan : '');
-      document.getElementById('suratTanggalCetak').innerText = item.waktuIzin ? item.waktuIzin.split(' ')[0] : '-';
-      document.getElementById('suratTtdPenjemput').innerText = cleanWaliNamaForPrint(item.namaPenjemput || 'Penjemput / Pengantar');
-      if (document.getElementById('suratTtdWaliAsuh')) {
-        document.getElementById('suratTtdWaliAsuh').innerText = cleanWaliNamaForPrint(item.waliAsuhPiket || 'Wali Asuh Piket');
-      }
-      document.getElementById('suratTtdPetugas').innerText = cleanWaliNamaForPrint(item.waliAsramaPiket || item.petugas || 'Wali Asrama Piket');
-
-      const fBox = document.getElementById('suratFotoContainer');
-      fBox.innerHTML = '';
-      if (item.fotoBukti1) {
-        const f1Url = formatImageUrl(item.fotoBukti1);
-        fBox.innerHTML += '<div class="text-center"><span class="text-[10px] text-slate-500 block mb-1">Foto Identitas / Bukti</span><img src="' + f1Url + '" class="h-28 mx-auto rounded border border-slate-300 object-cover" onerror="this.parentElement.style.display=\'none\'"></div>';
-      }
-      if (item.fotoBukti2) {
-        const f2Url = formatImageUrl(item.fotoBukti2);
-        fBox.innerHTML += '<div class="text-center"><span class="text-[10px] text-slate-500 block mb-1">Foto Bersama Penjemput</span><img src="' + f2Url + '" class="h-28 mx-auto rounded border border-slate-300 object-cover" onerror="this.parentElement.style.display=\'none\'"></div>';
-      }
-
-      document.getElementById('modalCetakSuratIzin').classList.remove('hidden');
-    }
-
-    function closeModalCetakSuratIzin() {
-      document.getElementById('modalCetakSuratIzin').classList.add('hidden');
-    }
-
-    // =====================================================================
-    // MODUL PENANGANAN KHUSUS (SISWA SAKIT & ASESMEN)
-    // =====================================================================
-
-    function switchPenangananSubTab(tab) {
-      appState.penangananSubTab = tab;
-      const tSakit = document.getElementById('tabSakit');
-      const tAsesmen = document.getElementById('tabAsesmen');
-      const pSakit = document.getElementById('subtab-sakit');
-      const pAsesmen = document.getElementById('subtab-asesmen');
-      const pRekapSakit = document.getElementById('subtab-rekap-sakit');
-      const btnToggle = document.getElementById('btnToggleRekapSakit');
-      const btnToggleText = document.getElementById('btnToggleRekapSakitText');
-
-      const inactiveClass = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1';
-      if (tSakit) tSakit.className = inactiveClass;
-      if (tAsesmen) tAsesmen.className = inactiveClass;
-
-      if (pSakit) pSakit.classList.add('hidden');
-      if (pAsesmen) pAsesmen.classList.add('hidden');
-      if (pRekapSakit) pRekapSakit.classList.add('hidden');
-
-      if (tab === 'sakit') {
-        if (tSakit) tSakit.className = 'pb-2 text-sm font-bold text-rose-700 border-b-2 border-rose-700 flex items-center space-x-1';
-        if (pSakit) pSakit.classList.remove('hidden');
-        if (btnToggleText) btnToggleText.innerText = 'Rekap & Cetak Siswa Sakit';
-        if (btnToggle) btnToggle.className = 'bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
-        if (appState.cache.sakit) renderSakitTable(appState.cache.sakit);
-      } else if (tab === 'asesmen') {
-        if (tAsesmen) tAsesmen.className = 'pb-2 text-sm font-bold text-slate-800 border-b-2 border-slate-800 flex items-center space-x-1';
-        if (pAsesmen) pAsesmen.classList.remove('hidden');
-        if (btnToggleText) btnToggleText.innerText = 'Rekap & Cetak Siswa Sakit';
-        if (btnToggle) btnToggle.className = 'bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
-        if (appState.cache.pelanggaran && typeof renderPelanggaranTable === 'function') {
-          renderPelanggaranTable(appState.cache.pelanggaran);
-        }
-      } else if (tab === 'rekapSakit') {
-        if (pRekapSakit) pRekapSakit.classList.remove('hidden');
-        if (btnToggleText) btnToggleText.innerText = '← Kembali ke Tabel Sakit';
-        if (btnToggle) btnToggle.className = 'bg-slate-700 hover:bg-slate-800 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
-        if (!appState.cache.sakit) {
-          fetchSakitData(false);
-        } else {
-          filterRekapSakit();
-        }
-      }
-    }
-
-    function togglePenangananRekapView() {
-      if (appState.penangananSubTab === 'rekapSakit') {
-        switchPenangananSubTab('sakit');
-      } else {
-        switchPenangananSubTab('rekapSakit');
-      }
-    }
-
-    function fetchSakitData(forceRefresh) {
-      const cached = getLocalCache('sakit');
-      if (cached && cached.data) {
-        appState.cache.sakit = cached.data;
-        renderSakitTable(cached.data);
-        if (appState.penangananSubTab === 'rekapSakit') filterRekapSakit();
-        if (!cached.isExpired && !forceRefresh) return;
-      }
       callBackend('apiGetSakitList', undefined, function (res) {
         if (res && res.success) {
           setLocalCache('sakit', res.data);
@@ -9773,7 +9780,7 @@
       }
       const petugasEl = document.getElementById('rekapSakitNamaPetugas');
       if (petugasEl) {
-        petugasEl.innerText = '( .................................................... )';
+        petugasEl.innerText = '( ............................ )';
       }
 
       // 4. Render Baris Tabel Rekapitulasi Sakit
@@ -10475,6 +10482,145 @@
       }, function () {
         btn.disabled = false;
         btn.innerText = 'Simpan Perubahan';
+      });
+    }
+
+    // =====================================================================
+    // SISTEM TEMA WEBSITE (5 TEMA RESMI KHUSUS ADMIN)
+    // =====================================================================
+
+    const SYSTEM_THEMES = {
+      academic: {
+        id: 'academic',
+        name: 'Royal Academic Luxury',
+        badge: 'Default Resmi SRMA',
+        desc: 'Nuansa megah, bersih, dan berwibawa khas institusi pendidikan unggulan.',
+        colors: ['#0B2545', '#103D6D', '#FFFFFF', '#800000', '#F59E0B'],
+        bgPreview: 'bg-slate-100'
+      },
+      neon: {
+        id: 'neon',
+        name: 'Navy Neon Executive',
+        badge: 'Dark Command Center',
+        desc: 'Ruang kendali digital futuristik berbalut kaca gelap dan aksen cyan neon menyala.',
+        colors: ['#030812', '#0A1628', '#22D3EE', '#38BDF8', '#0EA5E9'],
+        bgPreview: 'bg-[#030812]'
+      },
+      emerald: {
+        id: 'emerald',
+        name: 'Emerald Islamic',
+        badge: 'Asrama Hijau Harmoni',
+        desc: 'Nuansa keasramaan dan pesantren asri bernuansa hijau zamrud dan emas tembaga.',
+        colors: ['#02241C', '#064E3B', '#10B981', '#F0FDF4', '#F59E0B'],
+        bgPreview: 'bg-emerald-50'
+      },
+      maroon: {
+        id: 'maroon',
+        name: 'Maroon Aristocrat',
+        badge: 'Heritage Seragam SRMA',
+        desc: 'Dominasi warna seragam kebanggaan maroon SRMA berpadu emas sampanye mewah.',
+        colors: ['#1C0309', '#4A0E17', '#E11D48', '#FFF5F5', '#FBBF24'],
+        bgPreview: 'bg-rose-50'
+      },
+      amethyst: {
+        id: 'amethyst',
+        name: 'Midnight Amethyst',
+        badge: 'Cyber Tech & Violet',
+        desc: 'Tampilan teknologi generasi baru berbalut obsidian gelap dan pendaran ungu kristal.',
+        colors: ['#07020E', '#1E0A38', '#A855F7', '#C084FC', '#22D3EE'],
+        bgPreview: 'bg-[#090514]'
+      }
+    };
+
+    function getActiveTheme() {
+      return localStorage.getItem('esiwali_system_theme') || 'academic';
+    }
+
+    function applySystemTheme(themeId, notify) {
+      if (!SYSTEM_THEMES[themeId]) themeId = 'academic';
+      document.documentElement.setAttribute('data-theme', themeId);
+      document.body.setAttribute('data-theme', themeId);
+      localStorage.setItem('esiwali_system_theme', themeId);
+      renderThemeOptions();
+      if (notify) {
+        showToast('Tema website berhasil diubah menjadi: ' + SYSTEM_THEMES[themeId].name, 'success');
+      }
+    }
+
+    function initSystemTheme() {
+      const active = getActiveTheme();
+      applySystemTheme(active, false);
+    }
+
+    function openModalThemeSettings() {
+      if (!appState.currentUser || (appState.currentUser.role || '').toLowerCase() !== 'admin') {
+        showToast('Akses ditolak: Menu pengaturan tema sistem hanya dapat diakses oleh Administrator.', 'error');
+        return;
+      }
+      renderThemeOptions();
+      const modal = document.getElementById('modalPengaturanTema');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeModalThemeSettings() {
+      const modal = document.getElementById('modalPengaturanTema');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderThemeOptions() {
+      const container = document.getElementById('themeOptionsGrid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const currentActive = getActiveTheme();
+
+      Object.keys(SYSTEM_THEMES).forEach(function (key) {
+        const item = SYSTEM_THEMES[key];
+        const isActive = (item.id === currentActive);
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl p-3.5 border-2 transition-all duration-200 cursor-pointer relative flex flex-col justify-between space-y-2.5 ' +
+          (isActive
+            ? 'border-emerald-500 bg-emerald-50/20 shadow-md ring-2 ring-emerald-400/40'
+            : 'border-slate-200 hover:border-amber-400 bg-slate-50/60 hover:bg-white shadow-xs hover:shadow-md');
+
+        // Color Swatches
+        let swatchesHtml = '<div class="flex items-center space-x-1.5">';
+        item.colors.forEach(function (c) {
+          swatchesHtml += '<span class="w-4 h-4 rounded-full shadow-xs border border-white/60 inline-block" style="background-color: ' + c + '"></span>';
+        });
+        swatchesHtml += '</div>';
+
+        // Badge Active or Inactive
+        const badgeActiveHtml = isActive
+          ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500 text-white shadow-xs"><span class="w-1.5 h-1.5 rounded-full bg-white mr-1 animate-pulse"></span>Aktif</span>'
+          : '<span class="text-[9.5px] font-bold text-slate-500 bg-slate-200/80 px-2 py-0.5 rounded-full">Pilih</span>';
+
+        card.innerHTML =
+          '<div class="flex items-center justify-between">' +
+          swatchesHtml +
+          badgeActiveHtml +
+          '</div>' +
+          '<div>' +
+          '<div class="flex items-center space-x-1.5 flex-wrap">' +
+          '<h4 class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">' + item.name + '</h4>' +
+          '<span class="text-[8.5px] font-black uppercase px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-800 border border-amber-400/30">' + item.badge + '</span>' +
+          '</div>' +
+          '<p class="text-[10.5px] text-slate-500 mt-1 leading-relaxed">' + item.desc + '</p>' +
+          '</div>' +
+          '<div class="pt-2 border-t border-slate-200/60 flex items-center justify-between">' +
+          '<span class="text-[9.5px] text-slate-400 font-mono">ID: ' + item.id + '</span>' +
+          '<button type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition ' +
+          (isActive ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-900 text-white hover:bg-amber-600') + '">' +
+          (isActive ? '✓ Sedang Digunakan' : 'Terapkan Tema') +
+          '</button>' +
+          '</div>';
+
+        card.onclick = function () {
+          applySystemTheme(item.id, true);
+        };
+
+        container.appendChild(card);
       });
     }
 
