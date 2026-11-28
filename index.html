@@ -2939,7 +2939,7 @@
   <!-- ===================================================================== -->
   <div id="modalSuccessDialog"
     class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm items-center justify-center p-4 transition-all duration-300"
-    onclick="if(event.target === this) closeModalSuccess()">
+    onclick="closeModalSuccessOnBackdrop(event)">
     <div
       class="bg-white rounded-[22px] sm:rounded-[26px] p-5 sm:p-6 max-w-[320px] sm:max-w-[350px] w-full shadow-2xl text-center transform transition-all duration-300 scale-100 ring-1 ring-black/5 animate-in fade-in zoom-in-95">
       <!-- Ikon Centang Lingkaran Mint (Kompak & Elegan) -->
@@ -6045,8 +6045,11 @@
         if (!appState.cache.izin) fetchIzinData(false);
         else renderIzinTable(appState.cache.izin);
       } else if (menuId === 'penanganan') {
+        if (!appState.cache.siswa) fetchSiswaData(null, false);
         if (!appState.cache.sakit) fetchSakitData(false);
+        else renderSakitTable(appState.cache.sakit);
         if (!appState.cache.pelanggaran) fetchPelanggaranData(false);
+        else renderPelanggaranTable(appState.cache.pelanggaran);
       } else if (menuId === 'kebutuhan') {
         if (!appState.cache.kebutuhan) fetchKebutuhanInventarisData(false);
         else renderKebutuhanDanInventarisTables();
@@ -6182,7 +6185,7 @@
       toggleBtn('btnTambahSiswa', isAdmin || isAsuh);
       toggleBtn('btnTambahIzin', isAdmin || isAsrama || isAsuh);
       toggleBtn('btnCatatSakit', isAdmin || isAsuh || isAsrama);
-      toggleBtn('btnCatatAsesmen', isAdmin || isAsuh);
+      toggleBtn('btnCatatAsesmen', isAdmin || isAsuh || isAsrama);
       toggleBtn('btnTambahKebutuhan', isAdmin || isAsrama);
 
       // Rekap Kolom Daftar Lengkap Shift (Hanya Ditampilkan Setelah Login)
@@ -9121,6 +9124,107 @@
       printElement('printAreaRekapIzin');
     }
 
+    function openVerifikasiKembaliModal(noSurat) {
+      const item = appState.cache.izin ? appState.cache.izin.find(function (i) { return i.noSurat === noSurat; }) : null;
+      const verifNoSurat = document.getElementById('verifNoSurat');
+      const verifNoSuratLabel = document.getElementById('verifNoSuratLabel');
+      const verifNamaSiswaLabel = document.getElementById('verifNamaSiswaLabel');
+      const verifWaktuRealtimeLabel = document.getElementById('verifWaktuRealtimeLabel');
+      const fileInput = document.getElementById('verifFotoFile');
+
+      if (verifNoSurat) verifNoSurat.value = noSurat;
+      if (verifNoSuratLabel) verifNoSuratLabel.innerText = noSurat;
+      if (verifNamaSiswaLabel) verifNamaSiswaLabel.innerText = item ? item.nama : '-';
+      if (verifWaktuRealtimeLabel) verifWaktuRealtimeLabel.innerText = getFormattedCurrentTime();
+      if (fileInput) fileInput.value = '';
+      const modal = document.getElementById('modalVerifikasiKembali');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeModalVerifikasiKembali() {
+      const modal = document.getElementById('modalVerifikasiKembali');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitVerifikasiKembali() {
+      const noSurat = document.getElementById('verifNoSurat').value;
+      const fileInput = document.getElementById('verifFotoFile');
+      const catatan = document.getElementById('verifCatatan') ? document.getElementById('verifCatatan').value : '-';
+      const btn = document.getElementById('btnSaveVerifikasi');
+
+      btn.disabled = true;
+      btn.innerText = 'Menyimpan...';
+
+      const onReady = function (base64) {
+        callBackend('apiVerifikasiKedatangan', [noSurat, base64, catatan], function (res) {
+          btn.disabled = false;
+          btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Simpan & Ubah Hadir di Asrama</span>';
+          if (res && res.success) {
+            closeModalVerifikasiKembali();
+            showToast(res.message || 'Status berhasil diubah menjadi Hadir di Asrama', 'success');
+            invalidateLocalCache('izin');
+            invalidateLocalCache('siswa');
+            invalidateLocalCache('initialData');
+            appState.cache.izin = null;
+            appState.cache.siswa = null;
+            fetchIzinData(true);
+            fetchSiswaData(null, true);
+            if (res.metrics) {
+              appState.metrics = res.metrics;
+              renderMetrics(res.metrics);
+            }
+          } else {
+            showToast(res ? res.message : 'Gagal memverifikasi kedatangan.', 'error');
+          }
+        }, function () {
+          btn.disabled = false;
+          btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Simpan & Ubah Hadir di Asrama</span>';
+        });
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        compressImageFile(fileInput.files[0], 1000, 1000, 0.78, onReady);
+      } else {
+        onReady('');
+      }
+    }
+
+    function closeModalCetakSuratIzin() {
+      const modal = document.getElementById('modalCetakSuratIzin');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function previewSuratIzinByNoSurat(noSurat) {
+      const item = appState.cache.izin ? appState.cache.izin.find(function (i) { return i.noSurat === noSurat; }) : null;
+      if (!item) return;
+
+      if (document.getElementById('suratNoSurat')) document.getElementById('suratNoSurat').innerText = item.noSurat || '-';
+      if (document.getElementById('suratNamaSiswa')) document.getElementById('suratNamaSiswa').innerText = item.nama || '-';
+      if (document.getElementById('suratNisnKamar')) document.getElementById('suratNisnKamar').innerText = (item.nisn || '-') + ' / ' + (item.jenisKelamin || '-') + ' / ' + (item.noKamar || '-');
+      if (document.getElementById('suratJenis')) document.getElementById('suratJenis').innerText = item.jenisIzin || '-';
+      if (document.getElementById('suratWaktuKeluar')) document.getElementById('suratWaktuKeluar').innerText = item.waktuIzin || '-';
+      if (document.getElementById('suratBatasKembali')) document.getElementById('suratBatasKembali').innerText = item.batasWaktu || '-';
+      if (document.getElementById('suratPenjemput')) document.getElementById('suratPenjemput').innerText = (item.namaPenjemput || '-') + ' (' + (item.hubungan || '-') + ')';
+      if (document.getElementById('suratTanggalCetak')) document.getElementById('suratTanggalCetak').innerText = item.waktuIzin ? item.waktuIzin.split(' ')[0] : '-';
+      if (document.getElementById('suratTtdPenjemput')) document.getElementById('suratTtdPenjemput').innerText = '( ' + (item.namaPenjemput || 'Penjemput') + ' )';
+      if (document.getElementById('suratTtdPetugas')) document.getElementById('suratTtdPetugas').innerText = '( ' + (item.petugas || 'Wali Asrama') + ' )';
+
+      const fBox = document.getElementById('suratFotoContainer');
+      if (fBox) {
+        let fHtml = '';
+        if (item.foto1) {
+          fHtml += '<img src="' + formatImageUrl(item.foto1) + '" class="w-32 h-24 object-cover rounded-lg border border-slate-300 shadow-sm" alt="Bukti 1">';
+        }
+        if (item.foto2) {
+          fHtml += '<img src="' + formatImageUrl(item.foto2) + '" class="w-32 h-24 object-cover rounded-lg border border-slate-300 shadow-sm" alt="Bukti 2">';
+        }
+        fBox.innerHTML = fHtml;
+      }
+
+      const modal = document.getElementById('modalCetakSuratIzin');
+      if (modal) modal.classList.remove('hidden');
+    }
+
     function populateSiswaDropdowns(list) {
       const dropIzin = document.getElementById('izinSiswaSelect');
       const dropSakit = document.getElementById('sakitSiswaSelect');
@@ -9447,18 +9551,6 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    function clearIzinPhotoSlot(slotId) {
-      if (appState.tempIzinPhotos) {
-        appState.tempIzinPhotos[slotId] = '';
-      }
-      const fileInput = document.getElementById(slotId);
-      if (fileInput) fileInput.value = '';
-      const box = document.getElementById('previewBox_' + slotId);
-      const img = document.getElementById('previewImg_' + slotId);
-      if (box) box.classList.add('hidden');
-      if (img) img.src = '';
-    }
-
     function handleIzinFileSelected(input, slotId) {
       if (input && input.files && input.files[0]) {
         const file = input.files[0];
@@ -9477,78 +9569,13 @@
       }
     }
 
-    /**
-     * Membersihkan jabatan dalam tanda kurung untuk format tanda tangan cetak surat izin
-     * Contoh: "SHINTASUCI, S.ST. (Wali Asuh Putri)" -> "SHINTASUCI, S.ST."
-     */
-    function cleanWaliNamaForPrint(str) {
-      if (!str) return '-';
-      let s = String(str).trim();
-      if (s.startsWith('(') && s.endsWith(')')) {
-        s = s.substring(1, s.length - 1).trim();
-      }
-      const idx = s.lastIndexOf('(');
-      if (idx !== -1 && s.endsWith(')')) {
-        s = s.substring(0, idx).trim();
-      }
-      if (s.startsWith('(') && s.endsWith(')')) {
-        s = s.substring(1, s.length - 1).trim();
-      }
-      return s || '-';
-    }
-
-    /**
-     * Mengisi Pilihan Dropdown Wali Asuh Piket & Wali Asrama Piket pada Formulir Surat Izin
-     * Filter ketat:
-     * - Field Wali Asuh Piket HANYA menampilkan wali yang jabatannya Wali Asuh
-     * - Field Wali Asrama Piket HANYA menampilkan wali yang jabatannya Wali Asrama
-     * Masing-masing daftar diurutkan alfabetis (A-Z)
-     */
-    function populateWaliPiketDropdowns() {
-      const dropAsuh = document.getElementById('izinWaliAsuhPiket');
-      const dropAsrama = document.getElementById('izinWaliAsramaPiket');
-      if (!dropAsuh && !dropAsrama) return;
-
-      const list = (appState.cache.wali || []).slice().sort(function (a, b) {
-        return (a.nama || '').localeCompare(b.nama || '', 'id', { sensitivity: 'base' });
-      });
-
-      if (dropAsuh) {
-        dropAsuh.innerHTML = '<option value="">-- Pilih Wali Asuh Piket --</option>';
-        const listAsuh = list.filter(function (w) {
-          const jab = (w.jabatan || '').toLowerCase();
-          return jab.indexOf('asuh') !== -1 && jab.indexOf('asrama') === -1;
-        });
-        const targetAsuh = listAsuh.length > 0 ? listAsuh : list.filter(function (w) {
-          return (w.jabatan || '').toLowerCase().indexOf('asuh') !== -1;
-        });
-
-        targetAsuh.forEach(function (w) {
-          const opt = document.createElement('option');
-          opt.value = w.nama;
-          opt.innerText = w.nama + ' (' + (w.jabatan || 'Wali Asuh') + ')';
-          if (dropAsuh.options.length === 1) opt.selected = true;
-          dropAsuh.appendChild(opt);
-        });
-      }
-
-      if (dropAsrama) {
-        dropAsrama.innerHTML = '<option value="">-- Pilih Wali Asrama Piket --</option>';
-        const listAsrama = list.filter(function (w) {
-          const jab = (w.jabatan || '').toLowerCase();
-          return jab.indexOf('asrama') !== -1;
-        });
-
-        listAsrama.forEach(function (w) {
-          const opt = document.createElement('option');
-          opt.value = w.nama;
-          opt.innerText = w.nama + ' (' + (w.jabatan || 'Wali Asrama') + ')';
-          if (dropAsrama.options.length === 1) opt.selected = true;
-          dropAsrama.appendChild(opt);
-        });
-      }
-    }
-
+    function handleIzinFileSelected(input, slotId) {
+      if (input && input.files && input.files[0]) {
+        const file = input.files[0];
+        compressImageFile(file, 1000, 1000, 0.78, function (base64) {
+          if (!appState.tempIzinPhotos) appState.tempIzinPhotos = {};
+          appState.tempIzinPhotos[slotId] = base64;
+          const box = document.getElementById('previewBox_' + slotId);
     function openModalTambahIzin() {
       appState.tempIzinPhotos = { izinFoto1: '', izinFoto2: '' };
       document.getElementById('formTambahIzin').reset();
@@ -9608,6 +9635,59 @@
       btn.disabled = true;
       btn.innerText = 'Menerbitkan...';
 
+      const payload = {
+        jenisIzin: jenis,
+        nisn: s.nisn || '',
+        nama: s.nama,
+        jenisKelamin: s.jenisKelamin,
+        noKamar: s.noKamar || '-',
+        batasWaktu: formattedBatasWaktu,
+        namaPenjemput: document.getElementById('izinPenjemput') ? document.getElementById('izinPenjemput').value : '-',
+        hubungan: document.getElementById('izinHubungan') ? document.getElementById('izinHubungan').value : '-',
+        fotoBukti1Base64: foto1Data,
+        fotoBukti2Base64: foto2Data,
+        petugas: appState.currentUser ? appState.currentUser.namaLengkap : 'Wali Asrama',
+        waliAsuhPiket: document.getElementById('izinWaliAsuhPiket') ? document.getElementById('izinWaliAsuhPiket').value : '-',
+        waliAsramaPiket: document.getElementById('izinWaliAsramaPiket') ? document.getElementById('izinWaliAsramaPiket').value : '-'
+      };
+
+      callBackend('apiSaveIzin', payload, function (res) {
+        btn.disabled = false;
+        btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Terbitkan & Simpan Surat Izin</span>';
+        if (res && res.success) {
+          closeModalTambahIzin();
+          showToast(res.message || 'Surat Izin berhasil diterbitkan!', 'success');
+          invalidateLocalCache('izin');
+          invalidateLocalCache('siswa');
+          invalidateLocalCache('initialData');
+          appState.cache.izin = null;
+          appState.cache.siswa = null;
+          fetchIzinData(true);
+          fetchSiswaData(null, true);
+          if (res.metrics) {
+            appState.metrics = res.metrics;
+            renderMetrics(res.metrics);
+          }
+          if (res.noSurat) {
+            previewSuratIzinByNoSurat(res.noSurat);
+          }
+        } else {
+          showToast(res ? res.message : 'Gagal menerbitkan surat izin.', 'error');
+        }
+      }, function () {
+        btn.disabled = false;
+        btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Terbitkan & Simpan Surat Izin</span>';
+      });
+    }
+
+    function fetchSakitData(forceRefresh) {
+      const cached = getLocalCache('sakit');
+      if (cached && cached.data) {
+        appState.cache.sakit = cached.data;
+        renderSakitTable(cached.data);
+        if (appState.penangananSubTab === 'rekapSakit') filterRekapSakit();
+        if (!cached.isExpired && !forceRefresh) return;
+      }
       callBackend('apiGetSakitList', undefined, function (res) {
         if (res && res.success) {
           setLocalCache('sakit', res.data);
@@ -9617,6 +9697,67 @@
           syncSiswaStatusAndMetrics();
         }
       });
+    }
+
+    function switchPenangananSubTab(tab) {
+      appState.penangananSubTab = tab;
+      const tabSakit = document.getElementById('tabSakit');
+      const tabAsesmen = document.getElementById('tabAsesmen');
+      const subSakit = document.getElementById('subtab-sakit');
+      const subAsesmen = document.getElementById('subtab-asesmen');
+      const subRekap = document.getElementById('subtab-rekap-sakit');
+      const rekapBtnText = document.getElementById('btnToggleRekapSakitText');
+
+      if (subRekap) subRekap.classList.add('hidden');
+      if (rekapBtnText) rekapBtnText.innerText = 'Rekap & Cetak Siswa Sakit';
+
+      if (tab === 'sakit') {
+        if (subSakit) subSakit.classList.remove('hidden');
+        if (subAsesmen) subAsesmen.classList.add('hidden');
+        if (tabSakit) tabSakit.className = 'pb-2 text-sm font-bold text-rose-700 border-b-2 border-rose-700';
+        if (tabAsesmen) tabAsesmen.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
+        if (appState.cache.sakit) {
+          renderSakitTable(appState.cache.sakit);
+        } else {
+          fetchSakitData(false);
+        }
+      } else if (tab === 'asesmen') {
+        if (subSakit) subSakit.classList.add('hidden');
+        if (subAsesmen) subAsesmen.classList.remove('hidden');
+        if (tabAsesmen) tabAsesmen.className = 'pb-2 text-sm font-bold text-slate-800 border-b-2 border-slate-800';
+        if (tabSakit) tabSakit.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
+        if (appState.cache.pelanggaran) {
+          renderPelanggaranTable(appState.cache.pelanggaran);
+        } else {
+          fetchPelanggaranData(false);
+        }
+      }
+    }
+
+    function togglePenangananRekapView() {
+      const subSakit = document.getElementById('subtab-sakit');
+      const subAsesmen = document.getElementById('subtab-asesmen');
+      const subRekap = document.getElementById('subtab-rekap-sakit');
+      const rekapBtnText = document.getElementById('btnToggleRekapSakitText');
+      const tabSakit = document.getElementById('tabSakit');
+      const tabAsesmen = document.getElementById('tabAsesmen');
+
+      if (!subRekap) return;
+
+      const isRekapOpen = !subRekap.classList.contains('hidden');
+
+      if (isRekapOpen) {
+        switchPenangananSubTab('sakit');
+      } else {
+        appState.penangananSubTab = 'rekapSakit';
+        if (subSakit) subSakit.classList.add('hidden');
+        if (subAsesmen) subAsesmen.classList.add('hidden');
+        subRekap.classList.remove('hidden');
+        if (rekapBtnText) rekapBtnText.innerText = '← Kembali ke Tabel Sakit';
+        if (tabSakit) tabSakit.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
+        if (tabAsesmen) tabAsesmen.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
+        filterRekapSakit();
+      }
     }
 
     function renderSakitTable(list) {
@@ -9843,6 +9984,14 @@
     }
 
     function openModalCatatSakit() {
+      const dropSakit = document.getElementById('sakitSiswaSelect');
+      if (!appState.cache.siswa || appState.cache.siswa.length === 0) {
+        fetchSiswaData(function () {
+          populateSiswaDropdowns(appState.cache.siswa);
+        }, false);
+      } else if (dropSakit && dropSakit.options.length <= 1) {
+        populateSiswaDropdowns(appState.cache.siswa);
+      }
       document.getElementById('formCatatSakit').reset();
       autoFillSiswaSakit();
       if (document.getElementById('sakitWaktuRealtimeLabel')) {
@@ -10187,6 +10336,14 @@
     }
 
     function openModalCatatAsesmen() {
+      const dropAsesmen = document.getElementById('asesmenSiswaSelect');
+      if (!appState.cache.siswa || appState.cache.siswa.length === 0) {
+        fetchSiswaData(function () {
+          populateSiswaDropdowns(appState.cache.siswa);
+        }, false);
+      } else if (dropAsesmen && dropAsesmen.options.length <= 1) {
+        populateSiswaDropdowns(appState.cache.siswa);
+      }
       document.getElementById('formCatatAsesmen').reset();
       autoFillSiswaAsesmen();
       document.getElementById('modalCatatAsesmen').classList.remove('hidden');
@@ -10638,6 +10795,48 @@
 
     function closeModalSettings() {
       document.getElementById('modalSettings').classList.add('hidden');
+    }
+
+    function openModalSettingsToBanner() {
+      openModalSettings();
+      const bannerInput = document.getElementById('setBannerFile');
+      if (bannerInput) {
+        bannerInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        bannerInput.focus();
+      }
+    }
+
+    function previewLogoFile(input) {
+      if (input && input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = document.getElementById('previewLogoSettings');
+          if (img) img.src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function previewBannerFile(input) {
+      if (input && input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = document.getElementById('previewBannerSettings');
+          if (img) img.src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function closeModalSuccess() {
+      const m = document.getElementById('modalSuccessDialog');
+      if (m) m.classList.add('hidden');
+    }
+
+    function closeModalSuccessOnBackdrop(e) {
+      if (e && e.target && e.target.id === 'modalSuccessDialog') {
+        closeModalSuccess();
+      }
     }
 
     function submitSettings() {
