@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -6218,6 +6218,8 @@
       }
       if (appState.cache.siswa) renderSiswaTable(appState.cache.siswa);
       if (appState.cache.izin) renderIzinTable(appState.cache.izin);
+      if (appState.cache.sakit) renderSakitTable(appState.cache.sakit);
+      if (appState.cache.pelanggaran) renderPelanggaranTable(appState.cache.pelanggaran);
     }
 
     function toggleBtn(id, isShow) {
@@ -8882,6 +8884,8 @@
         if (btnToggleText) btnToggleText.innerText = 'Rekap & Cetak Laporan Izin';
         if (btnToggle) btnToggle.className = 'bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
         if (appState.cache.izin) renderIzinTable(appState.cache.izin);
+      if (appState.cache.sakit) renderSakitTable(appState.cache.sakit);
+      if (appState.cache.pelanggaran) renderPelanggaranTable(appState.cache.pelanggaran);
       } else if (tab === 'riwayat') {
         if (tRiwayat) tRiwayat.className = 'pb-2 text-sm font-bold text-maroon border-b-2 border-maroon flex items-center space-x-1';
         if (pDaftar) pDaftar.classList.remove('hidden');
@@ -8889,6 +8893,8 @@
         if (btnToggleText) btnToggleText.innerText = 'Rekap & Cetak Laporan Izin';
         if (btnToggle) btnToggle.className = 'bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
         if (appState.cache.izin) renderIzinTable(appState.cache.izin);
+      if (appState.cache.sakit) renderSakitTable(appState.cache.sakit);
+      if (appState.cache.pelanggaran) renderPelanggaranTable(appState.cache.pelanggaran);
       } else if (tab === 'rekap') {
         if (pDaftar) pDaftar.classList.add('hidden');
         if (pRekap) pRekap.classList.remove('hidden');
@@ -9551,8 +9557,8 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    function handleIzinFileSelected(input, slotId) {
-      if (input && input.files && input.files[0]) {
+    function handleIzinFileSelected(slotId, input) {
+      if (input.files && input.files[0]) {
         const file = input.files[0];
         compressImageFile(file, 1000, 1000, 0.78, function (base64) {
           if (!appState.tempIzinPhotos) appState.tempIzinPhotos = {};
@@ -9877,39 +9883,63 @@
       tbody.innerHTML = '';
 
       if (!list || list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada santri yang sedang sakit di asrama.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-slate-400">Tidak ada santri yang sedang sakit di asrama.</td></tr>';
+        renderPaginationControls('paginationSakit', null);
         return;
       }
 
+      const pag = paginateList(list, appState.pagination.sakit.page, appState.pagination.sakit.limit);
+      appState.pagination.sakit.page = pag.page;
+
       const isAsramaOrAdmin = appState.currentUser && (appState.currentUser.role.toLowerCase() === 'admin' || appState.currentUser.role.toLowerCase().indexOf('asrama') !== -1 || appState.currentUser.role.toLowerCase().indexOf('asuh') !== -1);
 
-      list.forEach(function(item) {
-        const isSakit = (item.status || '').toLowerCase().indexOf('sakit') !== -1;
-        const statusBadge = isSakit 
-          ? '<span class="bg-rose-50 text-rose-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-rose-200">Sakit di Asrama</span>'
-          : '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">' + (item.status || 'Sembuh') + '</span>';
+      pag.items.forEach(function(item) {
+        const isSakit = (item.status || '').toLowerCase().indexOf('sakit') !== -1 && (item.status || '').toLowerCase().indexOf('sembuh') === -1;
+        const isDirujuk = (item.status || '').toLowerCase().indexOf('rujuk') !== -1;
+        
+        let statusBadge = '';
+        if (isSakit) {
+          statusBadge = '<span class="bg-rose-50 text-rose-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-rose-200 animate-pulse">Sakit di Asrama</span>';
+        } else if (isDirujuk) {
+          statusBadge = '<span class="bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200">Dirujuk ke Faskes</span>';
+        } else {
+          statusBadge = '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">' + (item.status || 'Sembuh/Sehat') + '</span>';
+        }
 
-        let aksiBtn = '';
+        let aksiBtn = '<span class="text-xs text-slate-400 font-medium">Selesai</span>';
         if (isSakit && isAsramaOrAdmin) {
           aksiBtn = '<div class="flex items-center space-x-1.5 justify-center">' +
             '<button onclick="tandaiSembuhById(\'' + item.id + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold shadow-sm transition" title="Tandai Sudah Sembuh">Tandai Sembuh</button>' +
             '<button onclick="bukaModalRujukFaskes(\'' + item.id + '\')" class="px-2 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded text-xs font-semibold shadow-sm transition" title="Rujuk ke Puskesmas/Faskes">Rujuk Faskes</button>' +
             '</div>';
+        } else if (isDirujuk) {
+          aksiBtn = '<span class="text-xs text-amber-700 font-semibold px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200">Di Faskes</span>';
         }
+
+        const jkBadge = (item.jenisKelamin || '').toLowerCase().indexOf('perempuan') !== -1
+          ? '<span class="ml-1 text-[10px] font-bold text-pink-600 bg-pink-50 px-1 py-0.2 rounded border border-pink-200">P</span>'
+          : '<span class="ml-1 text-[10px] font-bold text-blue-600 bg-blue-50 px-1 py-0.2 rounded border border-blue-200">L</span>';
+
+        const tandaVital = (item.suhu ? item.suhu + '°C' : '-') + ' / ' + (item.tensi ? item.tensi : '-');
+        const faskesBpjs = '<div class="font-medium text-slate-800">' + (item.faskes || '-') + '</div><div class="text-[10px] text-slate-400 font-mono">BPJS: ' + (item.noBpjs || '-') + '</div>';
+        const obatRtl = '<div class="font-medium text-emerald-700">' + (item.obat || '-') + '</div><div class="text-[11px] text-slate-500 italic">' + (item.rtl ? 'RTL: ' + item.rtl : '-') + '</div>';
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50 transition';
         tr.innerHTML = 
           '<td class="py-2.5 px-3 text-slate-500 font-mono text-xs">' + (item.tanggalCatat || item.tanggal || '-') + '</td>' +
-          '<td class="py-2.5 px-3 font-bold text-slate-900">' + item.nama + '</td>' +
-          '<td class="py-2.5 px-2 font-medium text-navy">' + (item.noKamar || '-') + '</td>' +
-          '<td class="py-2.5 px-3 font-mono text-xs font-bold text-rose-600">' + item.suhu + '°C / ' + item.tensi + '</td>' +
-          '<td class="py-2.5 px-4 text-slate-700 text-xs">' + item.keluhan + '</td>' +
-          '<td class="py-2.5 px-3 text-slate-600 text-xs">' + (item.faskes || '-') + '</td>' +
-          '<td class="py-2.5 px-3">' + statusBadge + '</td>' +
+          '<td class="py-2.5 px-3 font-bold text-slate-900">' + item.nama + jkBadge + '</td>' +
+          '<td class="py-2.5 px-2 font-medium text-navy text-xs">' + (item.noKamar || '-') + '</td>' +
+          '<td class="py-2.5 px-2 text-xs">' + faskesBpjs + '</td>' +
+          '<td class="py-2.5 px-2 font-mono text-xs font-bold text-rose-600">' + tandaVital + '</td>' +
+          '<td class="py-2.5 px-3 text-xs text-slate-700"><div class="font-semibold">' + (item.keluhan || '-') + '</div><div class="text-[11px] text-slate-500">' + (item.lamaSakit || '1 Hari') + '</div></td>' +
+          '<td class="py-2.5 px-3 text-xs">' + obatRtl + '</td>' +
+          '<td class="py-2.5 px-2 text-center">' + statusBadge + '</td>' +
           '<td class="py-2.5 px-3 text-center">' + aksiBtn + '</td>';
         tbody.appendChild(tr);
       });
+
+      renderPaginationControls('paginationSakit', pag, 'changeSakitPage', 'changeSakitLimit');
     }
 
     // =====================================================================
@@ -10052,29 +10082,54 @@
     }
 
     function autoFillSiswaSakit() {
-      const nisn = document.getElementById('sakitSiswaSelect').value;
-      const s = (appState.cache.siswa || []).find(function(item) { return item.nisn === nisn; });
+      const select = document.getElementById('sakitSiswaSelect');
+      const nisn = select ? select.value : '';
+      const s = (appState.cache.siswa || []).find(function(item) { return String(item.nisn).trim() === String(nisn).trim(); });
+      
+      const elNisnKamar = document.getElementById('sakitAutoNisnKamar');
+      const elJk = document.getElementById('sakitAutoJk');
+      const elBpjsFaskes = document.getElementById('sakitAutoBpjsFaskes');
+
       if (s) {
-        document.getElementById('sakitNamaLabel').innerText = s.nama;
-        document.getElementById('sakitKamarLabel').innerText = s.noKamar || '-';
-        document.getElementById('sakitBpjsLabel').innerText = s.noBpjs || '-';
-        document.getElementById('sakitFaskesLabel').innerText = s.faskes || '-';
+        if (elNisnKamar) elNisnKamar.innerText = (s.nisn || '-') + ' • Kamar ' + (s.noKamar || '-');
+        if (elJk) elJk.innerText = s.jenisKelamin || '-';
+        if (elBpjsFaskes) elBpjsFaskes.innerText = (s.noBpjs || '-') + ' • ' + (s.faskes || '-');
       } else {
-        document.getElementById('sakitNamaLabel').innerText = '-';
-        document.getElementById('sakitKamarLabel').innerText = '-';
-        document.getElementById('sakitBpjsLabel').innerText = '-';
-        document.getElementById('sakitFaskesLabel').innerText = '-';
+        if (elNisnKamar) elNisnKamar.innerText = '-';
+        if (elJk) elJk.innerText = '-';
+        if (elBpjsFaskes) elBpjsFaskes.innerText = '-';
       }
     }
 
     function openModalCatatSakit() {
-      document.getElementById('formCatatSakit').reset();
+      const form = document.getElementById('formCatatSakit');
+      if (form) form.reset();
+      
+      const sel = document.getElementById('sakitSiswaSelect');
+      if (sel) {
+        sel.innerHTML = '<option value="">-- Pilih Nama Siswa(i) --</option>';
+        (appState.cache.siswa || []).forEach(function(s) {
+          const opt = document.createElement('option');
+          opt.value = s.nisn;
+          opt.textContent = s.nama + ' (' + (s.noKamar || '-') + ' • ' + (s.jenisKelamin || '-') + ')';
+          sel.appendChild(opt);
+        });
+      }
+
+      const waktuLabel = document.getElementById('sakitWaktuRealtimeLabel');
+      if (waktuLabel) {
+        const now = new Date();
+        waktuLabel.innerText = now.toLocaleString('id-ID') + ' WITA';
+      }
+
       autoFillSiswaSakit();
-      document.getElementById('modalCatatSakit').classList.remove('hidden');
+      const modal = document.getElementById('modalCatatSakit');
+      if (modal) modal.classList.remove('hidden');
     }
 
     function closeModalCatatSakit() {
-      document.getElementById('modalCatatSakit').classList.add('hidden');
+      const modal = document.getElementById('modalCatatSakit');
+      if (modal) modal.classList.add('hidden');
     }
 
     function submitCatatSakit() {
@@ -10083,7 +10138,7 @@
         showToast('Pilih santri terlebih dahulu.', 'error');
         return;
       }
-      const s = (appState.cache.siswa || []).find(function(item) { return item.nisn === nisn; });
+      const s = (appState.cache.siswa || []).find(function(item) { return String(item.nisn).trim() === String(nisn).trim(); });
       if (!s) return;
 
       const btn = document.getElementById('btnSaveSakit');
@@ -10093,16 +10148,19 @@
       const data = {
         nisn: s.nisn,
         nama: s.nama,
-        jenisKelamin: s.jenisKelamin,
+        jenisKelamin: s.jenisKelamin || 'Laki-laki',
         noKamar: s.noKamar || '-',
-        suhu: document.getElementById('sakitSuhu').value,
-        tensi: document.getElementById('sakitTensi').value,
-        keluhan: document.getElementById('sakitKeluhan').value,
-        lamaSakit: document.getElementById('sakitLama').value,
-        obat: document.getElementById('sakitObat').value,
-        faskes: s.faskes || '-',
         noBpjs: s.noBpjs || '-',
-        rtl: document.getElementById('sakitRtl').value,
+        faskes: s.faskes || '-',
+        tb: document.getElementById('sakitTb') ? document.getElementById('sakitTb').value : '',
+        bb: document.getElementById('sakitBb') ? document.getElementById('sakitBb').value : '',
+        suhu: document.getElementById('sakitSuhu') ? document.getElementById('sakitSuhu').value : '',
+        tensi: document.getElementById('sakitTensi') ? document.getElementById('sakitTensi').value : '',
+        keluhan: document.getElementById('sakitKeluhan') ? document.getElementById('sakitKeluhan').value : '',
+        lamaSakit: document.getElementById('sakitLama') ? document.getElementById('sakitLama').value : '1 Hari',
+        penanganan: document.getElementById('sakitPenanganan') ? document.getElementById('sakitPenanganan').value : '-',
+        obat: document.getElementById('sakitObat') ? document.getElementById('sakitObat').value : '-',
+        rtl: document.getElementById('sakitRtl') ? document.getElementById('sakitRtl').value : '-',
         petugas: appState.currentUser ? appState.currentUser.namaLengkap : 'Piket Asrama'
       };
 
@@ -10118,7 +10176,7 @@
           fetchSiswaData();
           fetchInitialData();
         } else {
-          showToast(res ? res.message : 'Gagal.', 'error');
+          showToast(res ? res.message : 'Gagal menyimpan data medis.', 'error');
         }
       }, function() {
         btn.disabled = false;
@@ -10308,40 +10366,68 @@
 
       if (!list || list.length === 0) {
         tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada catatan pelanggaran atau asesmen.</td></tr>';
+        renderPaginationControls('paginationAsesmen', null);
         return;
       }
 
-      list.forEach(function(item) {
+      const pag = paginateList(list, appState.pagination.asesmen.page, appState.pagination.asesmen.limit);
+      appState.pagination.asesmen.page = pag.page;
+
+      pag.items.forEach(function(item) {
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50 transition';
         tr.innerHTML = 
           '<td class="py-2.5 px-3 text-slate-500 font-mono text-xs">' + (item.tanggalCatat || '-') + '</td>' +
           '<td class="py-2.5 px-3 font-bold text-slate-900">' + item.nama + '</td>' +
-          '<td class="py-2.5 px-2 font-medium text-navy">' + (item.noKamar || '-') + '</td>' +
-          '<td class="py-2.5 px-4 font-medium text-slate-800">' + item.uraianMasalah + '</td>' +
-          '<td class="py-2.5 px-3 text-slate-600">' + item.pihakTerlibat + '</td>' +
-          '<td class="py-2.5 px-3 text-slate-700">' + item.penanganan + '</td>' +
-          '<td class="py-2.5 px-3 text-slate-500 italic">' + item.rtl + '</td>';
+          '<td class="py-2.5 px-2 font-medium text-navy text-xs">' + (item.noKamar || '-') + '</td>' +
+          '<td class="py-2.5 px-4 font-medium text-slate-800">' + (item.uraianMasalah || '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-slate-600 text-xs">' + (item.pihakTerlibat || '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-slate-700 text-xs">' + (item.penanganan || '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-slate-600 text-xs"><div class="italic">' + (item.rtl || '-') + '</div><div class="text-[10px] text-slate-400 not-italic mt-0.5 font-medium">Petugas: ' + (item.petugas || '-') + '</div></td>';
         tbody.appendChild(tr);
       });
+
+      renderPaginationControls('paginationAsesmen', pag, 'changeAsesmenPage', 'changeAsesmenLimit');
     }
 
     function autoFillSiswaAsesmen() {
-      const nisn = document.getElementById('asesmenSiswaSelect').value;
-      const s = (appState.cache.siswa || []).find(function(item) { return item.nisn === nisn; });
+      const select = document.getElementById('asesmenSiswaSelect');
+      const nisn = select ? select.value : '';
+      const s = (appState.cache.siswa || []).find(function(item) { return String(item.nisn).trim() === String(nisn).trim(); });
+      
+      const elNisn = document.getElementById('asesmenAutoNisn');
+      const elJk = document.getElementById('asesmenAutoJk');
+      const elKamar = document.getElementById('asesmenAutoKamar');
+
       if (s) {
-        document.getElementById('asesmenNamaLabel').innerText = s.nama;
-        document.getElementById('asesmenKamarLabel').innerText = s.noKamar || '-';
+        if (elNisn) elNisn.innerText = s.nisn || '-';
+        if (elJk) elJk.innerText = s.jenisKelamin || '-';
+        if (elKamar) elKamar.innerText = s.noKamar || '-';
       } else {
-        document.getElementById('asesmenNamaLabel').innerText = '-';
-        document.getElementById('asesmenKamarLabel').innerText = '-';
+        if (elNisn) elNisn.innerText = '-';
+        if (elJk) elJk.innerText = '-';
+        if (elKamar) elKamar.innerText = '-';
       }
     }
 
     function openModalCatatAsesmen() {
-      document.getElementById('formCatatAsesmen').reset();
+      const form = document.getElementById('formCatatAsesmen');
+      if (form) form.reset();
+
+      const sel = document.getElementById('asesmenSiswaSelect');
+      if (sel) {
+        sel.innerHTML = '<option value="">-- Pilih Nama Siswa(i) --</option>';
+        (appState.cache.siswa || []).forEach(function(s) {
+          const opt = document.createElement('option');
+          opt.value = s.nisn;
+          opt.textContent = s.nama + ' (' + (s.noKamar || '-') + ' • ' + (s.jenisKelamin || '-') + ')';
+          sel.appendChild(opt);
+        });
+      }
+
       autoFillSiswaAsesmen();
-      document.getElementById('modalCatatAsesmen').classList.remove('hidden');
+      const modal = document.getElementById('modalCatatAsesmen');
+      if (modal) modal.classList.remove('hidden');
     }
 
     function closeModalCatatAsesmen() {
@@ -10949,6 +11035,136 @@
               { nisn: '0071234562', nama: 'Nurul Annisa', jenisKelamin: 'Perempuan', tempatLahir: 'Sidenreng Rappang', tanggalLahir: '10/02/2009', nik: '7314011002090003', noKamar: 'Kamar Fatimah 01', hobi: 'Menulis Cerpen', citaCita: 'Dokter Spesialis', ekskul: 'PMR & Panahan', prestasi: 'Juara 2 Debat Bahasa Arab', ortuAyah: 'Drs. H. Arifin', ortuIbu: 'Hj. Rosdiana', noHpOrtu: '085299887768', namaWaliAsuh: 'Ustzh. Maryam, S.Pd.', alamat: 'Jl. Poros Rappang Km 3', noBpjs: '000123987458', faskes: 'Klinik SRT Pratama', fotoUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300', statusAsrama: 'Hadir di Asrama' }
             ]
           });
+        } else if (fn === 'apiGetIzinList') {
+          cb({
+            success: true,
+            data: [
+              {
+                noSurat: 'SIPK - 001/wawa.SRT-Sidrap/XI/2026',
+                jenisIzin: 'Izin Pulang Rutin',
+                nisn: '0071234561',
+                nama: 'Ahmad Fauzan',
+                jenisKelamin: 'Laki-laki',
+                noKamar: 'Kamar Al-Ghazali 01',
+                waktuIzin: '28/11/2026 16:00:00 WITA',
+                batasWaktu: '30/11/2026 17:00:00 WITA',
+                namaPenjemput: 'Sulaiman',
+                hubungan: 'Orang Tua (Ayah)',
+                fotoBukti1: '-',
+                fotoBukti2: '-',
+                status: 'Aktif Keluar',
+                waktuKembali: '-',
+                fotoKembali: '-',
+                petugas: 'Ust. Fathurrahman, S.Ag.',
+                waliAsuhPiket: 'Ust. Abdullah, S.Pd.I',
+                waliAsramaPiket: 'Ust. Fathurrahman, S.Ag.'
+              }
+            ]
+          });
+        } else if (fn === 'apiGetSakitList') {
+          cb({
+            success: true,
+            data: [
+              {
+                id: 'SKT-202611-001',
+                tanggalCatat: '28/11/2026 09:15:00 WITA',
+                nisn: '0071234561',
+                nama: 'Ahmad Fauzan',
+                jenisKelamin: 'Laki-laki',
+                noKamar: 'Kamar Al-Ghazali 01',
+                noBpjs: '000123987456',
+                faskes: 'Puskesmas Rappang',
+                tb: 165,
+                bb: 54,
+                suhu: '38.2',
+                tensi: '115/75',
+                keluhan: 'Demam meriang & pusing kepala',
+                lamaSakit: '1 Hari',
+                penanganan: 'Istirahat di ruang UKS Asrama, kompres air hangat',
+                obat: 'Paracetamol 500mg, Vitamin C',
+                rtl: 'Pantau suhu tiap 4 jam. Jika demam > 24 jam belum turun, rujuk ke faskes',
+                status: 'Sakit di Asrama',
+                waktuSembuh: '-',
+                petugas: 'Ust. Abdullah, S.Pd.I'
+              },
+              {
+                id: 'SKT-202611-002',
+                tanggalCatat: '25/11/2026 14:30:00 WITA',
+                nisn: '0071234562',
+                nama: 'Nurul Annisa',
+                jenisKelamin: 'Perempuan',
+                noKamar: 'Kamar Fatimah 01',
+                noBpjs: '000123987458',
+                faskes: 'Klinik SRT Pratama',
+                tb: 158,
+                bb: 48,
+                suhu: '36.5',
+                tensi: '110/70',
+                keluhan: 'Maag kambuh / dispepsia ringan',
+                lamaSakit: '2 Hari',
+                penanganan: 'Diet bubur halus & istirahat teratur',
+                obat: 'Antasida Doen tab, Curcuma',
+                rtl: 'Edukasi pola makan teratur sebelum kegiatan',
+                status: 'Sembuh/Sehat',
+                waktuSembuh: '27/11/2026 10:00:00 WITA',
+                petugas: 'Ustzh. Maryam, S.Pd.'
+              }
+            ]
+          });
+        } else if (fn === 'apiGetPelanggaranList') {
+          cb({
+            success: true,
+            data: [
+              {
+                id: 'ASM-202611-001',
+                tanggalCatat: '26/11/2026 21:00:00 WITA',
+                nisn: '0071234561',
+                nama: 'Ahmad Fauzan',
+                noKamar: 'Kamar Al-Ghazali 01',
+                uraianMasalah: 'Terlambat mengikuti apel malam dan halaqah tahfidz',
+                pihakTerlibat: 'Mandiri (individu)',
+                penanganan: 'Konseling adab disiplin dan muhasabah bersama wali asuh',
+                rtl: 'Piket shalat shubuh berjamaah dan tilawah tambahan 2 juz',
+                petugas: 'Ust. Abdullah, S.Pd.I'
+              }
+            ]
+          });
+        } else if (fn === 'apiSaveSakit') {
+          const item = args && args[0] ? args[0] : (args || {});
+          item.id = 'SKT-202611-' + ('00' + Math.floor(Math.random() * 900 + 100)).slice(-3);
+          item.tanggalCatat = new Date().toLocaleString('id-ID') + ' WITA';
+          item.status = 'Sakit di Asrama';
+          if (!appState.cache.sakit) appState.cache.sakit = [];
+          appState.cache.sakit.unshift(item);
+          cb({ success: true, message: 'Pencatatan siswa(i) sakit berhasil disimpan! Status tersinkron ke spreadsheet dan dashboard.' });
+        } else if (fn === 'apiSavePelanggaran') {
+          const item = args && args[0] ? args[0] : (args || {});
+          item.id = 'ASM-202611-' + ('00' + Math.floor(Math.random() * 900 + 100)).slice(-3);
+          item.tanggalCatat = new Date().toLocaleString('id-ID') + ' WITA';
+          if (!appState.cache.pelanggaran) appState.cache.pelanggaran = [];
+          appState.cache.pelanggaran.unshift(item);
+          cb({ success: true, message: 'Data Asesmen & Pembinaan Karakter berhasil dicatat!' });
+        } else if (fn === 'apiUpdateStatusSehat') {
+          const idSakit = args && args[0];
+          if (appState.cache.sakit) {
+            const found = appState.cache.sakit.find(function(it) { return String(it.id).trim() === String(idSakit).trim(); });
+            if (found) {
+              found.status = 'Sembuh/Sehat';
+              found.waktuSembuh = new Date().toLocaleString('id-ID') + ' WITA';
+            }
+          }
+          cb({ success: true, message: 'Siswa(i) berhasil dinyatakan sembuh! Status otomatis diubah menjadi Hadir di Asrama.' });
+        } else if (fn === 'apiRujukKeFaskes') {
+          const payload = args && args[0] ? args[0] : {};
+          if (appState.cache.sakit) {
+            const found = appState.cache.sakit.find(function(it) { return String(it.id).trim() === String(payload.idSakit).trim(); });
+            if (found) {
+              found.status = 'Dirujuk ke Faskes';
+              found.waktuSembuh = new Date().toLocaleString('id-ID') + ' (Dirujuk)';
+            }
+          }
+          const noSurat = 'SIPK - 00' + Math.floor(Math.random() * 50 + 1) + '/wawa.SRT-Sidrap/XI/2026';
+          cb({ success: true, message: 'Siswa(i) berhasil dirujuk ke faskes tujuan! Otomatis diterbitkan surat izin ' + noSurat, noSurat: noSurat });
         } else {
           cb({ success: true, message: 'Operasi demo berhasil disimulasikan.' });
         }
