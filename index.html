@@ -10170,11 +10170,35 @@
         if (res && res.success) {
           closeModalCatatSakit();
           showToast(res.message, 'success');
-          appState.cache.sakit = null;
-          appState.cache.siswa = null;
-          fetchSakitData();
-          fetchSiswaData();
-          fetchInitialData();
+
+          // Optimistic: sisipkan catatan sakit baru ke cache lokal secara instan
+          const newItem = Object.assign({
+            id: res.id || ('SKT-' + new Date().getFullYear() + '-' + ('00' + Math.floor(Math.random() * 900 + 100)).slice(-3)),
+            tanggalCatat: new Date().toLocaleDateString('id-ID') + ' WITA',
+            status: 'Sakit di Asrama',
+            waktuSembuh: '-'
+          }, data);
+          if (!appState.cache.sakit) appState.cache.sakit = [];
+          appState.cache.sakit.unshift(newItem);
+          setLocalCache('sakit', appState.cache.sakit);
+          renderSakitTable(appState.cache.sakit);
+
+          // Mutasikan status siswa menjadi Sakit di Asrama
+          if (appState.cache.siswa) {
+            const st = appState.cache.siswa.find(function(item) { return String(item.nisn).trim() === String(data.nisn).trim(); });
+            if (st) st.statusAsrama = 'Sakit di Asrama';
+            setLocalCache('siswa', appState.cache.siswa);
+            renderSiswaTable(appState.cache.siswa);
+          }
+          syncSiswaStatusAndMetrics();
+
+          // Sinkronisasi data di latar belakang
+          invalidateLocalCache('sakit');
+          invalidateLocalCache('siswa');
+          invalidateLocalCache('initialData');
+          fetchSakitData(true);
+          fetchSiswaData(null, true);
+          fetchInitialData(true);
         } else {
           showToast(res ? res.message : 'Gagal menyimpan data medis.', 'error');
         }
@@ -10185,17 +10209,66 @@
     }
 
     function tandaiSembuhById(idSakit) {
+      if (!idSakit) return;
       const petugas = appState.currentUser ? appState.currentUser.namaLengkap : 'Piket Asrama';
-      callBackend('apiUpdateStatusSehat', [idSakit, petugas], function(res) {
+
+      // 1. Optimistic Update pada data sakit
+      let targetSakit = null;
+      if (appState.cache.sakit) {
+        targetSakit = appState.cache.sakit.find(function (it) {
+          return String(it.id).trim() === String(idSakit).trim();
+        });
+        if (targetSakit) {
+          targetSakit.status = 'Sembuh/Sehat';
+          targetSakit.waktuSembuh = new Date().toLocaleDateString('id-ID') + ' WITA';
+        }
+      }
+
+      // 2. Optimistic Update pada status siswa menjadi Hadir di Asrama
+      if (targetSakit && appState.cache.siswa) {
+        const targetSiswa = appState.cache.siswa.find(function (s) {
+          const matchNisn = targetSakit.nisn && String(s.nisn).trim() === String(targetSakit.nisn).trim();
+          const matchNama = targetSakit.nama && String(s.nama).trim().toLowerCase() === String(targetSakit.nama).trim().toLowerCase();
+          return matchNisn || matchNama;
+        });
+        if (targetSiswa) {
+          targetSiswa.statusAsrama = 'Hadir di Asrama';
+        }
+      }
+
+      // 3. Simpan perubahan ke persistent cache (localStorage) agar instan & tidak ter-overwrite cache usang
+      if (appState.cache.sakit) {
+        setLocalCache('sakit', appState.cache.sakit);
+        renderSakitTable(appState.cache.sakit);
+      }
+      if (appState.cache.siswa) {
+        setLocalCache('siswa', appState.cache.siswa);
+        renderSiswaTable(appState.cache.siswa);
+      }
+
+      // 4. Hitung ulang metrik dashboard dan render diagram secara instan
+      syncSiswaStatusAndMetrics();
+      if (appState.penangananSubTab === 'rekapSakit') {
+        filterRekapSakit();
+      }
+
+      showToast('Memperbarui status sembuh siswa...', 'info');
+
+      // 5. Kirim ke backend (Google Spreadsheet / Apps Script API)
+      callBackend('apiUpdateStatusSehat', [idSakit, petugas], function (res) {
         if (res && res.success) {
           showToast(res.message, 'success');
-          appState.cache.sakit = null;
-          appState.cache.siswa = null;
-          fetchSakitData();
-          fetchSiswaData();
-          fetchInitialData();
+
+          if (res.metrics) {
+            appState.metrics = res.metrics;
+            renderMetrics(res.metrics);
+          }
+
+          // Sinkronisasi data di background tanpa menghapus cache lokal yang sudah benar
+          invalidateLocalCache('initialData');
+          fetchInitialData(true);
         } else {
-          showToast(res ? res.message : 'Gagal.', 'error');
+          showToast(res ? res.message : 'Gagal memperbarui status di server.', 'error');
         }
       });
     }
@@ -11146,14 +11219,31 @@
           cb({ success: true, message: 'Data Asesmen & Pembinaan Karakter berhasil dicatat!' });
         } else if (fn === 'apiUpdateStatusSehat') {
           const idSakit = args && args[0];
+          let nisnFound = '';
+          let namaFound = '';
           if (appState.cache.sakit) {
             const found = appState.cache.sakit.find(function(it) { return String(it.id).trim() === String(idSakit).trim(); });
             if (found) {
               found.status = 'Sembuh/Sehat';
               found.waktuSembuh = new Date().toLocaleString('id-ID') + ' WITA';
+              nisnFound = found.nisn;
+              namaFound = found.nama;
             }
           }
-          cb({ success: true, message: 'Siswa(i) berhasil dinyatakan sembuh! Status otomatis diubah menjadi Hadir di Asrama.' });
+          if (appState.cache.siswa) {
+            const targetS = appState.cache.siswa.find(function(s) {
+              return (nisnFound && String(s.nisn).trim() === String(nisnFound).trim()) ||
+                     (namaFound && String(s.nama).trim().toLowerCase() === String(namaFound).trim().toLowerCase());
+            });
+            if (targetS) targetS.statusAsrama = 'Hadir di Asrama';
+          }
+          cb({
+            success: true,
+            message: 'Siswa(i) ' + (namaFound ? namaFound + ' ' : '') + 'berhasil dinyatakan sembuh! Status otomatis diubah menjadi Hadir di Asrama.',
+            nisn: nisnFound,
+            nama: namaFound,
+            statusAsrama: 'Hadir di Asrama'
+          });
         } else if (fn === 'apiRujukKeFaskes') {
           const payload = args && args[0] ? args[0] : {};
           if (appState.cache.sakit) {
