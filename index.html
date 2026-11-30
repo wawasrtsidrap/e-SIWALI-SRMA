@@ -3947,7 +3947,7 @@
                 </svg>
                 <span>Ambil Foto via Kamera</span>
               </button>
-              <label
+              <label for="verifFotoFile"
                 class="cursor-pointer py-2 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 transition flex items-center space-x-1.5 shadow-sm">
                 <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -4896,8 +4896,8 @@
       }
       updateAuthUI();
 
-      // Ambil data awal dari backend
-      fetchInitialData();
+      // Ambil data awal dari backend (selalu revalidasi live data Google Sheets)
+      fetchInitialData(true);
       initCard3DTilt();
 
       // Timer Real-Time Otomatis untuk Status Petugas Piket Hari Ini & Jadwal Shift
@@ -5000,11 +5000,39 @@
       }
     }
 
+    function isMockCacheData(key, data) {
+      if (!data) return false;
+      if (key === 'initialData') {
+        return !!(data.metrics && data.metrics.totalSiswa && data.metrics.totalSiswa.total <= 4);
+      }
+      if (key === 'siswa') {
+        return Array.isArray(data) && data.length <= 4 && data.some(function(s) { return s.nama === 'Ahmad Fauzan' || s.nisn === '0071234561'; });
+      }
+      if (key === 'wali') {
+        return Array.isArray(data) && data.length <= 4 && data.some(function(w) { return w.id === 'WAL-001' || w.nama === 'Ust. Abdullah, S.Pd.I'; });
+      }
+      if (key === 'shift') {
+        return Array.isArray(data) && data.length <= 3 && data.some(function(s) { return s.id === 'SFT-001'; });
+      }
+      if (key === 'izin') {
+        return Array.isArray(data) && data.length <= 1 && data.some(function(i) { return i.noSurat === 'SIPK - 001/wawa.SRT-Sidrap/XI/2026'; });
+      }
+      if (key === 'sakit') {
+        return Array.isArray(data) && data.length <= 2 && data.some(function(s) { return s.id === 'SKT-202611-001'; });
+      }
+      return false;
+    }
+
     function getLocalCache(key) {
       try {
         const item = localStorage.getItem(CACHE_PREFIX + key);
         if (!item) return null;
         const record = JSON.parse(item);
+        // Otomatis bersihkan jika terdeteksi data mock demo lokal lama
+        if (isMockCacheData(key, record.data)) {
+          localStorage.removeItem(CACHE_PREFIX + key);
+          return null;
+        }
         const isExpired = Date.now() - record.timestamp > (record.ttl || DEFAULT_CACHE_TTL);
         return {
           data: record.data,
@@ -5282,10 +5310,10 @@
     }
 
     /**
-     * Memuat Data Awal Pengaturan dan Metrik Dashboard (True Cache-First)
+     * Memuat Data Awal Pengaturan dan Metrik Dashboard (Stale-While-Revalidate)
      */
     function fetchInitialData(forceRefresh) {
-      // 1. Tampilkan data dari Persistent Cache secara instan (0.05 detik)
+      // 1. Tampilkan data dari Persistent Cache secara instan (0.01 detik) jika ada
       const cached = getLocalCache('initialData');
       if (cached && cached.data) {
         const res = cached.data;
@@ -5306,14 +5334,10 @@
           const timeEl = document.getElementById('dashboardServerTime');
           if (timeEl) timeEl.innerText = res.serverTime;
         }
-        // Jika data masih segar (<10 menit) dan tidak dipaksa refresh, tidak perlu panggil server!
-        if (!cached.isExpired && !forceRefresh) {
-          fetchWaliData(false);
-          return;
-        }
       }
 
-      // 2. Ambil data paling segar dari Google Apps Script jika cache kosong, kedaluwarsa, atau dipaksa refresh
+      // 2. STALE-WHILE-REVALIDATE: Selalu ambil data live dari Google Apps Script di latar belakang
+      // agar metrik 130 santri, 11 izin, 11 sakit dari spreadsheet selalu sinkron 100%!
       callBackend('apiGetInitialData', undefined, function (res) {
         if (res && res.success) {
           if (res.settings && res.settings.NAMA_INSTANSI) {
@@ -5336,12 +5360,11 @@
           }
         }
       });
-      // Ambil data wali untuk pipeline dashboard & dropdown surat izin
+      // Sinkronisasi data wali, siswa, izin, dan sakit di latar belakang agar metrik selalu tepat & sinkron
       fetchWaliData(forceRefresh);
-      // Sinkronisasi data siswa, izin, dan sakit di latar belakang agar metrik selalu tepat & sinkron
-      if (!appState.cache.siswa) fetchSiswaData(null, forceRefresh);
-      if (!appState.cache.izin) fetchIzinData(forceRefresh);
-      if (!appState.cache.sakit) fetchSakitData(forceRefresh);
+      fetchSiswaData(null, forceRefresh);
+      fetchIzinData(forceRefresh);
+      fetchSakitData(forceRefresh);
     }
 
     /**
@@ -6058,15 +6081,29 @@
 
     function refreshDashboardData() {
       invalidateLocalCache();
-      showToast('Menyinkronkan data terbaru dari server...', 'info');
+      appState.cache = {
+        wali: null,
+        shift: null,
+        siswa: null,
+        absensi: null,
+        izin: null,
+        sakit: null,
+        pelanggaran: null,
+        kebutuhan: null,
+        inventaris: null
+      };
+      showToast('Menyinkronkan data live dari spreadsheet...', 'info');
       fetchInitialData(true);
       fetchWaliData(true);
-      if (appState.activeMenu === 'wali') fetchJadwalShiftData(true);
-      else if (appState.activeMenu === 'siswa') fetchSiswaData(null, true);
-      else if (appState.activeMenu === 'absensi') { fetchSiswaData(null, true); loadRiwayatAbsensi(true); }
-      else if (appState.activeMenu === 'izin') fetchIzinData(true);
-      else if (appState.activeMenu === 'penanganan') { fetchSakitData(true); fetchPelanggaranData(true); }
-      else if (appState.activeMenu === 'kebutuhan') fetchKebutuhanInventarisData(true);
+      fetchJadwalShiftData(true);
+      fetchSiswaData(null, true);
+      fetchIzinData(true);
+      fetchSakitData(true);
+      fetchPelanggaranData();
+      fetchKebutuhanInventarisData();
+      if (appState.activeMenu === 'absensi') {
+        loadRiwayatAbsensi(true);
+      }
     }
 
     // =====================================================================
@@ -6097,6 +6134,8 @@
           closeModalLogin();
           updateAuthUI();
           showToast('Selamat datang, ' + res.user.namaLengkap + ' (' + res.user.role + ')!', 'success');
+          // Sinkronkan seluruh data live saat login agar semua menu menampilkan data asli dari spreadsheet
+          refreshDashboardData();
         } else {
           showToast(res ? res.message : 'Login gagal.', 'error');
         }
@@ -6112,6 +6151,7 @@
       updateAuthUI();
       navigateMenu('beranda');
       showToast('Anda telah keluar dari sesi petugas.', 'info');
+      refreshDashboardData();
     }
 
     function updateAuthUI() {
@@ -6304,14 +6344,11 @@
         renderWaliList(cached.data);
         renderWaliPipeline(cached.data);
         populateWaliPiketDropdowns(cached.data);
-        if (!cached.isExpired && !forceRefresh) {
-          return;
-        }
       } else if (grid && (!grid.children || grid.children.length === 0)) {
         grid.innerHTML = '<div class="col-span-full py-12 text-center text-slate-400 flex flex-col items-center justify-center space-y-2"><div class="w-8 h-8 border-3 border-navy border-t-transparent rounded-full animate-spin"></div><span class="text-xs font-semibold">Memuat direktori wali asuh & wali asrama...</span></div>';
       }
       callBackend('apiGetWaliList', undefined, function (res) {
-        if (res && res.success && res.data) {
+        if (res && res.success && res.data && Array.isArray(res.data)) {
           setLocalCache('wali', res.data);
           appState.cache.wali = res.data;
           renderWaliList(res.data);
@@ -6553,18 +6590,15 @@
 
     function fetchJadwalShiftData(forceRefresh) {
       const cached = getLocalCache('shift');
-      if (cached && cached.data) {
+      if (cached && cached.data && Array.isArray(cached.data) && cached.data.length > 0) {
         appState.cache.shift = cached.data;
         renderPiketHariIni(cached.data);
         if (appState.currentUser) {
           renderJadwalShiftTable(cached.data);
         }
-        if (!cached.isExpired && !forceRefresh) {
-          return;
-        }
       }
       callBackend('apiGetJadwalShiftList', undefined, function (res) {
-        if (res && res.success) {
+        if (res && res.success && Array.isArray(res.data)) {
           setLocalCache('shift', res.data);
           appState.cache.shift = res.data;
           renderPiketHariIni(res.data);
@@ -7325,7 +7359,7 @@
     function fetchSiswaData(callback, forceRefresh) {
       const cached = getLocalCache('siswa');
       let hasCallbackRun = false;
-      if (cached && cached.data) {
+      if (cached && cached.data && Array.isArray(cached.data) && cached.data.length > 0) {
         appState.cache.siswa = prepareSiswaData(cached.data);
         renderSiswaTable(appState.cache.siswa);
         populateSiswaDropdowns(appState.cache.siswa);
@@ -7333,12 +7367,9 @@
           callback();
           hasCallbackRun = true;
         }
-        if (!cached.isExpired && !forceRefresh) {
-          return;
-        }
       }
       callBackend('apiGetSiswaList', undefined, function (res) {
-        if (res && res.success) {
+        if (res && res.success && Array.isArray(res.data)) {
           appState.cache.siswa = prepareSiswaData(res.data);
           setLocalCache('siswa', appState.cache.siswa);
           syncSiswaStatusAndMetrics();
@@ -8919,14 +8950,13 @@
 
     function fetchIzinData(forceRefresh) {
       const cached = getLocalCache('izin');
-      if (cached && cached.data) {
+      if (cached && cached.data && Array.isArray(cached.data) && cached.data.length > 0) {
         appState.cache.izin = cached.data;
         renderIzinTable(cached.data);
         if (appState.izinSubTab === 'rekap') filterRekapIzin();
-        if (!cached.isExpired && !forceRefresh) return;
       }
       callBackend('apiGetIzinList', undefined, function (res) {
-        if (res && res.success) {
+        if (res && res.success && Array.isArray(res.data)) {
           setLocalCache('izin', res.data);
           appState.cache.izin = res.data;
           renderIzinTable(res.data);
@@ -9203,107 +9233,6 @@
       printElement('printAreaRekapIzin');
     }
 
-    function openVerifikasiKembaliModal(noSurat) {
-      const item = appState.cache.izin ? appState.cache.izin.find(function (i) { return i.noSurat === noSurat; }) : null;
-      const verifNoSurat = document.getElementById('verifNoSurat');
-      const verifNoSuratLabel = document.getElementById('verifNoSuratLabel');
-      const verifNamaSiswaLabel = document.getElementById('verifNamaSiswaLabel');
-      const verifWaktuRealtimeLabel = document.getElementById('verifWaktuRealtimeLabel');
-      const fileInput = document.getElementById('verifFotoFile');
-
-      if (verifNoSurat) verifNoSurat.value = noSurat;
-      if (verifNoSuratLabel) verifNoSuratLabel.innerText = noSurat;
-      if (verifNamaSiswaLabel) verifNamaSiswaLabel.innerText = item ? item.nama : '-';
-      if (verifWaktuRealtimeLabel) verifWaktuRealtimeLabel.innerText = getFormattedCurrentTime();
-      if (fileInput) fileInput.value = '';
-      const modal = document.getElementById('modalVerifikasiKembali');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeModalVerifikasiKembali() {
-      const modal = document.getElementById('modalVerifikasiKembali');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function submitVerifikasiKembali() {
-      const noSurat = document.getElementById('verifNoSurat').value;
-      const fileInput = document.getElementById('verifFotoFile');
-      const catatan = document.getElementById('verifCatatan') ? document.getElementById('verifCatatan').value : '-';
-      const btn = document.getElementById('btnSaveVerifikasi');
-
-      btn.disabled = true;
-      btn.innerText = 'Menyimpan...';
-
-      const onReady = function (base64) {
-        callBackend('apiVerifikasiKedatangan', [noSurat, base64, catatan], function (res) {
-          btn.disabled = false;
-          btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Simpan & Ubah Hadir di Asrama</span>';
-          if (res && res.success) {
-            closeModalVerifikasiKembali();
-            showToast(res.message || 'Status berhasil diubah menjadi Hadir di Asrama', 'success');
-            invalidateLocalCache('izin');
-            invalidateLocalCache('siswa');
-            invalidateLocalCache('initialData');
-            appState.cache.izin = null;
-            appState.cache.siswa = null;
-            fetchIzinData(true);
-            fetchSiswaData(null, true);
-            if (res.metrics) {
-              appState.metrics = res.metrics;
-              renderMetrics(res.metrics);
-            }
-          } else {
-            showToast(res ? res.message : 'Gagal memverifikasi kedatangan.', 'error');
-          }
-        }, function () {
-          btn.disabled = false;
-          btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Simpan & Ubah Hadir di Asrama</span>';
-        });
-      };
-
-      if (fileInput && fileInput.files && fileInput.files[0]) {
-        compressImageFile(fileInput.files[0], 1000, 1000, 0.78, onReady);
-      } else {
-        onReady('');
-      }
-    }
-
-    function closeModalCetakSuratIzin() {
-      const modal = document.getElementById('modalCetakSuratIzin');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function previewSuratIzinByNoSurat(noSurat) {
-      const item = appState.cache.izin ? appState.cache.izin.find(function (i) { return i.noSurat === noSurat; }) : null;
-      if (!item) return;
-
-      if (document.getElementById('suratNoSurat')) document.getElementById('suratNoSurat').innerText = item.noSurat || '-';
-      if (document.getElementById('suratNamaSiswa')) document.getElementById('suratNamaSiswa').innerText = item.nama || '-';
-      if (document.getElementById('suratNisnKamar')) document.getElementById('suratNisnKamar').innerText = (item.nisn || '-') + ' / ' + (item.jenisKelamin || '-') + ' / ' + (item.noKamar || '-');
-      if (document.getElementById('suratJenis')) document.getElementById('suratJenis').innerText = item.jenisIzin || '-';
-      if (document.getElementById('suratWaktuKeluar')) document.getElementById('suratWaktuKeluar').innerText = item.waktuIzin || '-';
-      if (document.getElementById('suratBatasKembali')) document.getElementById('suratBatasKembali').innerText = item.batasWaktu || '-';
-      if (document.getElementById('suratPenjemput')) document.getElementById('suratPenjemput').innerText = (item.namaPenjemput || '-') + ' (' + (item.hubungan || '-') + ')';
-      if (document.getElementById('suratTanggalCetak')) document.getElementById('suratTanggalCetak').innerText = item.waktuIzin ? item.waktuIzin.split(' ')[0] : '-';
-      if (document.getElementById('suratTtdPenjemput')) document.getElementById('suratTtdPenjemput').innerText = '( ' + (item.namaPenjemput || 'Penjemput') + ' )';
-      if (document.getElementById('suratTtdPetugas')) document.getElementById('suratTtdPetugas').innerText = '( ' + (item.petugas || 'Wali Asrama') + ' )';
-
-      const fBox = document.getElementById('suratFotoContainer');
-      if (fBox) {
-        let fHtml = '';
-        if (item.foto1) {
-          fHtml += '<img src="' + formatImageUrl(item.foto1) + '" class="w-32 h-24 object-cover rounded-lg border border-slate-300 shadow-sm" alt="Bukti 1">';
-        }
-        if (item.foto2) {
-          fHtml += '<img src="' + formatImageUrl(item.foto2) + '" class="w-32 h-24 object-cover rounded-lg border border-slate-300 shadow-sm" alt="Bukti 2">';
-        }
-        fBox.innerHTML = fHtml;
-      }
-
-      const modal = document.getElementById('modalCetakSuratIzin');
-      if (modal) modal.classList.remove('hidden');
-    }
-
     function populateSiswaDropdowns(list) {
       const dropIzin = document.getElementById('izinSiswaSelect');
       const dropSakit = document.getElementById('sakitSiswaSelect');
@@ -9381,7 +9310,7 @@
         '</svg>' +
         '<span>Ambil Foto via Kamera</span>' +
         '</button>' +
-        '<label class="cursor-pointer py-2 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 transition flex items-center space-x-1.5 shadow-sm">' +
+        '<label for="' + slotId + '" class="cursor-pointer py-2 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 transition flex items-center space-x-1.5 shadow-sm">' +
         '<svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
         '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>' +
         '</svg>' +
@@ -9505,54 +9434,293 @@
           '<div>' +
           '<label class="block font-semibold text-slate-700 mb-1">Hubungan dengan Penjemput/Pengantar *</label>' +
           '<select id="izinHubungan" required class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">' +
+          '<option value="Wali Asuh">Wali Asuh</option>' +
+          '<option value="Wali Asrama">Wali Asrama</option>' +
           '<option value="Orang Tua">Orang Tua</option>' +
           '<option value="Saudara/Sepupu">Saudara/Sepupu</option>' +
-          '<option value="Kakek/Nenek">Kakek/Nenek</option>' +
-          '<option value="Paman/Tante">Paman/Tante</option>' +
-          '<option value="Stakeholder SRT">Stakeholder SRT</option>' +
+          '<option value="Lainnya">Lainnya</option>' +
           '</select>' +
           '</div>' +
           '</div>' +
-          renderIzinPhotoSlotMarkup('izinFoto1', 'Upload / Foto Siswa Izin Keluar', true);
+          renderIzinPhotoSlotMarkup('izinFoto1', 'Upload / Foto Izin Keluar Siswa(i)', true);
       }
+      if (!appState.tempIzinPhotos) appState.tempIzinPhotos = {};
+      appState.tempIzinPhotos.izinFoto1 = '';
+      appState.tempIzinPhotos.izinFoto2 = '';
     }
 
-    /**
-     * Handler Manajemen Kamera Live Snapshot (Formulir Penerbitan Surat Izin)
-     */
-    let currentIzinCameraSlot = null;
-    let currentIzinCameraFacing = 'environment';
     let currentIzinMediaStream = null;
+    let currentIzinCameraSlot = '';
+    let currentIzinCameraFacing = 'environment';
 
     function openIzinCameraModal(slotId, title) {
       currentIzinCameraSlot = slotId;
+      const modal = document.getElementById('modalIzinCamera');
       const titleEl = document.getElementById('izinCameraModalTitle');
       if (titleEl) titleEl.innerText = title || 'Ambil Foto Surat Izin';
-      const modal = document.getElementById('modalIzinCamera');
       if (modal) modal.classList.remove('hidden');
       startIzinCameraStream();
     }
 
     function startIzinCameraStream() {
+      const video = document.getElementById('izinCameraVideo');
+      const loading = document.getElementById('izinCameraLoading');
+      if (loading) loading.classList.remove('hidden');
+
+      if (currentIzinMediaStream) {
+        currentIzinMediaStream.getTracks().forEach(function (track) { track.stop(); });
+        currentIzinMediaStream = null;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (loading) loading.classList.add('hidden');
+        showToast('Perangkat tidak mendukung akses kamera langsung. Silakan gunakan tombol Pilih Berkas.', 'warning');
+        return;
+      }
+
+      const constraints = {
+        video: {
+          facingMode: { ideal: currentIzinCameraFacing },
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
+        audio: false
+      };
+
+      navigator.mediaDevices.getUserMedia(constraints)
+        .then(function (stream) {
+          currentIzinMediaStream = stream;
+          if (video) {
+            video.srcObject = stream;
+            video.onloadedmetadata = function () {
+              video.play();
+              if (loading) loading.classList.add('hidden');
+            };
+          }
+        })
+        .catch(function (err) {
+          console.warn('Gagal akses kamera dengan facingMode ideal, mencoba fallback:', err);
+          navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+            .then(function (stream) {
+              currentIzinMediaStream = stream;
+              if (video) {
+                video.srcObject = stream;
+                video.onloadedmetadata = function () {
+                  video.play();
+                  if (loading) loading.classList.add('hidden');
+                };
+              }
+            })
+            .catch(function (err2) {
+              if (loading) loading.classList.add('hidden');
+              showToast('Tidak dapat mengakses kamera: ' + (err2.message || 'Izin kamera ditolak. Silakan gunakan Pilih Berkas.'), 'error');
+            });
+        });
+    }
+
+    function switchIzinCameraFacing() {
+      currentIzinCameraFacing = currentIzinCameraFacing === 'environment' ? 'user' : 'environment';
+      startIzinCameraStream();
+    }
+
+    function captureIzinPhotoSnapshot() {
+      const video = document.getElementById('izinCameraVideo');
+      const canvas = document.getElementById('izinCameraCanvas');
+      if (!video || !canvas || !currentIzinCameraSlot) {
+        closeIzinCameraModal();
+        return;
+      }
+
+      const width = video.videoWidth || 640;
+      const height = video.videoHeight || 480;
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, width, height);
+
+      const base64 = canvas.toDataURL('image/jpeg', 0.82);
+
+      if (!appState.tempIzinPhotos) appState.tempIzinPhotos = {};
+      appState.tempIzinPhotos[currentIzinCameraSlot] = base64;
+
+      const box = document.getElementById('previewBox_' + currentIzinCameraSlot);
+      const img = document.getElementById('previewImg_' + currentIzinCameraSlot);
+      const name = document.getElementById('previewName_' + currentIzinCameraSlot);
+      if (box && img) {
+        img.src = base64;
+        if (name) name.innerText = 'Foto Kamera (' + new Date().toLocaleTimeString('id-ID') + ')';
+        box.classList.remove('hidden');
+      }
+
+      closeIzinCameraModal();
+      showToast('Foto berhasil diambil dari kamera!', 'success');
+    }
+
+    function closeIzinCameraModal() {
+      if (currentIzinMediaStream) {
+        currentIzinMediaStream.getTracks().forEach(function (track) { track.stop(); });
+        currentIzinMediaStream = null;
+      }
+      const video = document.getElementById('izinCameraVideo');
+      if (video) video.srcObject = null;
+      const modal = document.getElementById('modalIzinCamera');
       if (modal) modal.classList.add('hidden');
     }
 
-    function handleIzinFileSelected(slotId, input) {
-      if (input.files && input.files[0]) {
-        const file = input.files[0];
-        compressImageFile(file, 1000, 1000, 0.78, function (base64) {
-          if (!appState.tempIzinPhotos) appState.tempIzinPhotos = {};
-          appState.tempIzinPhotos[slotId] = base64;
-          const box = document.getElementById('previewBox_' + slotId);
-          const img = document.getElementById('previewImg_' + slotId);
-          const name = document.getElementById('previewName_' + slotId);
-          if (box && img) {
-            img.src = base64;
-            if (name) name.innerText = file.name;
-            box.classList.remove('hidden');
-          }
-        });
+    function handleIzinFileSelected(arg1, arg2) {
+      let input = null;
+      let slotId = '';
+
+      if (arg1 && arg1.files) {
+        input = arg1;
+        slotId = arg2;
+      } else if (arg2 && arg2.files) {
+        input = arg2;
+        slotId = arg1;
+      } else {
+        input = document.getElementById(arg1) || document.getElementById(arg2);
+        slotId = (typeof arg1 === 'string') ? arg1 : arg2;
       }
+
+      if (!input || !input.files || !input.files[0]) return;
+      const file = input.files[0];
+
+      const video = document.getElementById('izinCameraVideo');
+      const loading = document.getElementById('izinCameraLoading');
+      if (loading) loading.classList.remove('hidden');
+
+      if (currentIzinMediaStream) {
+        currentIzinMediaStream.getTracks().forEach(function (track) { track.stop(); });
+        currentIzinMediaStream = null;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (loading) loading.classList.add('hidden');
+        showToast('Perangkat tidak mendukung akses kamera langsung. Silakan gunakan tombol Pilih Berkas.', 'warning');
+        return;
+      }
+
+      const constraints = {
+        video: {
+          facingMode: { ideal: currentIzinCameraFacing },
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
+        audio: false
+      };
+
+      navigator.mediaDevices.getUserMedia(constraints)
+        .then(function (stream) {
+          currentIzinMediaStream = stream;
+          if (video) {
+            video.srcObject = stream;
+            video.onloadedmetadata = function () {
+              video.play();
+              if (loading) loading.classList.add('hidden');
+            };
+          }
+        })
+        .catch(function (err) {
+          console.warn('Gagal akses kamera dengan facingMode ideal, mencoba fallback:', err);
+          navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+            .then(function (stream) {
+              currentIzinMediaStream = stream;
+              if (video) {
+                video.srcObject = stream;
+                video.onloadedmetadata = function () {
+                  video.play();
+                  if (loading) loading.classList.add('hidden');
+                };
+              }
+            })
+            .catch(function (err2) {
+              if (loading) loading.classList.add('hidden');
+              showToast('Tidak dapat mengakses kamera: ' + (err2.message || 'Izin kamera ditolak. Silakan gunakan Pilih Berkas.'), 'error');
+            });
+        });
+    }
+
+    function switchIzinCameraFacing() {
+      currentIzinCameraFacing = currentIzinCameraFacing === 'environment' ? 'user' : 'environment';
+      startIzinCameraStream();
+    }
+
+    function captureIzinPhotoSnapshot() {
+      const video = document.getElementById('izinCameraVideo');
+      const canvas = document.getElementById('izinCameraCanvas');
+      if (!video || !canvas || !currentIzinCameraSlot) {
+        closeIzinCameraModal();
+        return;
+      }
+
+      const width = video.videoWidth || 640;
+      const height = video.videoHeight || 480;
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, width, height);
+
+      const base64 = canvas.toDataURL('image/jpeg', 0.82);
+
+      if (!appState.tempIzinPhotos) appState.tempIzinPhotos = {};
+      appState.tempIzinPhotos[currentIzinCameraSlot] = base64;
+
+      const box = document.getElementById('previewBox_' + currentIzinCameraSlot);
+      const img = document.getElementById('previewImg_' + currentIzinCameraSlot);
+      const name = document.getElementById('previewName_' + currentIzinCameraSlot);
+      if (box && img) {
+        img.src = base64;
+        if (name) name.innerText = 'Foto Kamera (' + new Date().toLocaleTimeString('id-ID') + ')';
+        box.classList.remove('hidden');
+      }
+
+      closeIzinCameraModal();
+      showToast('Foto berhasil diambil dari kamera!', 'success');
+    }
+
+    function closeIzinCameraModal() {
+      if (currentIzinMediaStream) {
+        currentIzinMediaStream.getTracks().forEach(function (track) { track.stop(); });
+        currentIzinMediaStream = null;
+      }
+      const video = document.getElementById('izinCameraVideo');
+      if (video) video.srcObject = null;
+      const modal = document.getElementById('modalIzinCamera');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleIzinFileSelected(arg1, arg2) {
+      let input = null;
+      let slotId = '';
+
+      if (arg1 && arg1.files) {
+        input = arg1;
+        slotId = arg2;
+      } else if (arg2 && arg2.files) {
+        input = arg2;
+        slotId = arg1;
+      } else {
+        input = document.getElementById(arg1) || document.getElementById(arg2);
+        slotId = (typeof arg1 === 'string') ? arg1 : arg2;
+      }
+
+      if (!input || !input.files || !input.files[0]) return;
+      const file = input.files[0];
+
+      compressImageFile(file, 1000, 1000, 0.78, function (base64) {
+        if (!appState.tempIzinPhotos) appState.tempIzinPhotos = {};
+        appState.tempIzinPhotos[slotId] = base64;
+        const box = document.getElementById('previewBox_' + slotId);
+        const img = document.getElementById('previewImg_' + slotId);
+        const name = document.getElementById('previewName_' + slotId);
+        if (box && img) {
+          img.src = base64;
+          if (name) name.innerText = file.name;
+          box.classList.remove('hidden');
+        }
+      });
     }
 
     function clearIzinPhotoSlot(slotId) {
@@ -9689,8 +9857,7 @@
       if (document.getElementById('verifWaktuRealtimeLabel')) {
         document.getElementById('verifWaktuRealtimeLabel').innerText = getFormattedCurrentTime();
       }
-      const fileInput = document.getElementById('verifFotoFile');
-      if (fileInput) fileInput.value = '';
+      clearIzinPhotoSlot('verifFotoFile');
       document.getElementById('modalVerifikasiKembali').classList.remove('hidden');
     }
 
@@ -9700,44 +9867,98 @@
 
     function submitVerifikasiKembali() {
       const noSurat = document.getElementById('verifNoSurat').value;
-      const fileInput = document.getElementById('verifFotoFile');
-      if (!fileInput || !fileInput.files || !fileInput.files[0]) {
-        showToast('Unggah foto bukti kedatangan terlebih dahulu.', 'error');
+      if (!noSurat) {
+        showToast('Nomor surat izin tidak valid.', 'error');
         return;
       }
 
-      const btn = document.getElementById('btnSubmitVerif');
-      btn.disabled = true;
-      btn.innerText = 'Memproses...';
+      // Periksa foto baik dari jepretan kamera maupun unggahan berkas
+      const photoFromCameraOrUpload = appState.tempIzinPhotos && appState.tempIzinPhotos['verifFotoFile'];
+      const fileInput = document.getElementById('verifFotoFile');
+      const hasFile = fileInput && fileInput.files && fileInput.files[0];
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
+      if (!photoFromCameraOrUpload && !hasFile) {
+        showToast('Ambil foto via kamera atau pilih berkas bukti kedatangan terlebih dahulu.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnSaveVerifikasi') || document.getElementById('btnSubmitVerif');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="inline-block animate-spin mr-1">&#8987;</span><span>Menyimpan Verifikasi...</span>';
+      }
+
+      function doSendVerifikasi(base64Data) {
+        const petugasNama = appState.currentUser ? appState.currentUser.namaLengkap : 'Wali Asrama';
         const payload = {
           noSurat: noSurat,
-          fotoBuktiKembaliBase64: e.target.result,
-          petugas: appState.currentUser ? appState.currentUser.namaLengkap : 'Wali Asrama'
+          fotoBuktiKembaliBase64: base64Data,
+          petugas: petugasNama
         };
 
         callBackend('apiVerifikasiKedatangan', payload, function(res) {
-          btn.disabled = false;
-          btn.innerText = 'Simpan & Ubah Hadir di Asrama';
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Simpan & Ubah Hadir di Asrama</span>';
+          }
           if (res && res.success) {
             closeModalVerifikasiKembali();
-            showToast(res.message, 'success');
-            appState.cache.izin = null;
-            appState.cache.siswa = null;
-            fetchIzinData();
-            fetchSiswaData();
-            fetchInitialData();
+            clearIzinPhotoSlot('verifFotoFile');
+            showToast(res.message || 'Verifikasi kedatangan santri berhasil disimpan! Status santri telah diubah menjadi Hadir di Asrama.', 'success');
+
+            // Optimistic Update pada cache izin dan siswa secara instan
+            let targetNisn = '';
+            let targetNama = '';
+            if (appState.cache.izin) {
+              const targetIzin = appState.cache.izin.find(function(i) { return i.noSurat === noSurat; });
+              if (targetIzin) {
+                targetIzin.status = 'Selesai / Hadir';
+                targetIzin.waktuKembali = getFormattedCurrentTime();
+                targetIzin.fotoKembali = base64Data;
+                targetNisn = targetIzin.nisn;
+                targetNama = targetIzin.nama;
+              }
+              renderIzinTable(appState.cache.izin);
+              if (appState.izinSubTab === 'rekap') filterRekapIzin();
+            }
+
+            if (appState.cache.siswa) {
+              const targetS = appState.cache.siswa.find(function(s) {
+                return (targetNisn && String(s.nisn).trim() === String(targetNisn).trim()) ||
+                       (targetNama && String(s.nama).trim().toLowerCase() === String(targetNama).trim().toLowerCase());
+              });
+              if (targetS) {
+                targetS.statusAsrama = 'Hadir di Asrama';
+              }
+              renderSiswaTable(appState.cache.siswa);
+            }
+
+            // Invalidate persistent cache & sinkronkan data terbaru dari spreadsheet di latar belakang
+            invalidateLocalCache('izin');
+            invalidateLocalCache('siswa');
+            invalidateLocalCache('initialData');
+            syncSiswaStatusAndMetrics();
+            fetchIzinData(true);
+            fetchSiswaData(null, true);
+            fetchInitialData(true);
           } else {
-            showToast(res ? res.message : 'Gagal memverifikasi.', 'error');
+            showToast(res ? res.message : 'Gagal memverifikasi kedatangan.', 'error');
           }
         }, function() {
-          btn.disabled = false;
-          btn.innerText = 'Simpan & Ubah Hadir di Asrama';
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Simpan & Ubah Hadir di Asrama</span>';
+          }
         });
-      };
-      reader.readAsDataURL(fileInput.files[0]);
+      }
+
+      if (photoFromCameraOrUpload) {
+        doSendVerifikasi(photoFromCameraOrUpload);
+      } else if (hasFile) {
+        compressImageFile(fileInput.files[0], 1000, 1000, 0.78, function(base64) {
+          doSendVerifikasi(base64);
+        });
+      }
     }
 
     function previewSuratIzinByNoSurat(noSurat) {
@@ -9840,14 +10061,13 @@
 
     function fetchSakitData(forceRefresh) {
       const cached = getLocalCache('sakit');
-      if (cached && cached.data) {
+      if (cached && cached.data && Array.isArray(cached.data) && cached.data.length > 0) {
         appState.cache.sakit = cached.data;
         renderSakitTable(cached.data);
         if (appState.penangananSubTab === 'rekapSakit') filterRekapSakit();
-        if (!cached.isExpired && !forceRefresh) return;
       }
       callBackend('apiGetSakitList', undefined, function (res) {
-        if (res && res.success) {
+        if (res && res.success && Array.isArray(res.data)) {
           setLocalCache('sakit', res.data);
           appState.cache.sakit = res.data;
           renderSakitTable(res.data);
@@ -11245,6 +11465,35 @@
           }
           const noSurat = 'SIPK - 00' + Math.floor(Math.random() * 50 + 1) + '/wawa.SRT-Sidrap/XI/2026';
           cb({ success: true, message: 'Siswa(i) berhasil dirujuk ke faskes tujuan! Otomatis diterbitkan surat izin ' + noSurat, noSurat: noSurat });
+        } else if (fn === 'apiVerifikasiKedatangan') {
+          const payload = (args && typeof args[0] === 'object' && args[0] !== null) ? args[0] : { noSurat: args[0], fotoKembali: args[1], petugas: args[2] };
+          const noSurat = payload.noSurat;
+          let nisnFound = '';
+          let namaFound = '';
+          if (appState.cache.izin) {
+            const found = appState.cache.izin.find(function(i) { return i.noSurat === noSurat; });
+            if (found) {
+              found.status = 'Selesai / Hadir';
+              found.waktuKembali = new Date().toLocaleString('id-ID') + ' WITA';
+              found.fotoKembali = payload.fotoBuktiKembaliBase64 || payload.fotoKembali || 'data:image/jpeg;base64,...';
+              nisnFound = found.nisn;
+              namaFound = found.nama;
+            }
+          }
+          if (appState.cache.siswa) {
+            const targetS = appState.cache.siswa.find(function(s) {
+              return (nisnFound && String(s.nisn).trim() === String(nisnFound).trim()) ||
+                     (namaFound && String(s.nama).trim().toLowerCase() === String(namaFound).trim().toLowerCase());
+            });
+            if (targetS) targetS.statusAsrama = 'Hadir di Asrama';
+          }
+          cb({
+            success: true,
+            message: 'Verifikasi kedatangan santri ' + (namaFound ? namaFound + ' ' : '') + 'berhasil diverifikasi! Status santri telah diubah menjadi Hadir di Asrama.',
+            noSurat: noSurat,
+            nisn: nisnFound,
+            nama: namaFound
+          });
         } else {
           cb({ success: true, message: 'Operasi demo berhasil disimulasikan.' });
         }
