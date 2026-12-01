@@ -2983,18 +2983,43 @@
           class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors text-xl font-bold leading-none">&times;</button>
       </div>
 
+      <!-- Asisten Perintah AI Pembuat Poster & Desain Notifikasi Otomatis -->
+      <div class="bg-gradient-to-r from-indigo-50 via-cyan-50 to-amber-50 p-3 rounded-2xl border border-cyan-300/70 space-y-2 shadow-xs">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-[11px] font-black text-navy uppercase tracking-wider flex items-center gap-1.5">
+            <span>✨ Perintah AI Pembuat Gambar &amp; Tampilan Notifikasi</span>
+          </span>
+          <select id="notifAiRatioSelect" class="px-2 py-1 rounded-lg border border-cyan-300 bg-white text-[10.5px] font-bold text-slate-700">
+            <option value="square">Bentuk Poster: Persegi (1:1)</option>
+            <option value="landscape">Bentuk Poster: Mendatar (4:3)</option>
+            <option value="portrait">Bentuk Poster: Tegak (3:4)</option>
+          </select>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="notifAiPromptInput"
+            placeholder="Ketik perintah AI, misal: Poster Selamat Hari Batik Nasional 2 Oktober 2026 warna coklat emas elegan"
+            class="flex-1 px-3 py-2 border border-cyan-300 rounded-xl bg-white text-xs focus:ring-2 focus:ring-cyan-400">
+          <button type="button" onclick="generateNotifAiDesign()"
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white font-extrabold text-xs shadow-md transition whitespace-nowrap flex items-center justify-center gap-1.5">
+            <span>✨ Buat Gambar &amp; Tampilan AI</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Preset Cepat 1-Klik -->
-      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
-        <span class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider block">Template Cepat (Opsional — 1 Klik Isi Otomatis):</span>
-        <div class="flex flex-wrap gap-2">
+      <div class="bg-slate-50 p-2.5 rounded-2xl border border-slate-200 space-y-1.5">
+        <span class="text-[10.5px] font-extrabold text-slate-600 uppercase tracking-wider block">Template Cepat 1-Klik:</span>
+        <div class="flex flex-wrap gap-1.5">
           <button type="button" onclick="applyNotifPreset('hari-ibu')"
-            class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">💐 Selamat Hari Ibu</button>
+            class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">💐 Selamat Hari Ibu</button>
           <button type="button" onclick="applyNotifPreset('natal')"
-            class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">🎄 Selamat Hari Natal</button>
+            class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">🎄 Selamat Hari Natal</button>
           <button type="button" onclick="applyNotifPreset('ramadhan')"
-            class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">🌙 Ucapan Hari Raya</button>
+            class="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">🌙 Ucapan Hari Raya</button>
+          <button type="button" onclick="applyNotifPreset('batik')"
+            class="px-2.5 py-1 rounded-xl bg-orange-50 hover:bg-orange-100 text-amber-900 border border-amber-300 text-xs font-bold transition">🇮🇩 Hari Batik Nasional</button>
           <button type="button" onclick="applyNotifPreset('peringatan')"
-            class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">📌 Pengumuman Asrama</button>
+            class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">📌 Pengumuman Asrama</button>
         </div>
       </div>
 
@@ -3022,8 +3047,41 @@
               <option value="hari-ibu">🌸 Hari Ibu (Rose-Gold)</option>
               <option value="natal">🎄 Hari Natal (Emerald-Red)</option>
               <option value="ramadhan">🌙 Hari Raya (Emerald-Gold)</option>
+              <option value="batik">🇮🇩 Hari Batik (Coklat-Emas)</option>
               <option value="peringatan">⚠️ Pengumuman Penting (Amber-Navy)</option>
             </select>
+          </div>
+        </div>
+
+        <!-- Rentang Tanggal & Waktu Penayangan (WITA / UTC+8) -->
+        <div class="bg-slate-50/90 p-3 rounded-2xl border border-slate-200 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-slate-700">📅 Rentang Tanggal &amp; Waktu Tampil (Opsional, WITA):</span>
+            <span id="notifAdminScheduleStatus"
+              class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Tanpa Batas Waktu</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Mulai Tampil (Tanggal &amp; Jam)</label>
+              <input type="datetime-local" id="notifAdminMulai" onchange="updateNotifScheduleStatusBadge()"
+                class="w-full px-3 py-1.5 border border-slate-300 rounded-xl bg-white text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Berakhir / Selesai Tampil</label>
+              <input type="datetime-local" id="notifAdminSelesai" onchange="updateNotifScheduleStatusBadge()"
+                class="w-full px-3 py-1.5 border border-slate-300 rounded-xl bg-white text-xs">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span class="text-[10px] text-slate-500 font-semibold mr-1">Pintas:</span>
+            <button type="button" onclick="setNotifSchedulePreset('today')"
+              class="px-2 py-1 rounded-lg bg-white hover:bg-cyan-50 border border-slate-300 text-[10px] font-bold text-slate-700 transition">Hari Ini (00:00–23:59)</button>
+            <button type="button" onclick="setNotifSchedulePreset('3d')"
+              class="px-2 py-1 rounded-lg bg-white hover:bg-cyan-50 border border-slate-300 text-[10px] font-bold text-slate-700 transition">3 Hari</button>
+            <button type="button" onclick="setNotifSchedulePreset('7d')"
+              class="px-2 py-1 rounded-lg bg-white hover:bg-cyan-50 border border-slate-300 text-[10px] font-bold text-slate-700 transition">7 Hari</button>
+            <button type="button" onclick="setNotifSchedulePreset('clear')"
+              class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-slate-300 text-[10px] font-bold text-rose-600 transition">Kosongkan (Tanpa Batas)</button>
           </div>
         </div>
 
@@ -3093,45 +3151,47 @@
     class="fixed inset-0 z-[70] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
     onclick="if (event.target === this) closeModalNotifikasiPublik()">
     <div id="notifPublikCard"
-      class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-white/20 overflow-hidden my-auto transform transition-all">
+      class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-white/20 overflow-hidden my-auto transform transition-all max-h-[94vh] flex flex-col">
       <!-- Banner Gradien Atas -->
       <div id="notifPublikHeaderBg"
-        class="p-5 sm:p-6 bg-gradient-to-br from-navy via-[#103D6D] to-blue-900 text-white relative overflow-hidden">
+        class="p-4 sm:p-5 bg-gradient-to-br from-navy via-[#103D6D] to-blue-900 text-white relative overflow-hidden flex-shrink-0">
         <button type="button" onclick="closeModalNotifikasiPublik()" aria-label="Tutup Notifikasi"
           class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center font-bold text-lg transition">&times;</button>
         <div class="flex items-center space-x-3 pr-8">
           <div id="notifPublikIconBox"
-            class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
+            class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-xl shadow-inner flex-shrink-0">
             📢
           </div>
-          <div>
+          <div class="min-w-0">
             <span id="notifPublikBadgeLabel"
-              class="inline-block text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 text-white mb-1">
+              class="inline-block text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 text-white mb-0.5">
               Informasi Resmi e-SIWALI
             </span>
-            <h3 id="notifPublikJudul" class="font-extrabold text-base sm:text-lg leading-snug text-white">
+            <h3 id="notifPublikJudul" class="font-extrabold text-sm sm:text-base leading-snug text-white">
               Judul Pengumuman
             </h3>
           </div>
         </div>
       </div>
 
-      <!-- Optional Poster / Gambar Ucapan -->
-      <div id="notifPublikImgWrap" class="hidden bg-slate-100 border-b border-slate-100">
-        <img id="notifPublikImg" src="" alt="Poster Notifikasi" class="w-full max-h-56 object-cover">
-      </div>
+      <!-- Area Konten Scrollable: Poster Otomatis Mengikuti Bentuk Asli Tanpa Terpotong -->
+      <div class="overflow-y-auto flex-1 custom-scrollbar">
+        <div id="notifPublikImgWrap" class="hidden bg-slate-900/5 border-b border-slate-100 flex items-center justify-center">
+          <img id="notifPublikImg" src="" alt="Poster Notifikasi" class="w-full h-auto max-h-[64vh] object-contain mx-auto block">
+        </div>
 
-      <!-- Isi Pesan & Tombol -->
-      <div class="p-5 sm:p-6 space-y-4">
-        <p id="notifPublikPesan" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
-          Isi pesan akan tampil di sini.
-        </p>
-        <div class="pt-1 flex items-center justify-between gap-3">
-          <span class="text-[10px] text-slate-400 font-semibold">SRMA Sidenreng Rappang</span>
-          <button type="button" id="notifPublikBtnText" onclick="closeModalNotifikasiPublik()"
-            class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-700 text-white font-bold text-xs shadow-md transition active:scale-95">
-            Terima Kasih &amp; Tutup
-          </button>
+        <!-- Isi Pesan & Tombol -->
+        <div class="p-4 sm:p-5 space-y-3.5">
+          <p id="notifPublikPesan" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+            Isi pesan akan tampil di sini.
+          </p>
+          <div class="pt-1 flex items-center justify-between gap-3">
+            <span class="text-[10px] text-slate-400 font-semibold">SRMA Sidenreng Rappang</span>
+            <button type="button" id="notifPublikBtnText" onclick="closeModalNotifikasiPublik()"
+              class="px-5 py-2 rounded-xl bg-navy hover:bg-navy-700 text-white font-bold text-xs shadow-md transition active:scale-95">
+              Terima Kasih &amp; Tutup
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -4933,6 +4993,8 @@
         NOTIF_PESAN: '',
         NOTIF_TOMBOL: 'Terima Kasih & Tutup',
         NOTIF_GAMBAR_URL: '',
+        NOTIF_MULAI: '',
+        NOTIF_SELESAI: '',
         NOTIF_UPDATED_AT: ''
       },
       metrics: null,
@@ -9518,29 +9580,6 @@
         '<label class="block font-semibold text-slate-700 text-xs sm:text-sm">' + labelText + ' ' + reqBadge + '</label>' +
         '<div class="space-y-2">' +
         '<div class="flex items-center gap-2">' +
-        '<button type="button" onclick="openIzinCameraModal(\'' + slotId + '\', \'' + labelText + '\')" ' +
-        'class="flex-1 py-2 px-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl border border-slate-700 shadow-sm transition flex items-center justify-center space-x-1.5">' +
-        '<svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>' +
-        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>' +
-        '</svg>' +
-        '<span>Ambil Foto via Kamera</span>' +
-        '</button>' +
-        '<label for="' + slotId + '" class="cursor-pointer py-2 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 transition flex items-center space-x-1.5 shadow-sm">' +
-        '<svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-        '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>' +
-        '</svg>' +
-        '<span>Pilih Berkas</span>' +
-        '<input type="file" id="' + slotId + '" accept="image/*" class="hidden" onchange="handleIzinFileSelected(this, \'' + slotId + '\')">' +
-        '</label>' +
-        '</div>' +
-        '<div id="previewBox_' + slotId + '" class="hidden p-2 bg-emerald-50/90 border border-emerald-300 rounded-xl flex items-center justify-between">' +
-        '<div class="flex items-center space-x-2.5 overflow-hidden">' +
-        '<img id="previewImg_' + slotId + '" src="" alt="Thumbnail" class="w-12 h-12 object-cover rounded-lg border border-emerald-400 shadow-sm shrink-0 bg-white">' +
-        '<div class="truncate">' +
-        '<span class="inline-flex items-center space-x-1 text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">' +
-        '<span>&#10003;</span><span>Foto Siap Disimpan</span>' +
-        '</span>' +
         '<p id="previewName_' + slotId + '" class="text-xs font-bold text-slate-800 truncate mt-0.5">Hasil Kamera</p>' +
         '</div>' +
         '</div>' +
@@ -11271,10 +11310,16 @@
         btnCls: 'px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition active:scale-95'
       },
       peringatan: {
-        headerCls: 'p-5 sm:p-6 bg-gradient-to-br from-slate-900 via-amber-700 to-orange-600 text-white relative overflow-hidden',
+        headerCls: 'p-4 sm:p-5 bg-gradient-to-br from-slate-900 via-amber-700 to-orange-600 text-white relative overflow-hidden flex-shrink-0',
         icon: '📌',
         badge: 'Pengumuman Penting Asrama',
-        btnCls: 'px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition active:scale-95'
+        btnCls: 'px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition active:scale-95'
+      },
+      batik: {
+        headerCls: 'p-4 sm:p-5 bg-gradient-to-br from-[#3E1F0D] via-[#78350F] to-[#B45309] text-white relative overflow-hidden flex-shrink-0',
+        icon: '🇮🇩',
+        badge: 'Hari Batik Nasional',
+        btnCls: 'px-5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs shadow-md transition active:scale-95'
       }
     };
 
@@ -11296,6 +11341,12 @@
         judul: 'Selamat Hari Raya & Semangat Ibadah!',
         pesan: 'Keluarga Besar e-SIWALI Sekolah Rakyat Kabupaten Sidenreng Rappang mengucapkan Selamat Hari Raya. Mohon maaf lahir dan batin, semoga keberkahan selalu melingkupi keluarga besar asrama.',
         tombol: 'Aamiin & Lanjutkan 🌙'
+      },
+      batik: {
+        gaya: 'batik',
+        judul: 'Selamat Hari Batik Nasional!',
+        pesan: 'Rayakan keindahan batik, lestarikan budayanya, dan terus kenalkan pesonanya.\nBangga memakai batik, bangga dengan budaya Indonesia.',
+        tombol: 'Terima Kasih & Tutup'
       },
       peringatan: {
         gaya: 'peringatan',
@@ -11319,6 +11370,8 @@
       const elTombol = document.getElementById('notifAdminTombol');
       const elGambarUrl = document.getElementById('notifAdminGambarUrl');
       const elFile = document.getElementById('notifAdminGambarFile');
+      const elMulai = document.getElementById('notifAdminMulai');
+      const elSelesai = document.getElementById('notifAdminSelesai');
 
       if (elAktif) elAktif.value = s.NOTIF_AKTIF === 'YA' ? 'YA' : 'TIDAK';
       if (elTarget) elTarget.value = s.NOTIF_TARGET || 'SEMUA';
@@ -11328,10 +11381,98 @@
       if (elTombol) elTombol.value = s.NOTIF_TOMBOL || 'Terima Kasih & Tutup';
       if (elGambarUrl) elGambarUrl.value = s.NOTIF_GAMBAR_URL || '';
       if (elFile) elFile.value = '';
+      if (elMulai) elMulai.value = s.NOTIF_MULAI || '';
+      if (elSelesai) elSelesai.value = s.NOTIF_SELESAI || '';
 
       updateNotifAdminPreviewBox(s.NOTIF_GAMBAR_URL || '');
+      updateNotifScheduleStatusBadge();
       const modal = document.getElementById('modalPengaturanNotifikasiAdmin');
       if (modal) modal.classList.remove('hidden');
+    }
+
+    function formatWitaDateTimeInput(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      const h = String(dateObj.getHours()).padStart(2, '0');
+      const min = String(dateObj.getMinutes()).padStart(2, '0');
+      return y + '-' + m + '-' + d + 'T' + h + ':' + min;
+    }
+
+    function parseWitaScheduleMs(val) {
+      if (!val || !String(val).trim()) return null;
+      const str = String(val).trim();
+      const isoStr = str.length === 16 ? (str + ':00+08:00') : (str.indexOf('+') === -1 && str.indexOf('Z') === -1 ? (str + '+08:00') : str);
+      const t = Date.parse(isoStr);
+      return isNaN(t) ? null : t;
+    }
+
+    function isWithinNotifSchedule(s) {
+      const startMs = parseWitaScheduleMs(s && s.NOTIF_MULAI);
+      const endMs = parseWitaScheduleMs(s && s.NOTIF_SELESAI);
+      const nowMs = Date.now();
+      if (startMs !== null && nowMs < startMs) return { ok: false, state: 'upcoming' };
+      if (endMs !== null && nowMs > endMs) return { ok: false, state: 'expired' };
+      if (startMs === null && endMs === null) return { ok: true, state: 'always' };
+      return { ok: true, state: 'active' };
+    }
+
+    function updateNotifScheduleStatusBadge() {
+      const badge = document.getElementById('notifAdminScheduleStatus');
+      if (!badge) return;
+      const mulaiVal = document.getElementById('notifAdminMulai') ? document.getElementById('notifAdminMulai').value : '';
+      const selesaiVal = document.getElementById('notifAdminSelesai') ? document.getElementById('notifAdminSelesai').value : '';
+      const startMs = parseWitaScheduleMs(mulaiVal);
+      const endMs = parseWitaScheduleMs(selesaiVal);
+
+      if (startMs !== null && endMs !== null && endMs < startMs) {
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200';
+        badge.innerText = 'Waktu Selesai < Mulai!';
+        return;
+      }
+
+      const check = isWithinNotifSchedule({ NOTIF_MULAI: mulaiVal, NOTIF_SELESAI: selesaiVal });
+      if (check.state === 'always') {
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
+        badge.innerText = 'Tanpa Batas Waktu';
+      } else if (check.state === 'upcoming') {
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300';
+        badge.innerText = 'Terjadwal (Menunggu Mulai)';
+      } else if (check.state === 'expired') {
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200';
+        badge.innerText = 'Sudah Berakhir / Lewat';
+      } else {
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+        badge.innerText = 'Aktif dalam Rentang Jadwal';
+      }
+    }
+
+    function setNotifSchedulePreset(presetType) {
+      const elMulai = document.getElementById('notifAdminMulai');
+      const elSelesai = document.getElementById('notifAdminSelesai');
+      if (!elMulai || !elSelesai) return;
+
+      if (presetType === 'clear') {
+        elMulai.value = '';
+        elSelesai.value = '';
+        updateNotifScheduleStatusBadge();
+        return;
+      }
+
+      const witaNow = getWitaDateObj();
+      if (presetType === 'today') {
+        const startDay = new Date(witaNow.getFullYear(), witaNow.getMonth(), witaNow.getDate(), 0, 0);
+        const endDay = new Date(witaNow.getFullYear(), witaNow.getMonth(), witaNow.getDate(), 23, 59);
+        elMulai.value = formatWitaDateTimeInput(startDay);
+        elSelesai.value = formatWitaDateTimeInput(endDay);
+      } else if (presetType === '3d' || presetType === '7d') {
+        const days = presetType === '3d' ? 3 : 7;
+        const endDay = new Date(witaNow.getTime() + (days * 24 * 60 * 60 * 1000));
+        endDay.setHours(23, 59, 0, 0);
+        elMulai.value = formatWitaDateTimeInput(witaNow);
+        elSelesai.value = formatWitaDateTimeInput(endDay);
+      }
+      updateNotifScheduleStatusBadge();
     }
 
     function closeModalNotifAdmin() {
@@ -11405,6 +11546,16 @@
         showToast('Hanya Admin yang dapat mengubah notifikasi.', 'error');
         return;
       }
+
+      const mulaiVal = document.getElementById('notifAdminMulai') ? document.getElementById('notifAdminMulai').value.trim() : '';
+      const selesaiVal = document.getElementById('notifAdminSelesai') ? document.getElementById('notifAdminSelesai').value.trim() : '';
+      const startMs = parseWitaScheduleMs(mulaiVal);
+      const endMs = parseWitaScheduleMs(selesaiVal);
+      if (startMs !== null && endMs !== null && endMs < startMs) {
+        showToast('Waktu Berakhir tidak boleh lebih awal dari Waktu Mulai!', 'error');
+        return;
+      }
+
       const btn = document.getElementById('btnSaveNotifAdmin');
       if (btn) {
         btn.disabled = true;
@@ -11419,6 +11570,8 @@
         NOTIF_PESAN: document.getElementById('notifAdminPesan') ? document.getElementById('notifAdminPesan').value.trim() : '',
         NOTIF_TOMBOL: document.getElementById('notifAdminTombol') ? document.getElementById('notifAdminTombol').value.trim() : 'Terima Kasih & Tutup',
         NOTIF_GAMBAR_URL: document.getElementById('notifAdminGambarUrl') ? document.getElementById('notifAdminGambarUrl').value.trim() : '',
+        NOTIF_MULAI: mulaiVal,
+        NOTIF_SELESAI: selesaiVal,
         NOTIF_UPDATED_AT: String(Date.now())
       };
 
@@ -11432,9 +11585,14 @@
           invalidateLocalCache('initialData');
           try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
           closeModalNotifAdmin();
-          showToast(payload.NOTIF_AKTIF === 'YA'
-            ? 'Notifikasi ucapan berhasil disimpan & aktif untuk semua user!'
-            : 'Notifikasi ucapan dinonaktifkan.', 'success');
+          const sched = isWithinNotifSchedule(payload);
+          if (payload.NOTIF_AKTIF !== 'YA') {
+            showToast('Notifikasi ucapan dinonaktifkan.', 'info');
+          } else if (sched.state === 'upcoming') {
+            showToast('Notifikasi disimpan & dijadwalkan tampil otomatis saat waktu mulai tiba!', 'success');
+          } else {
+            showToast('Notifikasi ucapan berhasil disimpan & aktif untuk semua user!', 'success');
+          }
         } else {
           showToast(res ? res.message : 'Gagal menyimpan pengaturan notifikasi.', 'error');
         }
@@ -11451,11 +11609,15 @@
       if (s.NOTIF_AKTIF !== 'YA') return;
       if (!s.NOTIF_JUDUL && !s.NOTIF_PESAN) return;
 
+      // Evaluasi rentang jadwal penayangan WITA (UTC+8)
+      const sched = isWithinNotifSchedule(s);
+      if (!sched.ok) return;
+
       const target = s.NOTIF_TARGET || 'SEMUA';
       if (triggerSource === 'open' && target === 'LOGIN') return;
       if (triggerSource === 'login' && target === 'BUKA_WEB') return;
 
-      const signature = (s.NOTIF_JUDUL || '') + '|' + (s.NOTIF_PESAN || '') + '|' + (s.NOTIF_UPDATED_AT || '');
+      const signature = (s.NOTIF_JUDUL || '') + '|' + (s.NOTIF_PESAN || '') + '|' + (s.NOTIF_MULAI || '') + '|' + (s.NOTIF_SELESAI || '') + '|' + (s.NOTIF_UPDATED_AT || '');
       if (triggerSource === 'open') {
         try {
           if (sessionStorage.getItem('esiwali_notif_seen_open') === signature) return;
@@ -11464,6 +11626,23 @@
       }
 
       showCustomNotificationModal(s);
+    }
+
+    function applyNotifCardAdaptiveSize(imgEl) {
+      const card = document.getElementById('notifPublikCard');
+      if (!card) return;
+      let widthClass = 'max-w-md';
+      if (imgEl && imgEl.naturalWidth && imgEl.naturalHeight) {
+        const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
+        if (ratio >= 1.35) {
+          widthClass = 'max-w-xl';
+        } else if (ratio < 0.85) {
+          widthClass = 'max-w-sm';
+        } else {
+          widthClass = 'max-w-md';
+        }
+      }
+      card.className = 'bg-white rounded-3xl ' + widthClass + ' w-full shadow-2xl border border-white/20 overflow-hidden my-auto transform transition-all max-h-[94vh] flex flex-col';
     }
 
     function showCustomNotificationModal(cfg) {
@@ -11476,8 +11655,13 @@
       const btnEl = document.getElementById('notifPublikBtnText');
       const imgWrap = document.getElementById('notifPublikImgWrap');
       const imgEl = document.getElementById('notifPublikImg');
+      const rawImg = (cfg.NOTIF_GAMBAR_URL || '').trim();
 
-      if (headerBg) headerBg.className = styleInfo.headerCls;
+      if (headerBg) {
+        headerBg.className = rawImg
+          ? styleInfo.headerCls.replace('p-5 sm:p-6', 'p-3.5 sm:p-4')
+          : styleInfo.headerCls;
+      }
       if (iconBox) iconBox.innerText = styleInfo.icon;
       if (badgeEl) badgeEl.innerText = styleInfo.badge;
       if (judulEl) judulEl.innerText = cfg.NOTIF_JUDUL || 'Pengumuman e-SIWALI';
@@ -11488,18 +11672,313 @@
       }
 
       if (imgWrap && imgEl) {
-        const rawImg = (cfg.NOTIF_GAMBAR_URL || '').trim();
         if (rawImg) {
+          imgEl.onload = function () {
+            applyNotifCardAdaptiveSize(imgEl);
+          };
           imgEl.src = formatImageUrl(rawImg, DEFAULT_BANNER_HERO);
           imgWrap.classList.remove('hidden');
+          if (imgEl.complete && imgEl.naturalWidth) {
+            applyNotifCardAdaptiveSize(imgEl);
+          }
         } else {
+          imgEl.onload = null;
           imgEl.src = '';
           imgWrap.classList.add('hidden');
+          applyNotifCardAdaptiveSize(null);
         }
       }
 
       const modal = document.getElementById('modalNotifikasiPublik');
       if (modal) modal.classList.remove('hidden');
+    }
+
+    function generateNotifAiDesign() {
+      const promptEl = document.getElementById('notifAiPromptInput');
+      const ratioEl = document.getElementById('notifAiRatioSelect');
+      const rawPrompt = (promptEl ? promptEl.value : '').trim();
+      if (!rawPrompt) {
+        showToast('Ketik perintah AI terlebih dahulu (contoh: Poster Selamat Hari Batik Nasional warna coklat emas).', 'warning');
+        if (promptEl) promptEl.focus();
+        return;
+      }
+
+      const lower = rawPrompt.toLowerCase();
+      const ratioMode = ratioEl ? ratioEl.value : 'square';
+
+      // 1. Deteksi Tema, Gaya, Judul, Pesan & Palet Warna dari Perintah AI
+      let themeCfg = {
+        gaya: 'umum',
+        bg1: '#0B2545',
+        bg2: '#133B6E',
+        accent: '#38BDF8',
+        textLight: '#FFFFFF',
+        subColor: '#E2E8F0',
+        motif: 'grid',
+        judul: '',
+        pesan: 'Keluarga Besar Sekolah Rakyat Kabupaten Sidenreng Rappang mengucapkan terima kasih atas perhatian dan kerja sama seluruh warga asrama.',
+        tombol: 'Terima Kasih & Tutup'
+      };
+
+      if (lower.indexOf('batik') !== -1) {
+        themeCfg = {
+          gaya: 'batik',
+          bg1: '#2D1606',
+          bg2: '#6F3710',
+          accent: '#F59E0B',
+          textLight: '#FFFBEB',
+          subColor: '#FDE68A',
+          motif: 'kawung',
+          judul: 'Selamat Hari Batik Nasional',
+          pesan: 'Rayakan keindahan batik, lestarikan budayanya, dan terus kenalkan pesonanya.\nBangga memakai batik, bangga dengan budaya Indonesia.',
+          tombol: 'Terima Kasih & Tutup'
+        };
+      } else if (lower.indexOf('ibu') !== -1) {
+        themeCfg = {
+          gaya: 'hari-ibu',
+          bg1: '#701A3C',
+          bg2: '#BE185D',
+          accent: '#FBBF24',
+          textLight: '#FFFFFF',
+          subColor: '#FCE7F3',
+          motif: 'floral',
+          judul: 'Selamat Hari Ibu Nasional',
+          pesan: 'Terima kasih atas kasih sayang, doa, dan pengorbanan tanpa batas bagi putra-putri generasi bangsa.',
+          tombol: 'Terima Kasih 💐'
+        };
+      } else if (lower.indexOf('natal') !== -1) {
+        themeCfg = {
+          gaya: 'natal',
+          bg1: '#064E3B',
+          bg2: '#991B1B',
+          accent: '#FCD34D',
+          textLight: '#FFFFFF',
+          subColor: '#ECFDF5',
+          motif: 'stars',
+          judul: 'Selamat Hari Natal & Tahun Baru',
+          pesan: 'Semoga kedamaian, kasih sayang, dan kebahagiaan senantiasa menyertai keluarga besar kita semua.',
+          tombol: 'Salam Damai 🎄'
+        };
+      } else if (lower.indexOf('ramadhan') !== -1 || lower.indexOf('idul') !== -1 || lower.indexOf('lebaran') !== -1 || lower.indexOf('raya') !== -1) {
+        themeCfg = {
+          gaya: 'ramadhan',
+          bg1: '#022C22',
+          bg2: '#0F766E',
+          accent: '#FBBF24',
+          textLight: '#FFFFFF',
+          subColor: '#CCFBF1',
+          motif: 'stars',
+          judul: 'Selamat Hari Raya',
+          pesan: 'Mohon maaf lahir dan batin. Semoga keberkahan dan kedamaian selalu melingkupi keluarga besar e-SIWALI.',
+          tombol: 'Aamiin & Lanjutkan 🌙'
+        };
+      } else if (lower.indexOf('merdeka') !== -1 || lower.indexOf('agustus') !== -1 || lower.indexOf('kemerdekaan') !== -1 || lower.indexOf('pancasila') !== -1) {
+        themeCfg = {
+          gaya: 'peringatan',
+          bg1: '#7F1D1D',
+          bg2: '#DC2626',
+          accent: '#FDE047',
+          textLight: '#FFFFFF',
+          subColor: '#FEE2E2',
+          motif: 'stars',
+          judul: 'Dirgahayu Republik Indonesia',
+          pesan: 'Bersatu, berdaulat, dan tumbuh setara membangun generasi bangsa yang tangguh di Sekolah Rakyat Kab. Sidenreng Rappang.',
+          tombol: 'Merdeka! 🇮🇩'
+        };
+      } else {
+        // Ekstrak judul ringkas dari prompt bebas pengguna
+        let cleanTitle = rawPrompt
+          .replace(/^(buatkan|buat|tolong buat|bikin|design|desain|poster|gambar|kartu ucapan|notifikasi)\s+/gi, '')
+          .replace(/\b(warna|nuansa|bernuansa|tema|elegan|modern|keren|bagus|yang)\b.*$/gi, '')
+          .trim();
+        if (!cleanTitle) cleanTitle = rawPrompt.slice(0, 48);
+        themeCfg.judul = cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1);
+        themeCfg.pesan = 'Pemberitahuan resmi dari Sekolah Rakyat Kabupaten Sidenreng Rappang (Jenjang SRMA):\n' + themeCfg.judul + '.';
+      }
+
+      // Override palet warna jika user menulis warna spesifik di perintah AI
+      if (lower.indexOf('coklat') !== -1 || lower.indexOf('emas') !== -1) {
+        themeCfg.bg1 = '#3B1B07';
+        themeCfg.bg2 = '#78350F';
+        themeCfg.accent = '#FBBF24';
+      } else if (lower.indexOf('pink') !== -1 || lower.indexOf('mawar') !== -1) {
+        themeCfg.bg1 = '#831843';
+        themeCfg.bg2 = '#DB2777';
+        themeCfg.accent = '#FDE68A';
+      } else if (lower.indexOf('hijau') !== -1 || lower.indexOf('emerald') !== -1) {
+        themeCfg.bg1 = '#022C22';
+        themeCfg.bg2 = '#047857';
+        themeCfg.accent = '#6EE7B7';
+      } else if (lower.indexOf('ungu') !== -1 || lower.indexOf('violet') !== -1) {
+        themeCfg.bg1 = '#2E1065';
+        themeCfg.bg2 = '#6D28D9';
+        themeCfg.accent = '#E879F9';
+      } else if (lower.indexOf('biru') !== -1 || lower.indexOf('navy') !== -1) {
+        themeCfg.bg1 = '#061833';
+        themeCfg.bg2 = '#1D4ED8';
+        themeCfg.accent = '#38BDF8';
+      }
+
+      // Deteksi tanggal jika disebutkan di prompt (mis. "2 Oktober 2026")
+      const dateMatch = rawPrompt.match(/(\d{1,2}\s+[A-Za-z]+\s+\d{4})/);
+      const badgeBottomText = dateMatch ? dateMatch[1] : 'SEKOLAH RAKYAT KAB. SIDENRENG RAPPANG • SRMA';
+
+      // 2. Render Poster HD di Canvas HTML5 sesuai Bentuk Terpilih
+      const dims = ratioMode === 'landscape'
+        ? { w: 720, h: 480 }
+        : (ratioMode === 'portrait' ? { w: 480, h: 640 } : { w: 600, h: 600 });
+
+      const cvs = document.createElement('canvas');
+      cvs.width = dims.w;
+      cvs.height = dims.h;
+      const ctx = cvs.getContext('2d');
+
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, dims.w, dims.h);
+      grad.addColorStop(0, themeCfg.bg1);
+      grad.addColorStop(1, themeCfg.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, dims.w, dims.h);
+
+      // Ornamen motif kontekstual halus
+      ctx.save();
+      ctx.globalAlpha = 0.14;
+      ctx.strokeStyle = themeCfg.accent;
+      ctx.fillStyle = themeCfg.accent;
+      if (themeCfg.motif === 'kawung') {
+        const step = 64;
+        for (let gx = 0; gx <= dims.w + step; gx += step) {
+          for (let gy = 0; gy <= dims.h + step; gy += step) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 24, 0, Math.PI * 2);
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(gx + step / 2, gy + step / 2, 10, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      } else if (themeCfg.motif === 'floral') {
+        for (let i = 0; i < 14; i++) {
+          const rx = ((i * 137) % dims.w);
+          const ry = ((i * 89) % dims.h);
+          ctx.beginPath();
+          ctx.arc(rx, ry, 28 + (i % 4) * 14, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        for (let i = 0; i < 24; i++) {
+          const sx = ((i * 97 + 40) % (dims.w - 40)) + 20;
+          const sy = ((i * 73 + 30) % (dims.h - 40)) + 20;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 3) + 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // Bingkai garis elegan di bagian dalam
+      ctx.save();
+      ctx.strokeStyle = themeCfg.accent;
+      ctx.globalAlpha = 0.65;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(20, 20, dims.w - 40, dims.h - 40);
+      ctx.globalAlpha = 0.3;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(28, 28, dims.w - 56, dims.h - 56);
+      ctx.restore();
+
+      // Pil Identitas Atas
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      const topPillW = Math.min(dims.w - 80, 340);
+      ctx.fillRect((dims.w - topPillW) / 2, 48, topPillW, 28);
+      ctx.fillStyle = themeCfg.accent;
+      ctx.font = '800 12px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('e-SIWALI • SRMA SIDENRENG RAPPANG', dims.w / 2, 62);
+      ctx.restore();
+
+      // Judul Utama Multi-Baris Otomatis
+      function wrapCanvasText(text, maxWidth) {
+        const words = text.split(/\s+/);
+        const lines = [];
+        let line = '';
+        for (let w = 0; w < words.length; w++) {
+          const test = line ? (line + ' ' + words[w]) : words[w];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[w];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      ctx.save();
+      ctx.fillStyle = themeCfg.textLight;
+      ctx.font = '800 ' + (dims.w >= 600 ? 36 : 30) + 'px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const titleLines = wrapCanvasText(themeCfg.judul.toUpperCase(), dims.w - 96);
+      const titleLineH = dims.w >= 600 ? 44 : 38;
+      const startTitleY = (dims.h * 0.42) - ((titleLines.length - 1) * titleLineH) / 2;
+      titleLines.forEach(function (tl, idx) {
+        ctx.fillText(tl, dims.w / 2, startTitleY + idx * titleLineH);
+      });
+
+      // Garis pembatas aksen
+      const divY = startTitleY + titleLines.length * titleLineH + 10;
+      ctx.fillStyle = themeCfg.accent;
+      ctx.fillRect(dims.w / 2 - 50, divY, 100, 4);
+
+      // Kutipan / Subpesan singkat
+      ctx.fillStyle = themeCfg.subColor;
+      ctx.font = '600 15px "Plus Jakarta Sans", Arial, sans-serif';
+      const subText = themeCfg.pesan.split('\n')[0];
+      const subLines = wrapCanvasText(subText, dims.w - 110).slice(0, 3);
+      subLines.forEach(function (sl, idx) {
+        ctx.fillText(sl, dims.w / 2, divY + 32 + idx * 22);
+      });
+
+      // Lencana Tanggal / Footer Bawah
+      const footPillW = Math.min(dims.w - 90, 340);
+      ctx.fillStyle = themeCfg.accent;
+      ctx.fillRect((dims.w - footPillW) / 2, dims.h - 80, footPillW, 32);
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '800 13px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(badgeBottomText, dims.w / 2, dims.h - 64);
+      ctx.restore();
+
+      // Kompres menjadi JPEG < 45KB agar muat mulus di Google Sheets
+      let posterDataUrl = cvs.toDataURL('image/jpeg', 0.8);
+      if (posterDataUrl.length > 45000) {
+        posterDataUrl = cvs.toDataURL('image/jpeg', 0.6);
+      }
+
+      // Isi otomatis seluruh field form Admin
+      if (document.getElementById('notifAdminAktif')) document.getElementById('notifAdminAktif').value = 'YA';
+      if (document.getElementById('notifAdminGaya')) {
+        const gEl = document.getElementById('notifAdminGaya');
+        if (!gEl.querySelector('option[value="' + themeCfg.gaya + '"]')) {
+          const opt = document.createElement('option');
+          opt.value = themeCfg.gaya;
+          opt.text = '🇮🇩 Hari Batik (Coklat-Emas)';
+          gEl.appendChild(opt);
+        }
+        gEl.value = themeCfg.gaya;
+      }
+      if (document.getElementById('notifAdminJudul')) document.getElementById('notifAdminJudul').value = themeCfg.judul;
+      if (document.getElementById('notifAdminPesan')) document.getElementById('notifAdminPesan').value = themeCfg.pesan;
+      if (document.getElementById('notifAdminTombol')) document.getElementById('notifAdminTombol').value = themeCfg.tombol;
+      if (document.getElementById('notifAdminGambarUrl')) document.getElementById('notifAdminGambarUrl').value = posterDataUrl;
+      updateNotifAdminPreviewBox(posterDataUrl);
+      updateNotifScheduleStatusBadge();
+
+      showToast('Poster & desain notifikasi AI berhasil dibuat! Klik Pratinjau atau Simpan & Tayangkan.', 'success');
     }
 
     function closeModalNotifikasiPublik() {
