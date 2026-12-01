@@ -1367,221 +1367,70 @@
           </div>
         </div>
 
-        <!-- Widget Persentase Siswa Berbasis Chart.js Doughnut (2 Kolom Interaktif) -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
-            <div
-              class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-slate-100 gap-2">
-              <div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center space-x-2">
-                  <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
-                  </svg>
-                  <span>Persentase & Distribusi Keberadaan Siswa(i)</span>
-                </h3>
-                <p class="text-xs text-slate-500">Visualisasi real-time status siswa(i) di dalam dan luar asrama SR
-                  Sidrap</p>
-              </div>
-              <span
-                class="inline-flex items-center text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
-                <span>Chart.js Aktif</span>
-              </span>
+        <!-- Widget Diagram Batang Rekap Siswa / Kamar Asrama (Full Width Neon Bar Chart) -->
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between pb-3 border-b border-slate-100 gap-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center space-x-2">
+                <svg class="w-5 h-5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                <span>Rekap Siswa(i) / Kamar Asrama</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Rekap real-time berdasarkan kode kamar (<strong class="text-slate-700">A.Pa</strong> = Asrama Putra, <strong class="text-slate-700">A.Pi</strong> = Asrama Putri) dari Menu Siswa &amp; QR
+              </p>
             </div>
 
-            <!-- Tata Letak 2 Kolom: Kanvas Donat di Kiri, Legenda Kartu Interaktif di Kanan -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-1">
-              <!-- Kolom Kiri: Kanvas Donat (md:col-span-5) -->
-              <div class="md:col-span-5 flex flex-col items-center justify-center relative min-h-[220px]">
-                <div class="relative w-44 h-44 sm:w-52 sm:h-52">
-                  <canvas id="chartDoughnutSiswa"></canvas>
-                  <!-- Center Cutout Text: Total Siswa & Persentase Hadir -->
-                  <div
-                    class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                    <span id="chartCenterNumber" class="text-3xl font-black text-navy leading-none">0</span>
-                    <span class="text-[9px] text-slate-500 font-extrabold uppercase tracking-wider mt-1">Total
-                      Siswa(i)</span>
-                    <span id="chartCenterHadirPct" class="text-xs font-bold text-emerald-600 mt-0.5">0% Hadir</span>
-                  </div>
-                </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Filter Asrama Putra / Putri / Semua -->
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80 text-xs font-bold">
+                <button type="button" id="btnKamarFilterAll" onclick="setKamarChartFilter('all')"
+                  class="px-3 py-1 rounded-lg bg-navy text-white shadow-sm transition">Semua</button>
+                <button type="button" id="btnKamarFilterPa" onclick="setKamarChartFilter('Pa')"
+                  class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">Putra (A.Pa)</button>
+                <button type="button" id="btnKamarFilterPi" onclick="setKamarChartFilter('Pi')"
+                  class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition">Putri (A.Pi)</button>
               </div>
-
-              <!-- Kolom Kanan: 4 Kartu Legenda Interaktif Berpalet Kontras Tinggi (md:col-span-7) -->
-              <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3" id="legendCardsContainer">
-                <!-- 1. Hadir di Asrama (#10b981) -->
-                <div
-                  class="p-3 rounded-xl border border-emerald-200/90 bg-emerald-50/40 hover:bg-emerald-50 transition-all cursor-pointer shadow-sm hover:shadow group"
-                  onmouseenter="highlightChartSegment(0)" onmouseleave="resetChartHighlight()">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-2">
-                      <span class="w-3 h-3 rounded-full bg-[#10b981] ring-2 ring-emerald-300 shadow-sm"></span>
-                      <span class="text-xs font-bold text-slate-800">Hadir di Asrama</span>
-                    </div>
-                    <span id="legPctHadir" class="text-xs font-extrabold text-[#10b981]">0%</span>
-                  </div>
-                  <div class="mt-2 flex items-baseline justify-between text-xs">
-                    <span class="text-slate-500">Jumlah:</span>
-                    <span class="text-base font-black text-slate-900"><span id="legCountHadir">0</span> <span
-                        class="text-[10px] font-medium text-slate-500">Siswa</span></span>
-                  </div>
-                </div>
-
-                <!-- 2. Izin Pulang Rutin (#38bdf8) -->
-                <div
-                  class="p-3 rounded-xl border border-sky-200/90 bg-sky-50/40 hover:bg-sky-50 transition-all cursor-pointer shadow-sm hover:shadow group"
-                  onmouseenter="highlightChartSegment(1)" onmouseleave="resetChartHighlight()">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-2">
-                      <span class="w-3 h-3 rounded-full bg-[#38bdf8] ring-2 ring-sky-300 shadow-sm"></span>
-                      <span class="text-xs font-bold text-slate-800">Izin Pulang Rutin</span>
-                    </div>
-                    <span id="legPctRutin" class="text-xs font-extrabold text-[#0284c7]">0%</span>
-                  </div>
-                  <div class="mt-2 flex items-baseline justify-between text-xs">
-                    <span class="text-slate-500">Jumlah:</span>
-                    <span class="text-base font-black text-slate-900"><span id="legCountRutin">0</span> <span
-                        class="text-[10px] font-medium text-slate-500">Siswa</span></span>
-                  </div>
-                </div>
-
-                <!-- 3. Izin Pulang Darurat/Sakit (#a78bfa) -->
-                <div
-                  class="p-3 rounded-xl border border-purple-200/90 bg-purple-50/40 hover:bg-purple-50 transition-all cursor-pointer shadow-sm hover:shadow group"
-                  onmouseenter="highlightChartSegment(2)" onmouseleave="resetChartHighlight()">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-2">
-                      <span class="w-3 h-3 rounded-full bg-[#a78bfa] ring-2 ring-purple-300 shadow-sm"></span>
-                      <span class="text-xs font-bold text-slate-800">Izin Darurat/Sakit</span>
-                    </div>
-                    <span id="legPctDarurat" class="text-xs font-extrabold text-[#7c3aed]">0%</span>
-                  </div>
-                  <div class="mt-2 flex items-baseline justify-between text-xs">
-                    <span class="text-slate-500">Jumlah:</span>
-                    <span class="text-base font-black text-slate-900"><span id="legCountDarurat">0</span> <span
-                        class="text-[10px] font-medium text-slate-500">Siswa</span></span>
-                  </div>
-                </div>
-
-                <!-- 4. Izin Keluar Ringkas (#f59e0b) -->
-                <div
-                  class="p-3 rounded-xl border border-amber-200/90 bg-amber-50/40 hover:bg-amber-50 transition-all cursor-pointer shadow-sm hover:shadow group"
-                  onmouseenter="highlightChartSegment(3)" onmouseleave="resetChartHighlight()">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-2">
-                      <span class="w-3 h-3 rounded-full bg-[#f59e0b] ring-2 ring-amber-300 shadow-sm"></span>
-                      <span class="text-xs font-bold text-slate-800">Izin Keluar Ringkas</span>
-                    </div>
-                    <span id="legPctKeluar" class="text-xs font-extrabold text-[#d97706]">0%</span>
-                  </div>
-                  <div class="mt-2 flex items-baseline justify-between text-xs">
-                    <span class="text-slate-500">Jumlah:</span>
-                    <span class="text-base font-black text-slate-900"><span id="legCountKeluar">0</span> <span
-                        class="text-[10px] font-medium text-slate-500">Siswa</span></span>
-                  </div>
-                </div>
-              </div>
+              <span id="kamarChartSummaryBadge"
+                class="inline-flex items-center text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>
+                <span>0 Kamar &bull; 0 Siswa</span>
+              </span>
             </div>
           </div>
 
-          <!-- Diagram Persentase Siswa Sakit di Asrama Berdasarkan Gender -->
-          <div
-            class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-4">
-            <div>
-              <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                <div>
-                  <h3 class="text-sm font-extrabold text-slate-900 flex items-center space-x-1.5">
-                    <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
-                      </path>
-                    </svg>
-                    <span>Persentase Siswa Sakit di Asrama</span>
-                  </h3>
-                  <p class="text-[11px] text-slate-500">Distribusi gender siswa sakit terhadap total siswa</p>
-                </div>
-                <span
-                  class="inline-flex items-center text-[10px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mr-1 animate-pulse"></span>
-                  <span>Sakit Aktif</span>
-                </span>
+          <!-- Area Kanvas Chart.js Grouped Bar (Scroll Horizontal Otomatis agar Rapi di HP & Laptop) -->
+          <div class="w-full overflow-x-auto pb-2">
+            <div id="chartBarKamarWrapper" class="relative h-[320px] sm:h-[370px] w-full min-w-[640px]">
+              <canvas id="chartBarKamarAsrama"></canvas>
+            </div>
+          </div>
+
+          <!-- Legenda Warna Neon & Total Agregasi -->
+          <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
+              <div class="flex items-center space-x-2">
+                <span class="w-3.5 h-3.5 rounded bg-[#1642B8] ring-2 ring-[#3B82F6]/60 shadow-[0_0_8px_rgba(37,99,235,0.65)]"></span>
+                <span>Total: <strong id="kamarLegTotal" class="text-slate-900">0</strong></span>
               </div>
-
-              <!-- Visual Kanvas Donat Proporsi Sakit vs Sehat -->
-              <div class="flex items-center justify-center relative my-3">
-                <div class="relative w-36 h-36">
-                  <canvas id="chartSakitGender"></canvas>
-                  <!-- Center Cutout Text -->
-                  <div
-                    class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                    <span id="chartSakitCenterTotal" class="text-2xl font-black text-rose-600 leading-none">0</span>
-                    <span class="text-[8px] text-slate-400 font-extrabold uppercase tracking-wider mt-0.5">Siswa
-                      Sakit</span>
-                    <span id="chartSakitCenterPct" class="text-[10px] font-bold text-slate-700 mt-0.5">0%</span>
-                  </div>
-                </div>
+              <div class="flex items-center space-x-2">
+                <span class="w-3.5 h-3.5 rounded bg-[#22E584] ring-2 ring-[#4ADE80]/70 shadow-[0_0_8px_rgba(34,229,132,0.65)]"></span>
+                <span>Hadir: <strong id="kamarLegHadir" class="text-emerald-700">0</strong></span>
               </div>
-
-              <!-- Rincian Distribusi Angka & Persentase Baris Per Gender -->
-              <div class="space-y-2 text-xs">
-                <!-- 1. Total Keseluruhan Siswa -->
-                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                  <div class="flex items-center space-x-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
-                    <span class="font-bold text-slate-700">Total Keseluruhan Siswa:</span>
-                  </div>
-                  <div class="text-right">
-                    <span id="distTotalSiswaText" class="font-black text-slate-900">0 Siswa</span>
-                    <span class="text-[10px] text-slate-500 font-bold ml-1">(100%)</span>
-                  </div>
-                </div>
-
-                <!-- 2. Siswa Laki-Laki Sakit -->
-                <div class="p-2 rounded-xl bg-blue-50/60 border border-blue-200 flex flex-col space-y-1">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-1.5">
-                      <span class="w-2.5 h-2.5 rounded-full bg-blue-600 ring-2 ring-blue-300"></span>
-                      <span class="font-bold text-slate-800">Siswa Laki-laki Sakit (L):</span>
-                    </div>
-                    <div class="text-right">
-                      <span id="distSakitLText" class="font-black text-blue-700 text-sm">0 Siswa</span>
-                      <span id="distSakitLPct" class="text-[10px] font-extrabold text-blue-600 ml-1">(0%)</span>
-                    </div>
-                  </div>
-                  <div class="w-full bg-blue-200/50 rounded-full h-1.5 overflow-hidden">
-                    <div id="distSakitLBar" class="bg-blue-600 h-1.5 rounded-full transition-all duration-500"
-                      style="width: 0%"></div>
-                  </div>
-                </div>
-
-                <!-- 3. Siswa Perempuan Sakit -->
-                <div class="p-2 rounded-xl bg-rose-50/60 border border-rose-200 flex flex-col space-y-1">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-1.5">
-                      <span class="w-2.5 h-2.5 rounded-full bg-rose-600 ring-2 ring-rose-300"></span>
-                      <span class="font-bold text-slate-800">Siswa Perempuan Sakit (P):</span>
-                    </div>
-                    <div class="text-right">
-                      <span id="distSakitPText" class="font-black text-rose-700 text-sm">0 Siswa</span>
-                      <span id="distSakitPPct" class="text-[10px] font-extrabold text-rose-600 ml-1">(0%)</span>
-                    </div>
-                  </div>
-                  <div class="w-full bg-rose-200/50 rounded-full h-1.5 overflow-hidden">
-                    <div id="distSakitPBar" class="bg-rose-600 h-1.5 rounded-full transition-all duration-500"
-                      style="width: 0%"></div>
-                  </div>
-                </div>
+              <div class="flex items-center space-x-2">
+                <span class="w-3.5 h-3.5 rounded bg-[#FF7300] ring-2 ring-[#FB923C]/70 shadow-[0_0_8px_rgba(255,115,0,0.65)]"></span>
+                <span>Sakit: <strong id="kamarLegSakit" class="text-orange-600">0</strong></span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="w-3.5 h-3.5 rounded bg-[#A855F7] ring-2 ring-[#C084FC]/70 shadow-[0_0_8px_rgba(168,85,247,0.65)]"></span>
+                <span>Pulang / Izin: <strong id="kamarLegIzin" class="text-purple-700">0</strong></span>
               </div>
             </div>
-
-            <!-- Footer Card Ringkasan Sehat vs Sakit -->
-            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-              <span class="text-slate-500 flex items-center space-x-1">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                <span>Siswa Sehat di Asrama:</span>
-              </span>
-              <span id="distSiswaSehatText" class="font-extrabold text-emerald-700">0 Siswa (0%)</span>
-            </div>
+            <p class="text-[11px] text-slate-400">
+              * Pulang / Izin mencakup Izin Pulang Rutin, Darurat/Sakit (termasuk Rujuk Faskes), dan Keluar Ringkas aktif.
+            </p>
           </div>
         </div>
       </section>
@@ -4868,7 +4717,9 @@
         inventaris: { page: 1, limit: 10 }
       },
       html5QrCode: null,
-      chartInstance: null
+      chartInstance: null,
+      chartKamarInstance: null,
+      kamarFilter: 'all'
     };
 
     // Inisialisasi Saat Halaman Dimuat
@@ -5610,91 +5461,296 @@
       setEl('cardSakitL', m.sakitAsrama.L);
       setEl('cardSakitP', m.sakitAsrama.P);
 
-      // Jalankan Rendering Widget Chart.js Doughnut 2-Kolom & Diagram Persentase Siswa Sakit
-      renderDoughnutChart(m);
-      renderSakitGenderChart(m);
+      // Jalankan Rendering Widget Diagram Batang Rekap Siswa / Kamar Asrama (Chart.js Neon Bar)
+      renderKamarBarChart();
       initCard3DTilt();
     }
 
     /**
-     * Inisialisasi & Pembaharuan Grafik Chart.js Doughnut 2-Kolom Bebas Error
+     * Mengubah filter asrama pada Diagram Batang Kamar (Semua / A.Pa / A.Pi)
      */
-    function renderDoughnutChart(m) {
-      if (!m) return;
-      const canvas = document.getElementById('chartDoughnutSiswa');
+    function setKamarChartFilter(filterMode) {
+      appState.kamarFilter = filterMode || 'all';
+      const btnMap = {
+        all: document.getElementById('btnKamarFilterAll'),
+        Pa: document.getElementById('btnKamarFilterPa'),
+        Pi: document.getElementById('btnKamarFilterPi')
+      };
+      const activeCls = 'px-3 py-1 rounded-lg bg-navy text-white shadow-sm transition';
+      const inactiveCls = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      Object.keys(btnMap).forEach(function (k) {
+        if (btnMap[k]) {
+          btnMap[k].className = (k === appState.kamarFilter) ? activeCls : inactiveCls;
+        }
+      });
+      renderKamarBarChart();
+    }
+
+    /**
+     * Parser Kode Kamar Baku (A.Pa-K.1.1 -> A.Pa-K.1, A.Pi-K.1.1 -> A.Pi-K.1)
+     * Mendukung fallback otomatis untuk format kamar lama atau kosong.
+     */
+    function parseKodeKamarAsrama(rawKamar, jenisKelamin) {
+      const str = String(rawKamar || '').trim();
+      const jkLower = String(jenisKelamin || '').toLowerCase();
+      const isFemaleByJk = jkLower.indexOf('perempuan') !== -1 || jkLower === 'p';
+
+      // 1. Cek format baku: A.Pa-K.1.1 atau A.Pi-K.1.1 (kebal variasi spasi/teks tambahan di belakang)
+      const stdMatch = str.match(/A\.(Pa|Pi)\s*[-.]?\s*K\.?\s*(\d+)/i);
+      if (stdMatch) {
+        const isPi = stdMatch[1].toLowerCase() === 'pi';
+        const roomNum = parseInt(stdMatch[2], 10);
+        const prefix = isPi ? 'A.Pi' : 'A.Pa';
+        return {
+          key: prefix + '-K.' + roomNum,
+          label: prefix + '-K.' + roomNum,
+          asrama: isPi ? 'Pi' : 'Pa',
+          sortOrder: (isPi ? 2000 : 1000) + roomNum
+        };
+      }
+
+      // 2. Fallback cerdas untuk format lama (mis. "1", "Kamar 2", "Asrama 1 Putri")
+      const lower = str.toLowerCase();
+      const isPi = lower.indexOf('putri') !== -1 || lower.indexOf('pi') !== -1
+        ? true
+        : (lower.indexOf('putra') !== -1 || lower.indexOf('pa') !== -1 ? false : isFemaleByJk);
+      const prefix = isPi ? 'A.Pi' : 'A.Pa';
+      const numMatch = str.match(/(\d+)/);
+      if (numMatch && str !== '-' && str !== '0') {
+        const roomNum = parseInt(numMatch[1], 10);
+        return {
+          key: prefix + '-K.' + roomNum,
+          label: prefix + '-K.' + roomNum,
+          asrama: isPi ? 'Pi' : 'Pa',
+          sortOrder: (isPi ? 2000 : 1000) + roomNum
+        };
+      }
+
+      // 3. Siswa yang belum memiliki kode kamar di spreadsheet
+      return {
+        key: prefix + '-Belum',
+        label: prefix + ' (Lainnya)',
+        asrama: isPi ? 'Pi' : 'Pa',
+        sortOrder: isPi ? 2999 : 1999
+      };
+    }
+
+    /**
+     * Agregasi Real-Time Data Siswa Per Kamar (Total, Hadir, Sakit, Pulang/Izin)
+     * Tersinkron otomatis dengan Menu Siswa & QR, Surat Izin, dan Penanganan Khusus.
+     */
+    function buildKamarStatsFromCache() {
+      const siswaList = appState.cache.siswa || [];
+      const izinList = appState.cache.izin || [];
+      const sakitList = appState.cache.sakit || [];
+
+      const activeIzinMap = {};
+      izinList.forEach(function (i) {
+        const isAktif = (i.status || '').toLowerCase().indexOf('aktif') !== -1;
+        if (isAktif) {
+          if (i.nisn && String(i.nisn).trim()) activeIzinMap[String(i.nisn).trim()] = true;
+          if (i.nama && String(i.nama).trim()) activeIzinMap['name_' + String(i.nama).trim().toLowerCase()] = true;
+        }
+      });
+
+      const activeSakitMap = {};
+      sakitList.forEach(function (sk) {
+        const st = (sk.status || '').toLowerCase();
+        const isSakit = st.indexOf('sakit') !== -1 && st.indexOf('sembuh') === -1 && st.indexOf('sehat') === -1;
+        if (isSakit) {
+          if (sk.nisn && String(sk.nisn).trim()) activeSakitMap[String(sk.nisn).trim()] = true;
+          if (sk.nama && String(sk.nama).trim()) activeSakitMap['name_' + String(sk.nama).trim().toLowerCase()] = true;
+        }
+      });
+
+      const roomMap = {};
+      siswaList.forEach(function (s) {
+        const parsed = parseKodeKamarAsrama(s.noKamar, s.jenisKelamin);
+        if (appState.kamarFilter !== 'all' && parsed.asrama !== appState.kamarFilter) {
+          return;
+        }
+        if (!roomMap[parsed.key]) {
+          roomMap[parsed.key] = {
+            key: parsed.key,
+            label: parsed.label,
+            asrama: parsed.asrama,
+            sortOrder: parsed.sortOrder,
+            total: 0,
+            hadir: 0,
+            sakit: 0,
+            pulang: 0
+          };
+        }
+
+        const bucket = roomMap[parsed.key];
+        bucket.total++;
+
+        const cleanNisn = String(s.nisn || '').trim();
+        const cleanNamaKey = 'name_' + String(s.nama || '').trim().toLowerCase();
+        const stAsrama = String(s.statusAsrama || 'Hadir di Asrama').toLowerCase();
+
+        const isIzin = !!(activeIzinMap[cleanNisn] || activeIzinMap[cleanNamaKey]) ||
+          stAsrama.indexOf('izin') !== -1 ||
+          stAsrama.indexOf('rutin') !== -1 ||
+          stAsrama.indexOf('darurat') !== -1 ||
+          stAsrama.indexOf('keluar') !== -1 ||
+          stAsrama.indexOf('dirujuk') !== -1;
+
+        const isSakitAsrama = !isIzin && (
+          !!(activeSakitMap[cleanNisn] || activeSakitMap[cleanNamaKey]) ||
+          stAsrama.indexOf('sakit di asrama') !== -1 ||
+          (stAsrama.indexOf('sakit') !== -1 && stAsrama.indexOf('izin') === -1)
+        );
+
+        if (isIzin) {
+          bucket.pulang++;
+        } else if (isSakitAsrama) {
+          bucket.sakit++;
+        } else {
+          bucket.hadir++;
+        }
+      });
+
+      return Object.keys(roomMap)
+        .map(function (k) { return roomMap[k]; })
+        .sort(function (a, b) { return a.sortOrder - b.sortOrder; });
+    }
+
+    /**
+     * Render Diagram Batang Rekap Siswa(i) / Kamar Asrama (Chart.js Grouped Bar + Angka di Atas Batang)
+     */
+    function renderKamarBarChart() {
+      const canvas = document.getElementById('chartBarKamarAsrama');
       if (!canvas) return;
 
-      const total = m.totalSiswa.total || 0;
-      const hadir = m.hadirAsrama.total || 0;
-      const rutin = m.izinRutin.total || 0;
-      const darurat = m.izinDarurat.total || 0;
-      const keluar = m.izinKeluar.total || 0;
+      const rooms = buildKamarStatsFromCache();
+      let sumTotal = 0;
+      let sumHadir = 0;
+      let sumSakit = 0;
+      let sumPulang = 0;
+      let maxVal = 0;
 
-      // Hitung Persentase Realtime
-      const pctHadir = total > 0 ? Math.round((hadir / total) * 100) : 0;
-      const pctRutin = total > 0 ? Math.round((rutin / total) * 100) : 0;
-      const pctDarurat = total > 0 ? Math.round((darurat / total) * 100) : 0;
-      const pctKeluar = total > 0 ? Math.round((keluar / total) * 100) : 0;
+      rooms.forEach(function (r) {
+        sumTotal += r.total;
+        sumHadir += r.hadir;
+        sumSakit += r.sakit;
+        sumPulang += r.pulang;
+        if (r.total > maxVal) maxVal = r.total;
+      });
 
-      // Update Center Teks
-      setEl('chartCenterNumber', total);
-      setEl('chartCenterHadirPct', pctHadir + '% Hadir');
+      setEl('kamarLegTotal', sumTotal);
+      setEl('kamarLegHadir', sumHadir);
+      setEl('kamarLegSakit', sumSakit);
+      setEl('kamarLegIzin', sumPulang);
 
-      // Update 4 Kartu Legenda Interaktif
-      setEl('legCountHadir', hadir);
-      setEl('legPctHadir', pctHadir + '%');
+      const badge = document.getElementById('kamarChartSummaryBadge');
+      if (badge) {
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span><span>' +
+          rooms.length + ' Kamar &bull; ' + sumTotal + ' Siswa</span>';
+      }
 
-      setEl('legCountRutin', rutin);
-      setEl('legPctRutin', pctRutin + '%');
+      const wrapper = document.getElementById('chartBarKamarWrapper');
+      if (wrapper) {
+        wrapper.style.minWidth = Math.max(640, rooms.length * 86) + 'px';
+      }
 
-      setEl('legCountDarurat', darurat);
-      setEl('legPctDarurat', pctDarurat + '%');
-
-      setEl('legCountKeluar', keluar);
-      setEl('legPctKeluar', pctKeluar + '%');
-
-      // Safe Check: Tunggu Chart.js jika script CDN masih proses memuat
       if (typeof Chart === 'undefined') {
-        setTimeout(function () { renderDoughnutChart(m); }, 350);
+        setTimeout(function () { renderKamarBarChart(); }, 350);
         return;
       }
 
-      // Hancurkan instance lama jika ada agar tidak memory-leak atau error canvas in-use
-      if (appState.chartInstance) {
-        appState.chartInstance.destroy();
-        appState.chartInstance = null;
+      if (appState.chartKamarInstance) {
+        appState.chartKamarInstance.destroy();
+        appState.chartKamarInstance = null;
       }
 
-      const rawValues = [hadir, rutin, darurat, keluar];
-      const isAllZero = rawValues.every(function (v) { return v === 0; });
-      const chartValues = isAllZero ? [1, 0, 0, 0] : rawValues;
-      const chartColors = isAllZero
-        ? ['#E2E8F0', '#E2E8F0', '#E2E8F0', '#E2E8F0']
-        : ['#10b981', '#38bdf8', '#a78bfa', '#f59e0b'];
+      const labels = rooms.length > 0 ? rooms.map(function (r) { return r.label; }) : ['Memuat Data Kamar...'];
+      const dataTotal = rooms.length > 0 ? rooms.map(function (r) { return r.total; }) : [0];
+      const dataHadir = rooms.length > 0 ? rooms.map(function (r) { return r.hadir; }) : [0];
+      const dataSakit = rooms.length > 0 ? rooms.map(function (r) { return r.sakit; }) : [0];
+      const dataPulang = rooms.length > 0 ? rooms.map(function (r) { return r.pulang; }) : [0];
+
+      // Plugin Inline Data Labels di Atas Setiap Batang
+      const barValueLabelsPlugin = {
+        id: 'barValueLabels',
+        afterDatasetsDraw: function (chart) {
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+
+          chart.data.datasets.forEach(function (dataset, dsIndex) {
+            const meta = chart.getDatasetMeta(dsIndex);
+            if (!meta || meta.hidden) return;
+            meta.data.forEach(function (bar, index) {
+              const val = dataset.data[index];
+              if (val === undefined || val === null) return;
+              ctx.fillStyle = '#1E293B';
+              ctx.fillText(String(val), bar.x, bar.y - 4);
+            });
+          });
+          ctx.restore();
+        }
+      };
 
       const ctx = canvas.getContext('2d');
-      appState.chartInstance = new Chart(ctx, {
-        type: 'doughnut',
+      appState.chartKamarInstance = new Chart(ctx, {
+        type: 'bar',
         data: {
-          labels: ['Hadir di Asrama', 'Izin Pulang Rutin', 'Izin Pulang Darurat/Sakit', 'Izin Keluar Ringkas'],
-          datasets: [{
-            data: chartValues,
-            backgroundColor: chartColors,
-            borderColor: '#FFFFFF',
-            borderWidth: 2.5,
-            hoverOffset: 6
-          }]
+          labels: labels,
+          datasets: [
+            {
+              label: 'Total',
+              data: dataTotal,
+              backgroundColor: '#1642B8',
+              borderColor: '#3B82F6',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              barPercentage: 0.85,
+              categoryPercentage: 0.72
+            },
+            {
+              label: 'Hadir',
+              data: dataHadir,
+              backgroundColor: '#22E584',
+              borderColor: '#4ADE80',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              barPercentage: 0.85,
+              categoryPercentage: 0.72
+            },
+            {
+              label: 'Sakit',
+              data: dataSakit,
+              backgroundColor: '#FF7300',
+              borderColor: '#FB923C',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              barPercentage: 0.85,
+              categoryPercentage: 0.72
+            },
+            {
+              label: 'Pulang/Izin',
+              data: dataPulang,
+              backgroundColor: '#A855F7',
+              borderColor: '#C084FC',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              barPercentage: 0.85,
+              categoryPercentage: 0.72
+            }
+          ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '72%',
+          layout: {
+            padding: { top: 24, left: 6, right: 6, bottom: 4 }
+          },
           plugins: {
-            legend: {
-              display: false // Menggunakan daftar 4 kartu legenda kustom di kolom kanan
-            },
+            legend: { display: false },
             tooltip: {
-              enabled: !isAllZero,
               backgroundColor: '#0F2537',
               titleFont: { family: 'Plus Jakarta Sans', size: 12, weight: 'bold' },
               bodyFont: { family: 'Plus Jakarta Sans', size: 11 },
@@ -5702,136 +5758,37 @@
               cornerRadius: 8,
               callbacks: {
                 label: function (context) {
-                  const val = rawValues[context.dataIndex] || 0;
-                  const pct = total > 0 ? Math.round((val / total) * 100) : 0;
-                  return ' ' + context.label + ': ' + val + ' Siswa (' + pct + '%)';
+                  return ' ' + context.dataset.label + ': ' + context.parsed.y + ' Siswa';
                 }
               }
             }
           },
-          animation: {
-            animateScale: true,
-            animateRotate: true
-          }
-        }
-      });
-    }
-
-    /**
-     * Inisialisasi & Pembaharuan Diagram Persentase Siswa Sakit di Asrama Berdasarkan Gender
-     */
-    function renderSakitGenderChart(m) {
-      if (!m) return;
-      const canvas = document.getElementById('chartSakitGender');
-      if (!canvas) return;
-
-      const total = (m.totalSiswa && m.totalSiswa.total) || 0;
-      const totalL = (m.totalSiswa && m.totalSiswa.L) || 0;
-      const totalP = (m.totalSiswa && m.totalSiswa.P) || 0;
-
-      const sakitTotal = (m.sakitAsrama && m.sakitAsrama.total) || 0;
-      const sakitL = (m.sakitAsrama && m.sakitAsrama.L) || 0;
-      const sakitP = (m.sakitAsrama && m.sakitAsrama.P) || 0;
-      const sehat = Math.max(0, total - sakitTotal);
-
-      const pctSakit = total > 0 ? ((sakitTotal / total) * 100).toFixed(1) : '0';
-      const pctL = total > 0 ? ((sakitL / total) * 100).toFixed(1) : '0';
-      const pctP = total > 0 ? ((sakitP / total) * 100).toFixed(1) : '0';
-      const pctSehat = total > 0 ? ((sehat / total) * 100).toFixed(1) : '0';
-
-      // Update Center Teks Donat
-      setEl('chartSakitCenterTotal', sakitTotal);
-      setEl('chartSakitCenterPct', pctSakit + '% Sakit');
-
-      // Update Teks Breakdown
-      setEl('distTotalSiswaText', total + ' Siswa');
-      setEl('distSakitLText', sakitL + ' Siswa');
-      setEl('distSakitLPct', '(' + pctL + '%)');
-      const barL = document.getElementById('distSakitLBar');
-      if (barL) {
-        const barLPct = totalL > 0 ? Math.min(100, Math.round((sakitL / totalL) * 100)) : 0;
-        barL.style.width = barLPct + '%';
-      }
-
-      setEl('distSakitPText', sakitP + ' Siswa');
-      setEl('distSakitPPct', '(' + pctP + '%)');
-      const barP = document.getElementById('distSakitPBar');
-      if (barP) {
-        const barPPct = totalP > 0 ? Math.min(100, Math.round((sakitP / totalP) * 100)) : 0;
-        barP.style.width = barPPct + '%';
-      }
-
-      setEl('distSiswaSehatText', sehat + ' Siswa (' + pctSehat + '%)');
-
-      // Safe Check: Tunggu Chart.js jika script CDN masih proses memuat
-      if (typeof Chart === 'undefined') {
-        setTimeout(function () { renderSakitGenderChart(m); }, 350);
-        return;
-      }
-
-      // Hancurkan instance lama jika ada
-      if (appState.chartSakitInstance) {
-        appState.chartSakitInstance.destroy();
-        appState.chartSakitInstance = null;
-      }
-
-      const rawValues = [sakitL, sakitP, sehat];
-      const isAllZero = (sakitL === 0 && sakitP === 0 && sehat === 0);
-      const chartValues = isAllZero ? [0, 0, 1] : rawValues;
-      const chartColors = isAllZero ? ['#E2E8F0', '#E2E8F0', '#E2E8F0'] : ['#2563eb', '#e11d48', '#10b981'];
-
-      const ctx = canvas.getContext('2d');
-      appState.chartSakitInstance = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: ['Laki-laki Sakit', 'Perempuan Sakit', 'Siswa Sehat'],
-          datasets: [{
-            data: chartValues,
-            backgroundColor: chartColors,
-            borderColor: '#FFFFFF',
-            borderWidth: 2,
-            hoverOffset: 4
-          }]
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: '#0F172A',
+                font: { family: 'Plus Jakarta Sans', size: 11, weight: '700' }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: maxVal > 0 ? maxVal + Math.max(2, Math.ceil(maxVal * 0.2)) : 15,
+              ticks: {
+                stepSize: 2,
+                color: '#64748B',
+                font: { family: 'Plus Jakarta Sans', size: 11 }
+              },
+              grid: {
+                color: '#E2E8F0',
+                drawBorder: false
+              }
+            }
+          },
+          animation: { duration: 500 }
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '70%',
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              enabled: !isAllZero,
-              backgroundColor: '#0F2537',
-              titleFont: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' },
-              bodyFont: { family: 'Plus Jakarta Sans', size: 10 },
-              padding: 8,
-              cornerRadius: 6,
-              callbacks: {
-                label: function (context) {
-                  const val = rawValues[context.dataIndex] || 0;
-                  const pct = total > 0 ? ((val / total) * 100).toFixed(1) : 0;
-                  return ' ' + context.label + ': ' + val + ' Siswa (' + pct + '%)';
-                }
-              }
-            }
-          },
-          animation: { animateScale: true, animateRotate: true, duration: 600 }
-        }
+        plugins: [barValueLabelsPlugin]
       });
-    }
-
-    function highlightChartSegment(idx) {
-      if (appState.chartInstance && appState.chartInstance.setActiveElements) {
-        appState.chartInstance.setActiveElements([{ datasetIndex: 0, index: idx }]);
-        appState.chartInstance.update();
-      }
-    }
-
-    function resetChartHighlight() {
-      if (appState.chartInstance && appState.chartInstance.setActiveElements) {
-        appState.chartInstance.setActiveElements([]);
-        appState.chartInstance.update();
-      }
     }
 
     function setEl(id, val) {
@@ -6043,7 +6000,8 @@
      */
     function loadModuleData(menuId) {
       if (menuId === 'dashboard') {
-        if (appState.metrics) renderDoughnutChart(appState.metrics);
+        if (!appState.cache.siswa) fetchSiswaData(null, false);
+        renderKamarBarChart();
         if (appState.cache.shift) renderPiketHariIni(appState.cache.shift);
         else fetchJadwalShiftData(false);
       } else if (menuId === 'wali') {
@@ -7363,6 +7321,7 @@
         appState.cache.siswa = prepareSiswaData(cached.data);
         renderSiswaTable(appState.cache.siswa);
         populateSiswaDropdowns(appState.cache.siswa);
+        renderKamarBarChart();
         if (callback) {
           callback();
           hasCallbackRun = true;
