@@ -3102,7 +3102,7 @@
           <div>
             <label class="block font-bold text-slate-700 mb-1">Gambar / Poster Ucapan (Opsional)</label>
             <div class="flex gap-2 items-center">
-              <input type="text" id="notifAdminGambarUrl" placeholder="Tempel link gambar atau pilih file..."
+              <input type="text" id="notifAdminGambarUrl" oninput="onNotifGambarUrlInput(this)" placeholder="Tempel link gambar atau pilih file..."
                 class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-xs">
               <label for="notifAdminGambarFile"
                 class="cursor-pointer px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-300 text-xs font-bold whitespace-nowrap">
@@ -3120,8 +3120,8 @@
 
         <div id="notifAdminImgPreviewBox" class="hidden p-2 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
           <div class="flex items-center space-x-2.5">
-            <img id="notifAdminImgPreview" src="" alt="Preview Poster" class="w-16 h-12 object-cover rounded-lg border border-slate-300">
-            <span class="text-xs font-semibold text-slate-600">Preview Poster Ucapan</span>
+            <img id="notifAdminImgPreview" src="" alt="Preview Poster" class="w-16 h-16 object-contain bg-white rounded-lg border border-slate-300">
+            <span class="text-xs font-semibold text-slate-600">Preview Poster Ucapan (Full HD)</span>
           </div>
           <button type="button" onclick="clearNotifAdminGambar()" class="text-xs font-bold text-rose-600 hover:text-rose-800 px-2 py-1">Hapus Gambar</button>
         </div>
@@ -3174,10 +3174,10 @@
         </div>
       </div>
 
-      <!-- Area Konten Scrollable: Poster Otomatis Mengikuti Bentuk Asli Tanpa Terpotong -->
+      <!-- Area Konten Scrollable: Poster Full HD Otomatis Mengikuti Bentuk Asli Tanpa Terpotong -->
       <div class="overflow-y-auto flex-1 custom-scrollbar">
-        <div id="notifPublikImgWrap" class="hidden bg-slate-900/5 border-b border-slate-100 flex items-center justify-center">
-          <img id="notifPublikImg" src="" alt="Poster Notifikasi" class="w-full h-auto max-h-[64vh] object-contain mx-auto block">
+        <div id="notifPublikImgWrap" class="hidden bg-white border-b border-slate-100 flex items-center justify-center">
+          <img id="notifPublikImg" src="" alt="Poster Notifikasi" class="w-full h-auto max-h-[66vh] object-contain mx-auto block" style="image-rendering: auto;">
         </div>
 
         <!-- Isi Pesan & Tombol -->
@@ -5579,7 +5579,7 @@
           if (matchId && matchId[1]) id = matchId[1];
         }
         if (id) {
-          return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800';
+          return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1600';
         }
       }
 
@@ -5629,6 +5629,8 @@
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(image, 0, 0, width, height);
 
           // Kompresi JPEG kualitas 0.78 (tajam dan ukuran ~150KB)
@@ -9577,9 +9579,6 @@
     function renderIzinPhotoSlotMarkup(slotId, labelText, isRequired) {
       const reqBadge = isRequired ? '<span class="text-rose-500 font-bold">*</span>' : '<span class="text-slate-400 text-xs font-normal">(Opsional)</span>';
       return '<div class="space-y-1.5">' +
-        '<label class="block font-semibold text-slate-700 text-xs sm:text-sm">' + labelText + ' ' + reqBadge + '</label>' +
-        '<div class="space-y-2">' +
-        '<div class="flex items-center gap-2">' +
         '<p id="previewName_' + slotId + '" class="text-xs font-bold text-slate-800 truncate mt-0.5">Hasil Kamera</p>' +
         '</div>' +
         '</div>' +
@@ -11356,6 +11355,52 @@
       }
     };
 
+    const NOTIF_IMG_CHUNK_SIZE = 40000;
+    const NOTIF_IMG_MAX_CHUNKS = 12;
+    let _notifHdGambarBuffer = '';
+
+    function getResolvedNotifImageUrl(cfg) {
+      if (!cfg) return '';
+      let combined = (cfg.NOTIF_GAMBAR_URL || '').trim();
+      for (let i = 2; i <= NOTIF_IMG_MAX_CHUNKS; i++) {
+        const part = cfg['NOTIF_GAMBAR_P' + i];
+        if (part && typeof part === 'string') {
+          combined += part;
+        }
+      }
+      return combined;
+    }
+
+    function setNotifAdminGambarValue(val) {
+      const cleanVal = (val || '').trim();
+      const urlInp = document.getElementById('notifAdminGambarUrl');
+      if (cleanVal.indexOf('data:image/') === 0 && cleanVal.length > 10000) {
+        _notifHdGambarBuffer = cleanVal;
+        if (urlInp) urlInp.value = '[Poster HD Siap Tayang - ' + Math.max(1, Math.round(cleanVal.length / 1024)) + ' KB]';
+      } else {
+        _notifHdGambarBuffer = '';
+        if (urlInp) urlInp.value = cleanVal;
+      }
+      updateNotifAdminPreviewBox(cleanVal);
+    }
+
+    function getNotifAdminGambarValue() {
+      const urlInp = document.getElementById('notifAdminGambarUrl');
+      const raw = urlInp ? urlInp.value.trim() : '';
+      if (raw.indexOf('[Poster HD Siap Tayang') === 0 && _notifHdGambarBuffer) {
+        return _notifHdGambarBuffer;
+      }
+      return raw;
+    }
+
+    function onNotifGambarUrlInput(el) {
+      const raw = el ? el.value.trim() : '';
+      if (raw.indexOf('[Poster HD Siap Tayang') !== 0) {
+        _notifHdGambarBuffer = '';
+        updateNotifAdminPreviewBox(raw);
+      }
+    }
+
     function openModalNotifAdmin() {
       if (!appState.currentUser || (appState.currentUser.role || '').toLowerCase() !== 'admin') {
         showToast('Akses ditolak: Pengaturan notifikasi hanya dapat diakses oleh Administrator.', 'error');
@@ -11368,7 +11413,6 @@
       const elJudul = document.getElementById('notifAdminJudul');
       const elPesan = document.getElementById('notifAdminPesan');
       const elTombol = document.getElementById('notifAdminTombol');
-      const elGambarUrl = document.getElementById('notifAdminGambarUrl');
       const elFile = document.getElementById('notifAdminGambarFile');
       const elMulai = document.getElementById('notifAdminMulai');
       const elSelesai = document.getElementById('notifAdminSelesai');
@@ -11379,12 +11423,11 @@
       if (elJudul) elJudul.value = s.NOTIF_JUDUL || '';
       if (elPesan) elPesan.value = s.NOTIF_PESAN || '';
       if (elTombol) elTombol.value = s.NOTIF_TOMBOL || 'Terima Kasih & Tutup';
-      if (elGambarUrl) elGambarUrl.value = s.NOTIF_GAMBAR_URL || '';
       if (elFile) elFile.value = '';
       if (elMulai) elMulai.value = s.NOTIF_MULAI || '';
       if (elSelesai) elSelesai.value = s.NOTIF_SELESAI || '';
 
-      updateNotifAdminPreviewBox(s.NOTIF_GAMBAR_URL || '');
+      setNotifAdminGambarValue(getResolvedNotifImageUrl(s));
       updateNotifScheduleStatusBadge();
       const modal = document.getElementById('modalPengaturanNotifikasiAdmin');
       if (modal) modal.classList.remove('hidden');
@@ -11506,23 +11549,22 @@
 
     function previewNotifGambarFile(input) {
       if (input && input.files && input.files[0]) {
-        compressImageFile(input.files[0], 640, 420, 0.72, function (base64) {
-          if (base64 && base64.length > 46000) {
-            compressImageFile(input.files[0], 480, 320, 0.55, function (smaller) {
-              const urlInp = document.getElementById('notifAdminGambarUrl');
-              if (urlInp) urlInp.value = smaller;
-              updateNotifAdminPreviewBox(smaller);
+        const file = input.files[0];
+        const maxAllowedChars = NOTIF_IMG_CHUNK_SIZE * NOTIF_IMG_MAX_CHUNKS;
+        compressImageFile(file, 1600, 1600, 0.90, function (base64) {
+          if (base64 && base64.length > maxAllowedChars) {
+            compressImageFile(file, 1280, 1280, 0.82, function (hdFallback) {
+              setNotifAdminGambarValue(hdFallback);
             });
           } else {
-            const urlInp = document.getElementById('notifAdminGambarUrl');
-            if (urlInp) urlInp.value = base64;
-            updateNotifAdminPreviewBox(base64);
+            setNotifAdminGambarValue(base64);
           }
         });
       }
     }
 
     function clearNotifAdminGambar() {
+      _notifHdGambarBuffer = '';
       const urlInp = document.getElementById('notifAdminGambarUrl');
       const fileInp = document.getElementById('notifAdminGambarFile');
       if (urlInp) urlInp.value = '';
@@ -11536,7 +11578,7 @@
         NOTIF_JUDUL: (document.getElementById('notifAdminJudul') ? document.getElementById('notifAdminJudul').value : '') || 'Contoh Judul Ucapan',
         NOTIF_PESAN: (document.getElementById('notifAdminPesan') ? document.getElementById('notifAdminPesan').value : '') || 'Isi ucapan atau pengumuman Anda akan tampil seperti ini kepada seluruh user.',
         NOTIF_TOMBOL: (document.getElementById('notifAdminTombol') ? document.getElementById('notifAdminTombol').value : '') || 'Terima Kasih & Tutup',
-        NOTIF_GAMBAR_URL: document.getElementById('notifAdminGambarUrl') ? document.getElementById('notifAdminGambarUrl').value : ''
+        NOTIF_GAMBAR_URL: getNotifAdminGambarValue()
       };
       showCustomNotificationModal(cfg);
     }
@@ -11559,9 +11601,10 @@
       const btn = document.getElementById('btnSaveNotifAdmin');
       if (btn) {
         btn.disabled = true;
-        btn.innerText = 'Menyimpan...';
+        btn.innerText = 'Menyimpan HD...';
       }
 
+      const fullGambarVal = getNotifAdminGambarValue();
       const payload = {
         NOTIF_AKTIF: document.getElementById('notifAdminAktif') ? document.getElementById('notifAdminAktif').value : 'TIDAK',
         NOTIF_TARGET: document.getElementById('notifAdminTarget') ? document.getElementById('notifAdminTarget').value : 'SEMUA',
@@ -11569,11 +11612,18 @@
         NOTIF_JUDUL: document.getElementById('notifAdminJudul') ? document.getElementById('notifAdminJudul').value.trim() : '',
         NOTIF_PESAN: document.getElementById('notifAdminPesan') ? document.getElementById('notifAdminPesan').value.trim() : '',
         NOTIF_TOMBOL: document.getElementById('notifAdminTombol') ? document.getElementById('notifAdminTombol').value.trim() : 'Terima Kasih & Tutup',
-        NOTIF_GAMBAR_URL: document.getElementById('notifAdminGambarUrl') ? document.getElementById('notifAdminGambarUrl').value.trim() : '',
+        NOTIF_GAMBAR_URL: fullGambarVal.slice(0, NOTIF_IMG_CHUNK_SIZE),
         NOTIF_MULAI: mulaiVal,
         NOTIF_SELESAI: selesaiVal,
         NOTIF_UPDATED_AT: String(Date.now())
       };
+
+      for (let i = 2; i <= NOTIF_IMG_MAX_CHUNKS; i++) {
+        const startIdx = (i - 1) * NOTIF_IMG_CHUNK_SIZE;
+        payload['NOTIF_GAMBAR_P' + i] = fullGambarVal.length > startIdx
+          ? fullGambarVal.slice(startIdx, startIdx + NOTIF_IMG_CHUNK_SIZE)
+          : '';
+      }
 
       callBackend('apiUpdateSettings', payload, function (res) {
         if (btn) {
@@ -11655,7 +11705,7 @@
       const btnEl = document.getElementById('notifPublikBtnText');
       const imgWrap = document.getElementById('notifPublikImgWrap');
       const imgEl = document.getElementById('notifPublikImg');
-      const rawImg = (cfg.NOTIF_GAMBAR_URL || '').trim();
+      const rawImg = getResolvedNotifImageUrl(cfg);
 
       if (headerBg) {
         headerBg.className = rawImg
@@ -11823,91 +11873,27 @@
       const dateMatch = rawPrompt.match(/(\d{1,2}\s+[A-Za-z]+\s+\d{4})/);
       const badgeBottomText = dateMatch ? dateMatch[1] : 'SEKOLAH RAKYAT KAB. SIDENRENG RAPPANG • SRMA';
 
-      // 2. Render Poster HD di Canvas HTML5 sesuai Bentuk Terpilih
+      // 2. Render Poster Vektor SVG Resolusi Tak Terbatas (Super Tajam 4K Tanpa Pecah/Blur)
       const dims = ratioMode === 'landscape'
-        ? { w: 720, h: 480 }
-        : (ratioMode === 'portrait' ? { w: 480, h: 640 } : { w: 600, h: 600 });
+        ? { w: 1440, h: 960 }
+        : (ratioMode === 'portrait' ? { w: 960, h: 1280 } : { w: 1200, h: 1200 });
 
-      const cvs = document.createElement('canvas');
-      cvs.width = dims.w;
-      cvs.height = dims.h;
-      const ctx = cvs.getContext('2d');
-
-      // Background gradient
-      const grad = ctx.createLinearGradient(0, 0, dims.w, dims.h);
-      grad.addColorStop(0, themeCfg.bg1);
-      grad.addColorStop(1, themeCfg.bg2);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, dims.w, dims.h);
-
-      // Ornamen motif kontekstual halus
-      ctx.save();
-      ctx.globalAlpha = 0.14;
-      ctx.strokeStyle = themeCfg.accent;
-      ctx.fillStyle = themeCfg.accent;
-      if (themeCfg.motif === 'kawung') {
-        const step = 64;
-        for (let gx = 0; gx <= dims.w + step; gx += step) {
-          for (let gy = 0; gy <= dims.h + step; gy += step) {
-            ctx.beginPath();
-            ctx.arc(gx, gy, 24, 0, Math.PI * 2);
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(gx + step / 2, gy + step / 2, 10, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      } else if (themeCfg.motif === 'floral') {
-        for (let i = 0; i < 14; i++) {
-          const rx = ((i * 137) % dims.w);
-          const ry = ((i * 89) % dims.h);
-          ctx.beginPath();
-          ctx.arc(rx, ry, 28 + (i % 4) * 14, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      } else {
-        for (let i = 0; i < 24; i++) {
-          const sx = ((i * 97 + 40) % (dims.w - 40)) + 20;
-          const sy = ((i * 73 + 30) % (dims.h - 40)) + 20;
-          ctx.beginPath();
-          ctx.arc(sx, sy, (i % 3) + 2, 0, Math.PI * 2);
-          ctx.fill();
-        }
+      function escapeSvgText(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
-      ctx.restore();
 
-      // Bingkai garis elegan di bagian dalam
-      ctx.save();
-      ctx.strokeStyle = themeCfg.accent;
-      ctx.globalAlpha = 0.65;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(20, 20, dims.w - 40, dims.h - 40);
-      ctx.globalAlpha = 0.3;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(28, 28, dims.w - 56, dims.h - 56);
-      ctx.restore();
-
-      // Pil Identitas Atas
-      ctx.save();
-      ctx.fillStyle = 'rgba(255,255,255,0.14)';
-      const topPillW = Math.min(dims.w - 80, 340);
-      ctx.fillRect((dims.w - topPillW) / 2, 48, topPillW, 28);
-      ctx.fillStyle = themeCfg.accent;
-      ctx.font = '800 12px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('e-SIWALI • SRMA SIDENRENG RAPPANG', dims.w / 2, 62);
-      ctx.restore();
-
-      // Judul Utama Multi-Baris Otomatis
-      function wrapCanvasText(text, maxWidth) {
-        const words = text.split(/\s+/);
+      function wrapSvgTextByChars(text, maxChars) {
+        const words = String(text || '').trim().split(/\s+/);
         const lines = [];
         let line = '';
         for (let w = 0; w < words.length; w++) {
           const test = line ? (line + ' ' + words[w]) : words[w];
-          if (ctx.measureText(test).width > maxWidth && line) {
+          if (test.length > maxChars && line) {
             lines.push(line);
             line = words[w];
           } else {
@@ -11918,46 +11904,93 @@
         return lines;
       }
 
-      ctx.save();
-      ctx.fillStyle = themeCfg.textLight;
-      ctx.font = '800 ' + (dims.w >= 600 ? 36 : 30) + 'px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      const titleLines = wrapCanvasText(themeCfg.judul.toUpperCase(), dims.w - 96);
-      const titleLineH = dims.w >= 600 ? 44 : 38;
-      const startTitleY = (dims.h * 0.42) - ((titleLines.length - 1) * titleLineH) / 2;
-      titleLines.forEach(function (tl, idx) {
-        ctx.fillText(tl, dims.w / 2, startTitleY + idx * titleLineH);
-      });
-
-      // Garis pembatas aksen
-      const divY = startTitleY + titleLines.length * titleLineH + 10;
-      ctx.fillStyle = themeCfg.accent;
-      ctx.fillRect(dims.w / 2 - 50, divY, 100, 4);
-
-      // Kutipan / Subpesan singkat
-      ctx.fillStyle = themeCfg.subColor;
-      ctx.font = '600 15px "Plus Jakarta Sans", Arial, sans-serif';
-      const subText = themeCfg.pesan.split('\n')[0];
-      const subLines = wrapCanvasText(subText, dims.w - 110).slice(0, 3);
-      subLines.forEach(function (sl, idx) {
-        ctx.fillText(sl, dims.w / 2, divY + 32 + idx * 22);
-      });
-
-      // Lencana Tanggal / Footer Bawah
-      const footPillW = Math.min(dims.w - 90, 340);
-      ctx.fillStyle = themeCfg.accent;
-      ctx.fillRect((dims.w - footPillW) / 2, dims.h - 80, footPillW, 32);
-      ctx.fillStyle = '#0F172A';
-      ctx.font = '800 13px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(badgeBottomText, dims.w / 2, dims.h - 64);
-      ctx.restore();
-
-      // Kompres menjadi JPEG < 45KB agar muat mulus di Google Sheets
-      let posterDataUrl = cvs.toDataURL('image/jpeg', 0.8);
-      if (posterDataUrl.length > 45000) {
-        posterDataUrl = cvs.toDataURL('image/jpeg', 0.6);
+      let patternSvg = '';
+      if (themeCfg.motif === 'kawung') {
+        patternSvg =
+          '<pattern id="notifMotif" width="120" height="120" patternUnits="userSpaceOnUse">' +
+            '<circle cx="60" cy="60" r="46" fill="none" stroke="' + themeCfg.accent + '" stroke-width="2" stroke-opacity="0.16"/>' +
+            '<circle cx="0" cy="0" r="32" fill="none" stroke="' + themeCfg.accent + '" stroke-width="1.5" stroke-opacity="0.12"/>' +
+            '<circle cx="120" cy="0" r="32" fill="none" stroke="' + themeCfg.accent + '" stroke-width="1.5" stroke-opacity="0.12"/>' +
+            '<circle cx="0" cy="120" r="32" fill="none" stroke="' + themeCfg.accent + '" stroke-width="1.5" stroke-opacity="0.12"/>' +
+            '<circle cx="120" cy="120" r="32" fill="none" stroke="' + themeCfg.accent + '" stroke-width="1.5" stroke-opacity="0.12"/>' +
+            '<circle cx="60" cy="60" r="10" fill="' + themeCfg.accent + '" fill-opacity="0.14"/>' +
+          '</pattern>';
+      } else if (themeCfg.motif === 'floral') {
+        patternSvg =
+          '<pattern id="notifMotif" width="140" height="140" patternUnits="userSpaceOnUse">' +
+            '<circle cx="35" cy="35" r="24" fill="' + themeCfg.accent + '" fill-opacity="0.09"/>' +
+            '<circle cx="105" cy="95" r="30" fill="' + themeCfg.accent + '" fill-opacity="0.07"/>' +
+            '<circle cx="95" cy="30" r="8" fill="#FFFFFF" fill-opacity="0.10"/>' +
+          '</pattern>';
+      } else {
+        patternSvg =
+          '<pattern id="notifMotif" width="110" height="110" patternUnits="userSpaceOnUse">' +
+            '<circle cx="25" cy="25" r="3" fill="' + themeCfg.accent + '" fill-opacity="0.22"/>' +
+            '<circle cx="80" cy="65" r="2" fill="#FFFFFF" fill-opacity="0.18"/>' +
+            '<path d="M55 15 L57 22 L64 24 L57 26 L55 33 L53 26 L46 24 L53 22 Z" fill="' + themeCfg.accent + '" fill-opacity="0.18"/>' +
+          '</pattern>';
       }
+
+      const maxTitleChars = ratioMode === 'portrait' ? 18 : 24;
+      const titleLines = wrapSvgTextByChars(themeCfg.judul.toUpperCase(), maxTitleChars);
+      const titleFontSize = dims.w >= 1200 ? 74 : 60;
+      const titleLineH = dims.w >= 1200 ? 88 : 74;
+      const startTitleY = Math.round((dims.h * 0.43) - ((titleLines.length - 1) * titleLineH) / 2);
+
+      let titleTextEls = '';
+      titleLines.forEach(function (tl, idx) {
+        const yPos = startTitleY + idx * titleLineH;
+        titleTextEls += '<text x="' + (dims.w / 2) + '" y="' + yPos + '" text-anchor="middle" dominant-baseline="middle" ' +
+          'font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="' + titleFontSize + '" ' +
+          'letter-spacing="1.5" fill="' + themeCfg.textLight + '">' + escapeSvgText(tl) + '</text>';
+      });
+
+      const divY = startTitleY + (titleLines.length - 1) * titleLineH + Math.round(titleLineH * 0.72);
+      const subText = themeCfg.pesan.split('\n')[0];
+      const subLines = wrapSvgTextByChars(subText, ratioMode === 'portrait' ? 36 : 48).slice(0, 3);
+      let subTextEls = '';
+      subLines.forEach(function (sl, idx) {
+        const sy = divY + 56 + idx * 42;
+        subTextEls += '<text x="' + (dims.w / 2) + '" y="' + sy + '" text-anchor="middle" dominant-baseline="middle" ' +
+          'font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="30" ' +
+          'fill="' + themeCfg.subColor + '">' + escapeSvgText(sl) + '</text>';
+      });
+
+      const topPillW = Math.min(dims.w - 160, 680);
+      const topPillX = Math.round((dims.w - topPillW) / 2);
+      const footPillW = Math.min(dims.w - 160, 720);
+      const footPillX = Math.round((dims.w - footPillW) / 2);
+      const footPillY = dims.h - 155;
+
+      const svgParts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' + dims.w + '" height="' + dims.h + '" viewBox="0 0 ' + dims.w + ' ' + dims.h + '">',
+          '<defs>',
+            '<linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">',
+              '<stop offset="0%" stop-color="' + themeCfg.bg1 + '"/>',
+              '<stop offset="100%" stop-color="' + themeCfg.bg2 + '"/>',
+            '</linearGradient>',
+            '<radialGradient id="centerGlow" cx="50%" cy="44%" r="58%">',
+              '<stop offset="0%" stop-color="' + themeCfg.accent + '" stop-opacity="0.22"/>',
+              '<stop offset="100%" stop-color="' + themeCfg.accent + '" stop-opacity="0"/>',
+            '</radialGradient>',
+            patternSvg,
+          '</defs>',
+          '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#bgGrad)"/>',
+          '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#notifMotif)"/>',
+          '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#centerGlow)"/>',
+          '<rect x="38" y="38" width="' + (dims.w - 76) + '" height="' + (dims.h - 76) + '" rx="26" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.72" stroke-width="5"/>',
+          '<rect x="54" y="54" width="' + (dims.w - 108) + '" height="' + (dims.h - 108) + '" rx="18" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.32" stroke-width="2"/>',
+          '<rect x="' + topPillX + '" y="94" width="' + topPillW + '" height="54" rx="27" fill="#FFFFFF" fill-opacity="0.14" stroke="' + themeCfg.accent + '" stroke-opacity="0.35" stroke-width="1.5"/>',
+          '<text x="' + (dims.w / 2) + '" y="122" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="' + themeCfg.accent + '">e-SIWALI • SRMA SIDENRENG RAPPANG</text>',
+          titleTextEls,
+          '<rect x="' + Math.round(dims.w / 2 - 110) + '" y="' + divY + '" width="220" height="7" rx="3.5" fill="' + themeCfg.accent + '"/>',
+          subTextEls,
+          '<rect x="' + footPillX + '" y="' + footPillY + '" width="' + footPillW + '" height="62" rx="31" fill="' + themeCfg.accent + '"/>',
+          '<text x="' + (dims.w / 2) + '" y="' + (footPillY + 32) + '" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="1" fill="#0F172A">' + escapeSvgText(badgeBottomText) + '</text>',
+        '</svg>'
+      ];
+
+      const posterDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgParts.join(''));
 
       // Isi otomatis seluruh field form Admin
       if (document.getElementById('notifAdminAktif')) document.getElementById('notifAdminAktif').value = 'YA';
@@ -11974,11 +12007,10 @@
       if (document.getElementById('notifAdminJudul')) document.getElementById('notifAdminJudul').value = themeCfg.judul;
       if (document.getElementById('notifAdminPesan')) document.getElementById('notifAdminPesan').value = themeCfg.pesan;
       if (document.getElementById('notifAdminTombol')) document.getElementById('notifAdminTombol').value = themeCfg.tombol;
-      if (document.getElementById('notifAdminGambarUrl')) document.getElementById('notifAdminGambarUrl').value = posterDataUrl;
-      updateNotifAdminPreviewBox(posterDataUrl);
+      setNotifAdminGambarValue(posterDataUrl);
       updateNotifScheduleStatusBadge();
 
-      showToast('Poster & desain notifikasi AI berhasil dibuat! Klik Pratinjau atau Simpan & Tayangkan.', 'success');
+      showToast('Poster Vektor Full-HD (Anti-Blur) & desain notifikasi AI berhasil dibuat!', 'success');
     }
 
     function closeModalNotifikasiPublik() {
