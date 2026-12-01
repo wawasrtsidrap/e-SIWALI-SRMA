@@ -226,30 +226,56 @@
       border-color: rgba(168, 85, 247, 0.35) !important;
     }
 
-    /* Responsive Root Typography Scaling & Optimal Mobile Experience */
+    /* Responsive Root Typography Scaling Otomatis Semua Perangkat (PC, Laptop, Tab, HP) */
     html {
-      font-size: 16px;
+      font-size: 14.5px;
+      /* PC Monitor Lebar (>= 1536px) */
+    }
+
+    @media screen and (max-width: 1535px) {
+      html {
+        font-size: 13.5px;
+        /* Laptop & PC Standar (1025px - 1535px) */
+      }
     }
 
     @media screen and (max-width: 1024px) {
       html {
-        font-size: 14.5px;
+        font-size: 13px;
         /* Tablet iPad / Android Tab */
       }
     }
 
     @media screen and (max-width: 768px) {
       html {
-        font-size: 13.5px;
+        font-size: 12.5px;
         /* Smartphone */
       }
     }
 
     @media screen and (max-width: 480px) {
       html {
-        font-size: 12.75px;
+        font-size: 12px;
         /* Compact Mobile Screen */
       }
+    }
+
+    /* Sinkronisasi Warna Bottom Nav Mobile untuk Setiap Tema */
+    [data-theme="emerald"] nav#mobileBottomNav {
+      background: linear-gradient(90deg, #022019 0%, #064E3B 50%, #022019 100%) !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+    }
+    [data-theme="maroon"] nav#mobileBottomNav {
+      background: linear-gradient(90deg, #1C0309 0%, #4A0E17 50%, #1C0309 100%) !important;
+      border-color: rgba(244, 63, 94, 0.35) !important;
+    }
+    [data-theme="amethyst"] nav#mobileBottomNav {
+      background: linear-gradient(90deg, #07020E 0%, #1E0A38 50%, #07020E 100%) !important;
+      border-color: rgba(168, 85, 247, 0.35) !important;
+    }
+    [data-theme="neon"] nav#mobileBottomNav {
+      background: linear-gradient(90deg, #020610 0%, #061528 50%, #020610 100%) !important;
+      border-color: rgba(34, 211, 238, 0.3) !important;
     }
 
     /* Styling Dasar Anti-AI & Human-Crafted Aesthetic */
@@ -547,7 +573,7 @@
   <!-- 1. SIDEBAR VERTIKAL KIRI KHUSUS DESKTOP (PC / LAPTOP) -->
   <!-- ===================================================================== -->
   <aside id="desktopSidebar"
-    class="hidden lg:flex flex-col fixed inset-y-0 left-0 w-64 xl:w-72 bg-gradient-to-b from-[#030B17] via-[#061833] to-[#020A14] text-white h-screen z-40 border-r border-cyan-500/30 shadow-[4px_0_24px_rgba(6,182,212,0.15)] overflow-y-auto no-scrollbar">
+    class="hidden lg:flex flex-col fixed inset-y-0 left-0 w-56 xl:w-60 bg-gradient-to-b from-[#030B17] via-[#061833] to-[#020A14] text-white h-screen z-40 border-r border-cyan-500/30 shadow-[4px_0_24px_rgba(6,182,212,0.15)] overflow-y-auto no-scrollbar">
 
     <!-- Garis Aksen Ambient Halus di Atas Sidebar: Navy Neon Glow -->
     <div
@@ -555,31 +581,31 @@
     </div>
 
     <!-- Header Sidebar: Logo & Identitas Lembaga Instansi -->
-    <div class="p-4 border-b border-cyan-500/20 bg-[#030B17]/60 flex items-center space-x-3 cursor-pointer group"
+    <div class="p-3 border-b border-cyan-500/20 bg-[#030B17]/60 flex items-center space-x-2.5 cursor-pointer group"
       onclick="navigateMenu('beranda')">
       <div
-        class="relative p-1 bg-white rounded-2xl shadow-lg ring-2 ring-cyan-400/60 group-hover:ring-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all duration-300 flex items-center justify-center flex-shrink-0">
-        <img id="sidebarLogoImg" src="" alt="Logo SRMA" class="w-10 h-10 object-contain filter drop-shadow-sm">
-        <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+        class="relative p-1 bg-white rounded-xl shadow-lg ring-2 ring-cyan-400/60 group-hover:ring-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all duration-300 flex items-center justify-center flex-shrink-0">
+        <img id="sidebarLogoImg" src="" alt="Logo SRMA" class="w-8 h-8 object-contain filter drop-shadow-sm">
+        <span class="absolute -top-1 -right-1 flex h-2 w-2">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
         </span>
       </div>
       <div class="min-w-0">
-        <div class="flex items-center space-x-1.5">
+        <div class="flex items-center space-x-1">
           <span
-            class="font-black text-lg tracking-tight text-white group-hover:text-cyan-300 transition-colors drop-shadow-[0_0_8px_rgba(34,211,238,0.4)]">e-SIWALI</span>
+            class="font-black text-base tracking-tight text-white group-hover:text-cyan-300 transition-colors drop-shadow-[0_0_8px_rgba(34,211,238,0.4)]">e-SIWALI</span>
           <span
-            class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm ring-1 ring-cyan-300/40">SRMA</span>
+            class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-[8px] font-extrabold px-1.5 py-0.2 rounded-full uppercase tracking-wider shadow-sm ring-1 ring-cyan-300/40">SRMA</span>
         </div>
-        <p id="sidebarInstansiName" class="text-[10px] text-slate-300 font-semibold leading-tight line-clamp-2 mt-0.5">
+        <p id="sidebarInstansiName" class="text-[9.5px] text-slate-300 font-semibold leading-tight line-clamp-2 mt-0.5">
           Sekolah Rakyat Kabupaten Sidenreng Rappang Jenjang SRMA
         </p>
       </div>
     </div>
 
     <!-- Navigasi Vertikal Menu -->
-    <div class="flex-1 px-3 py-4 space-y-1">
+    <div class="flex-1 px-2.5 py-3 space-y-0.5">
       <div class="text-[10px] font-black tracking-wider uppercase text-cyan-400/80 px-3 pb-1.5">MENU UTAMA</div>
 
       <!-- 1. Beranda -->
@@ -678,14 +704,21 @@
 
       <!-- 9. Pengaturan Tema Website (Khusus Akun Admin) -->
       <button onclick="openModalThemeSettings()" id="nav-tema-admin"
-        class="nav-btn hidden w-full px-3 py-2.5 rounded-xl transition-all duration-200 flex items-center space-x-3 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-bold border border-amber-400/30 mt-2 shadow-sm">
-        <span class="w-6 h-6 rounded-lg bg-amber-500/25 flex items-center justify-center text-xs flex-shrink-0 shadow-sm">🎨</span>
+        class="nav-btn hidden w-full px-3 py-2 rounded-xl transition-all duration-200 flex items-center space-x-2.5 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-bold border border-amber-400/30 mt-2 shadow-sm">
+        <span class="w-5 h-5 rounded-lg bg-amber-500/25 flex items-center justify-center text-[11px] flex-shrink-0 shadow-sm">🎨</span>
         <span class="truncate">Ganti Tema (Admin)</span>
+      </button>
+
+      <!-- 10. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin) -->
+      <button onclick="openModalNotifAdmin()" id="nav-notif-admin"
+        class="nav-btn hidden w-full px-3 py-2 rounded-xl transition-all duration-200 flex items-center space-x-2.5 text-cyan-200 hover:text-white hover:bg-cyan-500/20 text-xs font-bold border border-cyan-400/30 mt-1.5 shadow-sm">
+        <span class="w-5 h-5 rounded-lg bg-cyan-500/25 flex items-center justify-center text-[11px] flex-shrink-0 shadow-sm">📢</span>
+        <span class="truncate">Atur Notifikasi (Admin)</span>
       </button>
     </div>
 
     <!-- Footer Sidebar -->
-    <div class="p-3.5 border-t border-cyan-500/20 bg-[#020A14]/80 text-[10.5px] text-slate-400 space-y-1">
+    <div class="p-3 border-t border-cyan-500/20 bg-[#020A14]/80 text-[10px] text-slate-400 space-y-0.5">
       <div class="flex items-center justify-between text-slate-300 font-semibold">
         <span>e-SIWALI Sistem</span>
         <span class="text-cyan-400 font-mono font-bold drop-shadow-[0_0_6px_rgba(34,211,238,0.6)]">v2.9 WITA</span>
@@ -697,7 +730,7 @@
   <!-- ===================================================================== -->
   <!-- AREA KANAN (HEADER ATAS + KONTEN UTAMA + FOOTER) -->
   <!-- ===================================================================== -->
-  <div class="flex-1 flex flex-col min-w-0 min-h-screen lg:pl-64 xl:pl-72">
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen lg:pl-56 xl:pl-60">
     <!-- Topbar (Header Atas Ramping) -->
     <header
       class="sticky top-0 z-30 bg-gradient-to-r from-[#030B17]/95 via-[#061833]/95 to-[#030B17]/95 backdrop-blur-2xl text-white shadow-xl border-b border-cyan-500/20">
@@ -707,7 +740,7 @@
       </div>
 
       <!-- Bar Utama: Brand di Mobile / Breadcrumb di Desktop, Profil/Login & Hamburger -->
-      <div class="px-3 sm:px-6 lg:px-8 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="px-3 sm:px-5 lg:px-6 py-2 flex items-center justify-between gap-2 sm:gap-3">
 
         <!-- Sisi Kiri: Brand Logo di Mobile / Breadcrumb Sistem di Desktop -->
         <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
@@ -778,6 +811,12 @@
               class="hidden bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-950 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl transition-all border border-amber-400/40 text-[10px] sm:text-[10.5px] font-bold items-center space-x-1 sm:space-x-1.5 flex-shrink-0 shadow-sm active:scale-95">
               <span>🎨</span>
               <span class="hidden sm:inline">Tema</span>
+            </button>
+            <!-- Tombol Atur Notifikasi Khusus Admin di Header -->
+            <button id="btnNotifAdminHeader" onclick="openModalNotifAdmin()" title="Atur Notifikasi & Ucapan Pembuka (Khusus Admin)"
+              class="hidden bg-cyan-400/20 hover:bg-cyan-400 text-cyan-200 hover:text-slate-950 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl transition-all border border-cyan-400/40 text-[10px] sm:text-[10.5px] font-bold items-center space-x-1 sm:space-x-1.5 flex-shrink-0 shadow-sm active:scale-95">
+              <span>📢</span>
+              <span class="hidden sm:inline">Notif</span>
             </button>
             <button onclick="doLogout()" title="Keluar dari Sesi"
               class="bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white p-1 sm:p-1.5 rounded-xl transition-all ml-0.5 sm:ml-1 border border-red-500/30 flex items-center justify-center flex-shrink-0"
@@ -889,9 +928,16 @@
 
         <!-- 9. Pengaturan Tema Website (Khusus Akun Admin di Mobile) -->
         <button onclick="openModalThemeSettings()" id="mobnav-tema-admin"
-          class="w-full text-left px-3 py-2.5 rounded-xl text-amber-300 font-bold hidden items-center space-x-3 bg-amber-500/15 border border-amber-400/30 shadow-sm mt-2">
+          class="w-full text-left px-3 py-2 rounded-xl text-amber-300 font-bold hidden items-center space-x-3 bg-amber-500/15 border border-amber-400/30 shadow-sm mt-2">
           <span class="w-6 h-6 rounded-lg bg-amber-500/25 flex items-center justify-center text-xs">🎨</span>
           <span>9. Ganti Tema Website (Admin)</span>
+        </button>
+
+        <!-- 10. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin di Mobile) -->
+        <button onclick="openModalNotifAdmin()" id="mobnav-notif-admin"
+          class="w-full text-left px-3 py-2 rounded-xl text-cyan-200 font-bold hidden items-center space-x-3 bg-cyan-500/15 border border-cyan-400/30 shadow-sm mt-1">
+          <span class="w-6 h-6 rounded-lg bg-cyan-500/25 flex items-center justify-center text-xs">📢</span>
+          <span>10. Atur Notifikasi & Ucapan (Admin)</span>
         </button>
       </div>
     </header>
@@ -899,7 +945,7 @@
     <!-- ===================================================================== -->
     <!-- 2. KONTEN UTAMA APLIKASI (8 VIEW MENU TERINTEGRASI) -->
     <!-- ===================================================================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto p-3.5 sm:p-6 lg:p-8 pb-24 lg:pb-8">
+    <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 lg:p-5 pb-20 lg:pb-6">
 
       <!-- VIEW 1: BERANDA -->
       <section id="view-beranda" class="space-y-6">
@@ -1082,6 +1128,11 @@
                 </path>
               </svg>
               <span>🎨 Ganti Tema Sistem</span>
+            </button>
+            <button id="btnNotifAdmin" onclick="openModalNotifAdmin()"
+              class="hidden bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white font-bold text-xs px-3 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5 border border-cyan-300/40">
+              <span>📢</span>
+              <span>Atur Notifikasi</span>
             </button>
           </div>
         </div>
@@ -2885,7 +2936,7 @@
         <span class="text-base flex-shrink-0">👑</span>
         <div class="leading-tight">
           <span class="font-extrabold text-amber-950 block">Hak Akses Eksklusif Administrator:</span>
-          <span class="text-[11px] text-amber-800">Tema yang Anda klik di sini otomatis diterapkan secara real-time dan disimpan permanen sebagai tema default sistem bagi semua pengunjung website.</span>
+          <span class="text-[11px] text-amber-800">Tema yang Anda pilih di sini otomatis diterapkan dan disinkronkan ke Google Sheets sehingga langsung berlaku di tampilan umum dan semua user.</span>
         </div>
       </div>
 
@@ -2896,11 +2947,192 @@
 
       <!-- Footer Modal -->
       <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-        <span class="text-[11px] text-slate-400 italic">Pilihan tema otomatis tersimpan di memori browser.</span>
+        <span class="text-[11px] text-slate-400 italic">Pilihan tema otomatis tersinkron ke semua user.</span>
         <button onclick="closeModalThemeSettings()"
           class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-md hover:shadow-lg active:scale-95">
-          Selesai & Simpan
+          Selesai &amp; Tutup
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PENGATURAN NOTIFIKASI & UCAPAN KUSTOM (EKSKLUSIF ADMIN) -->
+  <!-- ===================================================================== -->
+  <div id="modalPengaturanNotifikasiAdmin"
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div
+      class="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-cyan-400/40 space-y-4 my-auto relative overflow-hidden max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="h-1.5 w-full absolute top-0 left-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600"></div>
+
+      <div class="flex justify-between items-start pb-3 border-b border-slate-100">
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-lg shadow-md flex-shrink-0">
+            📢
+          </div>
+          <div>
+            <h3 class="font-black text-base sm:text-lg text-slate-900 tracking-tight flex items-center gap-1.5 flex-wrap">
+              <span>Pengaturan Notifikasi &amp; Ucapan Pembuka</span>
+              <span class="text-[9px] font-black uppercase bg-cyan-600 text-white px-2 py-0.5 rounded-full">Khusus Admin</span>
+            </h3>
+            <p class="text-[11px] text-slate-500 font-medium">Pop-up ucapan atau pengumuman penting yang otomatis muncul saat membuka website / login</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModalNotifAdmin()"
+          class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors text-xl font-bold leading-none">&times;</button>
+      </div>
+
+      <!-- Preset Cepat 1-Klik -->
+      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+        <span class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider block">Template Cepat (Opsional — 1 Klik Isi Otomatis):</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="applyNotifPreset('hari-ibu')"
+            class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">💐 Selamat Hari Ibu</button>
+          <button type="button" onclick="applyNotifPreset('natal')"
+            class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">🎄 Selamat Hari Natal</button>
+          <button type="button" onclick="applyNotifPreset('ramadhan')"
+            class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">🌙 Ucapan Hari Raya</button>
+          <button type="button" onclick="applyNotifPreset('peringatan')"
+            class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">📌 Pengumuman Asrama</button>
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); submitNotifSettingsAdmin();" class="space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Status Notifikasi *</label>
+            <select id="notifAdminAktif" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-bold">
+              <option value="YA">✅ Aktif (Ditampilkan)</option>
+              <option value="TIDAK">⛔ Nonaktif (Disembunyikan)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Waktu Tampil *</label>
+            <select id="notifAdminTarget" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <option value="SEMUA">Buka Website &amp; Login</option>
+              <option value="BUKA_WEB">Hanya Saat Buka Website</option>
+              <option value="LOGIN">Hanya Setelah Login</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Gaya Kartu Pop-up *</label>
+            <select id="notifAdminGaya" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <option value="umum">🔵 Resmi e-SIWALI (Navy-Cyan)</option>
+              <option value="hari-ibu">🌸 Hari Ibu (Rose-Gold)</option>
+              <option value="natal">🎄 Hari Natal (Emerald-Red)</option>
+              <option value="ramadhan">🌙 Hari Raya (Emerald-Gold)</option>
+              <option value="peringatan">⚠️ Pengumuman Penting (Amber-Navy)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Judul Ucapan / Pengumuman *</label>
+          <input type="text" id="notifAdminJudul" required placeholder="Contoh: Selamat Hari Ibu Nasional 2026"
+            class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-1 focus:ring-cyan-500">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Isi Pesan Lengkap *</label>
+          <textarea id="notifAdminPesan" rows="3" required
+            placeholder="Tuliskan pesan ucapan hangat atau informasi penting untuk seluruh pengunjung & petugas..."
+            class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-1 focus:ring-cyan-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Gambar / Poster Ucapan (Opsional)</label>
+            <div class="flex gap-2 items-center">
+              <input type="text" id="notifAdminGambarUrl" placeholder="Tempel link gambar atau pilih file..."
+                class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-xs">
+              <label for="notifAdminGambarFile"
+                class="cursor-pointer px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-300 text-xs font-bold whitespace-nowrap">
+                Pilih Gambar
+                <input type="file" id="notifAdminGambarFile" accept="image/*" class="hidden" onchange="previewNotifGambarFile(this)">
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Teks Tombol Penutup</label>
+            <input type="text" id="notifAdminTombol" placeholder="Contoh: Terima Kasih & Lanjutkan"
+              class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+          </div>
+        </div>
+
+        <div id="notifAdminImgPreviewBox" class="hidden p-2 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+          <div class="flex items-center space-x-2.5">
+            <img id="notifAdminImgPreview" src="" alt="Preview Poster" class="w-16 h-12 object-cover rounded-lg border border-slate-300">
+            <span class="text-xs font-semibold text-slate-600">Preview Poster Ucapan</span>
+          </div>
+          <button type="button" onclick="clearNotifAdminGambar()" class="text-xs font-bold text-rose-600 hover:text-rose-800 px-2 py-1">Hapus Gambar</button>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="previewNotifFromAdmin()"
+            class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs transition">
+            👁️ Pratinjau Pop-up
+          </button>
+          <div class="flex items-center space-x-2">
+            <button type="button" onclick="closeModalNotifAdmin()"
+              class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Batal</button>
+            <button type="submit" id="btnSaveNotifAdmin"
+              class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white font-bold text-xs shadow-md transition">
+              Simpan &amp; Tayangkan
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL NOTIFIKASI PUBLIK & LOGIN (UCAPAN / PENGUMUMAN DARI ADMIN) -->
+  <!-- ===================================================================== -->
+  <div id="modalNotifikasiPublik"
+    class="fixed inset-0 z-[70] hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+    onclick="if (event.target === this) closeModalNotifikasiPublik()">
+    <div id="notifPublikCard"
+      class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-white/20 overflow-hidden my-auto transform transition-all">
+      <!-- Banner Gradien Atas -->
+      <div id="notifPublikHeaderBg"
+        class="p-5 sm:p-6 bg-gradient-to-br from-navy via-[#103D6D] to-blue-900 text-white relative overflow-hidden">
+        <button type="button" onclick="closeModalNotifikasiPublik()" aria-label="Tutup Notifikasi"
+          class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center font-bold text-lg transition">&times;</button>
+        <div class="flex items-center space-x-3 pr-8">
+          <div id="notifPublikIconBox"
+            class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
+            📢
+          </div>
+          <div>
+            <span id="notifPublikBadgeLabel"
+              class="inline-block text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 text-white mb-1">
+              Informasi Resmi e-SIWALI
+            </span>
+            <h3 id="notifPublikJudul" class="font-extrabold text-base sm:text-lg leading-snug text-white">
+              Judul Pengumuman
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Poster / Gambar Ucapan -->
+      <div id="notifPublikImgWrap" class="hidden bg-slate-100 border-b border-slate-100">
+        <img id="notifPublikImg" src="" alt="Poster Notifikasi" class="w-full max-h-56 object-cover">
+      </div>
+
+      <!-- Isi Pesan & Tombol -->
+      <div class="p-5 sm:p-6 space-y-4">
+        <p id="notifPublikPesan" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+          Isi pesan akan tampil di sini.
+        </p>
+        <div class="pt-1 flex items-center justify-between gap-3">
+          <span class="text-[10px] text-slate-400 font-semibold">SRMA Sidenreng Rappang</span>
+          <button type="button" id="notifPublikBtnText" onclick="closeModalNotifikasiPublik()"
+            class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-700 text-white font-bold text-xs shadow-md transition active:scale-95">
+            Terima Kasih &amp; Tutup
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -4692,7 +4924,16 @@
         LOGO_URL: DEFAULT_SRMA_LOGO,
         BANNER_BERANDA_URL: DEFAULT_BANNER_HERO,
         ALAMAT: 'Jl. Poros Rappang, Kab. Sidenreng Rappang, Sulawesi Selatan',
-        KONTAK: '0812-3456-7890 / srsidrap@sekolahrakyat.sch.id'
+        KONTAK: '0812-3456-7890 / srsidrap@sekolahrakyat.sch.id',
+        SISTEM_TEMA: 'academic',
+        NOTIF_AKTIF: 'TIDAK',
+        NOTIF_TARGET: 'SEMUA',
+        NOTIF_GAYA: 'umum',
+        NOTIF_JUDUL: '',
+        NOTIF_PESAN: '',
+        NOTIF_TOMBOL: 'Terima Kasih & Tutup',
+        NOTIF_GAMBAR_URL: '',
+        NOTIF_UPDATED_AT: ''
       },
       metrics: null,
       cache: {
@@ -5200,6 +5441,9 @@
           if (res.settings) {
             appState.settings = Object.assign(appState.settings, res.settings);
             syncSettingsToUI();
+            if (typeof checkAndShowCustomNotification === 'function') {
+              checkAndShowCustomNotification('open');
+            }
           }
           if (res.metrics) {
             appState.metrics = res.metrics;
@@ -5390,6 +5634,11 @@
       const sideInstansi = document.getElementById('sidebarInstansiName');
       if (sideLogo) { sideLogo.removeAttribute('crossorigin'); sideLogo.src = logoUrl; }
       if (sideInstansi) sideInstansi.innerText = instansi;
+
+      // Sinkronisasi Tema Global dari Google Sheets Pengaturan ke Seluruh Pengunjung & User
+      if (appState.settings.SISTEM_TEMA && typeof SYSTEM_THEMES !== 'undefined' && SYSTEM_THEMES[appState.settings.SISTEM_TEMA]) {
+        applySystemTheme(appState.settings.SISTEM_TEMA, false, false);
+      }
 
       updateHeroBannerUI();
     }
@@ -6092,6 +6341,10 @@
           closeModalLogin();
           updateAuthUI();
           showToast('Selamat datang, ' + res.user.namaLengkap + ' (' + res.user.role + ')!', 'success');
+          // Tampilkan pop-up notifikasi ucapan/pengumuman jika disetel aktif oleh Admin
+          if (typeof checkAndShowCustomNotification === 'function') {
+            checkAndShowCustomNotification('login');
+          }
           // Sinkronkan seluruh data live saat login agar semua menu menampilkan data asli dari spreadsheet
           refreshDashboardData();
         } else {
@@ -6174,8 +6427,12 @@
       toggleBtn('btnSettingsAdmin', isAdmin);
       toggleBtn('btnThemeAdmin', isAdmin);
       toggleBtn('btnThemeAdminHeader', isAdmin);
+      toggleBtn('btnNotifAdmin', isAdmin);
+      toggleBtn('btnNotifAdminHeader', isAdmin);
       toggleBtn('nav-tema-admin', isAdmin);
+      toggleBtn('nav-notif-admin', isAdmin);
       toggleBtn('mobnav-tema-admin', isAdmin);
+      toggleBtn('mobnav-notif-admin', isAdmin);
       toggleBtn('btnQuickChangeBanner', isAdmin);
       toggleBtn('btnKelolaUserAdmin', isAdmin);
       toggleBtn('btnTambahWali', isAdmin);
@@ -9545,129 +9802,6 @@
       if (!input || !input.files || !input.files[0]) return;
       const file = input.files[0];
 
-      const video = document.getElementById('izinCameraVideo');
-      const loading = document.getElementById('izinCameraLoading');
-      if (loading) loading.classList.remove('hidden');
-
-      if (currentIzinMediaStream) {
-        currentIzinMediaStream.getTracks().forEach(function (track) { track.stop(); });
-        currentIzinMediaStream = null;
-      }
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        if (loading) loading.classList.add('hidden');
-        showToast('Perangkat tidak mendukung akses kamera langsung. Silakan gunakan tombol Pilih Berkas.', 'warning');
-        return;
-      }
-
-      const constraints = {
-        video: {
-          facingMode: { ideal: currentIzinCameraFacing },
-          width: { ideal: 1280 },
-          height: { ideal: 720 }
-        },
-        audio: false
-      };
-
-      navigator.mediaDevices.getUserMedia(constraints)
-        .then(function (stream) {
-          currentIzinMediaStream = stream;
-          if (video) {
-            video.srcObject = stream;
-            video.onloadedmetadata = function () {
-              video.play();
-              if (loading) loading.classList.add('hidden');
-            };
-          }
-        })
-        .catch(function (err) {
-          console.warn('Gagal akses kamera dengan facingMode ideal, mencoba fallback:', err);
-          navigator.mediaDevices.getUserMedia({ video: true, audio: false })
-            .then(function (stream) {
-              currentIzinMediaStream = stream;
-              if (video) {
-                video.srcObject = stream;
-                video.onloadedmetadata = function () {
-                  video.play();
-                  if (loading) loading.classList.add('hidden');
-                };
-              }
-            })
-            .catch(function (err2) {
-              if (loading) loading.classList.add('hidden');
-              showToast('Tidak dapat mengakses kamera: ' + (err2.message || 'Izin kamera ditolak. Silakan gunakan Pilih Berkas.'), 'error');
-            });
-        });
-    }
-
-    function switchIzinCameraFacing() {
-      currentIzinCameraFacing = currentIzinCameraFacing === 'environment' ? 'user' : 'environment';
-      startIzinCameraStream();
-    }
-
-    function captureIzinPhotoSnapshot() {
-      const video = document.getElementById('izinCameraVideo');
-      const canvas = document.getElementById('izinCameraCanvas');
-      if (!video || !canvas || !currentIzinCameraSlot) {
-        closeIzinCameraModal();
-        return;
-      }
-
-      const width = video.videoWidth || 640;
-      const height = video.videoHeight || 480;
-      canvas.width = width;
-      canvas.height = height;
-
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, width, height);
-
-      const base64 = canvas.toDataURL('image/jpeg', 0.82);
-
-      if (!appState.tempIzinPhotos) appState.tempIzinPhotos = {};
-      appState.tempIzinPhotos[currentIzinCameraSlot] = base64;
-
-      const box = document.getElementById('previewBox_' + currentIzinCameraSlot);
-      const img = document.getElementById('previewImg_' + currentIzinCameraSlot);
-      const name = document.getElementById('previewName_' + currentIzinCameraSlot);
-      if (box && img) {
-        img.src = base64;
-        if (name) name.innerText = 'Foto Kamera (' + new Date().toLocaleTimeString('id-ID') + ')';
-        box.classList.remove('hidden');
-      }
-
-      closeIzinCameraModal();
-      showToast('Foto berhasil diambil dari kamera!', 'success');
-    }
-
-    function closeIzinCameraModal() {
-      if (currentIzinMediaStream) {
-        currentIzinMediaStream.getTracks().forEach(function (track) { track.stop(); });
-        currentIzinMediaStream = null;
-      }
-      const video = document.getElementById('izinCameraVideo');
-      if (video) video.srcObject = null;
-      const modal = document.getElementById('modalIzinCamera');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function handleIzinFileSelected(arg1, arg2) {
-      let input = null;
-      let slotId = '';
-
-      if (arg1 && arg1.files) {
-        input = arg1;
-        slotId = arg2;
-      } else if (arg2 && arg2.files) {
-        input = arg2;
-        slotId = arg1;
-      } else {
-        input = document.getElementById(arg1) || document.getElementById(arg2);
-        slotId = (typeof arg1 === 'string') ? arg1 : arg2;
-      }
-
-      if (!input || !input.files || !input.files[0]) return;
-      const file = input.files[0];
-
       compressImageFile(file, 1000, 1000, 0.78, function (base64) {
         if (!appState.tempIzinPhotos) appState.tempIzinPhotos = {};
         appState.tempIzinPhotos[slotId] = base64;
@@ -9732,9 +9866,16 @@
         }
       } catch (e) {}
 
-      // Validasi foto (Kamera snapshot atau File)
-      let foto1Data = (appState.tempIzinPhotos && appState.tempIzinPhotos['slotIzinFoto1']) ? appState.tempIzinPhotos['slotIzinFoto1'] : '';
-      let foto2Data = (appState.tempIzinPhotos && appState.tempIzinPhotos['slotIzinFoto2']) ? appState.tempIzinPhotos['slotIzinFoto2'] : '';
+      // Validasi foto (Kamera snapshot atau File dari slot izinFoto1 & izinFoto2)
+      let foto1Data = (appState.tempIzinPhotos && (appState.tempIzinPhotos['izinFoto1'] || appState.tempIzinPhotos['slotIzinFoto1']))
+        ? (appState.tempIzinPhotos['izinFoto1'] || appState.tempIzinPhotos['slotIzinFoto1']) : '';
+      let foto2Data = (appState.tempIzinPhotos && (appState.tempIzinPhotos['izinFoto2'] || appState.tempIzinPhotos['slotIzinFoto2']))
+        ? (appState.tempIzinPhotos['izinFoto2'] || appState.tempIzinPhotos['slotIzinFoto2']) : '';
+
+      if (!foto1Data) {
+        showToast('Ambil foto via kamera atau pilih berkas bukti terlebih dahulu.', 'warning');
+        return;
+      }
 
       const btn = document.getElementById('btnSubmitIzin');
       btn.disabled = true;
@@ -9934,10 +10075,10 @@
       if (fBox) {
         fBox.innerHTML = '';
         if (item.fotoBukti1 && item.fotoBukti1 !== '-') {
-          fBox.innerHTML += '<img src="' + item.fotoBukti1 + '" class="h-24 object-cover rounded border border-slate-200">';
+          fBox.innerHTML += '<img src="' + formatImageUrl(item.fotoBukti1) + '" class="h-24 object-cover rounded border border-slate-200">';
         }
         if (item.fotoBukti2 && item.fotoBukti2 !== '-') {
-          fBox.innerHTML += '<img src="' + item.fotoBukti2 + '" class="h-24 object-cover rounded border border-slate-200">';
+          fBox.innerHTML += '<img src="' + formatImageUrl(item.fotoBukti2) + '" class="h-24 object-cover rounded border border-slate-200">';
         }
       }
 
@@ -10992,23 +11133,42 @@
     };
 
     function getActiveTheme() {
-      return localStorage.getItem('esiwali_system_theme') || 'academic';
+      return (appState.settings && appState.settings.SISTEM_TEMA && SYSTEM_THEMES[appState.settings.SISTEM_TEMA])
+        ? appState.settings.SISTEM_TEMA
+        : (localStorage.getItem('esiwali_system_theme') || 'academic');
     }
 
-    function applySystemTheme(themeId, notify) {
+    function applySystemTheme(themeId, notify, saveToServer) {
       if (!SYSTEM_THEMES[themeId]) themeId = 'academic';
       document.documentElement.setAttribute('data-theme', themeId);
       document.body.setAttribute('data-theme', themeId);
       localStorage.setItem('esiwali_system_theme', themeId);
+      if (appState.settings) {
+        appState.settings.SISTEM_TEMA = themeId;
+      }
       renderThemeOptions();
-      if (notify) {
+
+      if (saveToServer && appState.currentUser && (appState.currentUser.role || '').toLowerCase() === 'admin') {
+        invalidateLocalCache('initialData');
+        callBackend('apiUpdateSettings', { SISTEM_TEMA: themeId }, function (res) {
+          if (res && res.success) {
+            if (notify) {
+              showToast('Tema "' + SYSTEM_THEMES[themeId].name + '" diterapkan & disinkronkan ke semua pengunjung!', 'success');
+            }
+          } else {
+            showToast(res ? res.message : 'Tema diterapkan lokal, gagal sinkron ke server.', 'warning');
+          }
+        }, function () {
+          showToast('Tema diterapkan secara lokal. Periksa koneksi server.', 'warning');
+        });
+      } else if (notify) {
         showToast('Tema website berhasil diubah menjadi: ' + SYSTEM_THEMES[themeId].name, 'success');
       }
     }
 
     function initSystemTheme() {
       const active = getActiveTheme();
-      applySystemTheme(active, false);
+      applySystemTheme(active, false, false);
     }
 
     function openModalThemeSettings() {
@@ -11074,11 +11234,277 @@
           '</div>';
 
         card.onclick = function () {
-          applySystemTheme(item.id, true);
+          applySystemTheme(item.id, true, true);
         };
 
         container.appendChild(card);
       });
+    }
+
+    // =====================================================================
+    // SISTEM NOTIFIKASI & UCAPAN PEMBUKA KUSTOM (EKSKLUSIF ADMIN -> PUBLIK & LOGIN)
+    // =====================================================================
+
+    const NOTIF_GAYA_MAP = {
+      umum: {
+        headerCls: 'p-5 sm:p-6 bg-gradient-to-br from-navy via-[#103D6D] to-blue-900 text-white relative overflow-hidden',
+        icon: '📢',
+        badge: 'Informasi Resmi e-SIWALI',
+        btnCls: 'px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-700 text-white font-bold text-xs shadow-md transition active:scale-95'
+      },
+      'hari-ibu': {
+        headerCls: 'p-5 sm:p-6 bg-gradient-to-br from-rose-700 via-pink-600 to-amber-500 text-white relative overflow-hidden',
+        icon: '💐',
+        badge: 'Peringatan Hari Ibu',
+        btnCls: 'px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition active:scale-95'
+      },
+      natal: {
+        headerCls: 'p-5 sm:p-6 bg-gradient-to-br from-emerald-800 via-emerald-700 to-rose-700 text-white relative overflow-hidden',
+        icon: '🎄',
+        badge: 'Ucapan Hari Raya Natal',
+        btnCls: 'px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition active:scale-95'
+      },
+      ramadhan: {
+        headerCls: 'p-5 sm:p-6 bg-gradient-to-br from-emerald-900 via-teal-700 to-amber-600 text-white relative overflow-hidden',
+        icon: '🌙',
+        badge: 'Ucapan Hari Raya Islami',
+        btnCls: 'px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition active:scale-95'
+      },
+      peringatan: {
+        headerCls: 'p-5 sm:p-6 bg-gradient-to-br from-slate-900 via-amber-700 to-orange-600 text-white relative overflow-hidden',
+        icon: '📌',
+        badge: 'Pengumuman Penting Asrama',
+        btnCls: 'px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition active:scale-95'
+      }
+    };
+
+    const NOTIF_QUICK_PRESETS = {
+      'hari-ibu': {
+        gaya: 'hari-ibu',
+        judul: 'Selamat Hari Ibu Nasional!',
+        pesan: 'Keluarga Besar Sekolah Rakyat Kabupaten Sidenreng Rappang mengucapkan Selamat Hari Ibu.\nTerima kasih atas cinta, doa, dan pengorbanan tanpa batas bagi putra-putri generasi bangsa.',
+        tombol: 'Terima Kasih 💐'
+      },
+      natal: {
+        gaya: 'natal',
+        judul: 'Selamat Hari Natal & Tahun Baru!',
+        pesan: 'Keluarga Besar Sekolah Rakyat Kabupaten Sidenreng Rappang mengucapkan Selamat Merayakan Hari Natal bagi yang merayakan.\nSemoga kedamaian, kasih sayang, dan kebahagiaan senantiasa menyertai kita semua.',
+        tombol: 'Salam Damai 🎄'
+      },
+      ramadhan: {
+        gaya: 'ramadhan',
+        judul: 'Selamat Hari Raya & Semangat Ibadah!',
+        pesan: 'Keluarga Besar e-SIWALI Sekolah Rakyat Kabupaten Sidenreng Rappang mengucapkan Selamat Hari Raya. Mohon maaf lahir dan batin, semoga keberkahan selalu melingkupi keluarga besar asrama.',
+        tombol: 'Aamiin & Lanjutkan 🌙'
+      },
+      peringatan: {
+        gaya: 'peringatan',
+        judul: 'Pengumuman Penting Keasramaan',
+        pesan: 'Mohon perhatian kepada seluruh Wali Asuh, Wali Asrama, dan Orang Tua Siswa(i) agar memastikan jadwal kepulangan dan kedatangan santri terverifikasi di sistem e-SIWALI tepat waktu.',
+        tombol: 'Siap, Saya Mengerti'
+      }
+    };
+
+    function openModalNotifAdmin() {
+      if (!appState.currentUser || (appState.currentUser.role || '').toLowerCase() !== 'admin') {
+        showToast('Akses ditolak: Pengaturan notifikasi hanya dapat diakses oleh Administrator.', 'error');
+        return;
+      }
+      const s = appState.settings || {};
+      const elAktif = document.getElementById('notifAdminAktif');
+      const elTarget = document.getElementById('notifAdminTarget');
+      const elGaya = document.getElementById('notifAdminGaya');
+      const elJudul = document.getElementById('notifAdminJudul');
+      const elPesan = document.getElementById('notifAdminPesan');
+      const elTombol = document.getElementById('notifAdminTombol');
+      const elGambarUrl = document.getElementById('notifAdminGambarUrl');
+      const elFile = document.getElementById('notifAdminGambarFile');
+
+      if (elAktif) elAktif.value = s.NOTIF_AKTIF === 'YA' ? 'YA' : 'TIDAK';
+      if (elTarget) elTarget.value = s.NOTIF_TARGET || 'SEMUA';
+      if (elGaya) elGaya.value = s.NOTIF_GAYA || 'umum';
+      if (elJudul) elJudul.value = s.NOTIF_JUDUL || '';
+      if (elPesan) elPesan.value = s.NOTIF_PESAN || '';
+      if (elTombol) elTombol.value = s.NOTIF_TOMBOL || 'Terima Kasih & Tutup';
+      if (elGambarUrl) elGambarUrl.value = s.NOTIF_GAMBAR_URL || '';
+      if (elFile) elFile.value = '';
+
+      updateNotifAdminPreviewBox(s.NOTIF_GAMBAR_URL || '');
+      const modal = document.getElementById('modalPengaturanNotifikasiAdmin');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeModalNotifAdmin() {
+      const modal = document.getElementById('modalPengaturanNotifikasiAdmin');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function applyNotifPreset(key) {
+      const p = NOTIF_QUICK_PRESETS[key];
+      if (!p) return;
+      if (document.getElementById('notifAdminAktif')) document.getElementById('notifAdminAktif').value = 'YA';
+      if (document.getElementById('notifAdminGaya')) document.getElementById('notifAdminGaya').value = p.gaya;
+      if (document.getElementById('notifAdminJudul')) document.getElementById('notifAdminJudul').value = p.judul;
+      if (document.getElementById('notifAdminPesan')) document.getElementById('notifAdminPesan').value = p.pesan;
+      if (document.getElementById('notifAdminTombol')) document.getElementById('notifAdminTombol').value = p.tombol;
+      showToast('Template "' + p.judul + '" diisikan. Silakan sesuaikan atau langsung simpan!', 'info');
+    }
+
+    function updateNotifAdminPreviewBox(src) {
+      const box = document.getElementById('notifAdminImgPreviewBox');
+      const img = document.getElementById('notifAdminImgPreview');
+      if (!box || !img) return;
+      if (src && src.trim()) {
+        img.src = formatImageUrl(src.trim(), DEFAULT_BANNER_HERO);
+        box.classList.remove('hidden');
+      } else {
+        img.src = '';
+        box.classList.add('hidden');
+      }
+    }
+
+    function previewNotifGambarFile(input) {
+      if (input && input.files && input.files[0]) {
+        compressImageFile(input.files[0], 640, 420, 0.72, function (base64) {
+          if (base64 && base64.length > 46000) {
+            compressImageFile(input.files[0], 480, 320, 0.55, function (smaller) {
+              const urlInp = document.getElementById('notifAdminGambarUrl');
+              if (urlInp) urlInp.value = smaller;
+              updateNotifAdminPreviewBox(smaller);
+            });
+          } else {
+            const urlInp = document.getElementById('notifAdminGambarUrl');
+            if (urlInp) urlInp.value = base64;
+            updateNotifAdminPreviewBox(base64);
+          }
+        });
+      }
+    }
+
+    function clearNotifAdminGambar() {
+      const urlInp = document.getElementById('notifAdminGambarUrl');
+      const fileInp = document.getElementById('notifAdminGambarFile');
+      if (urlInp) urlInp.value = '';
+      if (fileInp) fileInp.value = '';
+      updateNotifAdminPreviewBox('');
+    }
+
+    function previewNotifFromAdmin() {
+      const cfg = {
+        NOTIF_GAYA: document.getElementById('notifAdminGaya') ? document.getElementById('notifAdminGaya').value : 'umum',
+        NOTIF_JUDUL: (document.getElementById('notifAdminJudul') ? document.getElementById('notifAdminJudul').value : '') || 'Contoh Judul Ucapan',
+        NOTIF_PESAN: (document.getElementById('notifAdminPesan') ? document.getElementById('notifAdminPesan').value : '') || 'Isi ucapan atau pengumuman Anda akan tampil seperti ini kepada seluruh user.',
+        NOTIF_TOMBOL: (document.getElementById('notifAdminTombol') ? document.getElementById('notifAdminTombol').value : '') || 'Terima Kasih & Tutup',
+        NOTIF_GAMBAR_URL: document.getElementById('notifAdminGambarUrl') ? document.getElementById('notifAdminGambarUrl').value : ''
+      };
+      showCustomNotificationModal(cfg);
+    }
+
+    function submitNotifSettingsAdmin() {
+      if (!appState.currentUser || (appState.currentUser.role || '').toLowerCase() !== 'admin') {
+        showToast('Hanya Admin yang dapat mengubah notifikasi.', 'error');
+        return;
+      }
+      const btn = document.getElementById('btnSaveNotifAdmin');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Menyimpan...';
+      }
+
+      const payload = {
+        NOTIF_AKTIF: document.getElementById('notifAdminAktif') ? document.getElementById('notifAdminAktif').value : 'TIDAK',
+        NOTIF_TARGET: document.getElementById('notifAdminTarget') ? document.getElementById('notifAdminTarget').value : 'SEMUA',
+        NOTIF_GAYA: document.getElementById('notifAdminGaya') ? document.getElementById('notifAdminGaya').value : 'umum',
+        NOTIF_JUDUL: document.getElementById('notifAdminJudul') ? document.getElementById('notifAdminJudul').value.trim() : '',
+        NOTIF_PESAN: document.getElementById('notifAdminPesan') ? document.getElementById('notifAdminPesan').value.trim() : '',
+        NOTIF_TOMBOL: document.getElementById('notifAdminTombol') ? document.getElementById('notifAdminTombol').value.trim() : 'Terima Kasih & Tutup',
+        NOTIF_GAMBAR_URL: document.getElementById('notifAdminGambarUrl') ? document.getElementById('notifAdminGambarUrl').value.trim() : '',
+        NOTIF_UPDATED_AT: String(Date.now())
+      };
+
+      callBackend('apiUpdateSettings', payload, function (res) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Simpan & Tayangkan';
+        }
+        if (res && res.success) {
+          appState.settings = Object.assign(appState.settings, payload);
+          invalidateLocalCache('initialData');
+          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
+          closeModalNotifAdmin();
+          showToast(payload.NOTIF_AKTIF === 'YA'
+            ? 'Notifikasi ucapan berhasil disimpan & aktif untuk semua user!'
+            : 'Notifikasi ucapan dinonaktifkan.', 'success');
+        } else {
+          showToast(res ? res.message : 'Gagal menyimpan pengaturan notifikasi.', 'error');
+        }
+      }, function () {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'Simpan & Tayangkan';
+        }
+      });
+    }
+
+    function checkAndShowCustomNotification(triggerSource) {
+      const s = appState.settings || {};
+      if (s.NOTIF_AKTIF !== 'YA') return;
+      if (!s.NOTIF_JUDUL && !s.NOTIF_PESAN) return;
+
+      const target = s.NOTIF_TARGET || 'SEMUA';
+      if (triggerSource === 'open' && target === 'LOGIN') return;
+      if (triggerSource === 'login' && target === 'BUKA_WEB') return;
+
+      const signature = (s.NOTIF_JUDUL || '') + '|' + (s.NOTIF_PESAN || '') + '|' + (s.NOTIF_UPDATED_AT || '');
+      if (triggerSource === 'open') {
+        try {
+          if (sessionStorage.getItem('esiwali_notif_seen_open') === signature) return;
+          sessionStorage.setItem('esiwali_notif_seen_open', signature);
+        } catch (e) {}
+      }
+
+      showCustomNotificationModal(s);
+    }
+
+    function showCustomNotificationModal(cfg) {
+      const styleInfo = NOTIF_GAYA_MAP[cfg.NOTIF_GAYA] || NOTIF_GAYA_MAP.umum;
+      const headerBg = document.getElementById('notifPublikHeaderBg');
+      const iconBox = document.getElementById('notifPublikIconBox');
+      const badgeEl = document.getElementById('notifPublikBadgeLabel');
+      const judulEl = document.getElementById('notifPublikJudul');
+      const pesanEl = document.getElementById('notifPublikPesan');
+      const btnEl = document.getElementById('notifPublikBtnText');
+      const imgWrap = document.getElementById('notifPublikImgWrap');
+      const imgEl = document.getElementById('notifPublikImg');
+
+      if (headerBg) headerBg.className = styleInfo.headerCls;
+      if (iconBox) iconBox.innerText = styleInfo.icon;
+      if (badgeEl) badgeEl.innerText = styleInfo.badge;
+      if (judulEl) judulEl.innerText = cfg.NOTIF_JUDUL || 'Pengumuman e-SIWALI';
+      if (pesanEl) pesanEl.innerText = cfg.NOTIF_PESAN || '';
+      if (btnEl) {
+        btnEl.className = styleInfo.btnCls;
+        btnEl.innerText = cfg.NOTIF_TOMBOL || 'Terima Kasih & Tutup';
+      }
+
+      if (imgWrap && imgEl) {
+        const rawImg = (cfg.NOTIF_GAMBAR_URL || '').trim();
+        if (rawImg) {
+          imgEl.src = formatImageUrl(rawImg, DEFAULT_BANNER_HERO);
+          imgWrap.classList.remove('hidden');
+        } else {
+          imgEl.src = '';
+          imgWrap.classList.add('hidden');
+        }
+      }
+
+      const modal = document.getElementById('modalNotifikasiPublik');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeModalNotifikasiPublik() {
+      const modal = document.getElementById('modalNotifikasiPublik');
+      if (modal) modal.classList.add('hidden');
     }
 
     // =====================================================================
@@ -11448,6 +11874,10 @@
             nisn: nisnFound,
             nama: namaFound
           });
+        } else if (fn === 'apiUpdateSettings') {
+          const payload = (args && typeof args[0] === 'object' && args[0] !== null) ? args[0] : (args || {});
+          appState.settings = Object.assign(appState.settings, payload);
+          cb({ success: true, message: 'Pengaturan berhasil disimpan dan disinkronkan (simulasi lokal).' });
         } else {
           cb({ success: true, message: 'Operasi demo berhasil disimulasikan.' });
         }
