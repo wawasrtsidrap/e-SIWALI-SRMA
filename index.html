@@ -1454,33 +1454,41 @@
 
           <!-- Area Kanvas Chart.js Grouped Bar (Scroll Horizontal Otomatis agar Rapi di HP & Laptop) -->
           <div class="w-full overflow-x-auto pb-2">
-            <div id="chartBarKamarWrapper" class="relative h-[320px] sm:h-[370px] w-full min-w-[640px]">
+            <div id="chartBarKamarWrapper" class="relative h-[330px] sm:h-[380px] w-full min-w-[720px]">
               <canvas id="chartBarKamarAsrama"></canvas>
             </div>
           </div>
 
-          <!-- Legenda Warna Neon & Total Agregasi -->
-          <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
+          <!-- Legenda 6 Kategori Warna Neon & Total Agregasi -->
+          <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-slate-700">
               <div class="flex items-center space-x-2">
-                <span class="w-3.5 h-3.5 rounded bg-[#1642B8] ring-2 ring-[#3B82F6]/60 shadow-[0_0_8px_rgba(37,99,235,0.65)]"></span>
-                <span>Total: <strong id="kamarLegTotal" class="text-slate-900">0</strong></span>
+                <span class="w-3.5 h-3.5 rounded bg-[#FF6B00] ring-2 ring-[#FB923C]/70 shadow-[0_0_8px_rgba(255,107,0,0.7)]"></span>
+                <span>Total Perkamar: <strong id="kamarLegTotal" class="text-orange-600">0</strong></span>
               </div>
               <div class="flex items-center space-x-2">
-                <span class="w-3.5 h-3.5 rounded bg-[#22E584] ring-2 ring-[#4ADE80]/70 shadow-[0_0_8px_rgba(34,229,132,0.65)]"></span>
-                <span>Hadir: <strong id="kamarLegHadir" class="text-emerald-700">0</strong></span>
+                <span class="w-3.5 h-3.5 rounded bg-[#65A30D] ring-2 ring-[#A3E635]/75 shadow-[0_0_8px_rgba(132,204,22,0.7)]"></span>
+                <span>Hadir di Asrama: <strong id="kamarLegHadir" class="text-lime-700">0</strong></span>
               </div>
               <div class="flex items-center space-x-2">
-                <span class="w-3.5 h-3.5 rounded bg-[#FF7300] ring-2 ring-[#FB923C]/70 shadow-[0_0_8px_rgba(255,115,0,0.65)]"></span>
-                <span>Sakit: <strong id="kamarLegSakit" class="text-orange-600">0</strong></span>
+                <span class="w-3.5 h-3.5 rounded bg-[#A855F7] ring-2 ring-[#C084FC]/70 shadow-[0_0_8px_rgba(168,85,247,0.7)]"></span>
+                <span>Sakit di Asrama: <strong id="kamarLegSakit" class="text-purple-700">0</strong></span>
               </div>
               <div class="flex items-center space-x-2">
-                <span class="w-3.5 h-3.5 rounded bg-[#A855F7] ring-2 ring-[#C084FC]/70 shadow-[0_0_8px_rgba(168,85,247,0.65)]"></span>
-                <span>Pulang / Izin: <strong id="kamarLegIzin" class="text-purple-700">0</strong></span>
+                <span class="w-3.5 h-3.5 rounded bg-[#F59E0B] ring-2 ring-[#FCD34D]/75 shadow-[0_0_8px_rgba(245,158,11,0.7)]"></span>
+                <span>Izin Pulang Rutin: <strong id="kamarLegRutin" class="text-amber-600">0</strong></span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="w-3.5 h-3.5 rounded bg-[#FF1E42] ring-2 ring-[#FDA4AF]/75 shadow-[0_0_8px_rgba(255,30,66,0.7)]"></span>
+                <span>Izin Darurat Sakit: <strong id="kamarLegDarurat" class="text-rose-600">0</strong></span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="w-3.5 h-3.5 rounded bg-[#0EA5E9] ring-2 ring-[#38BDF8]/75 shadow-[0_0_8px_rgba(14,165,233,0.7)]"></span>
+                <span>Izin Keluar Ringkas: <strong id="kamarLegRingkas" class="text-sky-600">0</strong></span>
               </div>
             </div>
             <p class="text-[11px] text-slate-400">
-              * Pulang / Izin mencakup Izin Pulang Rutin, Darurat/Sakit (termasuk Rujuk Faskes), dan Keluar Ringkas aktif.
+              * Izin Darurat Sakit mencakup izin darurat/sakit aktif dan siswa dirujuk ke Faskes. Data tersinkron otomatis dari Menu Siswa &amp; QR, Surat Izin, dan Penanganan Khusus.
             </p>
           </div>
         </div>
@@ -5848,8 +5856,19 @@
       };
     }
 
+    function classifyIzinTypeStr(rawStr) {
+      const s = String(rawStr || '').toLowerCase();
+      if (s.indexOf('darurat') !== -1 || s.indexOf('rujuk') !== -1 || s.indexOf('faskes') !== -1 || s.indexOf('sakit') !== -1) {
+        return 'darurat';
+      }
+      if (s.indexOf('ringkas') !== -1 || s.indexOf('keluar') !== -1) {
+        return 'ringkas';
+      }
+      return 'rutin';
+    }
+
     /**
-     * Agregasi Real-Time Data Siswa Per Kamar (Total, Hadir, Sakit, Pulang/Izin)
+     * Agregasi Real-Time Data Siswa Per Kamar (Total, Hadir, Sakit, Izin Pulang Rutin, Izin Darurat Sakit, Izin Keluar Ringkas)
      * Tersinkron otomatis dengan Menu Siswa & QR, Surat Izin, dan Penanganan Khusus.
      */
     function buildKamarStatsFromCache() {
@@ -5861,8 +5880,9 @@
       izinList.forEach(function (i) {
         const isAktif = (i.status || '').toLowerCase().indexOf('aktif') !== -1;
         if (isAktif) {
-          if (i.nisn && String(i.nisn).trim()) activeIzinMap[String(i.nisn).trim()] = true;
-          if (i.nama && String(i.nama).trim()) activeIzinMap['name_' + String(i.nama).trim().toLowerCase()] = true;
+          const jenisKat = classifyIzinTypeStr(i.jenisIzin);
+          if (i.nisn && String(i.nisn).trim()) activeIzinMap[String(i.nisn).trim()] = jenisKat;
+          if (i.nama && String(i.nama).trim()) activeIzinMap['name_' + String(i.nama).trim().toLowerCase()] = jenisKat;
         }
       });
 
@@ -5891,7 +5911,9 @@
             total: 0,
             hadir: 0,
             sakit: 0,
-            pulang: 0
+            izinRutin: 0,
+            izinDarurat: 0,
+            izinRingkas: 0
           };
         }
 
@@ -5902,13 +5924,15 @@
         const cleanNamaKey = 'name_' + String(s.nama || '').trim().toLowerCase();
         const stAsrama = String(s.statusAsrama || 'Hadir di Asrama').toLowerCase();
 
-        const isIzin = !!(activeIzinMap[cleanNisn] || activeIzinMap[cleanNamaKey]) ||
-          stAsrama.indexOf('izin') !== -1 ||
+        const izinFromMap = activeIzinMap[cleanNisn] || activeIzinMap[cleanNamaKey] || '';
+        const hasIzinByStatus = stAsrama.indexOf('izin') !== -1 ||
           stAsrama.indexOf('rutin') !== -1 ||
           stAsrama.indexOf('darurat') !== -1 ||
           stAsrama.indexOf('keluar') !== -1 ||
+          stAsrama.indexOf('ringkas') !== -1 ||
           stAsrama.indexOf('dirujuk') !== -1;
 
+        const isIzin = !!(izinFromMap || hasIzinByStatus);
         const isSakitAsrama = !isIzin && (
           !!(activeSakitMap[cleanNisn] || activeSakitMap[cleanNamaKey]) ||
           stAsrama.indexOf('sakit di asrama') !== -1 ||
@@ -5916,7 +5940,14 @@
         );
 
         if (isIzin) {
-          bucket.pulang++;
+          const jenisFinal = izinFromMap || classifyIzinTypeStr(stAsrama);
+          if (jenisFinal === 'darurat') {
+            bucket.izinDarurat++;
+          } else if (jenisFinal === 'ringkas') {
+            bucket.izinRingkas++;
+          } else {
+            bucket.izinRutin++;
+          }
         } else if (isSakitAsrama) {
           bucket.sakit++;
         } else {
@@ -5930,7 +5961,7 @@
     }
 
     /**
-     * Render Diagram Batang Rekap Siswa(i) / Kamar Asrama (Chart.js Grouped Bar + Angka di Atas Batang)
+     * Render Diagram Batang Rekap Siswa(i) / Kamar Asrama (6 Kategori Neon + Angka di Atas Batang)
      */
     function renderKamarBarChart() {
       const canvas = document.getElementById('chartBarKamarAsrama');
@@ -5940,21 +5971,27 @@
       let sumTotal = 0;
       let sumHadir = 0;
       let sumSakit = 0;
-      let sumPulang = 0;
+      let sumRutin = 0;
+      let sumDarurat = 0;
+      let sumRingkas = 0;
       let maxVal = 0;
 
       rooms.forEach(function (r) {
         sumTotal += r.total;
         sumHadir += r.hadir;
         sumSakit += r.sakit;
-        sumPulang += r.pulang;
+        sumRutin += r.izinRutin;
+        sumDarurat += r.izinDarurat;
+        sumRingkas += r.izinRingkas;
         if (r.total > maxVal) maxVal = r.total;
       });
 
       setEl('kamarLegTotal', sumTotal);
       setEl('kamarLegHadir', sumHadir);
       setEl('kamarLegSakit', sumSakit);
-      setEl('kamarLegIzin', sumPulang);
+      setEl('kamarLegRutin', sumRutin);
+      setEl('kamarLegDarurat', sumDarurat);
+      setEl('kamarLegRingkas', sumRingkas);
 
       const badge = document.getElementById('kamarChartSummaryBadge');
       if (badge) {
@@ -5964,7 +6001,7 @@
 
       const wrapper = document.getElementById('chartBarKamarWrapper');
       if (wrapper) {
-        wrapper.style.minWidth = Math.max(640, rooms.length * 86) + 'px';
+        wrapper.style.minWidth = Math.max(720, rooms.length * 116) + 'px';
       }
 
       if (typeof Chart === 'undefined') {
@@ -5981,7 +6018,9 @@
       const dataTotal = rooms.length > 0 ? rooms.map(function (r) { return r.total; }) : [0];
       const dataHadir = rooms.length > 0 ? rooms.map(function (r) { return r.hadir; }) : [0];
       const dataSakit = rooms.length > 0 ? rooms.map(function (r) { return r.sakit; }) : [0];
-      const dataPulang = rooms.length > 0 ? rooms.map(function (r) { return r.pulang; }) : [0];
+      const dataRutin = rooms.length > 0 ? rooms.map(function (r) { return r.izinRutin; }) : [0];
+      const dataDarurat = rooms.length > 0 ? rooms.map(function (r) { return r.izinDarurat; }) : [0];
+      const dataRingkas = rooms.length > 0 ? rooms.map(function (r) { return r.izinRingkas; }) : [0];
 
       // Plugin Inline Data Labels di Atas Setiap Batang
       const barValueLabelsPlugin = {
@@ -5989,7 +6028,7 @@
         afterDatasetsDraw: function (chart) {
           const ctx = chart.ctx;
           ctx.save();
-          ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+          ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
 
@@ -6000,7 +6039,7 @@
               const val = dataset.data[index];
               if (val === undefined || val === null) return;
               ctx.fillStyle = '#1E293B';
-              ctx.fillText(String(val), bar.x, bar.y - 4);
+              ctx.fillText(String(val), bar.x, bar.y - 3);
             });
           });
           ctx.restore();
@@ -6014,44 +6053,64 @@
           labels: labels,
           datasets: [
             {
-              label: 'Total',
+              label: 'Total Perkamar',
               data: dataTotal,
-              backgroundColor: '#1642B8',
-              borderColor: '#3B82F6',
-              borderWidth: 1.5,
-              borderRadius: 4,
-              barPercentage: 0.85,
-              categoryPercentage: 0.72
-            },
-            {
-              label: 'Hadir',
-              data: dataHadir,
-              backgroundColor: '#22E584',
-              borderColor: '#4ADE80',
-              borderWidth: 1.5,
-              borderRadius: 4,
-              barPercentage: 0.85,
-              categoryPercentage: 0.72
-            },
-            {
-              label: 'Sakit',
-              data: dataSakit,
-              backgroundColor: '#FF7300',
+              backgroundColor: '#FF6B00',
               borderColor: '#FB923C',
               borderWidth: 1.5,
               borderRadius: 4,
-              barPercentage: 0.85,
-              categoryPercentage: 0.72
+              barPercentage: 0.88,
+              categoryPercentage: 0.78
             },
             {
-              label: 'Pulang/Izin',
-              data: dataPulang,
+              label: 'Hadir di Asrama',
+              data: dataHadir,
+              backgroundColor: '#65A30D',
+              borderColor: '#A3E635',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              barPercentage: 0.88,
+              categoryPercentage: 0.78
+            },
+            {
+              label: 'Sakit di Asrama',
+              data: dataSakit,
               backgroundColor: '#A855F7',
               borderColor: '#C084FC',
               borderWidth: 1.5,
               borderRadius: 4,
-              barPercentage: 0.85,
-              categoryPercentage: 0.72
+              barPercentage: 0.88,
+              categoryPercentage: 0.78
+            },
+            {
+              label: 'Izin Pulang Rutin',
+              data: dataRutin,
+              backgroundColor: '#F59E0B',
+              borderColor: '#FCD34D',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              barPercentage: 0.88,
+              categoryPercentage: 0.78
+            },
+            {
+              label: 'Izin Darurat Sakit',
+              data: dataDarurat,
+              backgroundColor: '#FF1E42',
+              borderColor: '#FDA4AF',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              barPercentage: 0.88,
+              categoryPercentage: 0.78
+            },
+            {
+              label: 'Izin Keluar Ringkas',
+              data: dataRingkas,
+              backgroundColor: '#0EA5E9',
+              borderColor: '#38BDF8',
+              borderWidth: 1.5,
+              borderRadius: 4,
+              barPercentage: 0.88,
+              categoryPercentage: 0.78
             }
           ]
         },
@@ -11759,6 +11818,7 @@
       // 1. Deteksi Tema, Gaya, Judul, Pesan & Palet Warna dari Perintah AI
       let themeCfg = {
         gaya: 'umum',
+        charKind: 'umum',
         bg1: '#0B2545',
         bg2: '#133B6E',
         accent: '#38BDF8',
@@ -11770,9 +11830,10 @@
         tombol: 'Terima Kasih & Tutup'
       };
 
-      if (lower.indexOf('batik') !== -1) {
+      if (lower.indexOf('batik') !== -1 || lower.indexOf('budaya') !== -1) {
         themeCfg = {
           gaya: 'batik',
+          charKind: 'batik',
           bg1: '#2D1606',
           bg2: '#6F3710',
           accent: '#F59E0B',
@@ -11783,9 +11844,10 @@
           pesan: 'Rayakan keindahan batik, lestarikan budayanya, dan terus kenalkan pesonanya.\nBangga memakai batik, bangga dengan budaya Indonesia.',
           tombol: 'Terima Kasih & Tutup'
         };
-      } else if (lower.indexOf('ibu') !== -1) {
+      } else if (lower.indexOf('ibu') !== -1 || lower.indexOf('bunda') !== -1 || lower.indexOf('mama') !== -1) {
         themeCfg = {
           gaya: 'hari-ibu',
+          charKind: 'hari-ibu',
           bg1: '#701A3C',
           bg2: '#BE185D',
           accent: '#FBBF24',
@@ -11796,9 +11858,10 @@
           pesan: 'Terima kasih atas kasih sayang, doa, dan pengorbanan tanpa batas bagi putra-putri generasi bangsa.',
           tombol: 'Terima Kasih 💐'
         };
-      } else if (lower.indexOf('natal') !== -1) {
+      } else if (lower.indexOf('natal') !== -1 || lower.indexOf('christmas') !== -1) {
         themeCfg = {
           gaya: 'natal',
+          charKind: 'natal',
           bg1: '#064E3B',
           bg2: '#991B1B',
           accent: '#FCD34D',
@@ -11809,9 +11872,10 @@
           pesan: 'Semoga kedamaian, kasih sayang, dan kebahagiaan senantiasa menyertai keluarga besar kita semua.',
           tombol: 'Salam Damai 🎄'
         };
-      } else if (lower.indexOf('ramadhan') !== -1 || lower.indexOf('idul') !== -1 || lower.indexOf('lebaran') !== -1 || lower.indexOf('raya') !== -1) {
+      } else if (lower.indexOf('ramadhan') !== -1 || lower.indexOf('idul') !== -1 || lower.indexOf('lebaran') !== -1 || lower.indexOf('raya') !== -1 || lower.indexOf('puasa') !== -1 || lower.indexOf('maulid') !== -1) {
         themeCfg = {
           gaya: 'ramadhan',
+          charKind: 'ramadhan',
           bg1: '#022C22',
           bg2: '#0F766E',
           accent: '#FBBF24',
@@ -11822,9 +11886,10 @@
           pesan: 'Mohon maaf lahir dan batin. Semoga keberkahan dan kedamaian selalu melingkupi keluarga besar e-SIWALI.',
           tombol: 'Aamiin & Lanjutkan 🌙'
         };
-      } else if (lower.indexOf('merdeka') !== -1 || lower.indexOf('agustus') !== -1 || lower.indexOf('kemerdekaan') !== -1 || lower.indexOf('pancasila') !== -1) {
+      } else if (lower.indexOf('merdeka') !== -1 || lower.indexOf('agustus') !== -1 || lower.indexOf('kemerdekaan') !== -1 || lower.indexOf('pancasila') !== -1 || lower.indexOf('pahlawan') !== -1) {
         themeCfg = {
           gaya: 'peringatan',
+          charKind: 'kemerdekaan',
           bg1: '#7F1D1D',
           bg2: '#DC2626',
           accent: '#FDE047',
@@ -11835,6 +11900,34 @@
           pesan: 'Bersatu, berdaulat, dan tumbuh setara membangun generasi bangsa yang tangguh di Sekolah Rakyat Kab. Sidenreng Rappang.',
           tombol: 'Merdeka! 🇮🇩'
         };
+      } else if (lower.indexOf('guru') !== -1 || lower.indexOf('ujian') !== -1 || lower.indexOf('wisuda') !== -1 || lower.indexOf('lulus') !== -1 || lower.indexOf('siswa') !== -1 || lower.indexOf('santri') !== -1 || lower.indexOf('belajar') !== -1 || lower.indexOf('sekolah') !== -1) {
+        themeCfg = {
+          gaya: 'umum',
+          charKind: 'guru',
+          bg1: '#0F2547',
+          bg2: '#1D4ED8',
+          accent: '#FACC15',
+          textLight: '#FFFFFF',
+          subColor: '#E0F2FE',
+          motif: 'stars',
+          judul: lower.indexOf('guru') !== -1 ? 'Selamat Hari Guru Nasional' : 'Semangat Belajar & Berprestasi',
+          pesan: 'Teruslah melangkah maju, menimba ilmu, dan menebar akhlak mulia bersama Sekolah Rakyat Kab. Sidenreng Rappang.',
+          tombol: 'Semangat! 🎓'
+        };
+      } else if (lower.indexOf('sehat') !== -1 || lower.indexOf('kesehatan') !== -1 || lower.indexOf('bersih') !== -1 || lower.indexOf('olahraga') !== -1 || lower.indexOf('gizi') !== -1) {
+        themeCfg = {
+          gaya: 'ramadhan',
+          charKind: 'kesehatan',
+          bg1: '#064E3B',
+          bg2: '#059669',
+          accent: '#A3E635',
+          textLight: '#FFFFFF',
+          subColor: '#D1FAE5',
+          motif: 'floral',
+          judul: 'Gerakan Asrama Sehat & Bersih',
+          pesan: 'Jaga kesehatan tubuh, kebersihan kamar asrama, dan pola hidup seimbang demi belajar yang optimal.',
+          tombol: 'Siap Sehat! 💚'
+        };
       } else {
         // Ekstrak judul ringkas dari prompt bebas pengguna
         let cleanTitle = rawPrompt
@@ -11844,6 +11937,17 @@
         if (!cleanTitle) cleanTitle = rawPrompt.slice(0, 48);
         themeCfg.judul = cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1);
         themeCfg.pesan = 'Pemberitahuan resmi dari Sekolah Rakyat Kabupaten Sidenreng Rappang (Jenjang SRMA):\n' + themeCfg.judul + '.';
+      }
+
+      // Override judul kustom jika user menyebut prompt bebas bertema khusus tapi ingin kata spesifik
+      if ((themeCfg.charKind === 'guru' || themeCfg.charKind === 'kesehatan') && lower.indexOf('guru') === -1) {
+        let customClean = rawPrompt
+          .replace(/^(buatkan|buat|tolong buat|bikin|design|desain|poster|gambar|kartu ucapan|notifikasi)\s+/gi, '')
+          .replace(/\b(warna|nuansa|bernuansa|tema|elegan|modern|keren|bagus|yang)\b.*$/gi, '')
+          .trim();
+        if (customClean && customClean.length >= 6) {
+          themeCfg.judul = customClean.charAt(0).toUpperCase() + customClean.slice(1);
+        }
       }
 
       // Override palet warna jika user menulis warna spesifik di perintah AI
@@ -11867,11 +11971,19 @@
         themeCfg.bg1 = '#061833';
         themeCfg.bg2 = '#1D4ED8';
         themeCfg.accent = '#38BDF8';
+      } else if (lower.indexOf('merah') !== -1) {
+        themeCfg.bg1 = '#7F1D1D';
+        themeCfg.bg2 = '#DC2626';
+        themeCfg.accent = '#FDE047';
+      } else if (lower.indexOf('oranye') !== -1 || lower.indexOf('orange') !== -1 || lower.indexOf('jingga') !== -1) {
+        themeCfg.bg1 = '#7C2D12';
+        themeCfg.bg2 = '#EA580C';
+        themeCfg.accent = '#FDE047';
       }
 
       // Deteksi tanggal jika disebutkan di prompt (mis. "2 Oktober 2026")
       const dateMatch = rawPrompt.match(/(\d{1,2}\s+[A-Za-z]+\s+\d{4})/);
-      const badgeBottomText = dateMatch ? dateMatch[1] : 'SEKOLAH RAKYAT KAB. SIDENRENG RAPPANG • SRMA';
+      const badgeBottomText = dateMatch ? dateMatch[1] : 'INFORMASI RESMI e-SIWALI • JENJANG SRMA';
 
       // 2. Render Poster Vektor SVG Resolusi Tak Terbatas (Super Tajam 4K Tanpa Pecah/Blur)
       const dims = ratioMode === 'landscape'
@@ -11904,6 +12016,159 @@
         return lines;
       }
 
+      // Logo & Nama Instansi di Kiri Atas (Selaras Warna Hasil AI)
+      function buildTopLeftBrandingSvg() {
+        const rawNama = (appState.settings && appState.settings.NAMA_INSTANSI)
+          ? appState.settings.NAMA_INSTANSI.trim()
+          : 'Sekolah Rakyat Kab. Sidenreng Rappang';
+        const displayNama = rawNama.length > 38 ? (rawNama.slice(0, 36) + '...') : rawNama;
+        const rawLogo = (appState.settings && appState.settings.LOGO_URL) ? appState.settings.LOGO_URL.trim() : '';
+        const hasDataLogo = rawLogo.indexOf('data:image/') === 0;
+
+        const logoInner = hasDataLogo
+          ? '<clipPath id="brandLogoClip"><circle cx="108" cy="108" r="32"/></clipPath>' +
+            '<circle cx="108" cy="108" r="36" fill="' + themeCfg.bg1 + '" stroke="' + themeCfg.accent + '" stroke-width="3"/>' +
+            '<image href="' + escapeSvgText(rawLogo) + '" x="76" y="76" width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#brandLogoClip)"/>'
+          : '<circle cx="108" cy="108" r="36" fill="' + themeCfg.bg1 + '" stroke="' + themeCfg.accent + '" stroke-width="3"/>' +
+            '<circle cx="108" cy="108" r="29" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.45" stroke-width="1.5"/>' +
+            '<path d="M108 82 L113 96 L127 96 L116 105 L120 119 L108 110 L96 119 L100 105 L89 96 L103 96 Z" fill="' + themeCfg.accent + '"/>' +
+            '<path d="M87 123 Q98 115 108 121 Q118 115 129 123 Q118 121 108 127 Q98 121 87 123 Z" fill="' + themeCfg.textLight + '"/>';
+
+        const pillW = Math.min(dims.w - 136, Math.max(460, displayNama.length * 14 + 135));
+        return '<g id="topLeftBranding">' +
+          '<rect x="64" y="64" width="' + pillW + '" height="88" rx="44" fill="' + themeCfg.bg1 + '" fill-opacity="0.58" stroke="' + themeCfg.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
+          logoInner +
+          '<text x="160" y="99" text-anchor="start" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="22" fill="' + themeCfg.textLight + '">' + escapeSvgText(displayNama) + '</text>' +
+          '<text x="160" y="126" text-anchor="start" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="1.8" fill="' + themeCfg.accent + '">e-SIWALI • JENJANG SRMA RESMI</text>' +
+        '</g>';
+      }
+
+      // Generator Karakter / Ilustrasi Vektor 4K Sesuai Perintah AI
+      function buildAiCharacterSvg(cx, cy, sc) {
+        const acc = themeCfg.accent;
+        const tLight = themeCfg.textLight;
+        const darkSkin = '#E2A07B';
+        const lightSkin = '#FCD5B5';
+        const hairDark = '#1E293B';
+        let art = '';
+
+        if (themeCfg.charKind === 'batik') {
+          art =
+            '<g>' +
+              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.13" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
+              '<path d="M-92 128 C-92 64 -52 44 0 44 C52 44 92 64 92 128 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
+              '<path d="M-45 64 Q0 92 45 64 M-62 96 Q0 120 62 96 M-28 52 L0 122 L28 52" fill="none" stroke="' + acc + '" stroke-width="2.5" stroke-opacity="0.75"/>' +
+              '<circle cx="-38" cy="84" r="5" fill="' + acc + '"/><circle cx="38" cy="84" r="5" fill="' + acc + '"/><circle cx="0" cy="106" r="5" fill="' + acc + '"/>' +
+              '<path d="M-18 28 L18 28 L14 54 L-14 54 Z" fill="' + darkSkin + '"/>' +
+              '<circle cx="0" cy="-14" r="44" fill="' + lightSkin + '"/>' +
+              '<path d="M-44 -14 C-46 -64 46 -64 44 -14 C34 -42 -34 -42 -44 -14 Z" fill="' + hairDark + '"/>' +
+              '<path d="M-40 -36 L40 -36 L34 -56 L-34 -56 Z" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
+              '<circle cx="-14" cy="-12" r="4" fill="' + hairDark + '"/><circle cx="14" cy="-12" r="4" fill="' + hairDark + '"/>' +
+              '<path d="M-12 6 Q0 16 12 6" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>' +
+              '<path d="M52 88 L112 34 A70 70 0 0 1 124 98 Z" fill="' + acc + '" fill-opacity="0.9" stroke="' + tLight + '" stroke-width="2"/>' +
+              '<circle cx="-98" cy="-42" r="10" fill="' + acc + '" fill-opacity="0.75"/><circle cx="108" cy="-58" r="7" fill="' + tLight + '" fill-opacity="0.7"/>' +
+            '</g>';
+        } else if (themeCfg.charKind === 'hari-ibu') {
+          art =
+            '<g>' +
+              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
+              '<path d="M-86 128 C-86 58 -48 36 0 36 C48 36 86 58 86 128 Z" fill="#BE185D" stroke="' + acc + '" stroke-width="2.5"/>' +
+              '<path d="M-50 -22 C-56 -66 56 -66 50 -22 C54 24 44 48 0 56 C-44 48 -54 24 -50 -22 Z" fill="#F472B6" stroke="' + acc + '" stroke-width="2"/>' +
+              '<circle cx="0" cy="-12" r="37" fill="' + lightSkin + '"/>' +
+              '<circle cx="-12" cy="-12" r="3.8" fill="' + hairDark + '"/><circle cx="12" cy="-12" r="3.8" fill="' + hairDark + '"/>' +
+              '<path d="M-10 5 Q0 14 10 5" fill="none" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/>' +
+              '<path d="M-74 78 Q-44 50 -24 88 Q-54 114 -74 78 Z" fill="#10B981"/>' +
+              '<circle cx="-54" cy="64" r="18" fill="#FB7185" stroke="' + tLight + '" stroke-width="2"/>' +
+              '<circle cx="-36" cy="78" r="15" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
+              '<circle cx="-68" cy="84" r="14" fill="#F43F5E" stroke="' + tLight + '" stroke-width="2"/>' +
+              '<path d="M74 -54 C74 -68 92 -68 92 -54 C92 -40 74 -28 74 -28 C74 -28 56 -40 56 -54 C56 -68 74 -68 74 -54 Z" fill="' + acc + '"/>' +
+            '</g>';
+        } else if (themeCfg.charKind === 'natal') {
+          art =
+            '<g>' +
+              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
+              '<rect x="-18" y="88" width="36" height="40" rx="4" fill="#78350F"/>' +
+              '<polygon points="0,-108 -56,-34 56,-34" fill="#059669" stroke="' + acc + '" stroke-width="2"/>' +
+              '<polygon points="0,-62 -76,22 76,22" fill="#047857" stroke="' + acc + '" stroke-width="2"/>' +
+              '<polygon points="0,-12 -96,88 96,88" fill="#065F46" stroke="' + acc + '" stroke-width="2"/>' +
+              '<path d="M0 -132 L6 -115 L24 -115 L10 -104 L15 -88 L0 -98 L-15 -88 L-10 -104 L-24 -115 L-6 -115 Z" fill="' + acc + '"/>' +
+              '<circle cx="-26" cy="2" r="8" fill="#EF4444"/><circle cx="28" cy="-8" r="8" fill="' + acc + '"/>' +
+              '<circle cx="-42" cy="56" r="9" fill="' + acc + '"/><circle cx="38" cy="48" r="9" fill="#EF4444"/><circle cx="0" cy="36" r="8" fill="#38BDF8"/>' +
+              '<rect x="-78" y="92" width="38" height="32" rx="4" fill="#DC2626" stroke="' + acc + '" stroke-width="2"/>' +
+              '<rect x="44" y="96" width="34" height="28" rx="4" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
+            '</g>';
+        } else if (themeCfg.charKind === 'ramadhan') {
+          art =
+            '<g>' +
+              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
+              '<path d="M-84 96 L-84 32 C-84 -24 -44 -58 0 -86 C44 -58 84 -24 84 32 L84 96 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
+              '<rect x="-106" y="10" width="22" height="86" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
+              '<rect x="84" y="10" width="22" height="86" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
+              '<polygon points="-95,-14 -109,10 -81,10" fill="' + acc + '"/><polygon points="95,-14 81,10 109,10" fill="' + acc + '"/>' +
+              '<path d="M-26 96 L-26 42 C-26 18 26 18 26 42 L26 96 Z" fill="' + acc + '" fill-opacity="0.28" stroke="' + acc + '" stroke-width="2.5"/>' +
+              '<path d="M22 -118 A32 32 0 1 0 56 -72 A26 26 0 1 1 22 -118 Z" fill="' + acc + '"/>' +
+              '<rect x="-76" y="-42" width="20" height="30" rx="6" fill="' + acc + '" fill-opacity="0.88" stroke="' + tLight + '" stroke-width="1.5"/>' +
+              '<line x1="-66" y1="-82" x2="-66" y2="-42" stroke="' + acc + '" stroke-width="2"/>' +
+              '<rect x="-124" y="96" width="248" height="14" rx="7" fill="' + acc + '"/>' +
+            '</g>';
+        } else if (themeCfg.charKind === 'kemerdekaan') {
+          art =
+            '<g>' +
+              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
+              '<path d="M18 -96 Q68 -110 114 -88 L114 -44 Q68 -64 18 -50 Z" fill="#DC2626"/>' +
+              '<path d="M18 -50 Q68 -64 114 -44 L114 -2 Q68 -22 18 -8 Z" fill="#FFFFFF"/>' +
+              '<rect x="12" y="-108" width="7" height="224" rx="3.5" fill="' + acc + '"/>' +
+              '<circle cx="15.5" cy="-112" r="8" fill="' + acc + '"/>' +
+              '<path d="M-86 126 C-86 64 -54 44 -20 44 C14 44 44 64 44 126 Z" fill="#FFFFFF" stroke="' + themeCfg.bg1 + '" stroke-width="2.5"/>' +
+              '<path d="M-66 48 L-20 120 L24 48" fill="none" stroke="#DC2626" stroke-width="4"/>' +
+              '<circle cx="-20" cy="-6" r="36" fill="' + lightSkin + '"/>' +
+              '<path d="M-58 -16 L18 -16 L10 -46 L-50 -46 Z" fill="#0F172A"/>' +
+              '<circle cx="-30" cy="-6" r="3.5" fill="#0F172A"/><circle cx="-10" cy="-6" r="3.5" fill="#0F172A"/>' +
+              '<path d="M-28 10 Q-20 18 -12 10" fill="none" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round"/>' +
+            '</g>';
+        } else if (themeCfg.charKind === 'guru') {
+          art =
+            '<g>' +
+              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
+              '<path d="M-88 128 C-88 64 -50 44 0 44 C50 44 88 64 88 128 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
+              '<polygon points="-24,44 0,92 24,44" fill="' + tLight + '"/>' +
+              '<circle cx="0" cy="-12" r="42" fill="' + lightSkin + '"/>' +
+              '<polygon points="0,-78 -60,-52 0,-30 60,-52" fill="#0F172A" stroke="' + acc + '" stroke-width="2.5"/>' +
+              '<line x1="52" y1="-52" x2="52" y2="-16" stroke="' + acc + '" stroke-width="3"/>' +
+              '<circle cx="-14" cy="-10" r="4" fill="#0F172A"/><circle cx="14" cy="-10" r="4" fill="#0F172A"/>' +
+              '<path d="M-12 8 Q0 18 12 8" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>' +
+              '<rect x="-78" y="66" width="54" height="42" rx="6" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
+              '<line x1="-51" y1="68" x2="-51" y2="106" stroke="' + themeCfg.bg1 + '" stroke-width="2.5"/>' +
+              '<path d="M84 -32 L90 -16 L106 -16 L93 -6 L98 10 L84 0 L70 10 L75 -6 L62 -16 L78 -16 Z" fill="' + acc + '"/>' +
+            '</g>';
+        } else if (themeCfg.charKind === 'kesehatan') {
+          art =
+            '<g>' +
+              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
+              '<path d="M0 -88 L76 -54 L76 16 C76 68 38 108 0 124 C-38 108 -76 68 -76 16 L-76 -54 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="4"/>' +
+              '<rect x="-16" y="-44" width="32" height="96" rx="8" fill="' + acc + '"/>' +
+              '<rect x="-48" y="-12" width="96" height="32" rx="8" fill="' + acc + '"/>' +
+              '<circle cx="-84" cy="48" r="24" fill="#10B981" fill-opacity="0.7" stroke="' + tLight + '" stroke-width="2"/>' +
+              '<circle cx="84" cy="-42" r="16" fill="' + acc + '" fill-opacity="0.7"/>' +
+            '</g>';
+        } else {
+          art =
+            '<g>' +
+              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
+              '<path d="M-92 128 C-92 64 -52 44 0 44 C52 44 92 64 92 128 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
+              '<polygon points="-24,44 0,88 24,44" fill="' + tLight + '"/>' +
+              '<circle cx="0" cy="-14" r="42" fill="' + lightSkin + '"/>' +
+              '<path d="M-42 -18 C-42 -66 42 -66 42 -18 C28 -42 -28 -42 -42 -18 Z" fill="#0F172A"/>' +
+              '<circle cx="-13" cy="-12" r="4" fill="#0F172A"/><circle cx="13" cy="-12" r="4" fill="#0F172A"/>' +
+              '<path d="M-11 6 Q0 16 11 6" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>' +
+              '<polygon points="46,48 112,20 112,86 46,66" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
+              '<circle cx="122" cy="42" r="6" fill="' + acc + '"/><circle cx="130" cy="64" r="5" fill="' + tLight + '"/>' +
+            '</g>';
+        }
+
+        return '<g transform="translate(' + cx + ',' + cy + ') scale(' + sc + ')">' + art + '</g>';
+      }
+
       let patternSvg = '';
       if (themeCfg.motif === 'kawung') {
         patternSvg =
@@ -11931,36 +12196,42 @@
           '</pattern>';
       }
 
-      const maxTitleChars = ratioMode === 'portrait' ? 18 : 24;
-      const titleLines = wrapSvgTextByChars(themeCfg.judul.toUpperCase(), maxTitleChars);
-      const titleFontSize = dims.w >= 1200 ? 74 : 60;
-      const titleLineH = dims.w >= 1200 ? 88 : 74;
-      const startTitleY = Math.round((dims.h * 0.43) - ((titleLines.length - 1) * titleLineH) / 2);
+      const isLandscape = ratioMode === 'landscape';
+      const maxTitleChars = isLandscape ? 19 : (ratioMode === 'portrait' ? 18 : 24);
+      const titleLines = wrapSvgTextByChars(themeCfg.judul.toUpperCase(), maxTitleChars).slice(0, 3);
+      const titleFontSize = isLandscape ? 60 : (dims.w >= 1200 ? 64 : 52);
+      const titleLineH = isLandscape ? 72 : (dims.w >= 1200 ? 76 : 62);
+      const startTitleY = isLandscape ? 320 : (ratioMode === 'portrait' ? 675 : 645);
+      const textX = isLandscape ? 78 : Math.round(dims.w / 2);
+      const textAnchor = isLandscape ? 'start' : 'middle';
 
       let titleTextEls = '';
       titleLines.forEach(function (tl, idx) {
         const yPos = startTitleY + idx * titleLineH;
-        titleTextEls += '<text x="' + (dims.w / 2) + '" y="' + yPos + '" text-anchor="middle" dominant-baseline="middle" ' +
+        titleTextEls += '<text x="' + textX + '" y="' + yPos + '" text-anchor="' + textAnchor + '" dominant-baseline="middle" ' +
           'font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="' + titleFontSize + '" ' +
-          'letter-spacing="1.5" fill="' + themeCfg.textLight + '">' + escapeSvgText(tl) + '</text>';
+          'letter-spacing="1.2" fill="' + themeCfg.textLight + '">' + escapeSvgText(tl) + '</text>';
       });
 
       const divY = startTitleY + (titleLines.length - 1) * titleLineH + Math.round(titleLineH * 0.72);
+      const divX = isLandscape ? 78 : Math.round(dims.w / 2 - 110);
       const subText = themeCfg.pesan.split('\n')[0];
-      const subLines = wrapSvgTextByChars(subText, ratioMode === 'portrait' ? 36 : 48).slice(0, 3);
+      const subLines = wrapSvgTextByChars(subText, isLandscape ? 38 : (ratioMode === 'portrait' ? 36 : 48)).slice(0, 3);
       let subTextEls = '';
       subLines.forEach(function (sl, idx) {
-        const sy = divY + 56 + idx * 42;
-        subTextEls += '<text x="' + (dims.w / 2) + '" y="' + sy + '" text-anchor="middle" dominant-baseline="middle" ' +
-          'font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="30" ' +
+        const sy = divY + 52 + idx * 38;
+        subTextEls += '<text x="' + textX + '" y="' + sy + '" text-anchor="' + textAnchor + '" dominant-baseline="middle" ' +
+          'font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="26" ' +
           'fill="' + themeCfg.subColor + '">' + escapeSvgText(sl) + '</text>';
       });
 
-      const topPillW = Math.min(dims.w - 160, 680);
-      const topPillX = Math.round((dims.w - topPillW) / 2);
-      const footPillW = Math.min(dims.w - 160, 720);
-      const footPillX = Math.round((dims.w - footPillW) / 2);
-      const footPillY = dims.h - 155;
+      const footPillW = isLandscape ? 620 : Math.min(dims.w - 160, 700);
+      const footPillX = isLandscape ? 78 : Math.round((dims.w - footPillW) / 2);
+      const footPillY = dims.h - 142;
+
+      const charEl = isLandscape
+        ? buildAiCharacterSvg(1135, 515, 1.32)
+        : buildAiCharacterSvg(Math.round(dims.w / 2), ratioMode === 'portrait' ? 388 : 368, ratioMode === 'portrait' ? 1.08 : 1.05);
 
       const svgParts = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="' + dims.w + '" height="' + dims.h + '" viewBox="0 0 ' + dims.w + ' ' + dims.h + '">',
@@ -11969,8 +12240,8 @@
               '<stop offset="0%" stop-color="' + themeCfg.bg1 + '"/>',
               '<stop offset="100%" stop-color="' + themeCfg.bg2 + '"/>',
             '</linearGradient>',
-            '<radialGradient id="centerGlow" cx="50%" cy="44%" r="58%">',
-              '<stop offset="0%" stop-color="' + themeCfg.accent + '" stop-opacity="0.22"/>',
+            '<radialGradient id="centerGlow" cx="' + (isLandscape ? '76%' : '50%') + '" cy="' + (isLandscape ? '52%' : '34%') + '" r="55%">',
+              '<stop offset="0%" stop-color="' + themeCfg.accent + '" stop-opacity="0.28"/>',
               '<stop offset="100%" stop-color="' + themeCfg.accent + '" stop-opacity="0"/>',
             '</radialGradient>',
             patternSvg,
@@ -11978,15 +12249,15 @@
           '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#bgGrad)"/>',
           '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#notifMotif)"/>',
           '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#centerGlow)"/>',
-          '<rect x="38" y="38" width="' + (dims.w - 76) + '" height="' + (dims.h - 76) + '" rx="26" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.72" stroke-width="5"/>',
-          '<rect x="54" y="54" width="' + (dims.w - 108) + '" height="' + (dims.h - 108) + '" rx="18" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.32" stroke-width="2"/>',
-          '<rect x="' + topPillX + '" y="94" width="' + topPillW + '" height="54" rx="27" fill="#FFFFFF" fill-opacity="0.14" stroke="' + themeCfg.accent + '" stroke-opacity="0.35" stroke-width="1.5"/>',
-          '<text x="' + (dims.w / 2) + '" y="122" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="' + themeCfg.accent + '">e-SIWALI • SRMA SIDENRENG RAPPANG</text>',
+          '<rect x="36" y="36" width="' + (dims.w - 72) + '" height="' + (dims.h - 72) + '" rx="26" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.72" stroke-width="5"/>',
+          '<rect x="50" y="50" width="' + (dims.w - 100) + '" height="' + (dims.h - 100) + '" rx="18" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.32" stroke-width="2"/>',
+          buildTopLeftBrandingSvg(),
+          charEl,
           titleTextEls,
-          '<rect x="' + Math.round(dims.w / 2 - 110) + '" y="' + divY + '" width="220" height="7" rx="3.5" fill="' + themeCfg.accent + '"/>',
+          '<rect x="' + divX + '" y="' + divY + '" width="220" height="7" rx="3.5" fill="' + themeCfg.accent + '"/>',
           subTextEls,
-          '<rect x="' + footPillX + '" y="' + footPillY + '" width="' + footPillW + '" height="62" rx="31" fill="' + themeCfg.accent + '"/>',
-          '<text x="' + (dims.w / 2) + '" y="' + (footPillY + 32) + '" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="24" letter-spacing="1" fill="#0F172A">' + escapeSvgText(badgeBottomText) + '</text>',
+          '<rect x="' + footPillX + '" y="' + footPillY + '" width="' + footPillW + '" height="58" rx="29" fill="' + themeCfg.accent + '"/>',
+          '<text x="' + (isLandscape ? (footPillX + footPillW / 2) : (dims.w / 2)) + '" y="' + (footPillY + 30) + '" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="1" fill="#0F172A">' + escapeSvgText(badgeBottomText) + '</text>',
         '</svg>'
       ];
 
