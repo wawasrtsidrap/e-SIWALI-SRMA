@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- QR Code Generator & HTML5 QR Scanner CDN -->
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -3011,15 +3011,15 @@
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
           <input type="text" id="notifAiPromptInput"
-            placeholder="Ketik perintah AI, misal: Poster Selamat Hari Batik Nasional 2 Oktober 2026"
+            placeholder="Ketik perintah AI ala Canva, misal: Poster Selamat Hari Batik Nasional 2 Oktober 2026"
             class="flex-1 px-3 py-2 border border-cyan-300 rounded-xl bg-white text-xs focus:ring-2 focus:ring-cyan-400">
           <button type="button" id="btnGenerateNotifAi" onclick="generateNotifAiDesign()"
             class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700 text-white font-extrabold text-xs shadow-md transition whitespace-nowrap flex items-center justify-center gap-1.5">
-            <span>✨ Buat Poster AI</span>
+            <span>✨ Cari Desain Ala Canva</span>
           </button>
         </div>
         <div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">
-          <span id="notifAiStatusBadge" class="text-[10.5px] font-semibold text-slate-600">Mode siap: AI Pelukis Gratis + Cadangan Gaya Poster Contoh</span>
+          <span id="notifAiStatusBadge" class="text-[10.5px] font-semibold text-slate-600">Menghasilkan 4 variasi desain ala Canva (Cream, Modern Arch, Luxury, &amp; Minimalist)</span>
           <button type="button" onclick="toggleNotifGeminiKeyBox()" class="text-[10.5px] font-bold text-indigo-700 hover:text-indigo-900 underline">
             🔑 Atur Kunci Gemini AI (Opsional)
           </button>
@@ -3029,6 +3029,14 @@
             oninput="saveNotifAdminGeminiKey(this.value)"
             class="flex-1 px-2.5 py-1.5 border border-indigo-200 rounded-lg bg-white text-[11px]">
           <span class="text-[10px] text-slate-500 font-medium">Aman: tidak dibagikan ke tabel publik</span>
+        </div>
+        <!-- Galeri 4 Variasi Desain Poster Ala Pencarian Canva -->
+        <div id="notifAiCanvaGalleryWrap" class="hidden pt-2 border-t border-cyan-200/80 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10.5px] font-black text-indigo-900 uppercase tracking-wider">🎨 Pilihan Hasil Desain Ala Canva (Klik untuk Memilih):</span>
+            <span id="notifAiCanvaCountBadge" class="text-[10px] font-bold text-cyan-800 bg-white/80 px-2 py-0.5 rounded-full border border-cyan-200">4 Variasi</span>
+          </div>
+          <div id="notifAiCanvaGallery" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
         </div>
       </div>
 
@@ -9566,17 +9574,6 @@
       filtered.forEach(function (item, idx) {
         const isAktif = (item.status || '').toLowerCase().indexOf('aktif') !== -1;
         const statusBadge = isAktif
-          ? '<span class="bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-amber-300">Aktif di Luar</span>'
-          : '<span class="bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-emerald-300">Sudah Kembali</span>';
-
-        const kamar = item.noKamar || getSiswaKamarByName(item.nama) || '-';
-        const penjemput = (item.namaPenjemput || '-') + (item.hubungan ? ' (' + item.hubungan + ')' : '');
-
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50 transition';
-        tr.innerHTML =
-          '<td class="py-2 px-2 text-center font-bold text-slate-500 border border-slate-300">' + (idx + 1) + '</td>' +
-          '<td class="py-2 px-2 font-mono text-xs font-bold text-navy border border-slate-300">' + (item.noSurat || '-') + '</td>' +
           '<td class="py-2 px-2 text-xs text-slate-600 border border-slate-300 whitespace-nowrap">' + (item.waktuKeluar || item.tanggal || '-') + '</td>' +
           '<td class="py-2 px-2.5 font-bold text-slate-900 border border-slate-300">' + (item.nama || '-') + '</td>' +
           '<td class="py-2 px-2 text-center text-xs font-semibold text-slate-700 border border-slate-300">' + kamar + '</td>' +
@@ -11551,7 +11548,12 @@
       if (elMulai) elMulai.value = s.NOTIF_MULAI || '';
       if (elSelesai) elSelesai.value = s.NOTIF_SELESAI || '';
       if (elGem) elGem.value = getNotifAdminGeminiKey();
-      if (statusBadge) statusBadge.innerText = 'Mode siap: AI Pelukis Gratis + Cadangan Gaya Poster Contoh';
+      if (statusBadge) statusBadge.innerText = 'Menghasilkan 4 variasi desain ala Canva (Cream, Modern Arch, Luxury, & Minimalist)';
+      window._notifCanvaVariants = [];
+      const galWrap = document.getElementById('notifAiCanvaGalleryWrap');
+      const galGrid = document.getElementById('notifAiCanvaGallery');
+      if (galWrap) galWrap.classList.add('hidden');
+      if (galGrid) galGrid.innerHTML = '';
 
       setNotifAdminGambarValue(getResolvedNotifImageUrl(s));
       updateNotifScheduleStatusBadge();
@@ -12055,7 +12057,253 @@
       ctx.closePath();
     }
 
-    async function composeEditorialPosterCanvas(bgDataUrl, themeCfg, ratioMode, badgeBottomText) {
+    function drawCanvasCanvaArchPath(ctx, x, y, w, h) {
+      const r = w / 2;
+      ctx.beginPath();
+      ctx.moveTo(x, y + h);
+      ctx.lineTo(x, y + r);
+      ctx.arc(x + r, y + r, r, Math.PI, 0, false);
+      ctx.lineTo(x + w, y + h);
+      ctx.closePath();
+    }
+
+    function selectNotifCanvaVariant(idx) {
+      const list = window._notifCanvaVariants || [];
+      if (!list[idx]) return;
+      list.forEach(function (v, i) {
+        const card = document.getElementById('notifCanvaCard_' + i);
+        const badge = document.getElementById('notifCanvaBadge_' + i);
+        if (card) {
+          card.className = i === idx
+            ? 'group relative rounded-xl overflow-hidden border-2 border-cyan-500 ring-2 ring-cyan-400/50 bg-white shadow-md cursor-pointer transition text-left'
+            : 'group relative rounded-xl overflow-hidden border border-slate-200 hover:border-indigo-400 bg-white shadow-xs cursor-pointer transition text-left';
+        }
+        if (badge) {
+          badge.className = i === idx
+            ? 'text-[9.5px] font-black text-white bg-cyan-600 px-1.5 py-0.5 rounded'
+            : 'text-[9.5px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded';
+          badge.innerText = i === idx ? '✓ Dipilih' : v.tag;
+        }
+      });
+      setNotifAdminGambarValue(list[idx].dataUrl);
+      const statusEl = document.getElementById('notifAiStatusBadge');
+      if (statusEl) statusEl.innerText = '✅ Dipilih: ' + list[idx].label + ' (Siap Pratinjau / Tayang)';
+    }
+
+    function renderNotifCanvaGallery(variants, activeIdx) {
+      window._notifCanvaVariants = variants || [];
+      const wrap = document.getElementById('notifAiCanvaGalleryWrap');
+      const grid = document.getElementById('notifAiCanvaGallery');
+      const cntBadge = document.getElementById('notifAiCanvaCountBadge');
+      if (!wrap || !grid) return;
+
+      if (!variants || variants.length === 0) {
+        wrap.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      if (cntBadge) cntBadge.innerText = variants.length + ' Variasi Gaya Canva';
+      grid.innerHTML = variants.map(function (v, i) {
+        const isAct = i === activeIdx;
+        const borderCls = isAct
+          ? 'group relative rounded-xl overflow-hidden border-2 border-cyan-500 ring-2 ring-cyan-400/50 bg-white shadow-md cursor-pointer transition text-left'
+          : 'group relative rounded-xl overflow-hidden border border-slate-200 hover:border-indigo-400 bg-white shadow-xs cursor-pointer transition text-left';
+        const badgeCls = isAct
+          ? 'text-[9.5px] font-black text-white bg-cyan-600 px-1.5 py-0.5 rounded'
+          : 'text-[9.5px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded';
+        const badgeTxt = isAct ? '✓ Dipilih' : v.tag;
+
+        return '<button type="button" id="notifCanvaCard_' + i + '" onclick="selectNotifCanvaVariant(' + i + ')" class="' + borderCls + '">' +
+          '<div class="aspect-[4/3] w-full bg-slate-100 overflow-hidden flex items-center justify-center">' +
+            '<img src="' + v.dataUrl + '" alt="' + v.label + '" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">' +
+          '</div>' +
+          '<div class="p-1.5 bg-white flex items-center justify-between gap-1 border-t border-slate-100">' +
+            '<span class="text-[10px] font-extrabold text-slate-800 truncate">' + v.label + '</span>' +
+            '<span id="notifCanvaBadge_' + i + '" class="' + badgeCls + '">' + badgeTxt + '</span>' +
+          '</div>' +
+        '</button>';
+      }).join('');
+
+      wrap.classList.remove('hidden');
+    }
+
+    function buildStandaloneHeroSvgDataUrl(themeCfg) {
+      const acc = themeCfg.accent;
+      const tLight = '#FFFFFF';
+      const darkSkin = '#E2A07B';
+      const lightSkin = '#FCD5B5';
+      const hairDark = '#1E293B';
+      let art = '';
+
+      if (themeCfg.charKind === 'batik') {
+        art =
+          '<path d="M-210 155 Q-145 45 -95 95 Q-135 160 -210 175 Z" fill="' + acc + '" fill-opacity="0.45" stroke="#B45309" stroke-opacity="0.45" stroke-width="2"/>' +
+          '<path d="M210 155 Q145 45 95 95 Q135 160 210 175 Z" fill="' + acc + '" fill-opacity="0.45" stroke="#B45309" stroke-opacity="0.45" stroke-width="2"/>' +
+          '<g transform="translate(-72,10)">' +
+            '<path d="M-54 155 L54 155 L46 42 C46 18 -46 18 -46 42 Z" fill="#FFFBEB" stroke="' + acc + '" stroke-width="2.5"/>' +
+            '<path d="M-40 46 Q-12 72 16 46 M-42 82 Q0 105 42 82" fill="none" stroke="#0E7490" stroke-width="4" stroke-opacity="0.75"/>' +
+            '<path d="M-28 60 Q10 90 36 56" fill="none" stroke="#B45309" stroke-width="3" stroke-opacity="0.8"/>' +
+            '<rect x="-12" y="4" width="24" height="24" rx="8" fill="' + lightSkin + '"/>' +
+            '<circle cx="0" cy="-28" r="36" fill="' + lightSkin + '"/>' +
+            '<path d="M-36 -30 C-36 -74 36 -74 36 -30 C24 -52 -24 -52 -36 -30 Z" fill="' + hairDark + '"/>' +
+            '<circle cx="-13" cy="-26" r="10" fill="none" stroke="' + hairDark + '" stroke-width="2.5"/><circle cx="13" cy="-26" r="10" fill="none" stroke="' + hairDark + '" stroke-width="2.5"/><line x1="-3" y1="-26" x2="3" y2="-26" stroke="' + hairDark + '" stroke-width="2"/>' +
+            '<circle cx="-13" cy="-26" r="3" fill="' + hairDark + '"/><circle cx="13" cy="-26" r="3" fill="' + hairDark + '"/>' +
+            '<path d="M-9 -10 Q0 -2 9 -10" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<path d="M-22 68 L0 36 L22 68 Z" fill="' + lightSkin + '" stroke="#B45309" stroke-width="2"/>' +
+          '</g>' +
+          '<g transform="translate(68,14)">' +
+            '<path d="M-56 152 L56 152 L48 38 C48 14 -48 14 -48 38 Z" fill="#D97706" stroke="#FDE68A" stroke-width="2.5"/>' +
+            '<circle cx="-22" cy="64" r="6" fill="#FDE68A"/><circle cx="22" cy="64" r="6" fill="#FDE68A"/><circle cx="0" cy="92" r="6" fill="#FDE68A"/><circle cx="-24" cy="120" r="6" fill="#FDE68A"/><circle cx="24" cy="120" r="6" fill="#FDE68A"/>' +
+            '<path d="M-40 -32 C-44 -72 44 -72 40 -32 L46 28 C24 38 -24 38 -46 28 Z" fill="#FFFBEB" stroke="' + acc + '" stroke-width="2"/>' +
+            '<circle cx="0" cy="-24" r="31" fill="' + lightSkin + '"/>' +
+            '<circle cx="-10" cy="-24" r="3.2" fill="' + hairDark + '"/><circle cx="10" cy="-24" r="3.2" fill="' + hairDark + '"/>' +
+            '<path d="M-8 -8 Q0 -1 8 -8" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<path d="M-20 66 L0 34 L20 66 Z" fill="' + lightSkin + '" stroke="#9A3412" stroke-width="2"/>' +
+          '</g>';
+      } else if (themeCfg.charKind === 'ubur') {
+        art =
+          '<circle cx="-118" cy="-82" r="16" fill="' + acc + '" fill-opacity="0.3" stroke="#0E7490" stroke-opacity="0.5" stroke-width="2"/>' +
+          '<circle cx="122" cy="-58" r="20" fill="' + acc + '" fill-opacity="0.26" stroke="#0E7490" stroke-opacity="0.5" stroke-width="2"/>' +
+          '<path d="M-78 24 Q-92 84 -66 138" fill="none" stroke="' + acc + '" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M-44 30 Q-56 92 -32 148" fill="none" stroke="#0891B2" stroke-width="6.5" stroke-linecap="round"/>' +
+          '<path d="M-12 32 Q-4 96 -16 156" fill="none" stroke="' + acc + '" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M20 32 Q32 96 14 152" fill="none" stroke="#0891B2" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M52 28 Q68 90 42 142" fill="none" stroke="' + acc + '" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M80 22 Q100 80 74 128" fill="none" stroke="#0891B2" stroke-width="6" stroke-linecap="round"/>' +
+          '<path d="M-104 12 C-104 -86 104 -86 104 12 C82 28 58 12 40 28 C20 12 0 30 -20 12 C-40 28 -62 12 -82 28 C-92 22 -98 18 -104 12 Z" fill="' + acc + '" fill-opacity="0.55" stroke="#0E7490" stroke-width="4.5"/>' +
+          '<path d="M-86 4 C-84 -68 84 -68 86 4 C62 14 38 2 20 14 C0 2 -20 14 -40 2 C-58 14 -72 10 -86 4 Z" fill="' + acc + '" fill-opacity="0.78"/>' +
+          '<ellipse cx="-38" cy="-38" rx="22" ry="13" fill="' + tLight + '" fill-opacity="0.55" transform="rotate(-18 -38 -38)"/>' +
+          '<circle cx="32" cy="-36" r="11" fill="' + tLight + '" fill-opacity="0.45"/><circle cx="-24" cy="-8" r="5.5" fill="#0F172A"/><circle cx="24" cy="-8" r="5.5" fill="#0F172A"/>' +
+          '<path d="M-10 6 Q0 16 10 6" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>';
+      } else if (themeCfg.charKind === 'laut') {
+        art =
+          '<path d="M-140 82 Q-70 46 0 82 T140 82" fill="none" stroke="' + acc + '" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M-120 108 Q-60 80 0 108 T120 108" fill="none" stroke="#0284C7" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<path d="M-76 4 C-42 -54 40 -54 80 4 C40 48 -42 48 -76 4 Z" fill="' + acc + '" stroke="#0369A1" stroke-width="3.5"/>' +
+          '<polygon points="-72,4 -114,-32 -102,4 -114,40" fill="' + acc + '" stroke="#0369A1" stroke-width="2.5"/>' +
+          '<circle cx="40" cy="-8" r="6.5" fill="#0F172A"/>';
+      } else if (themeCfg.charKind === 'hari-ibu') {
+        art =
+          '<path d="M-96 148 C-96 64 -52 38 0 38 C52 38 96 64 96 148 Z" fill="#BE185D" stroke="' + acc + '" stroke-width="3"/>' +
+          '<path d="M-54 -22 C-60 -70 60 -70 54 -22 C58 26 48 52 0 60 C-48 52 -58 26 -54 -22 Z" fill="#F472B6" stroke="' + acc + '" stroke-width="2.5"/>' +
+          '<circle cx="0" cy="-12" r="40" fill="' + lightSkin + '"/>' +
+          '<circle cx="-12" cy="-12" r="4" fill="' + hairDark + '"/><circle cx="12" cy="-12" r="4" fill="' + hairDark + '"/>' +
+          '<path d="M-10 6 Q0 16 10 6" fill="none" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M-84 84 Q-48 52 -26 94 Q-60 124 -84 84 Z" fill="#10B981"/>' +
+          '<circle cx="-58" cy="68" r="20" fill="#FB7185" stroke="' + tLight + '" stroke-width="2"/>' +
+          '<circle cx="-38" cy="84" r="16" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
+          '<circle cx="-74" cy="90" r="15" fill="#F43F5E" stroke="' + tLight + '" stroke-width="2"/>';
+      } else if (themeCfg.charKind === 'natal') {
+        art =
+          '<rect x="-20" y="96" width="40" height="48" rx="4" fill="#78350F"/>' +
+          '<polygon points="0,-122 -64,-38 64,-38" fill="#059669" stroke="' + acc + '" stroke-width="2.5"/>' +
+          '<polygon points="0,-70 -88,26 88,26" fill="#047857" stroke="' + acc + '" stroke-width="2.5"/>' +
+          '<polygon points="0,-14 -112,96 112,96" fill="#065F46" stroke="' + acc + '" stroke-width="2.5"/>' +
+          '<path d="M0 -148 L7 -128 L28 -128 L11 -116 L17 -96 L0 -108 L-17 -96 L-11 -116 L-28 -128 L-7 -128 Z" fill="' + acc + '"/>' +
+          '<circle cx="-30" cy="4" r="9" fill="#EF4444"/><circle cx="32" cy="-10" r="9" fill="' + acc + '"/>' +
+          '<circle cx="-48" cy="62" r="10" fill="' + acc + '"/><circle cx="44" cy="54" r="10" fill="#EF4444"/>';
+      } else if (themeCfg.charKind === 'ramadhan') {
+        art =
+          '<path d="M-98 110 L-98 34 C-98 -32 -52 -72 0 -102 C52 -72 98 -32 98 34 L98 110 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
+          '<rect x="-124" y="12" width="26" height="98" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
+          '<rect x="98" y="12" width="26" height="98" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
+          '<polygon points="-111,-16 -127,12 -95,12" fill="' + acc + '"/><polygon points="111,-16 95,12 127,12" fill="' + acc + '"/>' +
+          '<path d="M-30 110 L-30 46 C-30 18 30 18 30 46 L30 110 Z" fill="' + acc + '" fill-opacity="0.35" stroke="' + acc + '" stroke-width="3"/>' +
+          '<path d="M24 -136 A36 36 0 1 0 64 -84 A28 28 0 1 1 24 -136 Z" fill="' + acc + '"/>' +
+          '<rect x="-145" y="110" width="290" height="16" rx="8" fill="' + acc + '"/>';
+      } else if (themeCfg.charKind === 'kemerdekaan') {
+        art =
+          '<path d="M22 -108 Q78 -124 132 -98 L132 -48 Q78 -72 22 -56 Z" fill="#DC2626"/>' +
+          '<path d="M22 -56 Q78 -72 132 -48 L132 2 Q78 -24 22 -8 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<rect x="14" y="-122" width="8" height="256" rx="4" fill="' + acc + '"/>' +
+          '<path d="M-98 142 C-98 72 -62 48 -24 48 C14 48 50 72 50 142 Z" fill="#FFFFFF" stroke="' + themeCfg.bg1 + '" stroke-width="3"/>' +
+          '<circle cx="-24" cy="-8" r="40" fill="' + lightSkin + '"/>' +
+          '<path d="M-66 -20 L20 -20 L12 -52 L-56 -52 Z" fill="#0F172A"/>' +
+          '<circle cx="-36" cy="-8" r="4" fill="#0F172A"/><circle cx="-12" cy="-8" r="4" fill="#0F172A"/>';
+      } else if (themeCfg.charKind === 'kucing') {
+        art =
+          '<polygon points="-72,-26 -88,-104 -20,-64" fill="' + acc + '" stroke="#9A3412" stroke-width="3"/>' +
+          '<polygon points="72,-26 88,-104 20,-64" fill="' + acc + '" stroke="#9A3412" stroke-width="3"/>' +
+          '<ellipse cx="0" cy="4" rx="84" ry="70" fill="' + acc + '" stroke="#9A3412" stroke-width="3"/>' +
+          '<circle cx="-28" cy="-10" r="8" fill="#0F172A"/><circle cx="28" cy="-10" r="8" fill="#0F172A"/>' +
+          '<polygon points="0,18 -10,6 10,6" fill="#FB7185"/>' +
+          '<path d="M-16 26 Q-8 36 0 26 Q8 36 16 26" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>';
+      } else if (themeCfg.charKind === 'kupu') {
+        art =
+          '<path d="M-8 -12 C-86 -104 -146 -30 -110 32 C-84 50 -38 26 -8 10 Z" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
+          '<path d="M8 -12 C86 -104 146 -30 110 32 C84 50 38 26 8 10 Z" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
+          '<path d="M-8 14 C-76 30 -106 106 -50 118 C-20 122 -12 64 -8 32 Z" fill="' + acc + '" stroke="' + themeCfg.bg1 + '" stroke-width="3"/>' +
+          '<path d="M8 14 C76 30 106 106 50 118 C20 122 12 64 8 32 Z" fill="' + acc + '" stroke="' + themeCfg.bg1 + '" stroke-width="3"/>' +
+          '<rect x="-8" y="-42" width="16" height="108" rx="8" fill="#0F172A"/>';
+      } else if (themeCfg.charKind === 'burung') {
+        art =
+          '<path d="M-98 -22 C-48 -94 16 -78 28 -22 C60 -42 100 -30 112 -8 C78 20 52 50 -4 60 C-48 66 -88 28 -98 -22 Z" fill="#FFFFFF" stroke="' + themeCfg.bg2 + '" stroke-width="3.5"/>' +
+          '<path d="M-28 -14 C-66 -98 -128 -74 -106 -12 Z" fill="' + acc + '" stroke="' + themeCfg.bg2 + '" stroke-width="2"/>' +
+          '<polygon points="108,-10 140,-16 114,6" fill="' + acc + '"/>';
+      } else if (themeCfg.charKind === 'alam') {
+        art =
+          '<circle cx="0" cy="22" r="94" fill="#0284C7" stroke="' + acc + '" stroke-width="4.5"/>' +
+          '<path d="M-54 -24 Q-14 -4 16 -28 Q48 -12 44 26 Q14 48 -24 38 Q-54 26 -54 -24 Z" fill="#22C55E"/>' +
+          '<line x1="0" y1="-72" x2="0" y2="-130" stroke="#15803D" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M0 -100 Q-50 -142 -74 -98 Q-40 -66 0 -100 Z" fill="#22C55E" stroke="#14532D" stroke-width="2"/>' +
+          '<path d="M0 -112 Q52 -150 74 -104 Q38 -74 0 -112 Z" fill="#4ADE80" stroke="#14532D" stroke-width="2"/>';
+      } else if (themeCfg.charKind === 'kopi') {
+        art =
+          '<path d="M-76 -14 L76 -14 L60 84 C54 106 32 118 0 118 C-32 118 -54 106 -60 84 Z" fill="#78350F" stroke="' + acc + '" stroke-width="4"/>' +
+          '<path d="M72 6 C110 6 110 64 64 64" fill="none" stroke="#78350F" stroke-width="11" stroke-linecap="round"/>' +
+          '<ellipse cx="0" cy="124" rx="102" ry="14" fill="' + acc + '"/>' +
+          '<path d="M-30 -40 Q-44 -74 -20 -102 M0 -42 Q-14 -78 10 -110 M30 -40 Q16 -74 38 -102" fill="none" stroke="' + acc + '" stroke-width="6" stroke-linecap="round"/>';
+      } else if (themeCfg.charKind === 'buku') {
+        art =
+          '<path d="M-112 -32 Q-56 -62 0 -34 Q56 -62 112 -32 L112 90 Q56 62 0 90 Q-56 62 -112 90 Z" fill="#FFFBEB" stroke="' + themeCfg.bg2 + '" stroke-width="4.5"/>' +
+          '<line x1="0" y1="-34" x2="0" y2="90" stroke="' + themeCfg.bg1 + '" stroke-width="4.5"/>' +
+          '<path d="M0 -132 L8 -108 L32 -108 L13 -94 L20 -70 L0 -84 L-20 -70 L-13 -94 L-32 -108 L-8 -108 Z" fill="' + acc + '"/>';
+      } else if (themeCfg.charKind === 'antariksa') {
+        art =
+          '<ellipse cx="0" cy="12" rx="134" ry="34" fill="none" stroke="' + acc + '" stroke-width="4.5" transform="rotate(-24)"/>' +
+          '<path d="M0 -122 C44 -70 44 26 24 72 L-24 72 C-44 26 -44 -70 0 -122 Z" fill="#F8FAFC" stroke="' + themeCfg.bg2 + '" stroke-width="4"/>' +
+          '<polygon points="-30,28 -68,74 -24,64" fill="' + acc + '"/><polygon points="30,28 68,74 24,64" fill="' + acc + '"/>' +
+          '<circle cx="0" cy="-30" r="20" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
+          '<path d="M-16 76 Q0 134 16 76 Z" fill="#F97316"/>';
+      } else if (themeCfg.charKind === 'olahraga' || themeCfg.charKind === 'ultah') {
+        art =
+          '<path d="M-62 -74 L62 -74 L48 18 C42 52 -42 52 -48 18 Z" fill="' + acc + '" stroke="#B45309" stroke-width="4"/>' +
+          '<path d="M-58 -52 C-102 -52 -102 14 -48 10 M58 -52 C102 -52 102 14 48 10" fill="none" stroke="' + acc + '" stroke-width="8"/>' +
+          '<rect x="-16" y="44" width="32" height="50" fill="' + acc + '"/><rect x="-52" y="92" width="104" height="26" rx="8" fill="#1E293B"/>' +
+          '<path d="M0 -124 L7 -106 L26 -106 L11 -94 L16 -76 L0 -88 L-16 -76 L-11 -94 L-26 -106 L-7 -106 Z" fill="#F59E0B"/>';
+      } else if (themeCfg.charKind === 'musik') {
+        art =
+          '<path d="M-28 66 L-28 -78 L72 -102 L72 42" fill="none" stroke="' + themeCfg.bg2 + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<ellipse cx="-48" cy="66" rx="28" ry="20" fill="' + acc + '" stroke="' + themeCfg.bg1 + '" stroke-width="3.5" transform="rotate(-18 -48 66)"/>' +
+          '<ellipse cx="52" cy="42" rx="28" ry="20" fill="' + acc + '" stroke="' + themeCfg.bg1 + '" stroke-width="3.5" transform="rotate(-18 52 42)"/>';
+      } else if (themeCfg.charKind === 'guru') {
+        art =
+          '<path d="M-98 148 C-98 72 -56 48 0 48 C56 48 98 72 98 148 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
+          '<circle cx="0" cy="-14" r="46" fill="' + lightSkin + '"/>' +
+          '<polygon points="0,-88 -68,-58 0,-34 68,-58" fill="#0F172A" stroke="' + acc + '" stroke-width="3"/>' +
+          '<rect x="-86" y="72" width="60" height="48" rx="6" fill="' + acc + '" stroke="#0F172A" stroke-width="2"/>';
+      } else if (themeCfg.charKind === 'kesehatan') {
+        art =
+          '<path d="M0 -102 L88 -62 L88 18 C88 78 44 124 0 142 C-44 124 -88 78 -88 18 L-88 -62 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="4.5"/>' +
+          '<rect x="-18" y="-50" width="36" height="110" rx="10" fill="' + acc + '"/>' +
+          '<rect x="-55" y="-13" width="110" height="36" rx="10" fill="' + acc + '"/>';
+      } else {
+        art =
+          '<path d="M-104 148 C-104 72 -58 48 0 48 C58 48 104 72 104 148 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
+          '<polygon points="-28,48 0,98 28,48" fill="' + tLight + '"/>' +
+          '<circle cx="0" cy="-16" r="46" fill="' + lightSkin + '"/>' +
+          '<path d="M-46 -20 C-46 -74 46 -74 46 -20 C32 -46 -32 -46 -46 -20 Z" fill="#0F172A"/>' +
+          '<circle cx="-14" cy="-14" r="4.5" fill="#0F172A"/><circle cx="14" cy="-14" r="4.5" fill="#0F172A"/>' +
+          '<path d="M-12 6 Q0 18 12 6" fill="none" stroke="#9A3412" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<polygon points="52,54 128,22 128,96 52,74" fill="' + acc + '" stroke="#0F172A" stroke-width="2"/>';
+      }
+
+      const svgStr = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="-240 -175 480 360">' + art + '</svg>';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+    }
+
+    async function renderCanvaStylePosterVariant(variantKey, artImg, isRasterAi, themeCfg, ratioMode, badgeBottomText, customLogoImg) {
       const dims = ratioMode === 'landscape'
         ? { w: 1440, h: 1080 }
         : (ratioMode === 'square' ? { w: 1200, h: 1200 } : { w: 1200, h: 1600 });
@@ -12064,128 +12312,10 @@
       cvs.width = dims.w;
       cvs.height = dims.h;
       const ctx = cvs.getContext('2d');
-
-      // 1. Lukisan AI Cover Penuh + Gradasi Keterbacaan Atas/Bawah
-      const bgImg = await loadImageElForCanvas(bgDataUrl);
-      const scaleCover = Math.max(dims.w / bgImg.width, dims.h / bgImg.height);
-      const drawW = bgImg.width * scaleCover;
-      const drawH = bgImg.height * scaleCover;
-      ctx.drawImage(bgImg, (dims.w - drawW) / 2, (dims.h - drawH) / 2, drawW, drawH);
-
-      const topVig = ctx.createLinearGradient(0, 0, 0, dims.h * 0.44);
-      topVig.addColorStop(0, 'rgba(10, 12, 18, 0.84)');
-      topVig.addColorStop(0.58, 'rgba(10, 12, 18, 0.45)');
-      topVig.addColorStop(1, 'rgba(10, 12, 18, 0)');
-      ctx.fillStyle = topVig;
-      ctx.fillRect(0, 0, dims.w, dims.h * 0.44);
-
-      const botVig = ctx.createLinearGradient(0, dims.h * 0.72, 0, dims.h);
-      botVig.addColorStop(0, 'rgba(10, 12, 18, 0)');
-      botVig.addColorStop(0.65, 'rgba(10, 12, 18, 0.62)');
-      botVig.addColorStop(1, 'rgba(10, 12, 18, 0.90)');
-      ctx.fillStyle = botVig;
-      ctx.fillRect(0, dims.h * 0.72, dims.w, dims.h * 0.28);
-
-      // 2. Bingkai Garis Halus & Ornamen Sisi Simetris
-      ctx.save();
-      ctx.strokeStyle = themeCfg.accent;
-      ctx.globalAlpha = 0.52;
-      ctx.lineWidth = 3;
-      drawCanvasRoundedRectPath(ctx, 28, 28, dims.w - 56, dims.h - 56, 20);
-      ctx.stroke();
-      ctx.restore();
-
-      // 3. Logo & Nama Instansi di Pojok Kiri Atas (Selaras Warna Poster AI)
-      const rawNama = (appState.settings && appState.settings.NAMA_INSTANSI)
-        ? appState.settings.NAMA_INSTANSI.trim()
-        : 'Sekolah Rakyat Kab. Sidenreng Rappang';
-      const displayNama = rawNama.length > 48 ? (rawNama.slice(0, 46) + '...') : rawNama;
-      const brandFontSz = displayNama.length > 34 ? 18 : 21;
-      ctx.font = '800 ' + brandFontSz + 'px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
-      const txtMetrics = ctx.measureText(displayNama);
-      const pillW = Math.min(dims.w - 110, Math.max(380, txtMetrics.width + 135));
-
-      ctx.save();
-      ctx.fillStyle = 'rgba(10, 14, 24, 0.66)';
-      ctx.strokeStyle = themeCfg.accent;
-      ctx.lineWidth = 2;
-      drawCanvasRoundedRectPath(ctx, 52, 50, pillW, 76, 38);
-      ctx.fill();
-      ctx.stroke();
-
-      // Emblem Logo Kiri Atas
-      const logoX = 90;
-      const logoY = 88;
-      const rawLogo = (appState.settings && appState.settings.LOGO_URL) ? appState.settings.LOGO_URL.trim() : '';
-      let logoDrawn = false;
-      if (rawLogo.indexOf('data:image/') === 0) {
-        try {
-          const customLogo = await loadImageElForCanvas(rawLogo);
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(logoX, logoY, 27, 0, Math.PI * 2);
-          ctx.clip();
-          ctx.drawImage(customLogo, logoX - 27, logoY - 27, 54, 54);
-          ctx.restore();
-          logoDrawn = true;
-        } catch (eLogo) {}
-      }
-      if (!logoDrawn) {
-        ctx.fillStyle = themeCfg.bg1;
-        ctx.beginPath();
-        ctx.arc(logoX, logoY, 29, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = themeCfg.accent;
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-        // Bintang & Buku Mini
-        ctx.fillStyle = themeCfg.accent;
-        ctx.beginPath();
-        ctx.moveTo(logoX, logoY - 16);
-        ctx.lineTo(logoX + 5, logoY - 4);
-        ctx.lineTo(logoX + 17, logoY - 4);
-        ctx.lineTo(logoX + 7, logoY + 4);
-        ctx.lineTo(logoX + 11, logoY + 15);
-        ctx.lineTo(logoX, logoY + 8);
-        ctx.lineTo(logoX - 11, logoY + 15);
-        ctx.lineTo(logoX - 7, logoY + 4);
-        ctx.lineTo(logoX - 17, logoY - 4);
-        ctx.lineTo(logoX - 5, logoY - 4);
-        ctx.closePath();
-        ctx.fill();
-      } else {
-        ctx.strokeStyle = themeCfg.accent;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(logoX, logoY, 28, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = themeCfg.textLight;
-      ctx.font = '800 ' + brandFontSz + 'px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
-      ctx.fillText(displayNama, 134, 79);
-      ctx.fillStyle = themeCfg.accent;
-      ctx.font = '700 13px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
-      ctx.fillText('e-SIWALI • JENJANG SRMA RESMI', 134, 102);
-      ctx.restore();
-
-      // 4. Tipografi Editorial Bertumpuk Gaya Contoh Poster (Kicker Sans + Judul Serif Besar)
       const heading = splitEditorialHeading(themeCfg.judul);
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
-      ctx.shadowBlur = 16;
-      ctx.shadowOffsetY = 3;
+      const isLand = ratioMode === 'landscape';
 
-      const kickerY = ratioMode === 'landscape' ? 182 : 206;
-      ctx.fillStyle = themeCfg.subColor;
-      ctx.font = '700 26px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
-      ctx.fillText(heading.kicker.split('').join(' '), dims.w / 2, kickerY);
-
-      function wrapCanvasEditorialWords(str, maxW) {
+      function wrapCanvasWords(str, maxW) {
         const words = String(str || '').split(/\s+/);
         const lines = [];
         let cur = '';
@@ -12202,21 +12332,408 @@
         return lines;
       }
 
-      const mainFontSz = ratioMode === 'square' ? 76 : (ratioMode === 'landscape' ? 72 : 84);
-      ctx.font = '700 ' + mainFontSz + 'px Georgia, "Times New Roman", serif';
-      const mainLines = wrapCanvasEditorialWords(heading.main, dims.w - 160).slice(0, 3);
-      const mainLineH = Math.round(mainFontSz * 1.12);
-      const startMainY = kickerY + 64;
-      ctx.fillStyle = '#FFFFFF';
-      mainLines.forEach(function (ln, idx) {
-        ctx.fillText(ln, dims.w / 2, startMainY + idx * mainLineH);
-      });
+      function drawInstansiHeaderBadge(isLightBg) {
+        const rawNama = (appState.settings && appState.settings.NAMA_INSTANSI)
+          ? appState.settings.NAMA_INSTANSI.trim()
+          : 'Sekolah Rakyat Kab. Sidenreng Rappang';
+        const displayNama = rawNama.length > 48 ? (rawNama.slice(0, 46) + '...') : rawNama;
+        const brandFontSz = displayNama.length > 34 ? 17 : 20;
+        ctx.font = '800 ' + brandFontSz + 'px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
+        const txtW = ctx.measureText(displayNama).width;
+        const pillW = Math.min(dims.w - 104, Math.max(370, txtW + 130));
 
-      // 5. Tanggal Bersih Bawah Tengah (Seperti Contoh "02 OKTOBER 2026")
-      ctx.font = '800 26px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(badgeBottomText.toUpperCase(), dims.w / 2, dims.h - 76);
-      ctx.restore();
+        ctx.save();
+        ctx.fillStyle = isLightBg ? 'rgba(255, 255, 255, 0.88)' : 'rgba(10, 14, 24, 0.66)';
+        ctx.strokeStyle = isLightBg ? themeCfg.bg2 : themeCfg.accent;
+        ctx.lineWidth = 2;
+        drawCanvasRoundedRectPath(ctx, 48, 44, pillW, 72, 36);
+        ctx.fill();
+        ctx.stroke();
+
+        const lx = 84;
+        const ly = 80;
+        if (customLogoImg) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(lx, ly, 25, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(customLogoImg, lx - 25, ly - 25, 50, 50);
+          ctx.restore();
+          ctx.strokeStyle = isLightBg ? themeCfg.bg2 : themeCfg.accent;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(lx, ly, 26, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = themeCfg.bg1;
+          ctx.beginPath();
+          ctx.arc(lx, ly, 27, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = themeCfg.accent;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.fillStyle = themeCfg.accent;
+          ctx.beginPath();
+          ctx.moveTo(lx, ly - 15);
+          ctx.lineTo(lx + 4, ly - 4);
+          ctx.lineTo(lx + 15, ly - 4);
+          ctx.lineTo(lx + 6, ly + 3);
+          ctx.lineTo(lx + 10, ly + 14);
+          ctx.lineTo(lx, ly + 7);
+          ctx.lineTo(lx - 10, ly + 14);
+          ctx.lineTo(lx - 6, ly + 3);
+          ctx.lineTo(lx - 15, ly - 4);
+          ctx.lineTo(lx - 4, ly - 4);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = isLightBg ? themeCfg.bg1 : '#FFFFFF';
+        ctx.font = '800 ' + brandFontSz + 'px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
+        ctx.fillText(displayNama, 124, 71);
+        ctx.fillStyle = isLightBg ? themeCfg.bg2 : themeCfg.accent;
+        ctx.font = '700 12.5px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
+        ctx.fillText('e-SIWALI • JENJANG SRMA RESMI', 124, 94);
+        ctx.restore();
+      }
+
+      if (variantKey === 'cream') {
+        // VARIASI 1: Canva Cream Editorial Classic (Krem Hangat + Watercolor + Script-Serif + Botanical)
+        ctx.fillStyle = '#FDF7EE';
+        ctx.fillRect(0, 0, dims.w, dims.h);
+
+        // Sapuan cat air lembut (watercolor circles)
+        ctx.save();
+        ctx.globalAlpha = 0.13;
+        ctx.fillStyle = themeCfg.accent;
+        ctx.beginPath();
+        ctx.arc(dims.w * 0.85, dims.h * 0.16, dims.w * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = themeCfg.bg2;
+        ctx.beginPath();
+        ctx.arc(dims.w * 0.14, dims.h * 0.86, dims.w * 0.30, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Bingkai garis tipis elegan Canva
+        ctx.save();
+        ctx.strokeStyle = themeCfg.bg2;
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = 2.5;
+        drawCanvasRoundedRectPath(ctx, 28, 28, dims.w - 56, dims.h - 56, 22);
+        ctx.stroke();
+        ctx.restore();
+
+        drawInstansiHeaderBadge(true);
+
+        // Tipografi Script Kaligrafi + Display Serif
+        const tx = isLand ? dims.w * 0.32 : dims.w / 2;
+        const kickY = isLand ? 235 : 212;
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = themeCfg.bg2;
+        ctx.font = 'italic 600 48px "Great Vibes", Georgia, cursive';
+        ctx.fillText(heading.kicker.charAt(0) + heading.kicker.slice(1).toLowerCase(), tx, kickY);
+
+        const serifSz = isLand ? 66 : (ratioMode === 'square' ? 70 : 78);
+        ctx.font = '800 ' + serifSz + 'px "Playfair Display", Georgia, serif';
+        const mLines = wrapCanvasWords(heading.main, isLand ? dims.w * 0.50 : dims.w - 160).slice(0, 3);
+        ctx.fillStyle = themeCfg.bg1;
+        const lh = Math.round(serifSz * 1.12);
+        mLines.forEach(function (ln, idx) {
+          ctx.fillText(ln, tx, kickY + 68 + idx * lh);
+        });
+        ctx.restore();
+
+        // Ilustrasi Utama / Lukisan AI
+        if (isRasterAi) {
+          const fw = isLand ? 540 : (ratioMode === 'square' ? 700 : 840);
+          const fh = isLand ? 660 : (ratioMode === 'square' ? 520 : 780);
+          const fx = isLand ? (dims.w - fw - 72) : ((dims.w - fw) / 2);
+          const fy = isLand ? ((dims.h - fh) / 2 + 30) : (dims.h - fh - 140);
+          ctx.save();
+          ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+          ctx.shadowBlur = 28;
+          ctx.shadowOffsetY = 10;
+          drawCanvasRoundedRectPath(ctx, fx, fy, fw, fh, 36);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          drawCanvasRoundedRectPath(ctx, fx, fy, fw, fh, 36);
+          ctx.clip();
+          const sc = Math.max(fw / artImg.width, fh / artImg.height);
+          ctx.drawImage(artImg, fx + (fw - artImg.width * sc) / 2, fy + (fh - artImg.height * sc) / 2, artImg.width * sc, artImg.height * sc);
+          ctx.restore();
+        } else {
+          const hw = isLand ? 660 : (ratioMode === 'square' ? 740 : 880);
+          const hh = hw * (artImg.height / artImg.width);
+          const hx = isLand ? (dims.w - hw - 36) : ((dims.w - hw) / 2);
+          const hy = isLand ? ((dims.h - hh) / 2 + 40) : (dims.h - hh - 135);
+          ctx.drawImage(artImg, hx, hy, hw, hh);
+        }
+
+        // Lencana Tanggal Bawah
+        ctx.save();
+        ctx.fillStyle = themeCfg.bg1;
+        const dpW = 420;
+        const dpX = isLand ? (tx - dpW / 2) : ((dims.w - dpW) / 2);
+        drawCanvasRoundedRectPath(ctx, dpX, dims.h - 108, dpW, 50, 25);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(badgeBottomText.toUpperCase(), dpX + dpW / 2, dims.h - 83);
+        ctx.restore();
+
+      } else if (variantKey === 'arch') {
+        // VARIASI 2: Canva Modern Arch Frame (Jendela Lengkung Ikonik Canva + Pita Pastel)
+        ctx.fillStyle = '#F6F4EF';
+        ctx.fillRect(0, 0, dims.w, dims.h);
+
+        // Pita Diagonal Pastel Latar
+        ctx.save();
+        ctx.fillStyle = themeCfg.accent;
+        ctx.globalAlpha = 0.22;
+        ctx.beginPath();
+        ctx.moveTo(0, dims.h * 0.42);
+        ctx.lineTo(dims.w, dims.h * 0.22);
+        ctx.lineTo(dims.w, dims.h * 0.64);
+        ctx.lineTo(0, dims.h * 0.84);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        drawInstansiHeaderBadge(true);
+
+        // Arch Frame Window
+        const aw = isLand ? 560 : (ratioMode === 'square' ? 660 : 780);
+        const ah = isLand ? 780 : (ratioMode === 'square' ? 680 : 940);
+        const ax = isLand ? (dims.w - aw - 76) : ((dims.w - aw) / 2);
+        const ay = isLand ? 160 : (ratioMode === 'square' ? 375 : 465);
+
+        ctx.save();
+        ctx.strokeStyle = themeCfg.bg2;
+        ctx.lineWidth = 3.5;
+        drawCanvasCanvaArchPath(ctx, ax + 14, ay - 14, aw, ah);
+        ctx.stroke();
+
+        drawCanvasCanvaArchPath(ctx, ax, ay, aw, ah);
+        ctx.fillStyle = themeCfg.bg1;
+        ctx.fill();
+        ctx.clip();
+
+        if (isRasterAi) {
+          const sc = Math.max(aw / artImg.width, ah / artImg.height);
+          ctx.drawImage(artImg, ax + (aw - artImg.width * sc) / 2, ay + (ah - artImg.height * sc) / 2, artImg.width * sc, artImg.height * sc);
+        } else {
+          const ag = ctx.createLinearGradient(ax, ay, ax, ay + ah);
+          ag.addColorStop(0, themeCfg.bg2);
+          ag.addColorStop(1, themeCfg.bg1);
+          ctx.fillStyle = ag;
+          ctx.fillRect(ax, ay, aw, ah);
+          const sc = Math.min((aw * 0.92) / artImg.width, (ah * 0.72) / artImg.height);
+          const iw = artImg.width * sc;
+          const ih = artImg.height * sc;
+          ctx.drawImage(artImg, ax + (aw - iw) / 2, ay + (ah - ih) / 2 + 24, iw, ih);
+        }
+        ctx.restore();
+
+        // Judul Display Serif
+        const tx = isLand ? 370 : (dims.w / 2);
+        const ky = isLand ? 340 : 196;
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = themeCfg.bg2;
+        ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(heading.kicker.split('').join(' '), tx, ky);
+
+        const sSz = isLand ? 68 : (ratioMode === 'square' ? 62 : 76);
+        ctx.font = '800 ' + sSz + 'px "Playfair Display", Georgia, serif';
+        ctx.fillStyle = themeCfg.bg1;
+        const mLines = wrapCanvasWords(heading.main, isLand ? 580 : dims.w - 140).slice(0, 3);
+        const lh = Math.round(sSz * 1.1);
+        mLines.forEach(function (ln, idx) {
+          ctx.fillText(ln, tx, ky + 62 + idx * lh);
+        });
+
+        ctx.fillStyle = themeCfg.bg1;
+        ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(badgeBottomText.toUpperCase(), isLand ? 370 : dims.w / 2, dims.h - 68);
+        ctx.restore();
+
+      } else if (variantKey === 'luxury') {
+        // VARIASI 3: Deep Luxury Editorial Foil (Meniru Persis Gaya Contoh Poster Batik!)
+        if (isRasterAi) {
+          const sc = Math.max(dims.w / artImg.width, dims.h / artImg.height);
+          ctx.drawImage(artImg, (dims.w - artImg.width * sc) / 2, (dims.h - artImg.height * sc) / 2, artImg.width * sc, artImg.height * sc);
+        } else {
+          const bgG = ctx.createLinearGradient(0, 0, dims.w, dims.h);
+          bgG.addColorStop(0, themeCfg.bg1);
+          bgG.addColorStop(1, themeCfg.bg2);
+          ctx.fillStyle = bgG;
+          ctx.fillRect(0, 0, dims.w, dims.h);
+
+          // Pola ombak / megamendung penuh
+          ctx.save();
+          ctx.strokeStyle = themeCfg.accent;
+          ctx.globalAlpha = 0.14;
+          ctx.lineWidth = 2;
+          for (let py = 40; py < dims.h; py += 70) {
+            ctx.beginPath();
+            for (let px = 0; px <= dims.w; px += 70) {
+              ctx.quadraticCurveTo(px + 35, py - 24, px + 70, py);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Hero Ilustrasi Penuh
+          const hw = isLand ? 680 : (ratioMode === 'square' ? 760 : 900);
+          const hh = hw * (artImg.height / artImg.width);
+          const hx = isLand ? (dims.w - hw - 28) : ((dims.w - hw) / 2);
+          const hy = isLand ? ((dims.h - hh) / 2 + 40) : (dims.h - hh - 110);
+          ctx.drawImage(artImg, hx, hy, hw, hh);
+        }
+
+        const topVig = ctx.createLinearGradient(0, 0, 0, dims.h * 0.44);
+        topVig.addColorStop(0, 'rgba(10, 12, 18, 0.82)');
+        topVig.addColorStop(0.6, 'rgba(10, 12, 18, 0.38)');
+        topVig.addColorStop(1, 'rgba(10, 12, 18, 0)');
+        ctx.fillStyle = topVig;
+        ctx.fillRect(0, 0, dims.w, dims.h * 0.44);
+
+        const botVig = ctx.createLinearGradient(0, dims.h * 0.72, 0, dims.h);
+        botVig.addColorStop(0, 'rgba(10, 12, 18, 0)');
+        botVig.addColorStop(1, 'rgba(10, 12, 18, 0.88)');
+        ctx.fillStyle = botVig;
+        ctx.fillRect(0, dims.h * 0.72, dims.w, dims.h * 0.28);
+
+        // Filigree samping kiri & kanan + bingkai
+        ctx.save();
+        ctx.strokeStyle = themeCfg.accent;
+        ctx.globalAlpha = 0.55;
+        ctx.lineWidth = 3;
+        drawCanvasRoundedRectPath(ctx, 28, 28, dims.w - 56, dims.h - 56, 20);
+        ctx.stroke();
+        ctx.restore();
+
+        drawInstansiHeaderBadge(false);
+
+        ctx.save();
+        ctx.textAlign = isLand ? 'left' : 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(0,0,0,0.72)';
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 3;
+        const tx = isLand ? 78 : (dims.w / 2);
+        const ky = isLand ? 245 : 210;
+
+        ctx.fillStyle = themeCfg.subColor;
+        ctx.font = '700 24px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(heading.kicker.split('').join(' '), tx, ky);
+
+        const sSz = isLand ? 70 : (ratioMode === 'square' ? 74 : 84);
+        ctx.font = '700 ' + sSz + 'px "Playfair Display", Georgia, serif';
+        ctx.fillStyle = '#FFFFFF';
+        const mLines = wrapCanvasWords(heading.main, isLand ? 600 : dims.w - 150).slice(0, 3);
+        const lh = Math.round(sSz * 1.12);
+        mLines.forEach(function (ln, idx) {
+          ctx.fillText(ln, tx, ky + 68 + idx * lh);
+        });
+
+        ctx.textAlign = 'center';
+        ctx.font = '800 25px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(badgeBottomText.toUpperCase(), dims.w / 2, dims.h - 74);
+        ctx.restore();
+
+      } else {
+        // VARIASI 4: Minimalist Geometric Wave (Putih Mutiara Cerah + Sapuan Gelombang Organik)
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, dims.w, dims.h);
+
+        // Gelombang sudut kanan atas & kiri bawah
+        ctx.save();
+        ctx.fillStyle = themeCfg.accent;
+        ctx.globalAlpha = 0.25;
+        ctx.beginPath();
+        ctx.moveTo(dims.w * 0.45, 0);
+        ctx.bezierCurveTo(dims.w * 0.65, dims.h * 0.14, dims.w * 0.82, dims.h * 0.08, dims.w, dims.h * 0.24);
+        ctx.lineTo(dims.w, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = themeCfg.bg2;
+        ctx.globalAlpha = 0.16;
+        ctx.beginPath();
+        ctx.moveTo(0, dims.h * 0.72);
+        ctx.bezierCurveTo(dims.w * 0.28, dims.h * 0.68, dims.w * 0.48, dims.h * 0.90, dims.w * 0.72, dims.h);
+        ctx.lineTo(0, dims.h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        drawInstansiHeaderBadge(true);
+
+        const tx = isLand ? 78 : (dims.w / 2);
+        const ky = isLand ? 245 : 212;
+        ctx.save();
+        ctx.textAlign = isLand ? 'left' : 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = themeCfg.bg2;
+        ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(heading.kicker, tx, ky);
+
+        const sSz = isLand ? 68 : (ratioMode === 'square' ? 72 : 80);
+        ctx.font = '800 ' + sSz + 'px "Playfair Display", Georgia, serif';
+        ctx.fillStyle = '#0F172A';
+        const mLines = wrapCanvasWords(heading.main, isLand ? 580 : dims.w - 150).slice(0, 3);
+        const lh = Math.round(sSz * 1.12);
+        mLines.forEach(function (ln, idx) {
+          ctx.fillText(ln, tx, ky + 64 + idx * lh);
+        });
+        ctx.restore();
+
+        // Ilustrasi dalam bingkai pill besar bersih
+        if (isRasterAi) {
+          const fw = isLand ? 560 : (ratioMode === 'square' ? 680 : 820);
+          const fh = isLand ? 680 : (ratioMode === 'square' ? 500 : 750);
+          const fx = isLand ? (dims.w - fw - 72) : ((dims.w - fw) / 2);
+          const fy = isLand ? 210 : (dims.h - fh - 145);
+          ctx.save();
+          drawCanvasRoundedRectPath(ctx, fx, fy, fw, fh, 42);
+          ctx.clip();
+          const sc = Math.max(fw / artImg.width, fh / artImg.height);
+          ctx.drawImage(artImg, fx + (fw - artImg.width * sc) / 2, fy + (fh - artImg.height * sc) / 2, artImg.width * sc, artImg.height * sc);
+          ctx.restore();
+        } else {
+          const hw = isLand ? 650 : (ratioMode === 'square' ? 730 : 860);
+          const hh = hw * (artImg.height / artImg.width);
+          const hx = isLand ? (dims.w - hw - 44) : ((dims.w - hw) / 2);
+          const hy = isLand ? ((dims.h - hh) / 2 + 40) : (dims.h - hh - 135);
+          ctx.drawImage(artImg, hx, hy, hw, hh);
+        }
+
+        // Pill aksen tanggal bersih di bawah
+        ctx.save();
+        const pw = 400;
+        const px = isLand ? 78 : ((dims.w - pw) / 2);
+        ctx.fillStyle = themeCfg.accent;
+        drawCanvasRoundedRectPath(ctx, px, dims.h - 108, pw, 48, 24);
+        ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 19px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(badgeBottomText.toUpperCase(), px + pw / 2, dims.h - 84);
+        ctx.restore();
+      }
 
       const maxBytesAllowed = NOTIF_IMG_CHUNK_SIZE * NOTIF_IMG_MAX_CHUNKS;
       let outUrl = cvs.toDataURL('image/jpeg', 0.90);
@@ -12244,7 +12761,6 @@
       const engineMode = engineEl ? engineEl.value : 'hybrid';
       const geminiKey = getNotifAdminGeminiKey();
 
-      // 1. Deteksi Tema, Gaya, Judul, Pesan & Palet Warna dari Perintah AI
       function extractCleanPromptTitle(p) {
         let t = String(p || '')
           .replace(/^(buatkan|buat|tolong buat|bikin|design|desain|poster|gambar|kartu ucapan|notifikasi)\s+/gi, '')
@@ -12273,266 +12789,152 @@
 
       if (lower.indexOf('ubur') !== -1 || lower.indexOf('jellyfish') !== -1) {
         themeCfg = {
-          gaya: 'umum',
-          charKind: 'ubur',
-          bg1: '#041B38',
-          bg2: '#0E7490',
-          accent: '#22D3EE',
-          textLight: '#F0FDFA',
-          subColor: '#A5F3FC',
-          motif: 'marine',
+          gaya: 'umum', charKind: 'ubur', bg1: '#041B38', bg2: '#0E7490', accent: '#22D3EE',
+          textLight: '#F0FDFA', subColor: '#A5F3FC', motif: 'marine',
           judul: extractedTitle || 'Selamat Hari Ubur-Ubur Sedunia',
           pesan: 'Mari bersama mengenal keindahan dan keajaiban ekosistem bawah laut serta menjaga kelestarian samudera kita.',
           tombol: 'Lestarikan Laut! 🪼'
         };
       } else if (lower.indexOf('batik') !== -1 || lower.indexOf('budaya') !== -1) {
         themeCfg = {
-          gaya: 'batik',
-          charKind: 'batik',
-          bg1: '#3B1609',
-          bg2: '#753118',
-          accent: '#F59E0B',
-          textLight: '#FFFBEB',
-          subColor: '#FDE68A',
-          motif: 'kawung',
+          gaya: 'batik', charKind: 'batik', bg1: '#3B1609', bg2: '#753118', accent: '#F59E0B',
+          textLight: '#FFFBEB', subColor: '#FDE68A', motif: 'kawung',
           judul: extractedTitle || 'Selamat Hari Batik Nasional',
           pesan: 'Rayakan keindahan batik, lestarikan budayanya, dan terus kenalkan pesonanya.\nBangga memakai batik, bangga dengan budaya Indonesia.',
           tombol: 'Terima Kasih & Tutup'
         };
       } else if (lower.indexOf('ibu') !== -1 || lower.indexOf('bunda') !== -1 || lower.indexOf('mama') !== -1) {
         themeCfg = {
-          gaya: 'hari-ibu',
-          charKind: 'hari-ibu',
-          bg1: '#701A3C',
-          bg2: '#BE185D',
-          accent: '#FBBF24',
-          textLight: '#FFFFFF',
-          subColor: '#FCE7F3',
-          motif: 'floral',
+          gaya: 'hari-ibu', charKind: 'hari-ibu', bg1: '#701A3C', bg2: '#BE185D', accent: '#FBBF24',
+          textLight: '#FFFFFF', subColor: '#FCE7F3', motif: 'floral',
           judul: extractedTitle || 'Selamat Hari Ibu Nasional',
           pesan: 'Terima kasih atas kasih sayang, doa, dan pengorbanan tanpa batas bagi putra-putri generasi bangsa.',
           tombol: 'Terima Kasih 💐'
         };
       } else if (lower.indexOf('natal') !== -1 || lower.indexOf('christmas') !== -1) {
         themeCfg = {
-          gaya: 'natal',
-          charKind: 'natal',
-          bg1: '#064E3B',
-          bg2: '#991B1B',
-          accent: '#FCD34D',
-          textLight: '#FFFFFF',
-          subColor: '#ECFDF5',
-          motif: 'stars',
+          gaya: 'natal', charKind: 'natal', bg1: '#064E3B', bg2: '#991B1B', accent: '#FCD34D',
+          textLight: '#FFFFFF', subColor: '#ECFDF5', motif: 'stars',
           judul: extractedTitle || 'Selamat Hari Natal & Tahun Baru',
           pesan: 'Semoga kedamaian, kasih sayang, dan kebahagiaan senantiasa menyertai keluarga besar kita semua.',
           tombol: 'Salam Damai 🎄'
         };
       } else if (lower.indexOf('ramadhan') !== -1 || lower.indexOf('idul') !== -1 || lower.indexOf('lebaran') !== -1 || lower.indexOf('raya') !== -1 || lower.indexOf('puasa') !== -1 || lower.indexOf('maulid') !== -1) {
         themeCfg = {
-          gaya: 'ramadhan',
-          charKind: 'ramadhan',
-          bg1: '#022C22',
-          bg2: '#0F766E',
-          accent: '#FBBF24',
-          textLight: '#FFFFFF',
-          subColor: '#CCFBF1',
-          motif: 'stars',
+          gaya: 'ramadhan', charKind: 'ramadhan', bg1: '#022C22', bg2: '#0F766E', accent: '#FBBF24',
+          textLight: '#FFFFFF', subColor: '#CCFBF1', motif: 'stars',
           judul: extractedTitle || 'Selamat Hari Raya',
           pesan: 'Mohon maaf lahir dan batin. Semoga keberkahan dan kedamaian selalu melingkupi keluarga besar e-SIWALI.',
           tombol: 'Aamiin & Lanjutkan 🌙'
         };
       } else if (lower.indexOf('merdeka') !== -1 || lower.indexOf('agustus') !== -1 || lower.indexOf('kemerdekaan') !== -1 || lower.indexOf('pancasila') !== -1 || lower.indexOf('pahlawan') !== -1) {
         themeCfg = {
-          gaya: 'peringatan',
-          charKind: 'kemerdekaan',
-          bg1: '#7F1D1D',
-          bg2: '#DC2626',
-          accent: '#FDE047',
-          textLight: '#FFFFFF',
-          subColor: '#FEE2E2',
-          motif: 'stars',
+          gaya: 'peringatan', charKind: 'kemerdekaan', bg1: '#7F1D1D', bg2: '#DC2626', accent: '#FDE047',
+          textLight: '#FFFFFF', subColor: '#FEE2E2', motif: 'stars',
           judul: extractedTitle || 'Dirgahayu Republik Indonesia',
           pesan: 'Bersatu, berdaulat, dan tumbuh setara membangun generasi bangsa yang tangguh di Sekolah Rakyat Kab. Sidenreng Rappang.',
           tombol: 'Merdeka! 🇮🇩'
         };
       } else if (lower.indexOf('laut') !== -1 || lower.indexOf('samudera') !== -1 || lower.indexOf('ikan') !== -1 || lower.indexOf('penyu') !== -1 || lower.indexOf('lumba') !== -1 || lower.indexOf('pantai') !== -1 || lower.indexOf('karang') !== -1) {
         themeCfg = {
-          gaya: 'umum',
-          charKind: 'laut',
-          bg1: '#062042',
-          bg2: '#0284C7',
-          accent: '#38BDF8',
-          textLight: '#F0F9FF',
-          subColor: '#BAE6FD',
-          motif: 'marine',
+          gaya: 'umum', charKind: 'laut', bg1: '#062042', bg2: '#0284C7', accent: '#38BDF8',
+          textLight: '#F0F9FF', subColor: '#BAE6FD', motif: 'marine',
           judul: extractedTitle || 'Hari Kelautan & Samudera',
           pesan: 'Jagalah kejernihan air dan kelestarian satwa laut untuk masa depan bumi yang biru dan lestari.',
           tombol: 'Salam Lestari 🌊'
         };
       } else if (lower.indexOf('kucing') !== -1 || lower.indexOf('anjing') !== -1 || lower.indexOf('hewan') !== -1 || lower.indexOf('satwa') !== -1 || lower.indexOf('peliharaan') !== -1) {
         themeCfg = {
-          gaya: 'peringatan',
-          charKind: 'kucing',
-          bg1: '#431407',
-          bg2: '#C2410C',
-          accent: '#FDE047',
-          textLight: '#FFF7ED',
-          subColor: '#FED7AA',
-          motif: 'floral',
+          gaya: 'peringatan', charKind: 'kucing', bg1: '#431407', bg2: '#C2410C', accent: '#FDE047',
+          textLight: '#FFF7ED', subColor: '#FED7AA', motif: 'floral',
           judul: extractedTitle || 'Hari Peduli Satwa Sedunia',
           pesan: 'Sayangi sesama makhluk ciptaan Tuhan dengan kasih sayang, kepedulian, dan perlindungan yang tulus.',
           tombol: 'Sayangi Satwa 🐾'
         };
       } else if (lower.indexOf('kupu') !== -1 || lower.indexOf('lebah') !== -1 || lower.indexOf('serangga') !== -1) {
         themeCfg = {
-          gaya: 'hari-ibu',
-          charKind: 'kupu',
-          bg1: '#3B0764',
-          bg2: '#9333EA',
-          accent: '#FDE047',
-          textLight: '#FAF5FF',
-          subColor: '#E9D5FF',
-          motif: 'floral',
+          gaya: 'hari-ibu', charKind: 'kupu', bg1: '#3B0764', bg2: '#9333EA', accent: '#FDE047',
+          textLight: '#FAF5FF', subColor: '#E9D5FF', motif: 'floral',
           judul: extractedTitle || 'Hari Keindahan Alam & Kupu-Kupu',
           pesan: 'Seperti metamorfosis kupu-kupu, setiap proses belajar hari ini melahirkan generasi yang indah dan tangguh.',
           tombol: 'Menginspirasi 🦋'
         };
       } else if (lower.indexOf('burung') !== -1 || lower.indexOf('merpati') !== -1 || lower.indexOf('damai') !== -1 || lower.indexOf('perdamaian') !== -1) {
         themeCfg = {
-          gaya: 'umum',
-          charKind: 'burung',
-          bg1: '#0C4A6E',
-          bg2: '#0284C7',
-          accent: '#FACC15',
-          textLight: '#FFFFFF',
-          subColor: '#E0F2FE',
-          motif: 'stars',
+          gaya: 'umum', charKind: 'burung', bg1: '#0C4A6E', bg2: '#0284C7', accent: '#FACC15',
+          textLight: '#FFFFFF', subColor: '#E0F2FE', motif: 'stars',
           judul: extractedTitle || 'Salam Perdamaian & Harapan',
           pesan: 'Terbangkan semangat persaudaraan, kedamaian, dan cita-cita tinggi demi generasi bangsa.',
           tombol: 'Salam Damai 🕊️'
         };
       } else if (lower.indexOf('bumi') !== -1 || lower.indexOf('lingkungan') !== -1 || lower.indexOf('pohon') !== -1 || lower.indexOf('hutan') !== -1 || lower.indexOf('tanam') !== -1 || lower.indexOf('bunga') !== -1 || lower.indexOf('iklim') !== -1) {
         themeCfg = {
-          gaya: 'ramadhan',
-          charKind: 'alam',
-          bg1: '#052E16',
-          bg2: '#15803D',
-          accent: '#A3E635',
-          textLight: '#F0FDF4',
-          subColor: '#BBF7D0',
-          motif: 'floral',
+          gaya: 'ramadhan', charKind: 'alam', bg1: '#052E16', bg2: '#15803D', accent: '#A3E635',
+          textLight: '#F0FDF4', subColor: '#BBF7D0', motif: 'floral',
           judul: extractedTitle || 'Gerakan Peduli Bumi & Lingkungan',
           pesan: 'Satu tindakan hijau hari ini adalah napas segar bagi masa depan anak bangsa esok hari.',
           tombol: 'Jaga Bumi 🌍'
         };
       } else if (lower.indexOf('kopi') !== -1 || lower.indexOf('teh') !== -1 || lower.indexOf('kuliner') !== -1 || lower.indexOf('pangan') !== -1 || lower.indexOf('makanan') !== -1) {
         themeCfg = {
-          gaya: 'batik',
-          charKind: 'kopi',
-          bg1: '#271206',
-          bg2: '#78350F',
-          accent: '#FBBF24',
-          textLight: '#FFFBEB',
-          subColor: '#FDE68A',
-          motif: 'kawung',
+          gaya: 'batik', charKind: 'kopi', bg1: '#271206', bg2: '#78350F', accent: '#FBBF24',
+          textLight: '#FFFBEB', subColor: '#FDE68A', motif: 'kawung',
           judul: extractedTitle || 'Selamat Hari Pangan & Kuliner',
           pesan: 'Nikmati kehangatan kebersamaan dan syukuri keberkahan pangan untuk energi berkarya.',
           tombol: 'Nikmati Hari Ini ☕'
         };
       } else if (lower.indexOf('buku') !== -1 || lower.indexOf('baca') !== -1 || lower.indexOf('literasi') !== -1 || lower.indexOf('aksara') !== -1 || lower.indexOf('pustaka') !== -1) {
         themeCfg = {
-          gaya: 'umum',
-          charKind: 'buku',
-          bg1: '#1E1B4B',
-          bg2: '#4338CA',
-          accent: '#FACC15',
-          textLight: '#FFFFFF',
-          subColor: '#C7D2FE',
-          motif: 'stars',
+          gaya: 'umum', charKind: 'buku', bg1: '#1E1B4B', bg2: '#4338CA', accent: '#FACC15',
+          textLight: '#FFFFFF', subColor: '#C7D2FE', motif: 'stars',
           judul: extractedTitle || 'Hari Buku & Literasi',
           pesan: 'Membaca membuka jendela dunia, menyalakan lentera wawasan, dan menumbuhkan karakter unggul.',
           tombol: 'Ayo Membaca 📚'
         };
       } else if (lower.indexOf('roket') !== -1 || lower.indexOf('antariksa') !== -1 || lower.indexOf('planet') !== -1 || lower.indexOf('sains') !== -1 || lower.indexOf('teknologi') !== -1 || lower.indexOf('robot') !== -1 || lower.indexOf('komputer') !== -1 || lower.indexOf('digital') !== -1) {
         themeCfg = {
-          gaya: 'umum',
-          charKind: 'antariksa',
-          bg1: '#090D2B',
-          bg2: '#312E81',
-          accent: '#38BDF8',
-          textLight: '#FFFFFF',
-          subColor: '#C7D2FE',
-          motif: 'stars',
+          gaya: 'umum', charKind: 'antariksa', bg1: '#090D2B', bg2: '#312E81', accent: '#38BDF8',
+          textLight: '#FFFFFF', subColor: '#C7D2FE', motif: 'stars',
           judul: extractedTitle || 'Inovasi Sains & Teknologi Masa Depan',
           pesan: 'Kembangkan rasa ingin tahu, inovasi teknologi, dan mimpi setinggi angkasa untuk kejayaan negeri.',
           tombol: 'Menuju Bintang 🚀'
         };
       } else if (lower.indexOf('olahraga') !== -1 || lower.indexOf('bola') !== -1 || lower.indexOf('futsal') !== -1 || lower.indexOf('lomba') !== -1 || lower.indexOf('pramuka') !== -1 || lower.indexOf('juara') !== -1 || lower.indexOf('piala') !== -1) {
         themeCfg = {
-          gaya: 'peringatan',
-          charKind: 'olahraga',
-          bg1: '#1E293B',
-          bg2: '#0F766E',
-          accent: '#FACC15',
-          textLight: '#FFFFFF',
-          subColor: '#CCFBF1',
-          motif: 'confetti',
+          gaya: 'peringatan', charKind: 'olahraga', bg1: '#1E293B', bg2: '#0F766E', accent: '#FACC15',
+          textLight: '#FFFFFF', subColor: '#CCFBF1', motif: 'confetti',
           judul: extractedTitle || 'Semangat Sportivitas & Prestasi',
           pesan: 'Junjung tinggi sportivitas, kekompakan tim, dan semangat pantang menyerah meraih prestasi terbaik.',
           tombol: 'Salam Juara 🏆'
         };
       } else if (lower.indexOf('ulang tahun') !== -1 || lower.indexOf('milad') !== -1 || lower.indexOf('ultah') !== -1) {
         themeCfg = {
-          gaya: 'hari-ibu',
-          charKind: 'ultah',
-          bg1: '#4C0519',
-          bg2: '#DB2777',
-          accent: '#FDE047',
-          textLight: '#FFFFFF',
-          subColor: '#FCE7F3',
-          motif: 'confetti',
+          gaya: 'hari-ibu', charKind: 'ultah', bg1: '#4C0519', bg2: '#DB2777', accent: '#FDE047',
+          textLight: '#FFFFFF', subColor: '#FCE7F3', motif: 'confetti',
           judul: extractedTitle || 'Selamat Ulang Tahun!',
           pesan: 'Semoga senantiasa dikaruniai kesehatan, kebahagiaan, keberkahan usia, dan kesuksesan yang gemilang.',
           tombol: 'Selamat! 🎂'
         };
       } else if (lower.indexOf('musik') !== -1 || lower.indexOf('lagu') !== -1 || lower.indexOf('seni') !== -1 || lower.indexOf('lukis') !== -1 || lower.indexOf('tari') !== -1) {
         themeCfg = {
-          gaya: 'umum',
-          charKind: 'musik',
-          bg1: '#2E1065',
-          bg2: '#7C3AED',
-          accent: '#F472B6',
-          textLight: '#FFFFFF',
-          subColor: '#F3E8FF',
-          motif: 'confetti',
+          gaya: 'umum', charKind: 'musik', bg1: '#2E1065', bg2: '#7C3AED', accent: '#F472B6',
+          textLight: '#FFFFFF', subColor: '#F3E8FF', motif: 'confetti',
           judul: extractedTitle || 'Hari Seni & Kreativitas',
           pesan: 'Ekspresikan harmoni karya, budaya, dan kreativitas positif di lingkungan Sekolah Rakyat.',
           tombol: 'Berkarya! 🎵'
         };
       } else if (lower.indexOf('guru') !== -1 || lower.indexOf('ujian') !== -1 || lower.indexOf('wisuda') !== -1 || lower.indexOf('lulus') !== -1 || lower.indexOf('siswa') !== -1 || lower.indexOf('santri') !== -1 || lower.indexOf('belajar') !== -1 || lower.indexOf('sekolah') !== -1) {
         themeCfg = {
-          gaya: 'umum',
-          charKind: 'guru',
-          bg1: '#0F2547',
-          bg2: '#1D4ED8',
-          accent: '#FACC15',
-          textLight: '#FFFFFF',
-          subColor: '#E0F2FE',
-          motif: 'stars',
+          gaya: 'umum', charKind: 'guru', bg1: '#0F2547', bg2: '#1D4ED8', accent: '#FACC15',
+          textLight: '#FFFFFF', subColor: '#E0F2FE', motif: 'stars',
           judul: lower.indexOf('guru') !== -1 ? 'Selamat Hari Guru Nasional' : (extractedTitle || 'Semangat Belajar & Berprestasi'),
           pesan: 'Teruslah melangkah maju, menimba ilmu, dan menebar akhlak mulia bersama Sekolah Rakyat Kab. Sidenreng Rappang.',
           tombol: 'Semangat! 🎓'
         };
       } else if (lower.indexOf('sehat') !== -1 || lower.indexOf('kesehatan') !== -1 || lower.indexOf('bersih') !== -1 || lower.indexOf('gizi') !== -1) {
         themeCfg = {
-          gaya: 'ramadhan',
-          charKind: 'kesehatan',
-          bg1: '#064E3B',
-          bg2: '#059669',
-          accent: '#A3E635',
-          textLight: '#FFFFFF',
-          subColor: '#D1FAE5',
-          motif: 'floral',
+          gaya: 'ramadhan', charKind: 'kesehatan', bg1: '#064E3B', bg2: '#059669', accent: '#A3E635',
+          textLight: '#FFFFFF', subColor: '#D1FAE5', motif: 'floral',
           judul: extractedTitle || 'Gerakan Asrama Sehat & Bersih',
           pesan: 'Jaga kesehatan tubuh, kebersihan kamar asrama, dan pola hidup seimbang demi belajar yang optimal.',
           tombol: 'Siap Sehat! 💚'
@@ -12547,42 +12949,25 @@
         }
       }
 
-      // Override palet warna jika user menulis warna spesifik di perintah AI
       if (lower.indexOf('coklat') !== -1 || lower.indexOf('emas') !== -1) {
-        themeCfg.bg1 = '#3B1609';
-        themeCfg.bg2 = '#753118';
-        themeCfg.accent = '#FBBF24';
+        themeCfg.bg1 = '#3B1609'; themeCfg.bg2 = '#753118'; themeCfg.accent = '#FBBF24';
       } else if (lower.indexOf('pink') !== -1 || lower.indexOf('mawar') !== -1) {
-        themeCfg.bg1 = '#831843';
-        themeCfg.bg2 = '#DB2777';
-        themeCfg.accent = '#FDE68A';
+        themeCfg.bg1 = '#831843'; themeCfg.bg2 = '#DB2777'; themeCfg.accent = '#FDE68A';
       } else if (lower.indexOf('hijau') !== -1 || lower.indexOf('emerald') !== -1) {
-        themeCfg.bg1 = '#022C22';
-        themeCfg.bg2 = '#047857';
-        themeCfg.accent = '#6EE7B7';
+        themeCfg.bg1 = '#022C22'; themeCfg.bg2 = '#047857'; themeCfg.accent = '#6EE7B7';
       } else if (lower.indexOf('ungu') !== -1 || lower.indexOf('violet') !== -1) {
-        themeCfg.bg1 = '#2E1065';
-        themeCfg.bg2 = '#6D28D9';
-        themeCfg.accent = '#E879F9';
+        themeCfg.bg1 = '#2E1065'; themeCfg.bg2 = '#6D28D9'; themeCfg.accent = '#E879F9';
       } else if (lower.indexOf('biru') !== -1 || lower.indexOf('navy') !== -1) {
-        themeCfg.bg1 = '#061833';
-        themeCfg.bg2 = '#1D4ED8';
-        themeCfg.accent = '#38BDF8';
+        themeCfg.bg1 = '#061833'; themeCfg.bg2 = '#1D4ED8'; themeCfg.accent = '#38BDF8';
       } else if (lower.indexOf('merah') !== -1) {
-        themeCfg.bg1 = '#7F1D1D';
-        themeCfg.bg2 = '#DC2626';
-        themeCfg.accent = '#FDE047';
+        themeCfg.bg1 = '#7F1D1D'; themeCfg.bg2 = '#DC2626'; themeCfg.accent = '#FDE047';
       } else if (lower.indexOf('oranye') !== -1 || lower.indexOf('orange') !== -1 || lower.indexOf('jingga') !== -1) {
-        themeCfg.bg1 = '#7C2D12';
-        themeCfg.bg2 = '#EA580C';
-        themeCfg.accent = '#FDE047';
+        themeCfg.bg1 = '#7C2D12'; themeCfg.bg2 = '#EA580C'; themeCfg.accent = '#FDE047';
       }
 
-      // Deteksi tanggal jika disebutkan di prompt (mis. "2 Oktober 2026")
       const dateMatch = rawPrompt.match(/(\d{1,2}\s+[A-Za-z]+\s+\d{4})/);
       const badgeBottomText = dateMatch ? dateMatch[1] : 'SRMA SIDENRENG RAPPANG';
 
-      // Isi form teks langsung agar Admin bisa segera meninjau
       if (document.getElementById('notifAdminAktif')) document.getElementById('notifAdminAktif').value = 'YA';
       if (document.getElementById('notifAdminGaya')) {
         const gEl = document.getElementById('notifAdminGaya');
@@ -12601,364 +12986,78 @@
 
       if (btnAi) {
         btnAi.disabled = true;
-        btnAi.innerText = '⏳ Melukis AI...';
+        btnAi.innerText = '⏳ Mencari Desain...';
       }
 
       try {
-        // 2A. Coba Mesin Hybrid AI Pelukis Gambar Nyata terlebih dahulu (kecuali mode Vektor Instan)
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (ef) {}
+        }
+
+        // Muat custom DataURI logo bila ada
+        let customLogoImg = null;
+        const rawLogo = (appState.settings && appState.settings.LOGO_URL) ? appState.settings.LOGO_URL.trim() : '';
+        if (rawLogo.indexOf('data:image/') === 0) {
+          try { customLogoImg = await loadImageElForCanvas(rawLogo); } catch (elg) {}
+        }
+
+        // Coba AI Pelukis jika mode Hybrid dipilih
+        let artImg = null;
+        let isRasterAi = false;
+        let aiSourceName = 'Canva Style Vector';
+
         if (engineMode === 'hybrid') {
           const aiDims = ratioMode === 'landscape'
             ? { w: 1152, h: 864 }
             : (ratioMode === 'square' ? { w: 1024, h: 1024 } : { w: 896, h: 1152 });
           const artPrompt = buildAiArtworkPrompt(rawPrompt, themeCfg, ratioMode);
-          const aiArtResult = await fetchAiPosterArtworkDataUrl(artPrompt, aiDims, geminiKey, statusEl);
-          if (aiArtResult && aiArtResult.dataUrl) {
-            if (statusEl) statusEl.innerText = '🖌️ Memasang Logo, Judul Serif & Tanggal Full HD...';
-            const composedPoster = await composeEditorialPosterCanvas(aiArtResult.dataUrl, themeCfg, ratioMode, badgeBottomText);
-            if (composedPoster) {
-              setNotifAdminGambarValue(composedPoster);
-              if (statusEl) statusEl.innerText = '✅ Selesai dengan ' + aiArtResult.source + ' (Full HD)!';
-              showToast('Poster AI bergaya editorial berhasil dibuat (' + aiArtResult.source + ')!', 'success');
-              return;
-            }
+          const aiRes = await fetchAiPosterArtworkDataUrl(artPrompt, aiDims, geminiKey, statusEl);
+          if (aiRes && aiRes.dataUrl) {
+            try {
+              artImg = await loadImageElForCanvas(aiRes.dataUrl);
+              isRasterAi = true;
+              aiSourceName = aiRes.source || 'AI Lukis Editorial';
+            } catch (eImg) {}
           }
         }
 
-        // 2B. Cadangan Otomatis: Poster Vektor Editorial 4K Gaya Contoh (Megamendung + Serif + Karakter Penuh + Ornamen Sisi)
-        if (statusEl) statusEl.innerText = '🎨 Membangun Poster Vektor Editorial 4K...';
-        const dims = ratioMode === 'landscape'
-          ? { w: 1440, h: 960 }
-          : (ratioMode === 'portrait' ? { w: 960, h: 1280 } : { w: 1200, h: 1200 });
-
-        function escapeSvgText(str) {
-          return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
+        if (!artImg) {
+          const heroSvgUrl = buildStandaloneHeroSvgDataUrl(themeCfg);
+          artImg = await loadImageElForCanvas(heroSvgUrl);
+          isRasterAi = false;
         }
 
-        function wrapSvgTextByChars(text, maxChars) {
-          const words = String(text || '').trim().split(/\s+/);
-          const lines = [];
-          let line = '';
-          for (let w = 0; w < words.length; w++) {
-            const test = line ? (line + ' ' + words[w]) : words[w];
-            if (test.length > maxChars && line) {
-              lines.push(line);
-              line = words[w];
-            } else {
-              line = test;
-            }
-          }
-          if (line) lines.push(line);
-          return lines;
-        }
+        if (statusEl) statusEl.innerText = '🎨 Merangkai 4 Variasi Gaya Poster Ala Canva...';
 
-        function buildTopLeftBrandingSvg() {
-          const rawNama = (appState.settings && appState.settings.NAMA_INSTANSI)
-            ? appState.settings.NAMA_INSTANSI.trim()
-            : 'Sekolah Rakyat Kab. Sidenreng Rappang';
-          const displayNama = rawNama.length > 48 ? (rawNama.slice(0, 46) + '...') : rawNama;
-          const namaFontSize = displayNama.length > 34 ? 17 : 20;
-          const rawLogo = (appState.settings && appState.settings.LOGO_URL) ? appState.settings.LOGO_URL.trim() : '';
-          const hasDataLogo = rawLogo.indexOf('data:image/') === 0;
-
-          const logoInner = hasDataLogo
-            ? '<clipPath id="brandLogoClip"><circle cx="88" cy="84" r="26"/></clipPath>' +
-              '<circle cx="88" cy="84" r="29" fill="' + themeCfg.bg1 + '" stroke="' + themeCfg.accent + '" stroke-width="2.5"/>' +
-              '<image href="' + escapeSvgText(rawLogo) + '" x="62" y="58" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#brandLogoClip)"/>'
-            : '<circle cx="88" cy="84" r="29" fill="' + themeCfg.bg1 + '" stroke="' + themeCfg.accent + '" stroke-width="2.5"/>' +
-              '<circle cx="88" cy="84" r="23" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.45" stroke-width="1.2"/>' +
-              '<path d="M88 62 L92 74 L104 74 L94 81 L98 93 L88 86 L78 93 L82 81 L72 74 L84 74 Z" fill="' + themeCfg.accent + '"/>' +
-              '<path d="M71 97 Q80 90 88 95 Q96 90 105 97 Q96 95 88 101 Q80 95 71 97 Z" fill="' + themeCfg.textLight + '"/>';
-
-          const estTextW = Math.round(displayNama.length * (namaFontSize * 0.56));
-          const pillW = Math.min(dims.w - 110, Math.max(410, estTextW + 118));
-          return '<g id="topLeftBranding">' +
-            '<rect x="52" y="48" width="' + pillW + '" height="72" rx="36" fill="' + themeCfg.bg1 + '" fill-opacity="0.65" stroke="' + themeCfg.accent + '" stroke-opacity="0.55" stroke-width="1.8"/>' +
-            logoInner +
-            '<text x="132" y="76" text-anchor="start" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="' + namaFontSize + '" fill="' + themeCfg.textLight + '">' + escapeSvgText(displayNama) + '</text>' +
-            '<text x="132" y="100" text-anchor="start" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="1.6" fill="' + themeCfg.accent + '">e-SIWALI • JENJANG SRMA RESMI</text>' +
-          '</g>';
-        }
-
-        // Ornamen Ukiran Simetris Tepi Kiri-Kanan + Latar Editorial (Seperti Contoh Batik)
-        function buildEditorialSideFiligreeSvg() {
-          const acc = themeCfg.accent;
-          const h = dims.h;
-          const w = dims.w;
-          const midY = Math.round(h * 0.44);
-          return '<g id="editorialFiligree" pointer-events="none">' +
-            '<path d="M22 ' + (midY - 220) + ' C95 ' + (midY - 200) + ' 110 ' + (midY - 120) + ' 42 ' + (midY - 80) + ' C115 ' + (midY - 40) + ' 105 ' + (midY + 60) + ' 22 ' + (midY + 110) + '" fill="none" stroke="' + acc + '" stroke-opacity="0.48" stroke-width="3.5" stroke-linecap="round"/>' +
-            '<path d="M22 ' + (midY - 170) + ' C75 ' + (midY - 155) + ' 82 ' + (midY - 95) + ' 38 ' + (midY - 70) + '" fill="' + acc + '" fill-opacity="0.16"/>' +
-            '<path d="M' + (w - 22) + ' ' + (midY - 220) + ' C' + (w - 95) + ' ' + (midY - 200) + ' ' + (w - 110) + ' ' + (midY - 120) + ' ' + (w - 42) + ' ' + (midY - 80) + ' C' + (w - 115) + ' ' + (midY - 40) + ' ' + (w - 105) + ' ' + (midY + 60) + ' ' + (w - 22) + ' ' + (midY + 110) + '" fill="none" stroke="' + acc + '" stroke-opacity="0.48" stroke-width="3.5" stroke-linecap="round"/>' +
-            '<path d="M' + (w - 22) + ' ' + (midY - 170) + ' C' + (w - 75) + ' ' + (midY - 155) + ' ' + (w - 82) + ' ' + (midY - 95) + ' ' + (w - 38) + ' ' + (midY - 70) + '" fill="' + acc + '" fill-opacity="0.16"/>' +
-          '</g>';
-        }
-
-        function buildAiCharacterSvg(cx, cy, sc) {
-          const acc = themeCfg.accent;
-          const tLight = themeCfg.textLight;
-          const darkSkin = '#E2A07B';
-          const lightSkin = '#FCD5B5';
-          const hairDark = '#1E293B';
-          // Tanpa lingkaran kurungan kaku — aura lembut menyatu langsung ke poster
-          let art = '<ellipse cx="0" cy="40" rx="220" ry="150" fill="' + acc + '" fill-opacity="0.12"/>';
-
-          if (themeCfg.charKind === 'batik') {
-            // Sepasang karakter berbatik bersalam + ornamen sayap batik (gaya contoh Batik Nasional)
-            art +=
-              '<path d="M-210 155 Q-145 45 -95 95 Q-135 160 -210 175 Z" fill="' + acc + '" fill-opacity="0.35" stroke="' + tLight + '" stroke-opacity="0.35" stroke-width="2"/>' +
-              '<path d="M210 155 Q145 45 95 95 Q135 160 210 175 Z" fill="' + acc + '" fill-opacity="0.35" stroke="' + tLight + '" stroke-opacity="0.35" stroke-width="2"/>' +
-              // Pria berbatik (kiri)
-              '<g transform="translate(-72,10)">' +
-                '<path d="M-54 155 L54 155 L46 42 C46 18 -46 18 -46 42 Z" fill="#FFFBEB" stroke="' + acc + '" stroke-width="2.5"/>' +
-                '<path d="M-40 46 Q-12 72 16 46 M-42 82 Q0 105 42 82" fill="none" stroke="#0E7490" stroke-width="4" stroke-opacity="0.7"/>' +
-                '<path d="M-28 60 Q10 90 36 56" fill="none" stroke="#B45309" stroke-width="3" stroke-opacity="0.75"/>' +
-                '<rect x="-12" y="4" width="24" height="24" rx="8" fill="' + lightSkin + '"/>' +
-                '<circle cx="0" cy="-28" r="36" fill="' + lightSkin + '"/>' +
-                '<path d="M-36 -30 C-36 -74 36 -74 36 -30 C24 -52 -24 -52 -36 -30 Z" fill="' + hairDark + '"/>' +
-                '<circle cx="-13" cy="-26" r="10" fill="none" stroke="' + hairDark + '" stroke-width="2.5"/><circle cx="13" cy="-26" r="10" fill="none" stroke="' + hairDark + '" stroke-width="2.5"/><line x1="-3" y1="-26" x2="3" y2="-26" stroke="' + hairDark + '" stroke-width="2"/>' +
-                '<circle cx="-13" cy="-26" r="3" fill="' + hairDark + '"/><circle cx="13" cy="-26" r="3" fill="' + hairDark + '"/>' +
-                '<path d="M-9 -10 Q0 -2 9 -10" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>' +
-                '<path d="M-22 68 L0 36 L22 68 Z" fill="' + lightSkin + '" stroke="#B45309" stroke-width="2"/>' +
-              '</g>' +
-              // Wanita berhijab & tunik batik emas (kanan)
-              '<g transform="translate(68,14)">' +
-                '<path d="M-56 152 L56 152 L48 38 C48 14 -48 14 -48 38 Z" fill="#D97706" stroke="#FDE68A" stroke-width="2.5"/>' +
-                '<circle cx="-22" cy="64" r="6" fill="#FDE68A" fill-opacity="0.75"/><circle cx="22" cy="64" r="6" fill="#FDE68A" fill-opacity="0.75"/><circle cx="0" cy="92" r="6" fill="#FDE68A" fill-opacity="0.75"/><circle cx="-24" cy="120" r="6" fill="#FDE68A" fill-opacity="0.75"/><circle cx="24" cy="120" r="6" fill="#FDE68A" fill-opacity="0.75"/>' +
-                '<path d="M-40 -32 C-44 -72 44 -72 40 -32 L46 28 C24 38 -24 38 -46 28 Z" fill="#FFFBEB" stroke="' + acc + '" stroke-width="2"/>' +
-                '<circle cx="0" cy="-24" r="31" fill="' + lightSkin + '"/>' +
-                '<circle cx="-10" cy="-24" r="3.2" fill="' + hairDark + '"/><circle cx="10" cy="-24" r="3.2" fill="' + hairDark + '"/>' +
-                '<path d="M-8 -8 Q0 -1 8 -8" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>' +
-                '<path d="M-20 66 L0 34 L20 66 Z" fill="' + lightSkin + '" stroke="#9A3412" stroke-width="2"/>' +
-              '</g>';
-          } else if (themeCfg.charKind === 'ubur') {
-            art +=
-              '<circle cx="-118" cy="-82" r="16" fill="' + acc + '" fill-opacity="0.22" stroke="' + tLight + '" stroke-opacity="0.5" stroke-width="2"/>' +
-              '<circle cx="122" cy="-58" r="20" fill="' + acc + '" fill-opacity="0.2" stroke="' + tLight + '" stroke-opacity="0.5" stroke-width="2"/>' +
-              '<path d="M-78 24 Q-92 84 -66 138" fill="none" stroke="' + acc + '" stroke-width="8" stroke-linecap="round" stroke-opacity="0.88"/>' +
-              '<path d="M-44 30 Q-56 92 -32 148" fill="none" stroke="' + tLight + '" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.82"/>' +
-              '<path d="M-12 32 Q-4 96 -16 156" fill="none" stroke="' + acc + '" stroke-width="8" stroke-linecap="round"/>' +
-              '<path d="M20 32 Q32 96 14 152" fill="none" stroke="' + tLight + '" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85"/>' +
-              '<path d="M52 28 Q68 90 42 142" fill="none" stroke="' + acc + '" stroke-width="8" stroke-linecap="round" stroke-opacity="0.9"/>' +
-              '<path d="M80 22 Q100 80 74 128" fill="none" stroke="' + tLight + '" stroke-width="6" stroke-linecap="round" stroke-opacity="0.75"/>' +
-              '<path d="M-104 12 C-104 -86 104 -86 104 12 C82 28 58 12 40 28 C20 12 0 30 -20 12 C-40 28 -62 12 -82 28 C-92 22 -98 18 -104 12 Z" fill="' + acc + '" fill-opacity="0.42" stroke="' + tLight + '" stroke-width="4.5"/>' +
-              '<path d="M-86 4 C-84 -68 84 -68 86 4 C62 14 38 2 20 14 C0 2 -20 14 -40 2 C-58 14 -72 10 -86 4 Z" fill="' + acc + '" fill-opacity="0.65"/>' +
-              '<ellipse cx="-38" cy="-38" rx="22" ry="13" fill="' + tLight + '" fill-opacity="0.48" transform="rotate(-18 -38 -38)"/>' +
-              '<circle cx="32" cy="-36" r="11" fill="' + tLight + '" fill-opacity="0.42"/><circle cx="-24" cy="-8" r="5.5" fill="#0F172A"/><circle cx="24" cy="-8" r="5.5" fill="#0F172A"/>' +
-              '<path d="M-10 6 Q0 16 10 6" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>';
-          } else if (themeCfg.charKind === 'laut') {
-            art +=
-              '<path d="M-140 82 Q-70 46 0 82 T140 82" fill="none" stroke="' + acc + '" stroke-width="7" stroke-linecap="round"/>' +
-              '<path d="M-120 108 Q-60 80 0 108 T120 108" fill="none" stroke="' + tLight + '" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.65"/>' +
-              '<path d="M-76 4 C-42 -54 40 -54 80 4 C40 48 -42 48 -76 4 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3.5"/>' +
-              '<polygon points="-72,4 -114,-32 -102,4 -114,40" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2.5"/>' +
-              '<circle cx="40" cy="-8" r="6.5" fill="#0F172A"/>';
-          } else if (themeCfg.charKind === 'hari-ibu') {
-            art +=
-              '<path d="M-96 148 C-96 64 -52 38 0 38 C52 38 96 64 96 148 Z" fill="#BE185D" stroke="' + acc + '" stroke-width="3"/>' +
-              '<path d="M-54 -22 C-60 -70 60 -70 54 -22 C58 26 48 52 0 60 C-48 52 -58 26 -54 -22 Z" fill="#F472B6" stroke="' + acc + '" stroke-width="2.5"/>' +
-              '<circle cx="0" cy="-12" r="40" fill="' + lightSkin + '"/>' +
-              '<circle cx="-12" cy="-12" r="4" fill="' + hairDark + '"/><circle cx="12" cy="-12" r="4" fill="' + hairDark + '"/>' +
-              '<path d="M-10 6 Q0 16 10 6" fill="none" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/>' +
-              '<path d="M-84 84 Q-48 52 -26 94 Q-60 124 -84 84 Z" fill="#10B981"/>' +
-              '<circle cx="-58" cy="68" r="20" fill="#FB7185" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<circle cx="-38" cy="84" r="16" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<circle cx="-74" cy="90" r="15" fill="#F43F5E" stroke="' + tLight + '" stroke-width="2"/>';
-          } else if (themeCfg.charKind === 'natal') {
-            art +=
-              '<rect x="-20" y="96" width="40" height="48" rx="4" fill="#78350F"/>' +
-              '<polygon points="0,-122 -64,-38 64,-38" fill="#059669" stroke="' + acc + '" stroke-width="2.5"/>' +
-              '<polygon points="0,-70 -88,26 88,26" fill="#047857" stroke="' + acc + '" stroke-width="2.5"/>' +
-              '<polygon points="0,-14 -112,96 112,96" fill="#065F46" stroke="' + acc + '" stroke-width="2.5"/>' +
-              '<path d="M0 -148 L7 -128 L28 -128 L11 -116 L17 -96 L0 -108 L-17 -96 L-11 -116 L-28 -128 L-7 -128 Z" fill="' + acc + '"/>' +
-              '<circle cx="-30" cy="4" r="9" fill="#EF4444"/><circle cx="32" cy="-10" r="9" fill="' + acc + '"/>' +
-              '<circle cx="-48" cy="62" r="10" fill="' + acc + '"/><circle cx="44" cy="54" r="10" fill="#EF4444"/>';
-          } else if (themeCfg.charKind === 'ramadhan') {
-            art +=
-              '<path d="M-98 110 L-98 34 C-98 -32 -52 -72 0 -102 C52 -72 98 -32 98 34 L98 110 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
-              '<rect x="-124" y="12" width="26" height="98" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
-              '<rect x="98" y="12" width="26" height="98" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
-              '<polygon points="-111,-16 -127,12 -95,12" fill="' + acc + '"/><polygon points="111,-16 95,12 127,12" fill="' + acc + '"/>' +
-              '<path d="M-30 110 L-30 46 C-30 18 30 18 30 46 L30 110 Z" fill="' + acc + '" fill-opacity="0.3" stroke="' + acc + '" stroke-width="3"/>' +
-              '<path d="M24 -136 A36 36 0 1 0 64 -84 A28 28 0 1 1 24 -136 Z" fill="' + acc + '"/>' +
-              '<rect x="-145" y="110" width="290" height="16" rx="8" fill="' + acc + '"/>';
-          } else if (themeCfg.charKind === 'kemerdekaan') {
-            art +=
-              '<path d="M22 -108 Q78 -124 132 -98 L132 -48 Q78 -72 22 -56 Z" fill="#DC2626"/>' +
-              '<path d="M22 -56 Q78 -72 132 -48 L132 2 Q78 -24 22 -8 Z" fill="#FFFFFF"/>' +
-              '<rect x="14" y="-122" width="8" height="256" rx="4" fill="' + acc + '"/>' +
-              '<path d="M-98 142 C-98 72 -62 48 -24 48 C14 48 50 72 50 142 Z" fill="#FFFFFF" stroke="' + themeCfg.bg1 + '" stroke-width="3"/>' +
-              '<circle cx="-24" cy="-8" r="40" fill="' + lightSkin + '"/>' +
-              '<path d="M-66 -20 L20 -20 L12 -52 L-56 -52 Z" fill="#0F172A"/>' +
-              '<circle cx="-36" cy="-8" r="4" fill="#0F172A"/><circle cx="-12" cy="-8" r="4" fill="#0F172A"/>';
-          } else if (themeCfg.charKind === 'kucing') {
-            art +=
-              '<polygon points="-72,-26 -88,-104 -20,-64" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3.5"/>' +
-              '<polygon points="72,-26 88,-104 20,-64" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3.5"/>' +
-              '<ellipse cx="0" cy="4" rx="84" ry="70" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3.5"/>' +
-              '<circle cx="-28" cy="-10" r="8" fill="#0F172A"/><circle cx="28" cy="-10" r="8" fill="#0F172A"/>' +
-              '<polygon points="0,18 -10,6 10,6" fill="#FB7185"/>' +
-              '<path d="M-16 26 Q-8 36 0 26 Q8 36 16 26" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>';
-          } else if (themeCfg.charKind === 'kupu') {
-            art +=
-              '<path d="M-8 -12 C-86 -104 -146 -30 -110 32 C-84 50 -38 26 -8 10 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3.5"/>' +
-              '<path d="M8 -12 C86 -104 146 -30 110 32 C84 50 38 26 8 10 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3.5"/>' +
-              '<path d="M-8 14 C-76 30 -106 106 -50 118 C-20 122 -12 64 -8 32 Z" fill="' + acc + '" fill-opacity="0.82" stroke="' + tLight + '" stroke-width="3"/>' +
-              '<path d="M8 14 C76 30 106 106 50 118 C20 122 12 64 8 32 Z" fill="' + acc + '" fill-opacity="0.82" stroke="' + tLight + '" stroke-width="3"/>' +
-              '<rect x="-8" y="-42" width="16" height="108" rx="8" fill="#0F172A" stroke="' + tLight + '" stroke-width="2"/>';
-          } else if (themeCfg.charKind === 'burung') {
-            art +=
-              '<path d="M-98 -22 C-48 -94 16 -78 28 -22 C60 -42 100 -30 112 -8 C78 20 52 50 -4 60 C-48 66 -88 28 -98 -22 Z" fill="' + tLight + '" stroke="' + acc + '" stroke-width="3.5"/>' +
-              '<path d="M-28 -14 C-66 -98 -128 -74 -106 -12 Z" fill="' + acc + '" fill-opacity="0.88" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<polygon points="108,-10 140,-16 114,6" fill="' + acc + '"/>';
-          } else if (themeCfg.charKind === 'alam') {
-            art +=
-              '<circle cx="0" cy="22" r="94" fill="#0284C7" stroke="' + acc + '" stroke-width="4.5"/>' +
-              '<path d="M-54 -24 Q-14 -4 16 -28 Q48 -12 44 26 Q14 48 -24 38 Q-54 26 -54 -24 Z" fill="#22C55E"/>' +
-              '<line x1="0" y1="-72" x2="0" y2="-130" stroke="' + acc + '" stroke-width="7" stroke-linecap="round"/>' +
-              '<path d="M0 -100 Q-50 -142 -74 -98 Q-40 -66 0 -100 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2.5"/>' +
-              '<path d="M0 -112 Q52 -150 74 -104 Q38 -74 0 -112 Z" fill="#4ADE80" stroke="' + tLight + '" stroke-width="2.5"/>';
-          } else if (themeCfg.charKind === 'kopi') {
-            art +=
-              '<path d="M-76 -14 L76 -14 L60 84 C54 106 32 118 0 118 C-32 118 -54 106 -60 84 Z" fill="' + tLight + '" stroke="' + acc + '" stroke-width="4"/>' +
-              '<path d="M72 6 C110 6 110 64 64 64" fill="none" stroke="' + tLight + '" stroke-width="11" stroke-linecap="round"/>' +
-              '<ellipse cx="0" cy="124" rx="102" ry="14" fill="' + acc + '"/>' +
-              '<path d="M-30 -40 Q-44 -74 -20 -102 M0 -42 Q-14 -78 10 -110 M30 -40 Q16 -74 38 -102" fill="none" stroke="' + acc + '" stroke-width="6" stroke-linecap="round"/>';
-          } else if (themeCfg.charKind === 'buku') {
-            art +=
-              '<path d="M-112 -32 Q-56 -62 0 -34 Q56 -62 112 -32 L112 90 Q56 62 0 90 Q-56 62 -112 90 Z" fill="' + tLight + '" stroke="' + acc + '" stroke-width="4.5"/>' +
-              '<line x1="0" y1="-34" x2="0" y2="90" stroke="' + themeCfg.bg1 + '" stroke-width="4.5"/>' +
-              '<path d="M0 -132 L8 -108 L32 -108 L13 -94 L20 -70 L0 -84 L-20 -70 L-13 -94 L-32 -108 L-8 -108 Z" fill="' + acc + '"/>';
-          } else if (themeCfg.charKind === 'antariksa') {
-            art +=
-              '<ellipse cx="0" cy="12" rx="134" ry="34" fill="none" stroke="' + acc + '" stroke-width="4.5" stroke-opacity="0.6" transform="rotate(-24)"/>' +
-              '<path d="M0 -122 C44 -70 44 26 24 72 L-24 72 C-44 26 -44 -70 0 -122 Z" fill="' + tLight + '" stroke="' + acc + '" stroke-width="4"/>' +
-              '<polygon points="-30,28 -68,74 -24,64" fill="' + acc + '"/><polygon points="30,28 68,74 24,64" fill="' + acc + '"/>' +
-              '<circle cx="0" cy="-30" r="20" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
-              '<path d="M-16 76 Q0 134 16 76 Z" fill="#F97316"/>';
-          } else if (themeCfg.charKind === 'olahraga' || themeCfg.charKind === 'ultah') {
-            art +=
-              '<path d="M-62 -74 L62 -74 L48 18 C42 52 -42 52 -48 18 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="4"/>' +
-              '<path d="M-58 -52 C-102 -52 -102 14 -48 10 M58 -52 C102 -52 102 14 48 10" fill="none" stroke="' + acc + '" stroke-width="8"/>' +
-              '<rect x="-16" y="44" width="32" height="50" fill="' + acc + '"/><rect x="-52" y="92" width="104" height="26" rx="8" fill="' + tLight + '"/>' +
-              '<path d="M0 -124 L7 -106 L26 -106 L11 -94 L16 -76 L0 -88 L-16 -76 L-11 -94 L-26 -106 L-7 -106 Z" fill="' + tLight + '"/>';
-          } else if (themeCfg.charKind === 'musik') {
-            art +=
-              '<path d="M-28 66 L-28 -78 L72 -102 L72 42" fill="none" stroke="' + acc + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' +
-              '<ellipse cx="-48" cy="66" rx="28" ry="20" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3.5" transform="rotate(-18 -48 66)"/>' +
-              '<ellipse cx="52" cy="42" rx="28" ry="20" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3.5" transform="rotate(-18 52 42)"/>';
-          } else if (themeCfg.charKind === 'guru') {
-            art +=
-              '<path d="M-98 148 C-98 72 -56 48 0 48 C56 48 98 72 98 148 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
-              '<circle cx="0" cy="-14" r="46" fill="' + lightSkin + '"/>' +
-              '<polygon points="0,-88 -68,-58 0,-34 68,-58" fill="#0F172A" stroke="' + acc + '" stroke-width="3"/>' +
-              '<rect x="-86" y="72" width="60" height="48" rx="6" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2.5"/>';
-          } else if (themeCfg.charKind === 'kesehatan') {
-            art +=
-              '<path d="M0 -102 L88 -62 L88 18 C88 78 44 124 0 142 C-44 124 -88 78 -88 18 L-88 -62 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="4.5"/>' +
-              '<rect x="-18" y="-50" width="36" height="110" rx="10" fill="' + acc + '"/>' +
-              '<rect x="-55" y="-13" width="110" height="36" rx="10" fill="' + acc + '"/>';
-          } else {
-            art +=
-              '<path d="M-104 148 C-104 72 -58 48 0 48 C58 48 104 72 104 148 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3.5"/>' +
-              '<polygon points="-28,48 0,98 28,48" fill="' + tLight + '"/>' +
-              '<circle cx="0" cy="-16" r="46" fill="' + lightSkin + '"/>' +
-              '<path d="M-46 -20 C-46 -74 46 -74 46 -20 C32 -46 -32 -46 -46 -20 Z" fill="#0F172A"/>' +
-              '<circle cx="-14" cy="-14" r="4.5" fill="#0F172A"/><circle cx="14" cy="-14" r="4.5" fill="#0F172A"/>' +
-              '<path d="M-12 6 Q0 18 12 6" fill="none" stroke="#9A3412" stroke-width="3.5" stroke-linecap="round"/>' +
-              '<polygon points="52,54 128,22 128,96 52,74" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2.5"/>';
-          }
-
-          return '<g transform="translate(' + cx + ',' + cy + ') scale(' + sc + ')">' + art + '</g>';
-        }
-
-        let patternSvg = '';
-        if (themeCfg.motif === 'kawung') {
-          patternSvg =
-            '<pattern id="notifMotif" width="140" height="140" patternUnits="userSpaceOnUse">' +
-              '<path d="M0 70 Q35 45 70 70 T140 70 M0 120 Q35 95 70 120 T140 120" fill="none" stroke="' + themeCfg.accent + '" stroke-width="1.8" stroke-opacity="0.16"/>' +
-              '<circle cx="70" cy="35" r="24" fill="none" stroke="' + themeCfg.accent + '" stroke-width="1.4" stroke-opacity="0.14"/>' +
-            '</pattern>';
-        } else if (themeCfg.motif === 'marine') {
-          patternSvg =
-            '<pattern id="notifMotif" width="140" height="140" patternUnits="userSpaceOnUse">' +
-              '<path d="M0 70 Q35 45 70 70 T140 70" fill="none" stroke="' + themeCfg.accent + '" stroke-width="2" stroke-opacity="0.16"/>' +
-              '<circle cx="32" cy="34" r="8" fill="' + themeCfg.accent + '" fill-opacity="0.14"/>' +
-            '</pattern>';
-        } else {
-          patternSvg =
-            '<pattern id="notifMotif" width="130" height="130" patternUnits="userSpaceOnUse">' +
-              '<circle cx="32" cy="32" r="18" fill="' + themeCfg.accent + '" fill-opacity="0.08"/>' +
-              '<circle cx="96" cy="92" r="4" fill="#FFFFFF" fill-opacity="0.15"/>' +
-            '</pattern>';
-        }
-
-        // Tata Letak Editorial Gaya Poster Contoh: Header Kiri Atas -> Kicker + Judul Serif Besar -> Hero Ilustrasi Utuh -> Tanggal Bawah
-        const heading = splitEditorialHeading(themeCfg.judul);
-        const isLandscape = ratioMode === 'landscape';
-        const textX = isLandscape ? 86 : Math.round(dims.w / 2);
-        const textAnchor = isLandscape ? 'start' : 'middle';
-        const kickerY = isLandscape ? 235 : 210;
-        const maxTitleChars = isLandscape ? 14 : (ratioMode === 'portrait' ? 13 : 16);
-        const titleLines = wrapSvgTextByChars(heading.main, maxTitleChars).slice(0, 3);
-        const titleFontSize = isLandscape ? 78 : (ratioMode === 'square' ? 76 : 82);
-        const titleLineH = Math.round(titleFontSize * 1.12);
-        const startMainY = kickerY + 72;
-
-        let titleTextEls = '';
-        titleLines.forEach(function (tl, idx) {
-          const yPos = startMainY + idx * titleLineH;
-          titleTextEls += '<text x="' + textX + '" y="' + yPos + '" text-anchor="' + textAnchor + '" dominant-baseline="middle" ' +
-            'font-family="Georgia, Times New Roman, serif" font-weight="700" font-size="' + titleFontSize + '" ' +
-            'letter-spacing="1.5" fill="#FFFFFF">' + escapeSvgText(tl) + '</text>';
-        });
-
-        const charEl = isLandscape
-          ? buildAiCharacterSvg(1120, 560, 1.38)
-          : buildAiCharacterSvg(Math.round(dims.w / 2), ratioMode === 'portrait' ? 840 : 770, ratioMode === 'portrait' ? 1.48 : 1.32);
-
-        const svgParts = [
-          '<svg xmlns="http://www.w3.org/2000/svg" width="' + dims.w + '" height="' + dims.h + '" viewBox="0 0 ' + dims.w + ' ' + dims.h + '">',
-            '<defs>',
-              '<linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">',
-                '<stop offset="0%" stop-color="' + themeCfg.bg1 + '"/>',
-                '<stop offset="100%" stop-color="' + themeCfg.bg2 + '"/>',
-              '</linearGradient>',
-              '<linearGradient id="botDark" x1="0%" y1="70%" x2="0%" y2="100%">',
-                '<stop offset="0%" stop-color="#000000" stop-opacity="0"/>',
-                '<stop offset="100%" stop-color="#000000" stop-opacity="0.58"/>',
-              '</linearGradient>',
-              patternSvg,
-            '</defs>',
-            '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#bgGrad)"/>',
-            '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#notifMotif)"/>',
-            '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#botDark)"/>',
-            buildEditorialSideFiligreeSvg(),
-            '<rect x="30" y="30" width="' + (dims.w - 60) + '" height="' + (dims.h - 60) + '" rx="22" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.55" stroke-width="3.5"/>',
-            buildTopLeftBrandingSvg(),
-            '<text x="' + textX + '" y="' + kickerY + '" text-anchor="' + textAnchor + '" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="5" fill="' + themeCfg.subColor + '">' + escapeSvgText(heading.kicker) + '</text>',
-            titleTextEls,
-            charEl,
-            '<text x="' + (isLandscape ? 86 : (dims.w / 2)) + '" y="' + (dims.h - 76) + '" text-anchor="' + textAnchor + '" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="2.5" fill="#FFFFFF">' + escapeSvgText(badgeBottomText.toUpperCase()) + '</text>',
-          '</svg>'
+        const variantSpecs = [
+          { key: 'cream', label: 'Cream Classic', tag: 'Krem' },
+          { key: 'arch', label: 'Modern Arch', tag: 'Arch' },
+          { key: 'luxury', label: 'Deep Luxury', tag: 'Luxury' },
+          { key: 'wave', label: 'Minimalist Wave', tag: 'Minimalis' }
         ];
 
-        const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgParts.join(''));
-        setNotifAdminGambarValue(svgDataUrl);
-        if (statusEl) {
-          statusEl.innerText = engineMode === 'editorial'
-            ? '✅ Selesai menggunakan Vektor Editorial 4K Instan.'
-            : '✅ Layanan lukis AI sibuk, otomatis memakai Cadangan Editorial 4K.';
+        const variants = [];
+        for (let vi = 0; vi < variantSpecs.length; vi++) {
+          const spec = variantSpecs[vi];
+          const dataUrl = await renderCanvaStylePosterVariant(spec.key, artImg, isRasterAi, themeCfg, ratioMode, badgeBottomText, customLogoImg);
+          variants.push({
+            key: spec.key,
+            label: spec.label,
+            tag: spec.tag,
+            dataUrl: dataUrl
+          });
         }
-        showToast('Poster gaya editorial AI berhasil dibuat! Klik Pratinjau atau Simpan & Tayangkan.', 'success');
+
+        renderNotifCanvaGallery(variants, 0);
+        setNotifAdminGambarValue(variants[0].dataUrl);
+        if (statusEl) {
+          statusEl.innerText = '✅ 4 Variasi Ala Canva siap (' + aiSourceName + ')! Klik kartu favorit di bawah.';
+        }
+        showToast('4 Variasi Poster Ala Canva siap dipilih!', 'success');
       } finally {
         if (btnAi) {
           btnAi.disabled = false;
-          btnAi.innerText = '✨ Buat Poster AI';
+          btnAi.innerText = '✨ Cari Desain Ala Canva';
         }
       }
     }
