@@ -1488,7 +1488,7 @@
               </div>
             </div>
             <p class="text-[11px] text-slate-400">
-              * Izin Darurat Sakit mencakup izin darurat/sakit aktif dan siswa dirujuk ke Faskes. Data tersinkron otomatis dari Menu Siswa &amp; QR, Surat Izin, dan Penanganan Khusus.
+              * Siswa Sakit di Asrama tetap terhitung Hadir di Asrama. Izin Darurat Sakit mencakup izin darurat/sakit aktif &amp; rujuk Faskes. Data tersinkron otomatis dari Menu Siswa &amp; QR, Surat Izin, dan Penanganan Khusus.
             </p>
           </div>
         </div>
@@ -5948,10 +5948,12 @@
           } else {
             bucket.izinRutin++;
           }
-        } else if (isSakitAsrama) {
-          bucket.sakit++;
         } else {
+          // Siswa yang sakit di asrama tetap terhitung Hadir di Asrama karena berada di lingkungan asrama
           bucket.hadir++;
+          if (isSakitAsrama) {
+            bucket.sakit++;
+          }
         }
       });
 
@@ -9637,16 +9639,33 @@
      */
     function renderIzinPhotoSlotMarkup(slotId, labelText, isRequired) {
       const reqBadge = isRequired ? '<span class="text-rose-500 font-bold">*</span>' : '<span class="text-slate-400 text-xs font-normal">(Opsional)</span>';
+      const camTitle = String(labelText || 'Ambil Foto').replace(/'/g, '');
       return '<div class="space-y-1.5">' +
-        '<p id="previewName_' + slotId + '" class="text-xs font-bold text-slate-800 truncate mt-0.5">Hasil Kamera</p>' +
+        '<label class="block font-semibold text-slate-700 text-xs sm:text-sm">' + labelText + ' ' + reqBadge + '</label>' +
+        '<div class="space-y-2">' +
+          '<div class="flex items-center gap-2">' +
+            '<button type="button" onclick="openIzinCameraModal(\'' + slotId + '\', \'' + camTitle + '\')" class="flex-1 py-2 px-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl border border-slate-700 transition flex items-center justify-center space-x-1.5 shadow-sm">' +
+              '<svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>' +
+              '<span>Ambil Foto via Kamera</span>' +
+            '</button>' +
+            '<label for="' + slotId + '" class="cursor-pointer py-2 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-300 transition flex items-center space-x-1.5 shadow-sm">' +
+              '<svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>' +
+              '<span>Pilih Berkas</span>' +
+              '<input type="file" id="' + slotId + '" accept="image/*" class="hidden" onchange="handleIzinFileSelected(this, \'' + slotId + '\')">' +
+            '</label>' +
+          '</div>' +
+          '<div id="previewBox_' + slotId + '" class="hidden p-2 bg-emerald-50/90 border border-emerald-300 rounded-xl flex items-center justify-between">' +
+            '<div class="flex items-center space-x-2.5 overflow-hidden">' +
+              '<img id="previewImg_' + slotId + '" src="" alt="Thumbnail" class="w-12 h-12 object-cover rounded-lg border border-emerald-400 shadow-sm shrink-0 bg-white">' +
+              '<div class="truncate">' +
+                '<span class="inline-flex items-center space-x-1 text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full"><span>&#10003;</span><span>Foto Siap Disimpan</span></span>' +
+                '<p id="previewName_' + slotId + '" class="text-xs font-bold text-slate-800 truncate mt-0.5">Hasil Kamera</p>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" onclick="clearIzinPhotoSlot(\'' + slotId + '\')" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-2 py-1 rounded-lg hover:bg-rose-50 transition">Hapus</button>' +
+          '</div>' +
         '</div>' +
-        '</div>' +
-        '<button type="button" onclick="clearIzinPhotoSlot(\'' + slotId + '\')" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-2 py-1 rounded-lg hover:bg-rose-50 transition">' +
-        'Hapus' +
-        '</button>' +
-        '</div>' +
-        '</div>' +
-        '</div>';
+      '</div>';
     }
 
     function renderDynamicIzinFields() {
@@ -11816,6 +11835,15 @@
       const ratioMode = ratioEl ? ratioEl.value : 'square';
 
       // 1. Deteksi Tema, Gaya, Judul, Pesan & Palet Warna dari Perintah AI
+      function extractCleanPromptTitle(p) {
+        let t = String(p || '')
+          .replace(/^(buatkan|buat|tolong buat|bikin|design|desain|poster|gambar|kartu ucapan|notifikasi)\s+/gi, '')
+          .replace(/\b(warna|nuansa|bernuansa|tema|elegan|modern|keren|bagus|yang)\b.*$/gi, '')
+          .trim();
+        if (!t) t = String(p || '').slice(0, 48).trim();
+        return t.charAt(0).toUpperCase() + t.slice(1);
+      }
+
       let themeCfg = {
         gaya: 'umum',
         charKind: 'umum',
@@ -11830,7 +11858,23 @@
         tombol: 'Terima Kasih & Tutup'
       };
 
-      if (lower.indexOf('batik') !== -1 || lower.indexOf('budaya') !== -1) {
+      const extractedTitle = extractCleanPromptTitle(rawPrompt);
+
+      if (lower.indexOf('ubur') !== -1 || lower.indexOf('jellyfish') !== -1) {
+        themeCfg = {
+          gaya: 'umum',
+          charKind: 'ubur',
+          bg1: '#041B38',
+          bg2: '#0E7490',
+          accent: '#22D3EE',
+          textLight: '#F0FDFA',
+          subColor: '#A5F3FC',
+          motif: 'marine',
+          judul: extractedTitle || 'Selamat Hari Ubur-Ubur Sedunia',
+          pesan: 'Mari bersama mengenal keindahan dan keajaiban ekosistem bawah laut serta menjaga kelestarian samudera kita.',
+          tombol: 'Lestarikan Laut! 🪼'
+        };
+      } else if (lower.indexOf('batik') !== -1 || lower.indexOf('budaya') !== -1) {
         themeCfg = {
           gaya: 'batik',
           charKind: 'batik',
@@ -11900,6 +11944,160 @@
           pesan: 'Bersatu, berdaulat, dan tumbuh setara membangun generasi bangsa yang tangguh di Sekolah Rakyat Kab. Sidenreng Rappang.',
           tombol: 'Merdeka! 🇮🇩'
         };
+      } else if (lower.indexOf('laut') !== -1 || lower.indexOf('samudera') !== -1 || lower.indexOf('ikan') !== -1 || lower.indexOf('penyu') !== -1 || lower.indexOf('lumba') !== -1 || lower.indexOf('pantai') !== -1 || lower.indexOf('karang') !== -1) {
+        themeCfg = {
+          gaya: 'umum',
+          charKind: 'laut',
+          bg1: '#062042',
+          bg2: '#0284C7',
+          accent: '#38BDF8',
+          textLight: '#F0F9FF',
+          subColor: '#BAE6FD',
+          motif: 'marine',
+          judul: extractedTitle || 'Hari Kelautan & Samudera',
+          pesan: 'Jagalah kejernihan air dan kelestarian satwa laut untuk masa depan bumi yang biru dan lestari.',
+          tombol: 'Salam Lestari 🌊'
+        };
+      } else if (lower.indexOf('kucing') !== -1 || lower.indexOf('anjing') !== -1 || lower.indexOf('hewan') !== -1 || lower.indexOf('satwa') !== -1 || lower.indexOf('peliharaan') !== -1) {
+        themeCfg = {
+          gaya: 'peringatan',
+          charKind: 'kucing',
+          bg1: '#431407',
+          bg2: '#C2410C',
+          accent: '#FDE047',
+          textLight: '#FFF7ED',
+          subColor: '#FED7AA',
+          motif: 'floral',
+          judul: extractedTitle || 'Hari Peduli Satwa Sedunia',
+          pesan: 'Sayangi sesama makhluk ciptaan Tuhan dengan kasih sayang, kepedulian, dan perlindungan yang tulus.',
+          tombol: 'Sayangi Satwa 🐾'
+        };
+      } else if (lower.indexOf('kupu') !== -1 || lower.indexOf('lebah') !== -1 || lower.indexOf('serangga') !== -1) {
+        themeCfg = {
+          gaya: 'hari-ibu',
+          charKind: 'kupu',
+          bg1: '#3B0764',
+          bg2: '#9333EA',
+          accent: '#FDE047',
+          textLight: '#FAF5FF',
+          subColor: '#E9D5FF',
+          motif: 'floral',
+          judul: extractedTitle || 'Hari Keindahan Alam & Kupu-Kupu',
+          pesan: 'Seperti metamorfosis kupu-kupu, setiap proses belajar hari ini melahirkan generasi yang indah dan tangguh.',
+          tombol: 'Menginspirasi 🦋'
+        };
+      } else if (lower.indexOf('burung') !== -1 || lower.indexOf('merpati') !== -1 || lower.indexOf('damai') !== -1 || lower.indexOf('perdamaian') !== -1) {
+        themeCfg = {
+          gaya: 'umum',
+          charKind: 'burung',
+          bg1: '#0C4A6E',
+          bg2: '#0284C7',
+          accent: '#FACC15',
+          textLight: '#FFFFFF',
+          subColor: '#E0F2FE',
+          motif: 'stars',
+          judul: extractedTitle || 'Salam Perdamaian & Harapan',
+          pesan: 'Terbangkan semangat persaudaraan, kedamaian, dan cita-cita tinggi demi generasi bangsa.',
+          tombol: 'Salam Damai 🕊️'
+        };
+      } else if (lower.indexOf('bumi') !== -1 || lower.indexOf('lingkungan') !== -1 || lower.indexOf('pohon') !== -1 || lower.indexOf('hutan') !== -1 || lower.indexOf('tanam') !== -1 || lower.indexOf('bunga') !== -1 || lower.indexOf('iklim') !== -1) {
+        themeCfg = {
+          gaya: 'ramadhan',
+          charKind: 'alam',
+          bg1: '#052E16',
+          bg2: '#15803D',
+          accent: '#A3E635',
+          textLight: '#F0FDF4',
+          subColor: '#BBF7D0',
+          motif: 'floral',
+          judul: extractedTitle || 'Gerakan Peduli Bumi & Lingkungan',
+          pesan: 'Satu tindakan hijau hari ini adalah napas segar bagi masa depan anak bangsa esok hari.',
+          tombol: 'Jaga Bumi 🌍'
+        };
+      } else if (lower.indexOf('kopi') !== -1 || lower.indexOf('teh') !== -1 || lower.indexOf('kuliner') !== -1 || lower.indexOf('pangan') !== -1 || lower.indexOf('makanan') !== -1) {
+        themeCfg = {
+          gaya: 'batik',
+          charKind: 'kopi',
+          bg1: '#271206',
+          bg2: '#78350F',
+          accent: '#FBBF24',
+          textLight: '#FFFBEB',
+          subColor: '#FDE68A',
+          motif: 'kawung',
+          judul: extractedTitle || 'Selamat Hari Pangan & Kuliner',
+          pesan: 'Nikmati kehangatan kebersamaan dan syukuri keberkahan pangan untuk energi berkarya.',
+          tombol: 'Nikmati Hari Ini ☕'
+        };
+      } else if (lower.indexOf('buku') !== -1 || lower.indexOf('baca') !== -1 || lower.indexOf('literasi') !== -1 || lower.indexOf('aksara') !== -1 || lower.indexOf('pustaka') !== -1) {
+        themeCfg = {
+          gaya: 'umum',
+          charKind: 'buku',
+          bg1: '#1E1B4B',
+          bg2: '#4338CA',
+          accent: '#FACC15',
+          textLight: '#FFFFFF',
+          subColor: '#C7D2FE',
+          motif: 'stars',
+          judul: extractedTitle || 'Hari Buku & Literasi',
+          pesan: 'Membaca membuka jendela dunia, menyalakan lentera wawasan, dan menumbuhkan karakter unggul.',
+          tombol: 'Ayo Membaca 📚'
+        };
+      } else if (lower.indexOf('roket') !== -1 || lower.indexOf('antariksa') !== -1 || lower.indexOf('planet') !== -1 || lower.indexOf('sains') !== -1 || lower.indexOf('teknologi') !== -1 || lower.indexOf('robot') !== -1 || lower.indexOf('komputer') !== -1 || lower.indexOf('digital') !== -1) {
+        themeCfg = {
+          gaya: 'umum',
+          charKind: 'antariksa',
+          bg1: '#090D2B',
+          bg2: '#312E81',
+          accent: '#38BDF8',
+          textLight: '#FFFFFF',
+          subColor: '#C7D2FE',
+          motif: 'stars',
+          judul: extractedTitle || 'Inovasi Sains & Teknologi Masa Depan',
+          pesan: 'Kembangkan rasa ingin tahu, inovasi teknologi, dan mimpi setinggi angkasa untuk kejayaan negeri.',
+          tombol: 'Menuju Bintang 🚀'
+        };
+      } else if (lower.indexOf('olahraga') !== -1 || lower.indexOf('bola') !== -1 || lower.indexOf('futsal') !== -1 || lower.indexOf('lomba') !== -1 || lower.indexOf('pramuka') !== -1 || lower.indexOf('juara') !== -1 || lower.indexOf('piala') !== -1) {
+        themeCfg = {
+          gaya: 'peringatan',
+          charKind: 'olahraga',
+          bg1: '#1E293B',
+          bg2: '#0F766E',
+          accent: '#FACC15',
+          textLight: '#FFFFFF',
+          subColor: '#CCFBF1',
+          motif: 'confetti',
+          judul: extractedTitle || 'Semangat Sportivitas & Prestasi',
+          pesan: 'Junjung tinggi sportivitas, kekompakan tim, dan semangat pantang menyerah meraih prestasi terbaik.',
+          tombol: 'Salam Juara 🏆'
+        };
+      } else if (lower.indexOf('ulang tahun') !== -1 || lower.indexOf('milad') !== -1 || lower.indexOf('ultah') !== -1) {
+        themeCfg = {
+          gaya: 'hari-ibu',
+          charKind: 'ultah',
+          bg1: '#4C0519',
+          bg2: '#DB2777',
+          accent: '#FDE047',
+          textLight: '#FFFFFF',
+          subColor: '#FCE7F3',
+          motif: 'confetti',
+          judul: extractedTitle || 'Selamat Ulang Tahun!',
+          pesan: 'Semoga senantiasa dikaruniai kesehatan, kebahagiaan, keberkahan usia, dan kesuksesan yang gemilang.',
+          tombol: 'Selamat! 🎂'
+        };
+      } else if (lower.indexOf('musik') !== -1 || lower.indexOf('lagu') !== -1 || lower.indexOf('seni') !== -1 || lower.indexOf('lukis') !== -1 || lower.indexOf('tari') !== -1) {
+        themeCfg = {
+          gaya: 'umum',
+          charKind: 'musik',
+          bg1: '#2E1065',
+          bg2: '#7C3AED',
+          accent: '#F472B6',
+          textLight: '#FFFFFF',
+          subColor: '#F3E8FF',
+          motif: 'confetti',
+          judul: extractedTitle || 'Hari Seni & Kreativitas',
+          pesan: 'Ekspresikan harmoni karya, budaya, dan kreativitas positif di lingkungan Sekolah Rakyat.',
+          tombol: 'Berkarya! 🎵'
+        };
       } else if (lower.indexOf('guru') !== -1 || lower.indexOf('ujian') !== -1 || lower.indexOf('wisuda') !== -1 || lower.indexOf('lulus') !== -1 || lower.indexOf('siswa') !== -1 || lower.indexOf('santri') !== -1 || lower.indexOf('belajar') !== -1 || lower.indexOf('sekolah') !== -1) {
         themeCfg = {
           gaya: 'umum',
@@ -11910,11 +12108,11 @@
           textLight: '#FFFFFF',
           subColor: '#E0F2FE',
           motif: 'stars',
-          judul: lower.indexOf('guru') !== -1 ? 'Selamat Hari Guru Nasional' : 'Semangat Belajar & Berprestasi',
+          judul: lower.indexOf('guru') !== -1 ? 'Selamat Hari Guru Nasional' : (extractedTitle || 'Semangat Belajar & Berprestasi'),
           pesan: 'Teruslah melangkah maju, menimba ilmu, dan menebar akhlak mulia bersama Sekolah Rakyat Kab. Sidenreng Rappang.',
           tombol: 'Semangat! 🎓'
         };
-      } else if (lower.indexOf('sehat') !== -1 || lower.indexOf('kesehatan') !== -1 || lower.indexOf('bersih') !== -1 || lower.indexOf('olahraga') !== -1 || lower.indexOf('gizi') !== -1) {
+      } else if (lower.indexOf('sehat') !== -1 || lower.indexOf('kesehatan') !== -1 || lower.indexOf('bersih') !== -1 || lower.indexOf('gizi') !== -1) {
         themeCfg = {
           gaya: 'ramadhan',
           charKind: 'kesehatan',
@@ -11924,29 +12122,17 @@
           textLight: '#FFFFFF',
           subColor: '#D1FAE5',
           motif: 'floral',
-          judul: 'Gerakan Asrama Sehat & Bersih',
+          judul: extractedTitle || 'Gerakan Asrama Sehat & Bersih',
           pesan: 'Jaga kesehatan tubuh, kebersihan kamar asrama, dan pola hidup seimbang demi belajar yang optimal.',
           tombol: 'Siap Sehat! 💚'
         };
       } else {
-        // Ekstrak judul ringkas dari prompt bebas pengguna
-        let cleanTitle = rawPrompt
-          .replace(/^(buatkan|buat|tolong buat|bikin|design|desain|poster|gambar|kartu ucapan|notifikasi)\s+/gi, '')
-          .replace(/\b(warna|nuansa|bernuansa|tema|elegan|modern|keren|bagus|yang)\b.*$/gi, '')
-          .trim();
-        if (!cleanTitle) cleanTitle = rawPrompt.slice(0, 48);
-        themeCfg.judul = cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1);
-        themeCfg.pesan = 'Pemberitahuan resmi dari Sekolah Rakyat Kabupaten Sidenreng Rappang (Jenjang SRMA):\n' + themeCfg.judul + '.';
-      }
-
-      // Override judul kustom jika user menyebut prompt bebas bertema khusus tapi ingin kata spesifik
-      if ((themeCfg.charKind === 'guru' || themeCfg.charKind === 'kesehatan') && lower.indexOf('guru') === -1) {
-        let customClean = rawPrompt
-          .replace(/^(buatkan|buat|tolong buat|bikin|design|desain|poster|gambar|kartu ucapan|notifikasi)\s+/gi, '')
-          .replace(/\b(warna|nuansa|bernuansa|tema|elegan|modern|keren|bagus|yang)\b.*$/gi, '')
-          .trim();
-        if (customClean && customClean.length >= 6) {
-          themeCfg.judul = customClean.charAt(0).toUpperCase() + customClean.slice(1);
+        themeCfg.judul = extractedTitle;
+        if (lower.indexOf('hari') !== -1 || lower.indexOf('selamat') !== -1) {
+          themeCfg.motif = 'confetti';
+          themeCfg.pesan = 'Keluarga Besar Sekolah Rakyat Kabupaten Sidenreng Rappang mengucapkan ' + themeCfg.judul + '.\nSemoga membawa inspirasi, kebaikan, dan semangat positif bagi kita semua.';
+        } else {
+          themeCfg.pesan = 'Pemberitahuan resmi dari Sekolah Rakyat Kabupaten Sidenreng Rappang (Jenjang SRMA):\n' + themeCfg.judul + '.';
         }
       }
 
@@ -12016,12 +12202,13 @@
         return lines;
       }
 
-      // Logo & Nama Instansi di Kiri Atas (Selaras Warna Hasil AI)
+      // Logo & Nama Instansi di Kiri Atas (Tampil Utuh & Selaras Warna Hasil AI)
       function buildTopLeftBrandingSvg() {
         const rawNama = (appState.settings && appState.settings.NAMA_INSTANSI)
           ? appState.settings.NAMA_INSTANSI.trim()
           : 'Sekolah Rakyat Kab. Sidenreng Rappang';
-        const displayNama = rawNama.length > 38 ? (rawNama.slice(0, 36) + '...') : rawNama;
+        const displayNama = rawNama.length > 52 ? (rawNama.slice(0, 50) + '...') : rawNama;
+        const namaFontSize = displayNama.length > 36 ? 18 : 21;
         const rawLogo = (appState.settings && appState.settings.LOGO_URL) ? appState.settings.LOGO_URL.trim() : '';
         const hasDataLogo = rawLogo.indexOf('data:image/') === 0;
 
@@ -12034,136 +12221,248 @@
             '<path d="M108 82 L113 96 L127 96 L116 105 L120 119 L108 110 L96 119 L100 105 L89 96 L103 96 Z" fill="' + themeCfg.accent + '"/>' +
             '<path d="M87 123 Q98 115 108 121 Q118 115 129 123 Q118 121 108 127 Q98 121 87 123 Z" fill="' + themeCfg.textLight + '"/>';
 
-        const pillW = Math.min(dims.w - 136, Math.max(460, displayNama.length * 14 + 135));
+        const estTextW = Math.round(displayNama.length * (namaFontSize * 0.56));
+        const pillW = Math.min(dims.w - 128, Math.max(460, estTextW + 140));
         return '<g id="topLeftBranding">' +
-          '<rect x="64" y="64" width="' + pillW + '" height="88" rx="44" fill="' + themeCfg.bg1 + '" fill-opacity="0.58" stroke="' + themeCfg.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
+          '<rect x="64" y="64" width="' + pillW + '" height="88" rx="44" fill="' + themeCfg.bg1 + '" fill-opacity="0.62" stroke="' + themeCfg.accent + '" stroke-opacity="0.58" stroke-width="2"/>' +
           logoInner +
-          '<text x="160" y="99" text-anchor="start" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="22" fill="' + themeCfg.textLight + '">' + escapeSvgText(displayNama) + '</text>' +
+          '<text x="160" y="99" text-anchor="start" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="' + namaFontSize + '" fill="' + themeCfg.textLight + '">' + escapeSvgText(displayNama) + '</text>' +
           '<text x="160" y="126" text-anchor="start" dominant-baseline="middle" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="1.8" fill="' + themeCfg.accent + '">e-SIWALI • JENJANG SRMA RESMI</text>' +
         '</g>';
       }
 
-      // Generator Karakter / Ilustrasi Vektor 4K Sesuai Perintah AI
+      // Elemen Grafis Latar Dekoratif Kontekstual (Ombak, Gelembung, Daun, Konfeti, Bintang)
+      function buildPosterAmbientGraphics() {
+        const acc = themeCfg.accent;
+        const tLight = themeCfg.textLight;
+        const w = dims.w;
+        const h = dims.h;
+        let g = '<g id="ambientGraphics" pointer-events="none">';
+
+        if (themeCfg.motif === 'marine') {
+          g += '<path d="M40 ' + (h - 140) + ' Q' + (w * 0.25) + ' ' + (h - 210) + ' ' + (w * 0.5) + ' ' + (h - 145) + ' T' + (w - 40) + ' ' + (h - 150) + ' L' + (w - 40) + ' ' + (h - 40) + ' L40 ' + (h - 40) + ' Z" fill="' + acc + '" fill-opacity="0.10"/>';
+          g += '<path d="M40 ' + (h - 95) + ' Q' + (w * 0.3) + ' ' + (h - 45) + ' ' + (w * 0.65) + ' ' + (h - 105) + ' T' + (w - 40) + ' ' + (h - 90) + ' L' + (w - 40) + ' ' + (h - 40) + ' L40 ' + (h - 40) + ' Z" fill="' + tLight + '" fill-opacity="0.06"/>';
+          const bubbles = [[135, 290, 16], [175, 245, 9], [w - 135, 220, 20], [w - 180, 265, 11], [115, h - 240, 14], [w - 125, h - 220, 18], [w - 205, h - 260, 8]];
+          bubbles.forEach(function (b) {
+            g += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="' + acc + '" fill-opacity="0.16" stroke="' + tLight + '" stroke-opacity="0.35" stroke-width="1.5"/>';
+          });
+        } else if (themeCfg.motif === 'confetti') {
+          const bits = [
+            [115, 220, 18, 8, 25], [w - 145, 195, 20, 8, -30], [w - 105, 310, 14, 14, 45],
+            [130, h - 240, 18, 8, -22], [w - 135, h - 230, 20, 8, 35], [w - 220, 150, 12, 12, 15]
+          ];
+          bits.forEach(function (c, idx) {
+            const col = idx % 2 === 0 ? acc : '#F472B6';
+            g += '<rect x="' + c[0] + '" y="' + c[1] + '" width="' + c[2] + '" height="' + c[3] + '" rx="3" fill="' + col + '" fill-opacity="0.55" transform="rotate(' + c[4] + ' ' + c[0] + ' ' + c[1] + ')"/>';
+          });
+        } else if (themeCfg.motif === 'floral') {
+          g += '<ellipse cx="' + (w - 115) + '" cy="205" rx="34" ry="14" fill="' + acc + '" fill-opacity="0.18" transform="rotate(-35 ' + (w - 115) + ' 205)"/>';
+          g += '<ellipse cx="105" cy="' + (h - 210) + '" rx="36" ry="15" fill="' + acc + '" fill-opacity="0.18" transform="rotate(30 105 ' + (h - 210) + ')"/>';
+          g += '<circle cx="' + (w - 145) + '" cy="' + (h - 205) + '" r="18" fill="' + tLight + '" fill-opacity="0.09"/>';
+        } else {
+          g += '<path d="M' + (w - 125) + ' 175 L' + (w - 120) + ' 192 L' + (w - 103) + ' 197 L' + (w - 120) + ' 202 L' + (w - 125) + ' 219 L' + (w - 130) + ' 202 L' + (w - 147) + ' 197 L' + (w - 130) + ' 192 Z" fill="' + acc + '" fill-opacity="0.5"/>';
+          g += '<path d="M120 ' + (h - 220) + ' L124 ' + (h - 208) + ' L136 ' + (h - 204) + ' L124 ' + (h - 200) + ' L120 ' + (h - 188) + ' L116 ' + (h - 200) + ' L104 ' + (h - 204) + ' L116 ' + (h - 208) + ' Z" fill="' + tLight + '" fill-opacity="0.35"/>';
+        }
+
+        g += '</g>';
+        return g;
+      }
+
+      // Generator Karakter & Ilustrasi Vektor 4K Sesuai Perintah AI
       function buildAiCharacterSvg(cx, cy, sc) {
         const acc = themeCfg.accent;
         const tLight = themeCfg.textLight;
         const darkSkin = '#E2A07B';
         const lightSkin = '#FCD5B5';
         const hairDark = '#1E293B';
-        let art = '';
+        let art = '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.13" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>';
 
-        if (themeCfg.charKind === 'batik') {
-          art =
-            '<g>' +
-              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.13" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
-              '<path d="M-92 128 C-92 64 -52 44 0 44 C52 44 92 64 92 128 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
-              '<path d="M-45 64 Q0 92 45 64 M-62 96 Q0 120 62 96 M-28 52 L0 122 L28 52" fill="none" stroke="' + acc + '" stroke-width="2.5" stroke-opacity="0.75"/>' +
-              '<circle cx="-38" cy="84" r="5" fill="' + acc + '"/><circle cx="38" cy="84" r="5" fill="' + acc + '"/><circle cx="0" cy="106" r="5" fill="' + acc + '"/>' +
-              '<path d="M-18 28 L18 28 L14 54 L-14 54 Z" fill="' + darkSkin + '"/>' +
-              '<circle cx="0" cy="-14" r="44" fill="' + lightSkin + '"/>' +
-              '<path d="M-44 -14 C-46 -64 46 -64 44 -14 C34 -42 -34 -42 -44 -14 Z" fill="' + hairDark + '"/>' +
-              '<path d="M-40 -36 L40 -36 L34 -56 L-34 -56 Z" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
-              '<circle cx="-14" cy="-12" r="4" fill="' + hairDark + '"/><circle cx="14" cy="-12" r="4" fill="' + hairDark + '"/>' +
-              '<path d="M-12 6 Q0 16 12 6" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>' +
-              '<path d="M52 88 L112 34 A70 70 0 0 1 124 98 Z" fill="' + acc + '" fill-opacity="0.9" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<circle cx="-98" cy="-42" r="10" fill="' + acc + '" fill-opacity="0.75"/><circle cx="108" cy="-58" r="7" fill="' + tLight + '" fill-opacity="0.7"/>' +
-            '</g>';
+        if (themeCfg.charKind === 'ubur') {
+          art +=
+            '<circle cx="-96" cy="-76" r="14" fill="' + acc + '" fill-opacity="0.22" stroke="' + tLight + '" stroke-opacity="0.5" stroke-width="2"/>' +
+            '<circle cx="102" cy="-54" r="18" fill="' + acc + '" fill-opacity="0.2" stroke="' + tLight + '" stroke-opacity="0.5" stroke-width="2"/>' +
+            '<circle cx="88" cy="76" r="10" fill="' + tLight + '" fill-opacity="0.35"/>' +
+            '<circle cx="-98" cy="56" r="9" fill="' + acc + '" fill-opacity="0.45"/>' +
+            '<path d="M-74 28 Q-84 78 -62 118" fill="none" stroke="' + acc + '" stroke-width="7" stroke-linecap="round" stroke-opacity="0.85"/>' +
+            '<path d="M-42 32 Q-52 84 -30 128" fill="none" stroke="' + tLight + '" stroke-width="6" stroke-linecap="round" stroke-opacity="0.78"/>' +
+            '<path d="M-12 34 Q-4 88 -16 134" fill="none" stroke="' + acc + '" stroke-width="7.5" stroke-linecap="round" stroke-opacity="0.95"/>' +
+            '<path d="M18 34 Q30 88 12 132" fill="none" stroke="' + tLight + '" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.82"/>' +
+            '<path d="M48 32 Q62 82 40 124" fill="none" stroke="' + acc + '" stroke-width="7" stroke-linecap="round" stroke-opacity="0.88"/>' +
+            '<path d="M74 26 Q92 74 70 112" fill="none" stroke="' + tLight + '" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.72"/>' +
+            '<path d="M-92 14 C-92 -72 92 -72 92 14 C72 28 52 14 36 28 C18 14 0 30 -18 14 C-36 28 -56 14 -72 28 C-82 22 -88 18 -92 14 Z" fill="' + acc + '" fill-opacity="0.38" stroke="' + tLight + '" stroke-width="4"/>' +
+            '<path d="M-76 6 C-74 -58 74 -58 76 6 C54 14 34 4 18 14 C0 4 -18 14 -36 4 C-52 14 -64 10 -76 6 Z" fill="' + acc + '" fill-opacity="0.62"/>' +
+            '<ellipse cx="-32" cy="-34" rx="18" ry="11" fill="' + tLight + '" fill-opacity="0.45" transform="rotate(-18 -32 -34)"/>' +
+            '<circle cx="28" cy="-32" r="10" fill="' + tLight + '" fill-opacity="0.4"/><circle cx="48" cy="-16" r="6" fill="' + tLight + '" fill-opacity="0.5"/>' +
+            '<circle cx="-22" cy="-6" r="5" fill="#0F172A"/><circle cx="22" cy="-6" r="5" fill="#0F172A"/>' +
+            '<path d="M-9 6 Q0 14 9 6" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>';
+        } else if (themeCfg.charKind === 'laut') {
+          art +=
+            '<path d="M-112 72 Q-56 42 0 72 T112 72" fill="none" stroke="' + acc + '" stroke-width="6" stroke-linecap="round"/>' +
+            '<path d="M-96 96 Q-48 72 0 96 T96 96" fill="none" stroke="' + tLight + '" stroke-width="4" stroke-linecap="round" stroke-opacity="0.65"/>' +
+            '<path d="M-66 4 C-36 -46 34 -46 68 4 C34 42 -36 42 -66 4 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3"/>' +
+            '<polygon points="-62,4 -98,-26 -88,4 -98,34" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2.5"/>' +
+            '<path d="M-8 -30 L12 -58 L26 -24 Z" fill="' + tLight + '" fill-opacity="0.7"/>' +
+            '<circle cx="34" cy="-6" r="6" fill="#0F172A"/><circle cx="36" cy="-8" r="2" fill="#FFFFFF"/>' +
+            '<circle cx="90" cy="-42" r="10" fill="' + acc + '" fill-opacity="0.4"/><circle cx="106" cy="-64" r="6" fill="' + tLight + '" fill-opacity="0.6"/>';
+        } else if (themeCfg.charKind === 'kucing') {
+          art +=
+            '<polygon points="-64,-22 -78,-92 -18,-56" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3"/>' +
+            '<polygon points="64,-22 78,-92 18,-56" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3"/>' +
+            '<ellipse cx="0" cy="4" rx="74" ry="62" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3"/>' +
+            '<ellipse cx="0" cy="20" rx="34" ry="24" fill="' + tLight + '" fill-opacity="0.9"/>' +
+            '<circle cx="-26" cy="-8" r="7" fill="#0F172A"/><circle cx="26" cy="-8" r="7" fill="#0F172A"/>' +
+            '<polygon points="0,16 -9,6 9,6" fill="#FB7185"/>' +
+            '<path d="M-14 24 Q-7 32 0 24 Q7 32 14 24" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="-88" y1="6" x2="-46" y2="12" stroke="#0F172A" stroke-width="2.5"/><line x1="-88" y1="22" x2="-46" y2="20" stroke="#0F172A" stroke-width="2.5"/>' +
+            '<line x1="88" y1="6" x2="46" y2="12" stroke="#0F172A" stroke-width="2.5"/><line x1="88" y1="22" x2="46" y2="20" stroke="#0F172A" stroke-width="2.5"/>' +
+            '<circle cx="0" cy="94" r="18" fill="' + tLight + '" fill-opacity="0.85"/>' +
+            '<circle cx="-20" cy="76" r="7" fill="' + tLight + '"/><circle cx="0" cy="70" r="7" fill="' + tLight + '"/><circle cx="20" cy="76" r="7" fill="' + tLight + '"/>';
+        } else if (themeCfg.charKind === 'kupu') {
+          art +=
+            '<path d="M-6 -10 C-74 -92 -128 -26 -96 28 C-74 44 -34 22 -6 8 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3"/>' +
+            '<path d="M6 -10 C74 -92 128 -26 96 28 C74 44 34 22 6 8 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3"/>' +
+            '<path d="M-6 12 C-66 26 -92 94 -44 104 C-18 108 -10 56 -6 28 Z" fill="' + acc + '" fill-opacity="0.78" stroke="' + tLight + '" stroke-width="2.5"/>' +
+            '<path d="M6 12 C66 26 92 94 44 104 C18 108 10 56 6 28 Z" fill="' + acc + '" fill-opacity="0.78" stroke="' + tLight + '" stroke-width="2.5"/>' +
+            '<circle cx="-62" cy="-22" r="16" fill="' + tLight + '" fill-opacity="0.45"/><circle cx="62" cy="-22" r="16" fill="' + tLight + '" fill-opacity="0.45"/>' +
+            '<rect x="-7" y="-36" width="14" height="96" rx="7" fill="#0F172A" stroke="' + tLight + '" stroke-width="2"/>' +
+            '<path d="M-4 -36 Q-22 -68 -36 -66 M4 -36 Q22 -68 36 -66" fill="none" stroke="' + tLight + '" stroke-width="3" stroke-linecap="round"/>';
+        } else if (themeCfg.charKind === 'burung') {
+          art +=
+            '<path d="M-86 -18 C-42 -82 14 -68 24 -18 C52 -36 88 -26 98 -6 C68 18 46 44 -4 52 C-42 58 -78 24 -86 -18 Z" fill="' + tLight + '" stroke="' + acc + '" stroke-width="3"/>' +
+            '<path d="M-24 -12 C-58 -86 -112 -64 -92 -10 Z" fill="' + acc + '" fill-opacity="0.85" stroke="' + tLight + '" stroke-width="2"/>' +
+            '<polygon points="94,-8 122,-14 100,4" fill="' + acc + '"/>' +
+            '<circle cx="72" cy="-14" r="4" fill="#0F172A"/>' +
+            '<path d="M22 48 Q-12 88 -54 78" fill="none" stroke="' + acc + '" stroke-width="4" stroke-linecap="round"/>';
+        } else if (themeCfg.charKind === 'alam') {
+          art +=
+            '<circle cx="0" cy="18" r="82" fill="#0284C7" stroke="' + acc + '" stroke-width="4"/>' +
+            '<path d="M-46 -22 Q-12 -4 14 -24 Q42 -10 38 22 Q12 42 -20 34 Q-48 22 -46 -22 Z" fill="#22C55E"/>' +
+            '<path d="M-12 52 Q24 44 48 64 Q16 90 -18 82 Z" fill="#16A34A"/>' +
+            '<line x1="0" y1="-64" x2="0" y2="-114" stroke="' + acc + '" stroke-width="6" stroke-linecap="round"/>' +
+            '<path d="M0 -88 Q-44 -124 -64 -86 Q-34 -58 0 -88 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
+            '<path d="M0 -98 Q46 -132 64 -92 Q32 -66 0 -98 Z" fill="#4ADE80" stroke="' + tLight + '" stroke-width="2"/>';
+        } else if (themeCfg.charKind === 'kopi') {
+          art +=
+            '<path d="M-66 -12 L66 -12 L52 72 C48 92 28 102 0 102 C-28 102 -48 92 -52 72 Z" fill="' + tLight + '" stroke="' + acc + '" stroke-width="3.5"/>' +
+            '<path d="M62 4 C96 4 96 56 56 56" fill="none" stroke="' + tLight + '" stroke-width="10" stroke-linecap="round"/>' +
+            '<ellipse cx="0" cy="108" rx="88" ry="12" fill="' + acc + '"/>' +
+            '<path d="M-26 -34 Q-38 -64 -18 -88 M0 -36 Q-12 -68 8 -96 M26 -34 Q14 -64 34 -88" fill="none" stroke="' + acc + '" stroke-width="5" stroke-linecap="round"/>';
+        } else if (themeCfg.charKind === 'buku') {
+          art +=
+            '<path d="M-96 -28 Q-48 -54 0 -30 Q48 -54 96 -28 L96 78 Q48 54 0 78 Q-48 54 -96 78 Z" fill="' + tLight + '" stroke="' + acc + '" stroke-width="4"/>' +
+            '<line x1="0" y1="-30" x2="0" y2="78" stroke="' + themeCfg.bg1 + '" stroke-width="4"/>' +
+            '<line x1="-74" y1="-6" x2="-22" y2="-10" stroke="' + themeCfg.bg2 + '" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="-74" y1="16" x2="-22" y2="12" stroke="' + themeCfg.bg2 + '" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="22" y1="-10" x2="74" y2="-6" stroke="' + themeCfg.bg2 + '" stroke-width="4" stroke-linecap="round"/>' +
+            '<line x1="22" y1="12" x2="74" y2="16" stroke="' + themeCfg.bg2 + '" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M0 -116 L7 -96 L27 -96 L11 -84 L17 -64 L0 -76 L-17 -64 L-11 -84 L-27 -96 L-7 -96 Z" fill="' + acc + '"/>';
+        } else if (themeCfg.charKind === 'antariksa') {
+          art +=
+            '<ellipse cx="0" cy="10" rx="116" ry="30" fill="none" stroke="' + acc + '" stroke-width="4" stroke-opacity="0.55" transform="rotate(-24)"/>' +
+            '<path d="M0 -106 C38 -60 38 22 20 62 L-20 62 C-38 22 -38 -60 0 -106 Z" fill="' + tLight + '" stroke="' + acc + '" stroke-width="3.5"/>' +
+            '<polygon points="-26,24 -58,64 -20,56" fill="' + acc + '"/><polygon points="26,24 58,64 20,56" fill="' + acc + '"/>' +
+            '<circle cx="0" cy="-26" r="18" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="3"/>' +
+            '<path d="M-14 66 Q0 118 14 66 Z" fill="#F97316"/>' +
+            '<circle cx="-84" cy="-56" r="10" fill="' + acc + '"/><circle cx="88" cy="-42" r="7" fill="' + tLight + '"/>';
+        } else if (themeCfg.charKind === 'olahraga' || themeCfg.charKind === 'ultah') {
+          art +=
+            '<path d="M-54 -64 L54 -64 L42 16 C36 46 -36 46 -42 16 Z" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3.5"/>' +
+            '<path d="M-50 -46 C-88 -46 -88 12 -42 8 M50 -46 C88 -46 88 12 42 8" fill="none" stroke="' + acc + '" stroke-width="7"/>' +
+            '<rect x="-14" y="38" width="28" height="44" fill="' + acc + '"/><rect x="-46" y="80" width="92" height="22" rx="6" fill="' + tLight + '"/>' +
+            '<path d="M0 -108 L6 -92 L22 -92 L9 -82 L14 -66 L0 -76 L-14 -66 L-9 -82 L-22 -92 L-6 -92 Z" fill="' + tLight + '"/>';
+        } else if (themeCfg.charKind === 'musik') {
+          art +=
+            '<path d="M-24 58 L-24 -68 L62 -88 L62 36" fill="none" stroke="' + acc + '" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<ellipse cx="-42" cy="58" rx="24" ry="18" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3" transform="rotate(-18 -42 58)"/>' +
+            '<ellipse cx="44" cy="36" rx="24" ry="18" fill="' + acc + '" stroke="' + tLight + '" stroke-width="3" transform="rotate(-18 44 36)"/>' +
+            '<circle cx="-86" cy="-42" r="14" fill="#F472B6" fill-opacity="0.8"/><circle cx="90" cy="-34" r="10" fill="' + tLight + '" fill-opacity="0.75"/>';
+        } else if (themeCfg.charKind === 'batik') {
+          art +=
+            '<path d="M-92 128 C-92 64 -52 44 0 44 C52 44 92 64 92 128 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
+            '<path d="M-45 64 Q0 92 45 64 M-62 96 Q0 120 62 96 M-28 52 L0 122 L28 52" fill="none" stroke="' + acc + '" stroke-width="2.5" stroke-opacity="0.75"/>' +
+            '<circle cx="-38" cy="84" r="5" fill="' + acc + '"/><circle cx="38" cy="84" r="5" fill="' + acc + '"/><circle cx="0" cy="106" r="5" fill="' + acc + '"/>' +
+            '<path d="M-18 28 L18 28 L14 54 L-14 54 Z" fill="' + darkSkin + '"/>' +
+            '<circle cx="0" cy="-14" r="44" fill="' + lightSkin + '"/>' +
+            '<path d="M-44 -14 C-46 -64 46 -64 44 -14 C34 -42 -34 -42 -44 -14 Z" fill="' + hairDark + '"/>' +
+            '<path d="M-40 -36 L40 -36 L34 -56 L-34 -56 Z" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
+            '<circle cx="-14" cy="-12" r="4" fill="' + hairDark + '"/><circle cx="14" cy="-12" r="4" fill="' + hairDark + '"/>' +
+            '<path d="M-12 6 Q0 16 12 6" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M52 88 L112 34 A70 70 0 0 1 124 98 Z" fill="' + acc + '" fill-opacity="0.9" stroke="' + tLight + '" stroke-width="2"/>';
         } else if (themeCfg.charKind === 'hari-ibu') {
-          art =
-            '<g>' +
-              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
-              '<path d="M-86 128 C-86 58 -48 36 0 36 C48 36 86 58 86 128 Z" fill="#BE185D" stroke="' + acc + '" stroke-width="2.5"/>' +
-              '<path d="M-50 -22 C-56 -66 56 -66 50 -22 C54 24 44 48 0 56 C-44 48 -54 24 -50 -22 Z" fill="#F472B6" stroke="' + acc + '" stroke-width="2"/>' +
-              '<circle cx="0" cy="-12" r="37" fill="' + lightSkin + '"/>' +
-              '<circle cx="-12" cy="-12" r="3.8" fill="' + hairDark + '"/><circle cx="12" cy="-12" r="3.8" fill="' + hairDark + '"/>' +
-              '<path d="M-10 5 Q0 14 10 5" fill="none" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/>' +
-              '<path d="M-74 78 Q-44 50 -24 88 Q-54 114 -74 78 Z" fill="#10B981"/>' +
-              '<circle cx="-54" cy="64" r="18" fill="#FB7185" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<circle cx="-36" cy="78" r="15" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<circle cx="-68" cy="84" r="14" fill="#F43F5E" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<path d="M74 -54 C74 -68 92 -68 92 -54 C92 -40 74 -28 74 -28 C74 -28 56 -40 56 -54 C56 -68 74 -68 74 -54 Z" fill="' + acc + '"/>' +
-            '</g>';
+          art +=
+            '<path d="M-86 128 C-86 58 -48 36 0 36 C48 36 86 58 86 128 Z" fill="#BE185D" stroke="' + acc + '" stroke-width="2.5"/>' +
+            '<path d="M-50 -22 C-56 -66 56 -66 50 -22 C54 24 44 48 0 56 C-44 48 -54 24 -50 -22 Z" fill="#F472B6" stroke="' + acc + '" stroke-width="2"/>' +
+            '<circle cx="0" cy="-12" r="37" fill="' + lightSkin + '"/>' +
+            '<circle cx="-12" cy="-12" r="3.8" fill="' + hairDark + '"/><circle cx="12" cy="-12" r="3.8" fill="' + hairDark + '"/>' +
+            '<path d="M-10 5 Q0 14 10 5" fill="none" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M-74 78 Q-44 50 -24 88 Q-54 114 -74 78 Z" fill="#10B981"/>' +
+            '<circle cx="-54" cy="64" r="18" fill="#FB7185" stroke="' + tLight + '" stroke-width="2"/>' +
+            '<circle cx="-36" cy="78" r="15" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
+            '<circle cx="-68" cy="84" r="14" fill="#F43F5E" stroke="' + tLight + '" stroke-width="2"/>' +
+            '<path d="M74 -54 C74 -68 92 -68 92 -54 C92 -40 74 -28 74 -28 C74 -28 56 -40 56 -54 C56 -68 74 -68 74 -54 Z" fill="' + acc + '"/>';
         } else if (themeCfg.charKind === 'natal') {
-          art =
-            '<g>' +
-              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
-              '<rect x="-18" y="88" width="36" height="40" rx="4" fill="#78350F"/>' +
-              '<polygon points="0,-108 -56,-34 56,-34" fill="#059669" stroke="' + acc + '" stroke-width="2"/>' +
-              '<polygon points="0,-62 -76,22 76,22" fill="#047857" stroke="' + acc + '" stroke-width="2"/>' +
-              '<polygon points="0,-12 -96,88 96,88" fill="#065F46" stroke="' + acc + '" stroke-width="2"/>' +
-              '<path d="M0 -132 L6 -115 L24 -115 L10 -104 L15 -88 L0 -98 L-15 -88 L-10 -104 L-24 -115 L-6 -115 Z" fill="' + acc + '"/>' +
-              '<circle cx="-26" cy="2" r="8" fill="#EF4444"/><circle cx="28" cy="-8" r="8" fill="' + acc + '"/>' +
-              '<circle cx="-42" cy="56" r="9" fill="' + acc + '"/><circle cx="38" cy="48" r="9" fill="#EF4444"/><circle cx="0" cy="36" r="8" fill="#38BDF8"/>' +
-              '<rect x="-78" y="92" width="38" height="32" rx="4" fill="#DC2626" stroke="' + acc + '" stroke-width="2"/>' +
-              '<rect x="44" y="96" width="34" height="28" rx="4" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
-            '</g>';
+          art +=
+            '<rect x="-18" y="88" width="36" height="40" rx="4" fill="#78350F"/>' +
+            '<polygon points="0,-108 -56,-34 56,-34" fill="#059669" stroke="' + acc + '" stroke-width="2"/>' +
+            '<polygon points="0,-62 -76,22 76,22" fill="#047857" stroke="' + acc + '" stroke-width="2"/>' +
+            '<polygon points="0,-12 -96,88 96,88" fill="#065F46" stroke="' + acc + '" stroke-width="2"/>' +
+            '<path d="M0 -132 L6 -115 L24 -115 L10 -104 L15 -88 L0 -98 L-15 -88 L-10 -104 L-24 -115 L-6 -115 Z" fill="' + acc + '"/>' +
+            '<circle cx="-26" cy="2" r="8" fill="#EF4444"/><circle cx="28" cy="-8" r="8" fill="' + acc + '"/>' +
+            '<circle cx="-42" cy="56" r="9" fill="' + acc + '"/><circle cx="38" cy="48" r="9" fill="#EF4444"/><circle cx="0" cy="36" r="8" fill="#38BDF8"/>' +
+            '<rect x="-78" y="92" width="38" height="32" rx="4" fill="#DC2626" stroke="' + acc + '" stroke-width="2"/>' +
+            '<rect x="44" y="96" width="34" height="28" rx="4" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>';
         } else if (themeCfg.charKind === 'ramadhan') {
-          art =
-            '<g>' +
-              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
-              '<path d="M-84 96 L-84 32 C-84 -24 -44 -58 0 -86 C44 -58 84 -24 84 32 L84 96 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
-              '<rect x="-106" y="10" width="22" height="86" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
-              '<rect x="84" y="10" width="22" height="86" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
-              '<polygon points="-95,-14 -109,10 -81,10" fill="' + acc + '"/><polygon points="95,-14 81,10 109,10" fill="' + acc + '"/>' +
-              '<path d="M-26 96 L-26 42 C-26 18 26 18 26 42 L26 96 Z" fill="' + acc + '" fill-opacity="0.28" stroke="' + acc + '" stroke-width="2.5"/>' +
-              '<path d="M22 -118 A32 32 0 1 0 56 -72 A26 26 0 1 1 22 -118 Z" fill="' + acc + '"/>' +
-              '<rect x="-76" y="-42" width="20" height="30" rx="6" fill="' + acc + '" fill-opacity="0.88" stroke="' + tLight + '" stroke-width="1.5"/>' +
-              '<line x1="-66" y1="-82" x2="-66" y2="-42" stroke="' + acc + '" stroke-width="2"/>' +
-              '<rect x="-124" y="96" width="248" height="14" rx="7" fill="' + acc + '"/>' +
-            '</g>';
+          art +=
+            '<path d="M-84 96 L-84 32 C-84 -24 -44 -58 0 -86 C44 -58 84 -24 84 32 L84 96 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
+            '<rect x="-106" y="10" width="22" height="86" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
+            '<rect x="84" y="10" width="22" height="86" fill="' + themeCfg.bg2 + '" stroke="' + acc + '" stroke-width="2"/>' +
+            '<polygon points="-95,-14 -109,10 -81,10" fill="' + acc + '"/><polygon points="95,-14 81,10 109,10" fill="' + acc + '"/>' +
+            '<path d="M-26 96 L-26 42 C-26 18 26 18 26 42 L26 96 Z" fill="' + acc + '" fill-opacity="0.28" stroke="' + acc + '" stroke-width="2.5"/>' +
+            '<path d="M22 -118 A32 32 0 1 0 56 -72 A26 26 0 1 1 22 -118 Z" fill="' + acc + '"/>' +
+            '<rect x="-76" y="-42" width="20" height="30" rx="6" fill="' + acc + '" fill-opacity="0.88" stroke="' + tLight + '" stroke-width="1.5"/>' +
+            '<line x1="-66" y1="-82" x2="-66" y2="-42" stroke="' + acc + '" stroke-width="2"/>' +
+            '<rect x="-124" y="96" width="248" height="14" rx="7" fill="' + acc + '"/>';
         } else if (themeCfg.charKind === 'kemerdekaan') {
-          art =
-            '<g>' +
-              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
-              '<path d="M18 -96 Q68 -110 114 -88 L114 -44 Q68 -64 18 -50 Z" fill="#DC2626"/>' +
-              '<path d="M18 -50 Q68 -64 114 -44 L114 -2 Q68 -22 18 -8 Z" fill="#FFFFFF"/>' +
-              '<rect x="12" y="-108" width="7" height="224" rx="3.5" fill="' + acc + '"/>' +
-              '<circle cx="15.5" cy="-112" r="8" fill="' + acc + '"/>' +
-              '<path d="M-86 126 C-86 64 -54 44 -20 44 C14 44 44 64 44 126 Z" fill="#FFFFFF" stroke="' + themeCfg.bg1 + '" stroke-width="2.5"/>' +
-              '<path d="M-66 48 L-20 120 L24 48" fill="none" stroke="#DC2626" stroke-width="4"/>' +
-              '<circle cx="-20" cy="-6" r="36" fill="' + lightSkin + '"/>' +
-              '<path d="M-58 -16 L18 -16 L10 -46 L-50 -46 Z" fill="#0F172A"/>' +
-              '<circle cx="-30" cy="-6" r="3.5" fill="#0F172A"/><circle cx="-10" cy="-6" r="3.5" fill="#0F172A"/>' +
-              '<path d="M-28 10 Q-20 18 -12 10" fill="none" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round"/>' +
-            '</g>';
+          art +=
+            '<path d="M18 -96 Q68 -110 114 -88 L114 -44 Q68 -64 18 -50 Z" fill="#DC2626"/>' +
+            '<path d="M18 -50 Q68 -64 114 -44 L114 -2 Q68 -22 18 -8 Z" fill="#FFFFFF"/>' +
+            '<rect x="12" y="-108" width="7" height="224" rx="3.5" fill="' + acc + '"/>' +
+            '<circle cx="15.5" cy="-112" r="8" fill="' + acc + '"/>' +
+            '<path d="M-86 126 C-86 64 -54 44 -20 44 C14 44 44 64 44 126 Z" fill="#FFFFFF" stroke="' + themeCfg.bg1 + '" stroke-width="2.5"/>' +
+            '<path d="M-66 48 L-20 120 L24 48" fill="none" stroke="#DC2626" stroke-width="4"/>' +
+            '<circle cx="-20" cy="-6" r="36" fill="' + lightSkin + '"/>' +
+            '<path d="M-58 -16 L18 -16 L10 -46 L-50 -46 Z" fill="#0F172A"/>' +
+            '<circle cx="-30" cy="-6" r="3.5" fill="#0F172A"/><circle cx="-10" cy="-6" r="3.5" fill="#0F172A"/>' +
+            '<path d="M-28 10 Q-20 18 -12 10" fill="none" stroke="#991B1B" stroke-width="2.5" stroke-linecap="round"/>';
         } else if (themeCfg.charKind === 'guru') {
-          art =
-            '<g>' +
-              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
-              '<path d="M-88 128 C-88 64 -50 44 0 44 C50 44 88 64 88 128 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
-              '<polygon points="-24,44 0,92 24,44" fill="' + tLight + '"/>' +
-              '<circle cx="0" cy="-12" r="42" fill="' + lightSkin + '"/>' +
-              '<polygon points="0,-78 -60,-52 0,-30 60,-52" fill="#0F172A" stroke="' + acc + '" stroke-width="2.5"/>' +
-              '<line x1="52" y1="-52" x2="52" y2="-16" stroke="' + acc + '" stroke-width="3"/>' +
-              '<circle cx="-14" cy="-10" r="4" fill="#0F172A"/><circle cx="14" cy="-10" r="4" fill="#0F172A"/>' +
-              '<path d="M-12 8 Q0 18 12 8" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>' +
-              '<rect x="-78" y="66" width="54" height="42" rx="6" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<line x1="-51" y1="68" x2="-51" y2="106" stroke="' + themeCfg.bg1 + '" stroke-width="2.5"/>' +
-              '<path d="M84 -32 L90 -16 L106 -16 L93 -6 L98 10 L84 0 L70 10 L75 -6 L62 -16 L78 -16 Z" fill="' + acc + '"/>' +
-            '</g>';
+          art +=
+            '<path d="M-88 128 C-88 64 -50 44 0 44 C50 44 88 64 88 128 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
+            '<polygon points="-24,44 0,92 24,44" fill="' + tLight + '"/>' +
+            '<circle cx="0" cy="-12" r="42" fill="' + lightSkin + '"/>' +
+            '<polygon points="0,-78 -60,-52 0,-30 60,-52" fill="#0F172A" stroke="' + acc + '" stroke-width="2.5"/>' +
+            '<line x1="52" y1="-52" x2="52" y2="-16" stroke="' + acc + '" stroke-width="3"/>' +
+            '<circle cx="-14" cy="-10" r="4" fill="#0F172A"/><circle cx="14" cy="-10" r="4" fill="#0F172A"/>' +
+            '<path d="M-12 8 Q0 18 12 8" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>' +
+            '<rect x="-78" y="66" width="54" height="42" rx="6" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
+            '<line x1="-51" y1="68" x2="-51" y2="106" stroke="' + themeCfg.bg1 + '" stroke-width="2.5"/>' +
+            '<path d="M84 -32 L90 -16 L106 -16 L93 -6 L98 10 L84 0 L70 10 L75 -6 L62 -16 L78 -16 Z" fill="' + acc + '"/>';
         } else if (themeCfg.charKind === 'kesehatan') {
-          art =
-            '<g>' +
-              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
-              '<path d="M0 -88 L76 -54 L76 16 C76 68 38 108 0 124 C-38 108 -76 68 -76 16 L-76 -54 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="4"/>' +
-              '<rect x="-16" y="-44" width="32" height="96" rx="8" fill="' + acc + '"/>' +
-              '<rect x="-48" y="-12" width="96" height="32" rx="8" fill="' + acc + '"/>' +
-              '<circle cx="-84" cy="48" r="24" fill="#10B981" fill-opacity="0.7" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<circle cx="84" cy="-42" r="16" fill="' + acc + '" fill-opacity="0.7"/>' +
-            '</g>';
+          art +=
+            '<path d="M0 -88 L76 -54 L76 16 C76 68 38 108 0 124 C-38 108 -76 68 -76 16 L-76 -54 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="4"/>' +
+            '<rect x="-16" y="-44" width="32" height="96" rx="8" fill="' + acc + '"/>' +
+            '<rect x="-48" y="-12" width="96" height="32" rx="8" fill="' + acc + '"/>' +
+            '<circle cx="-84" cy="48" r="24" fill="#10B981" fill-opacity="0.7" stroke="' + tLight + '" stroke-width="2"/>' +
+            '<circle cx="84" cy="-42" r="16" fill="' + acc + '" fill-opacity="0.7"/>';
         } else {
-          art =
-            '<g>' +
-              '<circle cx="0" cy="0" r="158" fill="' + acc + '" fill-opacity="0.14" stroke="' + acc + '" stroke-opacity="0.45" stroke-width="2.5"/>' +
-              '<path d="M-92 128 C-92 64 -52 44 0 44 C52 44 92 64 92 128 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
-              '<polygon points="-24,44 0,88 24,44" fill="' + tLight + '"/>' +
-              '<circle cx="0" cy="-14" r="42" fill="' + lightSkin + '"/>' +
-              '<path d="M-42 -18 C-42 -66 42 -66 42 -18 C28 -42 -28 -42 -42 -18 Z" fill="#0F172A"/>' +
-              '<circle cx="-13" cy="-12" r="4" fill="#0F172A"/><circle cx="13" cy="-12" r="4" fill="#0F172A"/>' +
-              '<path d="M-11 6 Q0 16 11 6" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>' +
-              '<polygon points="46,48 112,20 112,86 46,66" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
-              '<circle cx="122" cy="42" r="6" fill="' + acc + '"/><circle cx="130" cy="64" r="5" fill="' + tLight + '"/>' +
-            '</g>';
+          art +=
+            '<path d="M-92 128 C-92 64 -52 44 0 44 C52 44 92 64 92 128 Z" fill="' + themeCfg.bg1 + '" stroke="' + acc + '" stroke-width="3"/>' +
+            '<polygon points="-24,44 0,88 24,44" fill="' + tLight + '"/>' +
+            '<circle cx="0" cy="-14" r="42" fill="' + lightSkin + '"/>' +
+            '<path d="M-42 -18 C-42 -66 42 -66 42 -18 C28 -42 -28 -42 -42 -18 Z" fill="#0F172A"/>' +
+            '<circle cx="-13" cy="-12" r="4" fill="#0F172A"/><circle cx="13" cy="-12" r="4" fill="#0F172A"/>' +
+            '<path d="M-11 6 Q0 16 11 6" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>' +
+            '<polygon points="46,48 112,20 112,86 46,66" fill="' + acc + '" stroke="' + tLight + '" stroke-width="2"/>' +
+            '<circle cx="122" cy="42" r="6" fill="' + acc + '"/><circle cx="130" cy="64" r="5" fill="' + tLight + '"/>';
         }
 
         return '<g transform="translate(' + cx + ',' + cy + ') scale(' + sc + ')">' + art + '</g>';
@@ -12180,12 +12479,19 @@
             '<circle cx="120" cy="120" r="32" fill="none" stroke="' + themeCfg.accent + '" stroke-width="1.5" stroke-opacity="0.12"/>' +
             '<circle cx="60" cy="60" r="10" fill="' + themeCfg.accent + '" fill-opacity="0.14"/>' +
           '</pattern>';
-      } else if (themeCfg.motif === 'floral') {
+      } else if (themeCfg.motif === 'marine') {
         patternSvg =
           '<pattern id="notifMotif" width="140" height="140" patternUnits="userSpaceOnUse">' +
-            '<circle cx="35" cy="35" r="24" fill="' + themeCfg.accent + '" fill-opacity="0.09"/>' +
-            '<circle cx="105" cy="95" r="30" fill="' + themeCfg.accent + '" fill-opacity="0.07"/>' +
-            '<circle cx="95" cy="30" r="8" fill="#FFFFFF" fill-opacity="0.10"/>' +
+            '<path d="M0 70 Q35 45 70 70 T140 70" fill="none" stroke="' + themeCfg.accent + '" stroke-width="2" stroke-opacity="0.14"/>' +
+            '<circle cx="32" cy="34" r="8" fill="' + themeCfg.accent + '" fill-opacity="0.12"/>' +
+            '<circle cx="106" cy="108" r="5" fill="#FFFFFF" fill-opacity="0.14"/>' +
+          '</pattern>';
+      } else if (themeCfg.motif === 'floral' || themeCfg.motif === 'confetti') {
+        patternSvg =
+          '<pattern id="notifMotif" width="140" height="140" patternUnits="userSpaceOnUse">' +
+            '<circle cx="35" cy="35" r="22" fill="' + themeCfg.accent + '" fill-opacity="0.09"/>' +
+            '<circle cx="105" cy="95" r="28" fill="' + themeCfg.accent + '" fill-opacity="0.07"/>' +
+            '<circle cx="95" cy="30" r="7" fill="#FFFFFF" fill-opacity="0.12"/>' +
           '</pattern>';
       } else {
         patternSvg =
@@ -12249,6 +12555,7 @@
           '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#bgGrad)"/>',
           '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#notifMotif)"/>',
           '<rect width="' + dims.w + '" height="' + dims.h + '" fill="url(#centerGlow)"/>',
+          buildPosterAmbientGraphics(),
           '<rect x="36" y="36" width="' + (dims.w - 72) + '" height="' + (dims.h - 72) + '" rx="26" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.72" stroke-width="5"/>',
           '<rect x="50" y="50" width="' + (dims.w - 100) + '" height="' + (dims.h - 100) + '" rx="18" fill="none" stroke="' + themeCfg.accent + '" stroke-opacity="0.32" stroke-width="2"/>',
           buildTopLeftBrandingSvg(),
