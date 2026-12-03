@@ -2970,7 +2970,7 @@
   <div id="modalPengaturanNotifikasiAdmin"
     class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div
-      class="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-cyan-400/40 space-y-4 my-auto relative overflow-hidden max-h-[92vh] overflow-y-auto custom-scrollbar">
+      class="bg-white rounded-3xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl border border-cyan-400/40 space-y-4 my-auto relative overflow-hidden max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="h-1.5 w-full absolute top-0 left-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600"></div>
 
       <div class="flex justify-between items-start pb-3 border-b border-slate-100">
@@ -2984,14 +2984,81 @@
               <span>Pengaturan Notifikasi &amp; Ucapan Pembuka</span>
               <span class="text-[9px] font-black uppercase bg-cyan-600 text-white px-2 py-0.5 rounded-full">Khusus Admin</span>
             </h3>
-            <p class="text-[11px] text-slate-500 font-medium">Pop-up ucapan atau pengumuman penting yang otomatis muncul saat membuka website / login</p>
+            <p class="text-[11px] text-slate-500 font-medium">Kelola daftar ucapan &amp; pengumuman terjadwal agar otomatis berganti setiap hari (00:00 WITA)</p>
           </div>
         </div>
         <button type="button" onclick="closeModalNotifAdmin()"
           class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 transition-colors text-xl font-bold leading-none">&times;</button>
       </div>
 
-      <!-- Asisten Perintah AI Pembuat Poster & Desain Notifikasi Otomatis (Hybrid AI + Editorial Fallback) -->
+      <!-- Navigasi 2 Tab Modal Notifikasi Admin -->
+      <div class="flex items-center gap-2 bg-slate-100/90 p-1 rounded-2xl border border-slate-200">
+        <button type="button" id="btnTabNotifDaftar" onclick="switchNotifAdminTab('daftar')"
+          class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-navy shadow-sm">
+          <span>📋 Daftar Jadwal Harian</span>
+          <span id="notifDaftarCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-cyan-100 text-cyan-800 font-black">0</span>
+        </button>
+        <button type="button" id="btnTabNotifEditor" onclick="switchNotifAdminTab('editor')"
+          class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <span>✏️ Editor Ucapan &amp; Poster AI</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: DAFTAR JADWAL NOTIFIKASI HARIAN OTOMATIS -->
+      <div id="panelNotifTabDaftar" class="space-y-3">
+        <!-- Kartu Indikator Notifikasi yang Tayang Hari Ini -->
+        <div id="notifTodayActiveBanner"
+          class="p-3.5 rounded-2xl bg-gradient-to-r from-slate-900 via-[#0F2D54] to-[#123D6E] text-white border border-cyan-400/40 shadow-md">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[10.5px] font-black uppercase tracking-wider text-cyan-300">✨ Tayang Otomatis Hari Ini (WITA)</span>
+            <span class="text-[10px] font-semibold text-slate-300">Memuat jadwal...</span>
+          </div>
+        </div>
+
+        <!-- Baris Aksi Cepat Daftar -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openNewNotifScheduleEditor()"
+              class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white font-extrabold text-xs shadow-sm transition flex items-center gap-1.5">
+              <span>+ Tambah ke Daftar Jadwal</span>
+            </button>
+            <button type="button" id="btnSeed7DayNotif" onclick="fillSample7DayNotifList()"
+              class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs transition flex items-center gap-1.5">
+              <span>✨ Isi Contoh Daftar 7 Hari</span>
+            </button>
+          </div>
+          <button type="button" onclick="fetchDaftarNotifikasi(true)"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs transition">
+            🔄 Muat Ulang
+          </button>
+        </div>
+
+        <!-- Penjelasan Ringkas Prioritas Otomatis -->
+        <div class="px-3 py-2 rounded-xl bg-cyan-50/80 border border-cyan-200 text-[11px] text-cyan-950 font-medium leading-relaxed">
+          <strong class="font-extrabold">Cara Kerja Otomatis Setiap Hari:</strong>
+          Sistem mengecek berurutan setiap <strong>00:00 WITA</strong>:
+          <strong>(1) Tanggal Khusus</strong> (Libur Semester/Hari Besar) &rarr;
+          <strong>(2) Hari Rutin Mingguan</strong> (mis. <em>Jumat Berkah</em>) &rarr;
+          <strong>(3) Rotasi Harian</strong> (otomatis berganti berurutan tiap hari).
+        </div>
+
+        <!-- Wadah Daftar Item -->
+        <div id="notifDaftarListContainer" class="space-y-2.5 max-h-[46vh] overflow-y-auto pr-1 custom-scrollbar"></div>
+      </div>
+
+      <!-- TAB 2: EDITOR UCAPAN & POSTER AI ALA CANVA -->
+      <div id="panelNotifTabEditor" class="hidden space-y-4">
+        <!-- Banner Status Edit Item Daftar -->
+        <div id="notifEditorModeBanner"
+          class="hidden p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-2">
+          <span id="notifEditorModeText" class="text-xs font-bold text-indigo-900">Sedang mengedit item jadwal</span>
+          <button type="button" onclick="resetNotifEditorMode()"
+            class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition">
+            + Buat Baru
+          </button>
+        </div>
+
+        <!-- Asisten Perintah AI Pembuat Poster & Desain Notifikasi Otomatis (Hybrid AI + Editorial Fallback) -->
       <div class="bg-gradient-to-r from-indigo-50 via-cyan-50 to-amber-50 p-3 rounded-2xl border border-cyan-300/70 space-y-2 shadow-xs">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <span class="text-[11px] font-black text-navy uppercase tracking-wider flex items-center gap-1.5">
@@ -3044,6 +3111,8 @@
       <div class="bg-slate-50 p-2.5 rounded-2xl border border-slate-200 space-y-1.5">
         <span class="text-[10.5px] font-extrabold text-slate-600 uppercase tracking-wider block">Template Cepat 1-Klik:</span>
         <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="applyNotifPreset('libur-semester')"
+            class="px-2.5 py-1 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition">🎓 Libur Semester</button>
           <button type="button" onclick="applyNotifPreset('hari-ibu')"
             class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">💐 Selamat Hari Ibu</button>
           <button type="button" onclick="applyNotifPreset('natal')"
@@ -3057,7 +3126,55 @@
         </div>
       </div>
 
-      <form onsubmit="event.preventDefault(); submitNotifSettingsAdmin();" class="space-y-3 text-xs sm:text-sm">
+      <form onsubmit="event.preventDefault(); submitDaftarNotifItem();" class="space-y-3 text-xs sm:text-sm">
+        <!-- Pengaturan Mode Penjadwalan Otomatis ke Daftar -->
+        <div class="bg-cyan-50/60 p-3 rounded-2xl border border-cyan-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-black text-navy uppercase tracking-wider">🗓️ Aturan Tayang Otomatis di Daftar Harian</span>
+            <span class="text-[10px] font-semibold text-cyan-800">Zona Waktu WITA (UTC+8)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Pola Pergantian Tayang *</label>
+              <select id="notifListMode" onchange="onNotifListModeChange()"
+                class="w-full px-3 py-2 border border-cyan-300 rounded-xl bg-white text-xs font-bold text-slate-800">
+                <option value="ROTASI_HARIAN">🔄 Rotasi Harian Bergilir (Berganti Tiap Hari)</option>
+                <option value="TANGGAL">📆 Tanggal Khusus / Rentang Tanggal</option>
+                <option value="HARI_MINGGUAN">🗓️ Rutin Setiap Hari Tertentu (Senin–Minggu)</option>
+              </select>
+            </div>
+            <div id="notifListUrutanWrap">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Nomor Urut Rotasi (#) *</label>
+              <input type="number" id="notifListUrutan" min="1" max="999" value="1"
+                class="w-full px-3 py-2 border border-cyan-300 rounded-xl bg-white text-xs font-bold">
+            </div>
+            <div id="notifListHariWrap" class="hidden">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Tampil Setiap Hari *</label>
+              <select id="notifListHariRutin"
+                class="w-full px-3 py-2 border border-cyan-300 rounded-xl bg-white text-xs font-bold">
+                <option value="Senin">Senin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option>
+                <option value="Sabtu">Sabtu</option>
+                <option value="Minggu">Minggu</option>
+              </select>
+            </div>
+          </div>
+          <div id="notifListTanggalWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Tanggal Mulai Tayang *</label>
+              <input type="date" id="notifListTglMulai"
+                class="w-full px-3 py-1.5 border border-cyan-300 rounded-xl bg-white text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Tanggal Selesai Tayang *</label>
+              <input type="date" id="notifListTglSelesai"
+                class="w-full px-3 py-1.5 border border-cyan-300 rounded-xl bg-white text-xs">
+            </div>
+          </div>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-slate-700 mb-1">Status Notifikasi *</label>
@@ -3087,37 +3204,39 @@
           </div>
         </div>
 
-        <!-- Rentang Tanggal & Waktu Penayangan (WITA / UTC+8) -->
-        <div class="bg-slate-50/90 p-3 rounded-2xl border border-slate-200 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold text-slate-700">📅 Rentang Tanggal &amp; Waktu Tampil (Opsional, WITA):</span>
+        <!-- Opsi Jadwal Jam Tunggal (Kompatibilitas Penayangan Instan) -->
+        <details class="bg-slate-50/90 p-2.5 rounded-2xl border border-slate-200">
+          <summary class="cursor-pointer text-[11px] font-extrabold text-slate-700 flex items-center justify-between gap-2 select-none">
+            <span>⏱️ Opsi Rentang Jam Tayang Tunggal (Khusus Tombol "Tayangkan Instan")</span>
             <span id="notifAdminScheduleStatus"
               class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Tanpa Batas Waktu</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Mulai Tampil (Tanggal &amp; Jam)</label>
-              <input type="datetime-local" id="notifAdminMulai" onchange="updateNotifScheduleStatusBadge()"
-                class="w-full px-3 py-1.5 border border-slate-300 rounded-xl bg-white text-xs">
+          </summary>
+          <div class="pt-2.5 mt-2 border-t border-slate-200 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Mulai Tampil (Tanggal &amp; Jam)</label>
+                <input type="datetime-local" id="notifAdminMulai" onchange="updateNotifScheduleStatusBadge()"
+                  class="w-full px-3 py-1.5 border border-slate-300 rounded-xl bg-white text-xs">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Berakhir / Selesai Tampil</label>
+                <input type="datetime-local" id="notifAdminSelesai" onchange="updateNotifScheduleStatusBadge()"
+                  class="w-full px-3 py-1.5 border border-slate-300 rounded-xl bg-white text-xs">
+              </div>
             </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Berakhir / Selesai Tampil</label>
-              <input type="datetime-local" id="notifAdminSelesai" onchange="updateNotifScheduleStatusBadge()"
-                class="w-full px-3 py-1.5 border border-slate-300 rounded-xl bg-white text-xs">
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span class="text-[10px] text-slate-500 font-semibold mr-1">Pintas:</span>
+              <button type="button" onclick="setNotifSchedulePreset('today')"
+                class="px-2 py-1 rounded-lg bg-white hover:bg-cyan-50 border border-slate-300 text-[10px] font-bold text-slate-700 transition">Hari Ini (00:00–23:59)</button>
+              <button type="button" onclick="setNotifSchedulePreset('3d')"
+                class="px-2 py-1 rounded-lg bg-white hover:bg-cyan-50 border border-slate-300 text-[10px] font-bold text-slate-700 transition">3 Hari</button>
+              <button type="button" onclick="setNotifSchedulePreset('7d')"
+                class="px-2 py-1 rounded-lg bg-white hover:bg-cyan-50 border border-slate-300 text-[10px] font-bold text-slate-700 transition">7 Hari</button>
+              <button type="button" onclick="setNotifSchedulePreset('clear')"
+                class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-slate-300 text-[10px] font-bold text-rose-600 transition">Kosongkan (Tanpa Batas)</button>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-            <span class="text-[10px] text-slate-500 font-semibold mr-1">Pintas:</span>
-            <button type="button" onclick="setNotifSchedulePreset('today')"
-              class="px-2 py-1 rounded-lg bg-white hover:bg-cyan-50 border border-slate-300 text-[10px] font-bold text-slate-700 transition">Hari Ini (00:00–23:59)</button>
-            <button type="button" onclick="setNotifSchedulePreset('3d')"
-              class="px-2 py-1 rounded-lg bg-white hover:bg-cyan-50 border border-slate-300 text-[10px] font-bold text-slate-700 transition">3 Hari</button>
-            <button type="button" onclick="setNotifSchedulePreset('7d')"
-              class="px-2 py-1 rounded-lg bg-white hover:bg-cyan-50 border border-slate-300 text-[10px] font-bold text-slate-700 transition">7 Hari</button>
-            <button type="button" onclick="setNotifSchedulePreset('clear')"
-              class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-slate-300 text-[10px] font-bold text-rose-600 transition">Kosongkan (Tanpa Batas)</button>
-          </div>
-        </div>
+        </details>
 
         <div>
           <label class="block font-bold text-slate-700 mb-1">Judul Ucapan / Pengumuman *</label>
@@ -3165,16 +3284,21 @@
             class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-xs transition">
             👁️ Pratinjau Pop-up
           </button>
-          <div class="flex items-center space-x-2">
-            <button type="button" onclick="closeModalNotifAdmin()"
-              class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Batal</button>
-            <button type="submit" id="btnSaveNotifAdmin"
-              class="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white font-bold text-xs shadow-md transition">
-              Simpan &amp; Tayangkan
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="switchNotifAdminTab('daftar')"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">Ke Daftar</button>
+            <button type="button" id="btnSaveNotifAdmin" onclick="submitNotifSettingsAdmin()"
+              class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition">
+              ⚡ Tayangkan Instan
+            </button>
+            <button type="submit" id="btnSaveNotifDaftar"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white font-extrabold text-xs shadow-md transition">
+              💾 Simpan ke Daftar Jadwal
             </button>
           </div>
         </div>
       </form>
+      </div>
     </div>
   </div>
 
@@ -5056,7 +5180,10 @@
       html5QrCode: null,
       chartInstance: null,
       chartKamarInstance: null,
-      kamarFilter: 'all'
+      kamarFilter: 'all',
+      notifQueue: [],
+      notifAdminTab: 'daftar',
+      notifEditId: ''
     };
 
     // Inisialisasi Saat Halaman Dimuat
@@ -5066,6 +5193,7 @@
 
       // Set input tanggal hari ini secara default sesuai zona WITA (Sulawesi Selatan - UTC+8)
       const today = getWitaDateIso();
+      window._lastNotifWitaDay = today;
       const absTgl = document.getElementById('absensiTanggalInput');
       if (absTgl) absTgl.value = today;
 
@@ -5088,12 +5216,22 @@
       fetchInitialData(true);
       initCard3DTilt();
 
-      // Timer Real-Time Otomatis untuk Status Petugas Piket Hari Ini & Jadwal Shift
+      // Timer Real-Time Otomatis untuk Status Petugas Piket Hari Ini, Jadwal Shift & Pergantian Hari Notifikasi WITA
       setInterval(function () {
         if (appState.cache.shift && appState.cache.shift.length > 0) {
           renderPiketHariIni(appState.cache.shift);
           if (appState.currentUser && appState.activeMenu === 'wali' && appState.waliSubTab === 'shift') {
             renderJadwalShiftTable(appState.cache.shift);
+          }
+        }
+        const curWitaDay = getWitaDateIso();
+        if (window._lastNotifWitaDay && curWitaDay !== window._lastNotifWitaDay) {
+          window._lastNotifWitaDay = curWitaDay;
+          if (typeof checkAndShowCustomNotification === 'function') {
+            checkAndShowCustomNotification('open');
+          }
+          if (typeof renderDaftarNotifikasiUI === 'function') {
+            renderDaftarNotifikasiUI();
           }
         }
       }, 60000);
@@ -5514,6 +5652,9 @@
           appState.settings = Object.assign(appState.settings, res.settings);
           syncSettingsToUI();
         }
+        if (Array.isArray(res.notifQueue)) {
+          appState.notifQueue = res.notifQueue;
+        }
         if (res.metrics) {
           appState.metrics = res.metrics;
           renderMetrics(res.metrics);
@@ -5534,12 +5675,15 @@
               .replace(/SEKOLAH\s*RAKYAT\s*TERINTEGRASI\s*SIDENRENG\s*RAPPANG/gi, 'Sekolah Rakyat Kabupaten Sidenreng Rappang');
           }
           setLocalCache('initialData', res);
+          if (Array.isArray(res.notifQueue)) {
+            appState.notifQueue = res.notifQueue;
+          }
           if (res.settings) {
             appState.settings = Object.assign(appState.settings, res.settings);
             syncSettingsToUI();
-            if (typeof checkAndShowCustomNotification === 'function') {
-              checkAndShowCustomNotification('open');
-            }
+          }
+          if (typeof checkAndShowCustomNotification === 'function') {
+            checkAndShowCustomNotification('open');
           }
           if (res.metrics) {
             appState.metrics = res.metrics;
@@ -9354,8 +9498,6 @@
         if (btnToggleText) btnToggleText.innerText = 'Rekap & Cetak Laporan Izin';
         if (btnToggle) btnToggle.className = 'bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
         if (appState.cache.izin) renderIzinTable(appState.cache.izin);
-      if (appState.cache.sakit) renderSakitTable(appState.cache.sakit);
-      if (appState.cache.pelanggaran) renderPelanggaranTable(appState.cache.pelanggaran);
       } else if (tab === 'riwayat') {
         if (tRiwayat) tRiwayat.className = 'pb-2 text-sm font-bold text-maroon border-b-2 border-maroon flex items-center space-x-1';
         if (pDaftar) pDaftar.classList.remove('hidden');
@@ -9363,8 +9505,6 @@
         if (btnToggleText) btnToggleText.innerText = 'Rekap & Cetak Laporan Izin';
         if (btnToggle) btnToggle.className = 'bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
         if (appState.cache.izin) renderIzinTable(appState.cache.izin);
-      if (appState.cache.sakit) renderSakitTable(appState.cache.sakit);
-      if (appState.cache.pelanggaran) renderPelanggaranTable(appState.cache.pelanggaran);
       } else if (tab === 'rekap') {
         if (pDaftar) pDaftar.classList.add('hidden');
         if (pRekap) pRekap.classList.remove('hidden');
@@ -9404,41 +9544,52 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400">Tidak ada data siswa pada kategori ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400">' +
+          (isAktifTab ? 'Semua santri saat ini berada di asrama (tidak ada izin aktif keluar).' : 'Belum ada riwayat surat izin selesai.') +
+          '</td></tr>';
         renderPaginationControls('paginationIzin', null);
         return;
       }
 
       const pag = paginateList(filtered, appState.pagination.izin.page, appState.pagination.izin.limit);
       appState.pagination.izin.page = pag.page;
-
-      const isAsramaOrAdmin = appState.currentUser && (appState.currentUser.role.toLowerCase() === 'admin' || appState.currentUser.role.toLowerCase().indexOf('asrama') !== -1 || appState.currentUser.role.toLowerCase().indexOf('asuh') !== -1);
+      const isLogged = !!appState.currentUser;
 
       pag.items.forEach(function (item) {
         const isAktif = (item.status || '').toLowerCase().indexOf('aktif') !== -1;
-        const statusBadge = isAktif
-          ? '<span class="bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200 animate-pulse">Aktif di Luar</span>'
-          : '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">Sudah Kembali</span>';
-
-        let actionVerif = '';
-        if (isAktif && isAsramaOrAdmin) {
-          actionVerif = '<button onclick="openVerifikasiKembaliModal(\'' + item.noSurat + '\')" title="Ubah status izin menjadi Hadir di Asrama" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold shadow-sm transition inline-flex items-center space-x-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg><span>Ubah Hadir</span></button>';
+        const jLower = (item.jenisIzin || '').toLowerCase();
+        let jenisBadge = '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">' + escapeNotifHtml(item.jenisIzin || '-') + '</span>';
+        if (jLower.indexOf('rutin') !== -1) {
+          jenisBadge = '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">' + escapeNotifHtml(item.jenisIzin) + '</span>';
+        } else if (jLower.indexOf('darurat') !== -1 || jLower.indexOf('sakit') !== -1) {
+          jenisBadge = '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-800 border border-rose-200">' + escapeNotifHtml(item.jenisIzin) + '</span>';
         }
+
+        const statusBadge = isAktif
+          ? '<span class="bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200 animate-pulse">Aktif Keluar</span>'
+          : '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">' + escapeNotifHtml(item.status || 'Sudah Kembali') + '</span>';
+
+        const jkBadge = (item.jenisKelamin || '').toLowerCase().indexOf('perempuan') !== -1
+          ? '<span class="ml-1 text-[10px] font-bold text-pink-600 bg-pink-50 px-1 py-0.2 rounded border border-pink-200">P</span>'
+          : '<span class="ml-1 text-[10px] font-bold text-blue-600 bg-blue-50 px-1 py-0.2 rounded border border-blue-200">L</span>';
+
+        const safeNoSurat = String(item.noSurat || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const verifBtn = (isAktif && isLogged)
+          ? '<button onclick="openVerifikasiKembaliModal(\'' + safeNoSurat + '\')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-semibold shadow-sm transition">Verif Kembali</button>'
+          : '';
+        const cetakBtn = '<button onclick="previewSuratIzinByNoSurat(\'' + safeNoSurat + '\')" class="px-2.5 py-1 bg-navy hover:bg-navy-700 text-white rounded-lg text-[11px] font-semibold shadow-sm transition">Cetak Surat</button>';
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50 transition';
         tr.innerHTML =
-          '<td class="py-2.5 px-3 font-mono text-xs font-bold text-navy">' + item.noSurat + '</td>' +
-          '<td class="py-2.5 px-3 font-medium text-slate-800">' + item.jenisIzin + '</td>' +
-          '<td class="py-2.5 px-3 font-bold text-slate-900">' + item.nama + '</td>' +
-          '<td class="py-2.5 px-3 text-slate-600 text-xs">' + item.waktuIzin + '</td>' +
-          '<td class="py-2.5 px-3 text-red-600 font-medium text-xs">' + item.batasWaktu + '</td>' +
-          '<td class="py-2.5 px-3 text-slate-700">' + item.namaPenjemput + ' (' + item.hubungan + ')</td>' +
+          '<td class="py-2.5 px-3 font-mono text-xs font-bold text-navy whitespace-nowrap">' + escapeNotifHtml(item.noSurat || '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-xs">' + jenisBadge + '</td>' +
+          '<td class="py-2.5 px-3"><div class="font-bold text-slate-900">' + escapeNotifHtml(item.nama || '-') + jkBadge + '</div><div class="text-[11px] text-slate-500">' + escapeNotifHtml(item.noKamar || '-') + '</div></td>' +
+          '<td class="py-2.5 px-3 text-xs text-slate-600 whitespace-nowrap">' + escapeNotifHtml(item.waktuIzin || '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-xs font-semibold text-rose-700 whitespace-nowrap">' + escapeNotifHtml(item.batasWaktu || '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-xs"><div class="font-medium text-slate-800">' + escapeNotifHtml(item.namaPenjemput || '-') + '</div><div class="text-[11px] text-slate-500">' + escapeNotifHtml(item.hubungan || '-') + '</div></td>' +
           '<td class="py-2.5 px-3">' + statusBadge + '</td>' +
-          '<td class="py-2.5 px-4 text-center space-x-1.5">' +
-          '<button onclick="previewSuratIzinByNoSurat(\'' + item.noSurat + '\')" title="Lihat & Cetak Surat Izin Resmi" class="px-2 py-1 bg-navy hover:bg-navy-700 text-white rounded text-xs font-medium inline-flex items-center space-x-1"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg><span>Cetak Surat</span></button>' +
-          actionVerif +
-          '</td>';
+          '<td class="py-2.5 px-4"><div class="flex items-center justify-center gap-1.5">' + cetakBtn + verifBtn + '</div></td>';
         tbody.appendChild(tr);
       });
 
@@ -9461,36 +9612,16 @@
       const statusVal = (statusEl ? statusEl.value : '').toLowerCase().trim();
 
       const list = appState.cache.izin || [];
-
       const filtered = list.filter(function (item) {
-        const waktuStr = item.waktuIzin || '';
-        const my = parseMonthYear(waktuStr);
-
-        // Filter Bulan
-        if (bulanVal) {
-          if (my.month !== parseInt(bulanVal, 10)) return false;
-        }
-
-        // Filter Tahun
-        if (tahunVal) {
-          if (my.year !== parseInt(tahunVal, 10)) return false;
-        }
-
-        // Filter Jenis
-        if (jenisVal) {
-          const itemJenis = (item.jenisIzin || '').toLowerCase();
-          if (jenisVal === 'izin pulang rutin' && itemJenis.indexOf('rutin') === -1) return false;
-          if (jenisVal === 'darurat' && itemJenis.indexOf('darurat') === -1 && itemJenis.indexOf('sakit') === -1) return false;
-          if (jenisVal === 'ringkas' && itemJenis.indexOf('ringkas') === -1) return false;
-        }
-
-        // Filter Status
+        const my = parseMonthYear(item.waktuIzin || item.tanggal || '');
+        if (bulanVal && my.month !== parseInt(bulanVal, 10)) return false;
+        if (tahunVal && my.year !== parseInt(tahunVal, 10)) return false;
+        if (jenisVal && (item.jenisIzin || '').toLowerCase().indexOf(jenisVal) === -1) return false;
         if (statusVal) {
-          const itemStatus = (item.status || '').toLowerCase();
-          if (statusVal === 'aktif' && itemStatus.indexOf('aktif') === -1) return false;
-          if (statusVal === 'kembali' && itemStatus.indexOf('kembali') === -1) return false;
+          const isAktif = (item.status || '').toLowerCase().indexOf('aktif') !== -1;
+          if (statusVal === 'aktif' && !isAktif) return false;
+          if (statusVal === 'kembali' && isAktif) return false;
         }
-
         return true;
       });
 
@@ -9512,7 +9643,6 @@
     }
 
     function renderRekapIzin(filtered, bulanVal, tahunVal) {
-      // 1. Hitung Statistik Rekapitulasi
       const total = filtered.length;
       let rutin = 0;
       let darurat = 0;
@@ -9522,20 +9652,18 @@
         const j = (i.jenisIzin || '').toLowerCase();
         if (j.indexOf('rutin') !== -1) rutin++;
         else if (j.indexOf('darurat') !== -1 || j.indexOf('sakit') !== -1) darurat++;
-        else if (j.indexOf('ringkas') !== -1) ringkas++;
+        else ringkas++;
       });
 
-      const statTotal = document.getElementById('statRekapIzinTotal');
-      const statRutin = document.getElementById('statRekapIzinRutin');
-      const statDarurat = document.getElementById('statRekapIzinDarurat');
-      const statRingkas = document.getElementById('statRekapIzinRingkas');
+      const elTotal = document.getElementById('statRekapIzinTotal');
+      const elRutin = document.getElementById('statRekapIzinRutin');
+      const elDarurat = document.getElementById('statRekapIzinDarurat');
+      const elRingkas = document.getElementById('statRekapIzinRingkas');
+      if (elTotal) elTotal.innerText = total;
+      if (elRutin) elRutin.innerText = rutin;
+      if (elDarurat) elDarurat.innerText = darurat;
+      if (elRingkas) elRingkas.innerText = ringkas;
 
-      if (statTotal) statTotal.innerText = total;
-      if (statRutin) statRutin.innerText = rutin;
-      if (statDarurat) statDarurat.innerText = darurat;
-      if (statRingkas) statRingkas.innerText = ringkas;
-
-      // 2. Perbarui Header Kop & Periode Laporan
       const periodeEl = document.getElementById('rekapIzinPeriodeText');
       if (periodeEl) {
         const bText = bulanVal ? NAMA_BULAN_INDONESIA[parseInt(bulanVal, 10)] : 'Semua Bulan';
@@ -9543,42 +9671,50 @@
         periodeEl.innerText = 'Periode: ' + bText + ' Tahun ' + tText;
       }
 
-      const logoSrc = (document.getElementById('sidebarLogoImg') && document.getElementById('sidebarLogoImg').src) || (appState.config && appState.config.logoUrl) || '';
+      const logoSrc = (document.getElementById('sidebarLogoImg') && document.getElementById('sidebarLogoImg').src) || (appState.settings && appState.settings.LOGO_URL) || DEFAULT_SRMA_LOGO;
       const kopLogo = document.getElementById('rekapIzinKopLogo');
       if (kopLogo && logoSrc) {
         kopLogo.removeAttribute('crossorigin');
-        kopLogo.src = logoSrc;
+        kopLogo.src = formatImageUrl(logoSrc, DEFAULT_SRMA_LOGO);
       }
 
-      // 3. Perbarui Lembar Tanda Tangan Cetak
       const tglCetakEl = document.getElementById('rekapIzinTglCetakText');
       if (tglCetakEl) {
-        const now = new Date();
+        const now = getWitaDateObj();
         tglCetakEl.innerText = 'Sidenreng Rappang, ' + now.getDate() + ' ' + (NAMA_BULAN_INDONESIA[now.getMonth() + 1] || '') + ' ' + now.getFullYear();
       }
       const petugasEl = document.getElementById('rekapIzinNamaPetugas');
       if (petugasEl) {
-        petugasEl.innerText = '( ............................ )';
+        petugasEl.innerText = '( .................................................... )';
       }
 
-      // 4. Render Baris Tabel Rekapitulasi Izin
       const tbody = document.getElementById('tbodyRekapIzin');
       if (!tbody) return;
       tbody.innerHTML = '';
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-slate-400">Tidak ada data catatan surat izin pada filter bulan & tahun yang dipilih.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-slate-400">Tidak ada data surat izin pada filter periode yang dipilih.</td></tr>';
         return;
       }
 
       filtered.forEach(function (item, idx) {
         const isAktif = (item.status || '').toLowerCase().indexOf('aktif') !== -1;
         const statusBadge = isAktif
-          '<td class="py-2 px-2 text-xs text-slate-600 border border-slate-300 whitespace-nowrap">' + (item.waktuKeluar || item.tanggal || '-') + '</td>' +
-          '<td class="py-2 px-2.5 font-bold text-slate-900 border border-slate-300">' + (item.nama || '-') + '</td>' +
+          ? '<span class="bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-amber-300">Aktif Keluar</span>'
+          : '<span class="bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-emerald-300">' + escapeNotifHtml(item.status || 'Sudah Kembali') + '</span>';
+        const kamar = escapeNotifHtml(item.noKamar || '-');
+        const penjemput = escapeNotifHtml((item.namaPenjemput || '-') + (item.hubungan ? ' (' + item.hubungan + ')' : ''));
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML =
+          '<td class="py-2 px-2 text-center font-bold text-slate-500 border border-slate-300">' + (idx + 1) + '</td>' +
+          '<td class="py-2 px-2 text-xs font-mono text-slate-700 border border-slate-300 whitespace-nowrap">' + escapeNotifHtml(item.noSurat || '-') + '</td>' +
+          '<td class="py-2 px-2 text-xs text-slate-600 border border-slate-300 whitespace-nowrap">' + escapeNotifHtml(item.waktuIzin || item.tanggal || '-') + '</td>' +
+          '<td class="py-2 px-2.5 font-bold text-slate-900 border border-slate-300">' + escapeNotifHtml(item.nama || '-') + '</td>' +
           '<td class="py-2 px-2 text-center text-xs font-semibold text-slate-700 border border-slate-300">' + kamar + '</td>' +
-          '<td class="py-2 px-2.5 font-medium text-slate-800 border border-slate-300">' + (item.jenisIzin || '-') + '</td>' +
-          '<td class="py-2 px-2 text-xs text-rose-700 font-medium border border-slate-300 whitespace-nowrap">' + (item.batasWaktu || '-') + '</td>' +
+          '<td class="py-2 px-2.5 font-medium text-slate-800 border border-slate-300">' + escapeNotifHtml(item.jenisIzin || '-') + '</td>' +
+          '<td class="py-2 px-2 text-xs text-rose-700 font-medium border border-slate-300 whitespace-nowrap">' + escapeNotifHtml(item.batasWaktu || '-') + '</td>' +
           '<td class="py-2 px-2 text-xs text-slate-700 border border-slate-300">' + penjemput + '</td>' +
           '<td class="py-2 px-2 text-center border border-slate-300">' + statusBadge + '</td>';
         tbody.appendChild(tr);
@@ -11416,6 +11552,12 @@
     };
 
     const NOTIF_QUICK_PRESETS = {
+      'libur-semester': {
+        gaya: 'umum',
+        judul: 'Pengumuman Libur Akhir Semester SRMA!',
+        pesan: 'Selamat berlibur akhir semester untuk seluruh Siswa(i) Sekolah Rakyat Kabupaten Sidenreng Rappang (Jenjang SRMA).\nManfaatkan waktu bersama keluarga dengan hal positif, jaga adab, kesehatan, dan kembali ke asrama tepat waktu sesuai jadwal.',
+        tombol: 'Siap & Selamat Berlibur 🎓'
+      },
       'hari-ibu': {
         gaya: 'hari-ibu',
         judul: 'Selamat Hari Ibu Nasional!',
@@ -11557,6 +11699,10 @@
 
       setNotifAdminGambarValue(getResolvedNotifImageUrl(s));
       updateNotifScheduleStatusBadge();
+      resetNotifEditorMode();
+      renderDaftarNotifikasiUI();
+      fetchDaftarNotifikasi(false);
+      switchNotifAdminTab('daftar');
       const modal = document.getElementById('modalPengaturanNotifikasiAdmin');
       if (modal) modal.classList.remove('hidden');
     }
@@ -11756,7 +11902,7 @@
       callBackend('apiUpdateSettings', payload, function (res) {
         if (btn) {
           btn.disabled = false;
-          btn.innerText = 'Simpan & Tayangkan';
+          btn.innerText = '⚡ Tayangkan Instan';
         }
         if (res && res.success) {
           appState.settings = Object.assign(appState.settings, payload);
@@ -11777,25 +11923,154 @@
       }, function () {
         if (btn) {
           btn.disabled = false;
-          btn.innerText = 'Simpan & Tayangkan';
+          btn.innerText = '⚡ Tayangkan Instan';
         }
       });
     }
 
+    const NOTIF_HARI_INDO_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    function escapeNotifHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getWitaNotifContext() {
+      const w = getWitaDateObj();
+      const y = w.getFullYear();
+      const m = String(w.getMonth() + 1).padStart(2, '0');
+      const d = String(w.getDate()).padStart(2, '0');
+      return {
+        dateIso: y + '-' + m + '-' + d,
+        dayName: NOTIF_HARI_INDO_NAMES[w.getDay()] || 'Senin',
+        dayNumber: Math.floor(Date.UTC(y, w.getMonth(), w.getDate()) / 86400000)
+      };
+    }
+
+    function toModalNotifConfig(item) {
+      if (!item) return {};
+      return {
+        id: item.id || '',
+        NOTIF_TARGET: item.target || item.NOTIF_TARGET || 'SEMUA',
+        NOTIF_GAYA: item.gaya || item.NOTIF_GAYA || 'umum',
+        NOTIF_JUDUL: item.judul || item.NOTIF_JUDUL || 'Pengumuman e-SIWALI',
+        NOTIF_PESAN: item.pesan || item.NOTIF_PESAN || '',
+        NOTIF_TOMBOL: item.tombol || item.NOTIF_TOMBOL || 'Terima Kasih & Tutup',
+        NOTIF_GAMBAR_URL: item.gambarUrl !== undefined ? item.gambarUrl : getResolvedNotifImageUrl(item),
+        NOTIF_UPDATED_AT: item.updatedAt || item.NOTIF_UPDATED_AT || ''
+      };
+    }
+
+    /**
+     * Memilih 1 Notifikasi Aktif untuk Hari Ini (WITA):
+     * Prioritas 1: TANGGAL (Tanggal Khusus / Rentang Tanggal)
+     * Prioritas 2: HARI_MINGGUAN (Rutin Hari Senin–Minggu)
+     * Prioritas 3: ROTASI_HARIAN (Berganti otomatis berurutan setiap ganti hari WITA)
+     * Prioritas 4: Pengaturan Tunggal Instan (appState.settings)
+     */
+    function resolveTodayScheduledNotification(queueList, singleSettings) {
+      const ctx = getWitaNotifContext();
+      const activeItems = Array.isArray(queueList)
+        ? queueList.filter(function (it) {
+            return it && String(it.status || 'Aktif').toLowerCase() !== 'nonaktif';
+          })
+        : [];
+
+      // 1. Cek Tanggal Khusus / Event
+      const dateMatches = activeItems.filter(function (it) {
+        if (it.mode !== 'TANGGAL') return false;
+        const start = String(it.tanggalMulai || '').trim();
+        const end = String(it.tanggalSelesai || '').trim() || start;
+        if (!start) return false;
+        return ctx.dateIso >= start && ctx.dateIso <= end;
+      });
+      if (dateMatches.length > 0) {
+        dateMatches.sort(function (a, b) { return (parseInt(a.urutan, 10) || 1) - (parseInt(b.urutan, 10) || 1); });
+        const chosen = dateMatches[0];
+        return {
+          item: chosen,
+          source: 'queue',
+          ctx: ctx,
+          reason: '📆 Jadwal Tanggal Khusus (' + chosen.tanggalMulai + (chosen.tanggalSelesai && chosen.tanggalSelesai !== chosen.tanggalMulai ? ' s/d ' + chosen.tanggalSelesai : '') + ')'
+        };
+      }
+
+      // 2. Cek Rutinitas Hari Mingguan
+      const weeklyMatches = activeItems.filter(function (it) {
+        return it.mode === 'HARI_MINGGUAN' &&
+          String(it.hariRutin || '').trim().toLowerCase() === ctx.dayName.toLowerCase();
+      });
+      if (weeklyMatches.length > 0) {
+        weeklyMatches.sort(function (a, b) { return (parseInt(a.urutan, 10) || 1) - (parseInt(b.urutan, 10) || 1); });
+        const chosenW = weeklyMatches[0];
+        return {
+          item: chosenW,
+          source: 'queue',
+          ctx: ctx,
+          reason: '🗓️ Rutin Setiap Hari ' + ctx.dayName
+        };
+      }
+
+      // 3. Cek Rotasi Otomatis Harian (Berganti setiap tanggal WITA)
+      const rotItems = activeItems
+        .filter(function (it) { return !it.mode || it.mode === 'ROTASI_HARIAN'; })
+        .slice()
+        .sort(function (a, b) {
+          const ua = parseInt(a.urutan, 10) || 999;
+          const ub = parseInt(b.urutan, 10) || 999;
+          if (ua !== ub) return ua - ub;
+          return String(a.id || '').localeCompare(String(b.id || ''));
+        });
+      if (rotItems.length > 0) {
+        const rotIdx = ((ctx.dayNumber % rotItems.length) + rotItems.length) % rotItems.length;
+        const chosenR = rotItems[rotIdx];
+        return {
+          item: chosenR,
+          source: 'queue',
+          ctx: ctx,
+          reason: '🔄 Rotasi Harian Otomatis (Giliran ' + (rotIdx + 1) + ' dari ' + rotItems.length + ')'
+        };
+      }
+
+      // 4. Fallback ke Notifikasi Tunggal Instan Admin
+      const s = singleSettings || {};
+      if (s.NOTIF_AKTIF === 'YA' && (s.NOTIF_JUDUL || s.NOTIF_PESAN) && isWithinNotifSchedule(s).ok) {
+        return {
+          item: {
+            id: 'SINGLE',
+            target: s.NOTIF_TARGET || 'SEMUA',
+            gaya: s.NOTIF_GAYA || 'umum',
+            judul: s.NOTIF_JUDUL,
+            pesan: s.NOTIF_PESAN,
+            tombol: s.NOTIF_TOMBOL || 'Terima Kasih & Tutup',
+            gambarUrl: getResolvedNotifImageUrl(s),
+            updatedAt: s.NOTIF_UPDATED_AT || ''
+          },
+          source: 'single',
+          ctx: ctx,
+          reason: '⚡ Pengumuman Instan Aktif'
+        };
+      }
+
+      return null;
+    }
+
     function checkAndShowCustomNotification(triggerSource) {
-      const s = appState.settings || {};
-      if (s.NOTIF_AKTIF !== 'YA') return;
-      if (!s.NOTIF_JUDUL && !s.NOTIF_PESAN) return;
+      const resolved = resolveTodayScheduledNotification(appState.notifQueue || [], appState.settings || {});
+      if (!resolved || !resolved.item) return;
 
-      // Evaluasi rentang jadwal penayangan WITA (UTC+8)
-      const sched = isWithinNotifSchedule(s);
-      if (!sched.ok) return;
+      const item = resolved.item;
+      if (!item.judul && !item.pesan) return;
 
-      const target = s.NOTIF_TARGET || 'SEMUA';
+      const target = item.target || 'SEMUA';
       if (triggerSource === 'open' && target === 'LOGIN') return;
       if (triggerSource === 'login' && target === 'BUKA_WEB') return;
 
-      const signature = (s.NOTIF_JUDUL || '') + '|' + (s.NOTIF_PESAN || '') + '|' + (s.NOTIF_MULAI || '') + '|' + (s.NOTIF_SELESAI || '') + '|' + (s.NOTIF_UPDATED_AT || '');
+      const signature = resolved.ctx.dateIso + '|' + (item.id || '') + '|' + (item.judul || '') + '|' + (item.updatedAt || '');
       if (triggerSource === 'open') {
         try {
           if (sessionStorage.getItem('esiwali_notif_seen_open') === signature) return;
@@ -11803,7 +12078,452 @@
         } catch (e) {}
       }
 
-      showCustomNotificationModal(s);
+      showCustomNotificationModal(toModalNotifConfig(item));
+    }
+
+    function switchNotifAdminTab(tabName) {
+      const isDaftar = tabName !== 'editor';
+      appState.notifAdminTab = isDaftar ? 'daftar' : 'editor';
+
+      const panelDaftar = document.getElementById('panelNotifTabDaftar');
+      const panelEditor = document.getElementById('panelNotifTabEditor');
+      const btnDaftar = document.getElementById('btnTabNotifDaftar');
+      const btnEditor = document.getElementById('btnTabNotifEditor');
+
+      if (panelDaftar) panelDaftar.classList.toggle('hidden', !isDaftar);
+      if (panelEditor) panelEditor.classList.toggle('hidden', isDaftar);
+
+      if (btnDaftar) {
+        btnDaftar.className = isDaftar
+          ? 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-navy shadow-sm'
+          : 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+      }
+      if (btnEditor) {
+        btnEditor.className = !isDaftar
+          ? 'flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-white text-navy shadow-sm'
+          : 'flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+      }
+      if (isDaftar) renderDaftarNotifikasiUI();
+    }
+
+    function onNotifListModeChange() {
+      const modeEl = document.getElementById('notifListMode');
+      const mode = modeEl ? modeEl.value : 'ROTASI_HARIAN';
+      const urutanWrap = document.getElementById('notifListUrutanWrap');
+      const hariWrap = document.getElementById('notifListHariWrap');
+      const tglWrap = document.getElementById('notifListTanggalWrap');
+      if (urutanWrap) urutanWrap.classList.toggle('hidden', mode !== 'ROTASI_HARIAN');
+      if (hariWrap) hariWrap.classList.toggle('hidden', mode !== 'HARI_MINGGUAN');
+      if (tglWrap) tglWrap.classList.toggle('hidden', mode !== 'TANGGAL');
+    }
+
+    function fetchDaftarNotifikasi(showNotice) {
+      callBackend('apiGetDaftarNotifikasi', undefined, function (res) {
+        if (res && res.success && Array.isArray(res.data)) {
+          appState.notifQueue = res.data;
+          renderDaftarNotifikasiUI();
+          if (showNotice) showToast('Daftar jadwal notifikasi disinkronkan (' + res.data.length + ' item).', 'success');
+        } else if (showNotice && res && res.message) {
+          showToast(res.message, 'error');
+        }
+      });
+    }
+
+    function getNotifScheduleBadgeText(it) {
+      if (it.mode === 'TANGGAL') {
+        return '📆 ' + (it.tanggalMulai || '-') + (it.tanggalSelesai && it.tanggalSelesai !== it.tanggalMulai ? ' s/d ' + it.tanggalSelesai : '');
+      }
+      if (it.mode === 'HARI_MINGGUAN') {
+        return '🗓️ Setiap ' + (it.hariRutin || 'Senin');
+      }
+      return '🔄 Rotasi Urutan #' + (parseInt(it.urutan, 10) || 1);
+    }
+
+    function renderDaftarNotifikasiUI() {
+      const list = Array.isArray(appState.notifQueue) ? appState.notifQueue : [];
+      const countBadge = document.getElementById('notifDaftarCountBadge');
+      const bannerEl = document.getElementById('notifTodayActiveBanner');
+      const container = document.getElementById('notifDaftarListContainer');
+      if (countBadge) countBadge.innerText = String(list.length);
+
+      const resolved = resolveTodayScheduledNotification(list, appState.settings || {});
+      const ctx = getWitaNotifContext();
+      if (bannerEl) {
+        if (resolved && resolved.item) {
+          const rItem = resolved.item;
+          const rImg = rItem.gambarUrl ? '<img src="' + escapeNotifHtml(formatImageUrl(rItem.gambarUrl, DEFAULT_BANNER_HERO)) + '" alt="Poster" class="w-12 h-14 object-cover rounded-xl border border-white/30 bg-white flex-shrink-0">' : '<div class="w-12 h-14 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-xl flex-shrink-0">' + ((NOTIF_GAYA_MAP[rItem.gaya] && NOTIF_GAYA_MAP[rItem.gaya].icon) || '📢') + '</div>';
+          bannerEl.innerHTML =
+            '<div class="flex items-start justify-between gap-3 flex-wrap">' +
+            '<div class="flex items-start gap-3 min-w-0 flex-1">' +
+            rImg +
+            '<div class="min-w-0 flex-1">' +
+            '<div class="flex items-center gap-2 flex-wrap mb-1">' +
+            '<span class="text-[10px] font-black uppercase tracking-wider text-cyan-300">✨ Tayang Hari Ini • ' + escapeNotifHtml(ctx.dayName + ', ' + ctx.dateIso) + '</span>' +
+            '<span class="px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 border border-cyan-300/30 text-[10px] font-bold">' + escapeNotifHtml(resolved.reason) + '</span>' +
+            '</div>' +
+            '<h4 class="font-extrabold text-sm text-white leading-snug">' + escapeNotifHtml(rItem.judul) + '</h4>' +
+            '<p class="text-[11px] text-slate-200/90 mt-0.5 line-clamp-2">' + escapeNotifHtml(rItem.pesan) + '</p>' +
+            '</div>' +
+            '</div>' +
+            '<button type="button" onclick="previewResolvedTodayNotif()" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-[11px] shadow-sm transition whitespace-nowrap">👁️ Pratinjau</button>' +
+            '</div>';
+        } else {
+          bannerEl.innerHTML =
+            '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+            '<div>' +
+            '<span class="text-[10.5px] font-black uppercase tracking-wider text-amber-300 block">⚠️ Belum Ada Notifikasi Aktif Hari Ini (' + escapeNotifHtml(ctx.dayName + ', ' + ctx.dateIso) + ')</span>' +
+            '<span class="text-[11px] text-slate-200">Klik <strong>✨ Isi Contoh Daftar 7 Hari</strong> atau <strong>+ Tambah ke Daftar Jadwal</strong> agar otomatis tayang tiap hari.</span>' +
+            '</div>' +
+            '</div>';
+        }
+      }
+
+      if (!container) return;
+      if (list.length === 0) {
+        container.innerHTML =
+          '<div class="p-6 text-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 space-y-2">' +
+          '<div class="text-3xl">🗓️</div>' +
+          '<p class="text-xs font-bold text-slate-700">Daftar Jadwal Notifikasi Harian Masih Kosong</p>' +
+          '<p class="text-[11px] text-slate-500 max-w-md mx-auto">Anda dapat mengisi otomatis 7 ucapan harian keasramaan dalam 1 klik, atau membuat sendiri ucapan &amp; poster ala Canva untuk diputar bergantian tiap hari.</p>' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(function (it) {
+        const isAktif = String(it.status || 'Aktif').toLowerCase() !== 'nonaktif';
+        const isTodayWinner = !!(resolved && resolved.source === 'queue' && resolved.item && resolved.item.id === it.id);
+        const stInfo = NOTIF_GAYA_MAP[it.gaya] || NOTIF_GAYA_MAP.umum;
+        const thumbHtml = it.gambarUrl
+          ? '<img src="' + escapeNotifHtml(formatImageUrl(it.gambarUrl, DEFAULT_BANNER_HERO)) + '" alt="Poster" class="w-12 h-16 object-cover rounded-xl border border-slate-200 bg-white flex-shrink-0">'
+          : '<div class="w-12 h-16 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-xl flex-shrink-0">' + stInfo.icon + '</div>';
+        const targetLabel = it.target === 'LOGIN' ? 'Setelah Login' : (it.target === 'BUKA_WEB' ? 'Saat Buka Web' : 'Buka Web & Login');
+        const safeIdAttr = escapeNotifHtml(it.id);
+
+        return (
+          '<div class="p-3 rounded-2xl border ' + (isTodayWinner ? 'border-cyan-400 bg-cyan-50/40 ring-1 ring-cyan-300/60' : 'border-slate-200 bg-white') + ' shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+          '<div class="flex items-start gap-3 min-w-0 flex-1">' +
+          thumbHtml +
+          '<div class="min-w-0 flex-1 space-y-1">' +
+          '<div class="flex items-center gap-1.5 flex-wrap">' +
+          '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">' + escapeNotifHtml(getNotifScheduleBadgeText(it)) + '</span>' +
+          '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">' + escapeNotifHtml(targetLabel) + '</span>' +
+          (isTodayWinner ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white">TAYANG HARI INI</span>' : '') +
+          '</div>' +
+          '<h4 class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">' + escapeNotifHtml(it.judul) + '</h4>' +
+          '<p class="text-[11px] text-slate-600 leading-relaxed line-clamp-2">' + escapeNotifHtml(it.pesan) + '</p>' +
+          '</div>' +
+          '</div>' +
+          '<div class="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 flex-shrink-0">' +
+          '<button type="button" onclick="toggleDaftarNotifStatus(\'' + safeIdAttr + '\')" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border transition ' + (isAktif ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100' : 'bg-slate-100 text-slate-500 border-slate-300 hover:bg-slate-200') + '">' +
+          (isAktif ? '✅ Aktif' : '⛔ Nonaktif') +
+          '</button>' +
+          '<div class="flex items-center gap-1">' +
+          '<button type="button" onclick="previewDaftarNotifItem(\'' + safeIdAttr + '\')" title="Pratinjau Pop-up" class="px-2 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">👁️</button>' +
+          '<button type="button" onclick="editDaftarNotifItem(\'' + safeIdAttr + '\')" title="Edit Item" class="px-2 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 text-xs font-bold transition">✏️</button>' +
+          '<button type="button" onclick="deleteDaftarNotifItem(\'' + safeIdAttr + '\')" title="Hapus Item" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">🗑️</button>' +
+          '</div>' +
+          '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function previewResolvedTodayNotif() {
+      const resolved = resolveTodayScheduledNotification(appState.notifQueue || [], appState.settings || {});
+      if (resolved && resolved.item) {
+        showCustomNotificationModal(toModalNotifConfig(resolved.item));
+      } else {
+        showToast('Tidak ada notifikasi aktif yang dijadwalkan hari ini.', 'info');
+      }
+    }
+
+    function previewDaftarNotifItem(id) {
+      const found = (appState.notifQueue || []).find(function (it) { return it.id === id; });
+      if (!found) return;
+      showCustomNotificationModal(toModalNotifConfig(found));
+    }
+
+    function resetNotifEditorMode() {
+      appState.notifEditId = '';
+      const banner = document.getElementById('notifEditorModeBanner');
+      const saveBtn = document.getElementById('btnSaveNotifDaftar');
+      if (banner) banner.classList.add('hidden');
+      if (saveBtn) saveBtn.innerText = '💾 Simpan ke Daftar Jadwal';
+    }
+
+    function openNewNotifScheduleEditor() {
+      resetNotifEditorMode();
+      const list = Array.isArray(appState.notifQueue) ? appState.notifQueue : [];
+      const maxUrutan = list.reduce(function (m, it) {
+        return Math.max(m, parseInt(it.urutan, 10) || 0);
+      }, 0);
+      if (document.getElementById('notifListMode')) document.getElementById('notifListMode').value = 'ROTASI_HARIAN';
+      if (document.getElementById('notifListUrutan')) document.getElementById('notifListUrutan').value = String(maxUrutan + 1);
+      if (document.getElementById('notifListTglMulai')) document.getElementById('notifListTglMulai').value = getWitaDateIso();
+      if (document.getElementById('notifListTglSelesai')) document.getElementById('notifListTglSelesai').value = getWitaDateIso();
+      if (document.getElementById('notifAdminAktif')) document.getElementById('notifAdminAktif').value = 'YA';
+      if (document.getElementById('notifAdminTarget')) document.getElementById('notifAdminTarget').value = 'SEMUA';
+      if (document.getElementById('notifAdminGaya')) document.getElementById('notifAdminGaya').value = 'umum';
+      if (document.getElementById('notifAdminJudul')) document.getElementById('notifAdminJudul').value = '';
+      if (document.getElementById('notifAdminPesan')) document.getElementById('notifAdminPesan').value = '';
+      if (document.getElementById('notifAdminTombol')) document.getElementById('notifAdminTombol').value = 'Terima Kasih & Tutup';
+      clearNotifAdminGambar();
+      onNotifListModeChange();
+      switchNotifAdminTab('editor');
+    }
+
+    function editDaftarNotifItem(id) {
+      const it = (appState.notifQueue || []).find(function (row) { return row.id === id; });
+      if (!it) return;
+      appState.notifEditId = it.id;
+
+      if (document.getElementById('notifListMode')) document.getElementById('notifListMode').value = it.mode || 'ROTASI_HARIAN';
+      if (document.getElementById('notifListUrutan')) document.getElementById('notifListUrutan').value = String(it.urutan || 1);
+      if (document.getElementById('notifListHariRutin')) document.getElementById('notifListHariRutin').value = it.hariRutin && it.hariRutin !== '-' ? it.hariRutin : 'Senin';
+      if (document.getElementById('notifListTglMulai')) document.getElementById('notifListTglMulai').value = it.tanggalMulai || '';
+      if (document.getElementById('notifListTglSelesai')) document.getElementById('notifListTglSelesai').value = it.tanggalSelesai || '';
+
+      if (document.getElementById('notifAdminAktif')) document.getElementById('notifAdminAktif').value = String(it.status || 'Aktif').toLowerCase() === 'nonaktif' ? 'TIDAK' : 'YA';
+      if (document.getElementById('notifAdminTarget')) document.getElementById('notifAdminTarget').value = it.target || 'SEMUA';
+      if (document.getElementById('notifAdminGaya')) document.getElementById('notifAdminGaya').value = it.gaya || 'umum';
+      if (document.getElementById('notifAdminJudul')) document.getElementById('notifAdminJudul').value = it.judul || '';
+      if (document.getElementById('notifAdminPesan')) document.getElementById('notifAdminPesan').value = it.pesan || '';
+      if (document.getElementById('notifAdminTombol')) document.getElementById('notifAdminTombol').value = it.tombol || 'Terima Kasih & Tutup';
+      setNotifAdminGambarValue(it.gambarUrl || '');
+
+      const banner = document.getElementById('notifEditorModeBanner');
+      const modeText = document.getElementById('notifEditorModeText');
+      const saveBtn = document.getElementById('btnSaveNotifDaftar');
+      if (banner) banner.classList.remove('hidden');
+      if (modeText) modeText.innerText = 'Sedang mengedit jadwal [' + it.id + ']: ' + (it.judul || '');
+      if (saveBtn) saveBtn.innerText = '💾 Perbarui Item Jadwal';
+
+      onNotifListModeChange();
+      switchNotifAdminTab('editor');
+    }
+
+    function submitDaftarNotifItem() {
+      if (!appState.currentUser || (appState.currentUser.role || '').toLowerCase() !== 'admin') {
+        showToast('Hanya Admin yang dapat mengubah daftar jadwal notifikasi.', 'error');
+        return;
+      }
+
+      const mode = document.getElementById('notifListMode') ? document.getElementById('notifListMode').value : 'ROTASI_HARIAN';
+      const tglMulai = document.getElementById('notifListTglMulai') ? document.getElementById('notifListTglMulai').value.trim() : '';
+      const tglSelesai = document.getElementById('notifListTglSelesai') ? document.getElementById('notifListTglSelesai').value.trim() : '';
+      if (mode === 'TANGGAL') {
+        if (!tglMulai) {
+          showToast('Silakan pilih Tanggal Mulai Tayang terlebih dahulu.', 'error');
+          return;
+        }
+        if (tglSelesai && tglSelesai < tglMulai) {
+          showToast('Tanggal Selesai tidak boleh lebih awal dari Tanggal Mulai.', 'error');
+          return;
+        }
+      }
+
+      const judul = document.getElementById('notifAdminJudul') ? document.getElementById('notifAdminJudul').value.trim() : '';
+      const pesan = document.getElementById('notifAdminPesan') ? document.getElementById('notifAdminPesan').value.trim() : '';
+      if (!judul || !pesan) {
+        showToast('Judul dan Isi Pesan wajib diisi.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnSaveNotifDaftar');
+      const origText = btn ? btn.innerText : '💾 Simpan ke Daftar Jadwal';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Menyimpan ke Daftar...';
+      }
+
+      const itemPayload = {
+        id: appState.notifEditId || '',
+        mode: mode,
+        tanggalMulai: mode === 'TANGGAL' ? tglMulai : '',
+        tanggalSelesai: mode === 'TANGGAL' ? (tglSelesai || tglMulai) : '',
+        hariRutin: mode === 'HARI_MINGGUAN' && document.getElementById('notifListHariRutin') ? document.getElementById('notifListHariRutin').value : '-',
+        urutan: parseInt(document.getElementById('notifListUrutan') ? document.getElementById('notifListUrutan').value : '1', 10) || 1,
+        target: document.getElementById('notifAdminTarget') ? document.getElementById('notifAdminTarget').value : 'SEMUA',
+        gaya: document.getElementById('notifAdminGaya') ? document.getElementById('notifAdminGaya').value : 'umum',
+        judul: judul,
+        pesan: pesan,
+        tombol: (document.getElementById('notifAdminTombol') ? document.getElementById('notifAdminTombol').value.trim() : '') || 'Terima Kasih & Tutup',
+        gambarUrl: getNotifAdminGambarValue(),
+        status: (document.getElementById('notifAdminAktif') && document.getElementById('notifAdminAktif').value === 'TIDAK') ? 'Nonaktif' : 'Aktif'
+      };
+
+      callBackend('apiSaveDaftarNotifikasi', itemPayload, function (res) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = origText;
+        }
+        if (res && res.success) {
+          if (Array.isArray(res.data)) appState.notifQueue = res.data;
+          invalidateLocalCache('initialData');
+          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
+          resetNotifEditorMode();
+          switchNotifAdminTab('daftar');
+          showToast(res.message || 'Item berhasil disimpan ke daftar jadwal harian!', 'success');
+        } else {
+          showToast(res ? res.message : 'Gagal menyimpan daftar notifikasi.', 'error');
+        }
+      }, function () {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = origText;
+        }
+      });
+    }
+
+    function toggleDaftarNotifStatus(id) {
+      const it = (appState.notifQueue || []).find(function (row) { return row.id === id; });
+      if (!it) return;
+      const nextStatus = String(it.status || 'Aktif').toLowerCase() === 'nonaktif' ? 'Aktif' : 'Nonaktif';
+      const payload = Object.assign({}, it, { status: nextStatus });
+      callBackend('apiSaveDaftarNotifikasi', payload, function (res) {
+        if (res && res.success) {
+          if (Array.isArray(res.data)) appState.notifQueue = res.data;
+          invalidateLocalCache('initialData');
+          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
+          renderDaftarNotifikasiUI();
+          showToast('Status item "' + it.judul + '" diubah ke ' + nextStatus + '.', 'info');
+        }
+      });
+    }
+
+    function deleteDaftarNotifItem(id) {
+      const it = (appState.notifQueue || []).find(function (row) { return row.id === id; });
+      if (!it) return;
+      if (!confirm('Hapus ucapan/pengumuman "' + (it.judul || id) + '" dari daftar harian?')) return;
+      callBackend('apiDeleteDaftarNotifikasi', id, function (res) {
+        if (res && res.success) {
+          if (Array.isArray(res.data)) appState.notifQueue = res.data;
+          invalidateLocalCache('initialData');
+          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
+          renderDaftarNotifikasiUI();
+          showToast(res.message || 'Item berhasil dihapus.', 'success');
+        } else {
+          showToast(res ? res.message : 'Gagal menghapus item.', 'error');
+        }
+      });
+    }
+
+    function buildCompactDailyPosterSvg(kicker, headline, subline, bg1, bg2, accent) {
+      const inst = (appState.settings && appState.settings.NAMA_INSTANSI) ? appState.settings.NAMA_INSTANSI : 'Sekolah Rakyat Kab. Sidenreng Rappang';
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">' +
+        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + bg1 + '"/><stop offset="100%" stop-color="' + bg2 + '"/></linearGradient></defs>' +
+        '<rect width="800" height="600" rx="28" fill="url(#bg)"/>' +
+        '<circle cx="710" cy="80" r="150" fill="' + accent + '" opacity="0.16"/>' +
+        '<circle cx="95" cy="530" r="180" fill="#ffffff" opacity="0.08"/>' +
+        '<rect x="36" y="34" width="440" height="36" rx="18" fill="#ffffff" opacity="0.14"/>' +
+        '<text x="56" y="57" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">' + escapeNotifHtml(inst.slice(0, 48)) + '</text>' +
+        '<rect x="56" y="138" width="230" height="32" rx="16" fill="' + accent + '"/>' +
+        '<text x="171" y="159" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800" fill="#0F172A">' + escapeNotifHtml(kicker) + '</text>' +
+        '<text x="56" y="250" font-family="Playfair Display, Georgia, serif" font-size="46" font-weight="800" fill="#ffffff">' + escapeNotifHtml(headline) + '</text>' +
+        '<text x="56" y="308" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="600" fill="#E2E8F0">' + escapeNotifHtml(subline) + '</text>' +
+        '<line x1="56" y1="455" x2="744" y2="455" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>' +
+        '<text x="56" y="510" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="' + accent + '">e-SIWALI SRMA SIDENRENG RAPPANG</text>' +
+        '<text x="744" y="510" text-anchor="end" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#CBD5E1">Sistem Keasramaan Digital</text>' +
+        '</svg>';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function fillSample7DayNotifList() {
+      if (!appState.currentUser || (appState.currentUser.role || '').toLowerCase() !== 'admin') {
+        showToast('Hanya Admin yang dapat mengisi daftar jadwal otomatis.', 'error');
+        return;
+      }
+      const existingCount = Array.isArray(appState.notifQueue) ? appState.notifQueue.length : 0;
+      if (existingCount > 0 && !confirm('Sudah ada ' + existingCount + ' item di daftar. Tambahkan 7 paket ucapan harian siap pakai sebagai jadwal baru?')) {
+        return;
+      }
+
+      const btn = document.getElementById('btnSeed7DayNotif');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Menyimpan 7 Jadwal...';
+      }
+
+      const sampleItems = [
+        {
+          mode: 'ROTASI_HARIAN', hariRutin: '-', urutan: existingCount + 1, target: 'SEMUA', gaya: 'umum',
+          judul: 'Semangat Pagi & Raih Prestasi Terbaik!',
+          pesan: 'Selamat datang di sistem e-SIWALI Sekolah Rakyat Kabupaten Sidenreng Rappang (Jenjang SRMA).\nMari awali hari dengan doa, disiplin apel pagi, dan semangat belajar tinggi di kelas maupun asrama.',
+          tombol: 'Semangat Pagi!',
+          gambarUrl: buildCompactDailyPosterSvg('ROTASI HARIAN #1', 'Semangat Pagi SRMA', 'Disiplin, Cerdas & Berakhlak Mulia', '#0F2D54', '#1E3A8A', '#38BDF8'),
+          status: 'Aktif'
+        },
+        {
+          mode: 'ROTASI_HARIAN', hariRutin: '-', urutan: existingCount + 2, target: 'SEMUA', gaya: 'umum',
+          judul: 'Gerakan Asrama Bersih, Rapi & Sehat',
+          pesan: 'Kebersihan kamar adalah cermin ketenangan hati dan kesehatan kita bersama.\nMari pastikan tempat tidur rapi, loker tertata, dan jadwal makan serta istirahat santri terpenuhi tepat waktu.',
+          tombol: 'Siap Jaga Kebersihan',
+          gambarUrl: buildCompactDailyPosterSvg('ROTASI HARIAN #2', 'Asrama Bersih & Sehat', 'Lingkungan Nyaman, Santri Berprestasi', '#065F46', '#047857', '#6EE7B7'),
+          status: 'Aktif'
+        },
+        {
+          mode: 'ROTASI_HARIAN', hariRutin: '-', urutan: existingCount + 3, target: 'SEMUA', gaya: 'peringatan',
+          judul: 'Budaya Literasi & Hafalan Terbaik',
+          pesan: 'Luangkan waktu minimal 20 menit setiap hari untuk membaca buku, murajaah hafalan, dan mengasah wawasan.\nIlmu yang tekun dijaga akan menerangi masa depan generasi emas Sidenreng Rappang.',
+          tombol: 'Ayo Membaca!',
+          gambarUrl: buildCompactDailyPosterSvg('ROTASI HARIAN #3', 'Budaya Literasi Santri', 'Membaca, Mengkaji & Mengamalkan Ilmu', '#312E81', '#1E40AF', '#FBBF24'),
+          status: 'Aktif'
+        },
+        {
+          mode: 'ROTASI_HARIAN', hariRutin: '-', urutan: existingCount + 4, target: 'SEMUA', gaya: 'batik',
+          judul: 'Adab Mulia Sebelum Ilmu',
+          pesan: 'Hormati guru, Wali Asuh, dan Wali Asrama, serta sayangi sesama teman sekamar.\nKarakter yang santun, jujur, dan tanggung jawab adalah bekal terindah lulusan SRMA Sidenreng Rappang.',
+          tombol: 'Siap Beradab Mulia',
+          gambarUrl: buildCompactDailyPosterSvg('ROTASI HARIAN #4', 'Adab & Karakter Mulia', 'Santun Bertutur, Tangguh Berkarya', '#451A03', '#78350F', '#FCD34D'),
+          status: 'Aktif'
+        },
+        {
+          mode: 'HARI_MINGGUAN', hariRutin: 'Jumat', urutan: existingCount + 5, target: 'SEMUA', gaya: 'ramadhan',
+          judul: 'Jumat Berkah & Semangat Ibadah',
+          pesan: 'Semoga di hari Jumat yang penuh berkah ini seluruh keluarga besar Sekolah Rakyat Kabupaten Sidenreng Rappang senantiasa dilimpahi kesehatan, ketenangan hati, dan keberkahan ilmu.',
+          tombol: 'Aamiin Ya Rabb',
+          gambarUrl: buildCompactDailyPosterSvg('KHUSUS HARI JUMAT', 'Jumat Penuh Berkah', 'Perbanyak Doa, Shalawat & Kebaikan', '#064E3B', '#0F766E', '#FDE047'),
+          status: 'Aktif'
+        },
+        {
+          mode: 'ROTASI_HARIAN', hariRutin: '-', urutan: existingCount + 6, target: 'SEMUA', gaya: 'umum',
+          judul: 'Kembangkan Bakat, Ekskul & Kreativitas!',
+          pesan: 'Setiap siswa(i) memiliki potensi istimewa di bidang akademik, olahraga, seni, hingga teknologi.\nTerus asah kemampuanmu dengan penuh percaya diri bersama para pembina asrama!',
+          tombol: 'Siap Berkarya!',
+          gambarUrl: buildCompactDailyPosterSvg('ROTASI HARIAN #5', 'Bakat & Kreativitas', 'Terus Tumbuh & Percaya Diri', '#1E1B4B', '#4338CA', '#F472B6'),
+          status: 'Aktif'
+        },
+        {
+          mode: 'ROTASI_HARIAN', hariRutin: '-', urutan: existingCount + 7, target: 'SEMUA', gaya: 'hari-ibu',
+          judul: 'Salam Hangat untuk Orang Tua & Wali Murid',
+          pesan: 'Terima kasih atas kepercayaan serta doa tulus Ayah dan Bunda bagi putra-putri tercinta di Asrama SRMA Sidenreng Rappang.\nSinergi orang tua dan wali asuh adalah kunci sukses tumbuh kembang ananda.',
+          tombol: 'Terima Kasih',
+          gambarUrl: buildCompactDailyPosterSvg('ROTASI HARIAN #6', 'Sinergi Asrama & Ortu', 'Mendidik dengan Kasih & Keteladanan', '#881337', '#9F1239', '#FDBA74'),
+          status: 'Aktif'
+        }
+      ];
+
+      callBackend('apiSaveDaftarNotifikasi', { items: sampleItems }, function (res) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = '✨ Isi Contoh Daftar 7 Hari';
+        }
+        if (res && res.success) {
+          if (Array.isArray(res.data)) appState.notifQueue = res.data;
+          invalidateLocalCache('initialData');
+          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
+          renderDaftarNotifikasiUI();
+          showToast('7 ucapan & poster harian otomatis berhasil dibuat! Setiap hari berganti otomatis.', 'success');
+        } else {
+          showToast(res ? res.message : 'Gagal membuat paket daftar 7 hari.', 'error');
+        }
+      }, function () {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = '✨ Isi Contoh Daftar 7 Hari';
+        }
+      });
     }
 
     function applyNotifCardAdaptiveSize(imgEl) {
@@ -13122,12 +13842,12 @@
     }
 
     function closeModalSuccess() {
-      const m = document.getElementById('modalSuccess');
+      const m = document.getElementById('modalSuccessDialog') || document.getElementById('modalSuccess');
       if (m) m.classList.add('hidden');
     }
 
     function closeModalSuccessOnBackdrop(event) {
-      if (event && event.target && event.target.id === 'modalSuccess') {
+      if (event && event.target && (event.target.id === 'modalSuccessDialog' || event.target.id === 'modalSuccess')) {
         closeModalSuccess();
       }
     }
@@ -13209,10 +13929,17 @@
      */
     function simulateBackendLocally(fn, args, cb) {
       setTimeout(function() {
+        var mockQueue = [];
+        try {
+          mockQueue = JSON.parse(localStorage.getItem('esiwali_mock_notif_queue') || '[]');
+          if (!Array.isArray(mockQueue)) mockQueue = [];
+        } catch (e) { mockQueue = []; }
+
         if (fn === 'apiGetInitialData') {
           cb({
             success: true,
             settings: appState.settings,
+            notifQueue: mockQueue,
             metrics: {
               waliAsuh: { L: 2, P: 1, total: 3 },
               waliAsrama: { L: 2, P: 1, total: 3 },
@@ -13434,6 +14161,39 @@
             nisn: nisnFound,
             nama: namaFound
           });
+        } else if (fn === 'apiGetDaftarNotifikasi') {
+          mockQueue.sort(function(a, b) { return (parseInt(a.urutan, 10) || 1) - (parseInt(b.urutan, 10) || 1); });
+          cb({ success: true, data: mockQueue });
+        } else if (fn === 'apiSaveDaftarNotifikasi') {
+          const payload = (args && typeof args[0] === 'object' && args[0] !== null) ? args[0] : (args || {});
+          const items = Array.isArray(payload.items) ? payload.items : [payload];
+          items.forEach(function(it, idx) {
+            const copy = Object.assign({}, it);
+            if (!copy.id) {
+              copy.id = 'NTF-' + ('000' + (mockQueue.length + idx + 1)).slice(-3);
+            }
+            copy.updatedAt = String(Date.now());
+            const existingIdx = mockQueue.findIndex(function(r) { return r.id === copy.id; });
+            if (existingIdx !== -1) {
+              mockQueue[existingIdx] = copy;
+            } else {
+              mockQueue.push(copy);
+            }
+          });
+          mockQueue.sort(function(a, b) { return (parseInt(a.urutan, 10) || 1) - (parseInt(b.urutan, 10) || 1); });
+          try { localStorage.setItem('esiwali_mock_notif_queue', JSON.stringify(mockQueue)); } catch (e) {}
+          cb({
+            success: true,
+            message: items.length > 1
+              ? (items.length + ' item daftar notifikasi harian berhasil disimpan (mode demo)!')
+              : 'Item notifikasi berhasil disimpan ke daftar jadwal otomatis!',
+            data: mockQueue
+          });
+        } else if (fn === 'apiDeleteDaftarNotifikasi') {
+          const targetId = Array.isArray(args) ? args[0] : args;
+          mockQueue = mockQueue.filter(function(r) { return r.id !== targetId; });
+          try { localStorage.setItem('esiwali_mock_notif_queue', JSON.stringify(mockQueue)); } catch (e) {}
+          cb({ success: true, message: 'Item berhasil dihapus dari daftar jadwal.', data: mockQueue });
         } else if (fn === 'apiUpdateSettings') {
           const payload = (args && typeof args[0] === 'object' && args[0] !== null) ? args[0] : (args || {});
           appState.settings = Object.assign(appState.settings, payload);
