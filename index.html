@@ -5652,9 +5652,7 @@
           appState.settings = Object.assign(appState.settings, res.settings);
           syncSettingsToUI();
         }
-        if (Array.isArray(res.notifQueue)) {
-          appState.notifQueue = res.notifQueue;
-        }
+        appState.notifQueue = resolveQueueFromInitialDataRes(res);
         if (res.metrics) {
           appState.metrics = res.metrics;
           renderMetrics(res.metrics);
@@ -5675,13 +5673,11 @@
               .replace(/SEKOLAH\s*RAKYAT\s*TERINTEGRASI\s*SIDENRENG\s*RAPPANG/gi, 'Sekolah Rakyat Kabupaten Sidenreng Rappang');
           }
           setLocalCache('initialData', res);
-          if (Array.isArray(res.notifQueue)) {
-            appState.notifQueue = res.notifQueue;
-          }
           if (res.settings) {
             appState.settings = Object.assign(appState.settings, res.settings);
             syncSettingsToUI();
           }
+          appState.notifQueue = resolveQueueFromInitialDataRes(res);
           if (typeof checkAndShowCustomNotification === 'function') {
             checkAndShowCustomNotification('open');
           }
@@ -12117,12 +12113,239 @@
       if (tglWrap) tglWrap.classList.toggle('hidden', mode !== 'TANGGAL');
     }
 
+    function isApiNotRegisteredError(res) {
+      return !!(res && !res.success && String(res.message || '').indexOf('tidak terdaftar') !== -1);
+    }
+
+    function getNotifQueueImgKeyPrefix(id) {
+      return 'NOTIF_QIMG_' + String(id || 'ITEM').replace(/[^a-zA-Z0-9]/g, '_');
+    }
+
+    function extractNotifQueueFromSettings(settingsObj) {
+      if (!settingsObj || typeof settingsObj !== 'object') return [];
+      let rawMeta = '';
+      for (let i = 1; i <= 8; i++) {
+        const part = settingsObj['NOTIF_QUEUE_META_P' + i];
+        if (part && typeof part === 'string') rawMeta += part;
+      }
+      if (!rawMeta.trim()) return [];
+      try {
+        const parsed = JSON.parse(rawMeta);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(function (it, idx) {
+          let img = '';
+          if (it.imgMode === 'url') {
+            img = it.imgExtUrl || '';
+          } else if (it.imgMode === 'chunks') {
+            const prefix = getNotifQueueImgKeyPrefix(it.id);
+            for (let c = 1; c <= NOTIF_IMG_MAX_CHUNKS; c++) {
+              const ch = settingsObj[prefix + '_P' + c];
+              if (ch && typeof ch === 'string') img += ch;
+            }
+          }
+          return {
+            id: it.id || ('NTF-' + ('000' + (idx + 1)).slice(-3)),
+            mode: it.mode || 'ROTASI_HARIAN',
+            tanggalMulai: it.tanggalMulai || '',
+            tanggalSelesai: it.tanggalSelesai || '',
+            hariRutin: it.hariRutin || '-',
+            urutan: parseInt(it.urutan, 10) || (idx + 1),
+            target: it.target || 'SEMUA',
+            gaya: it.gaya || 'umum',
+            judul: it.judul || '',
+            pesan: it.pesan || '',
+            tombol: it.tombol || 'Terima Kasih & Tutup',
+            gambarUrl: img,
+            status: it.status || 'Aktif',
+            updatedAt: it.updatedAt || ''
+          };
+        }).sort(function (a, b) {
+          if (a.urutan !== b.urutan) return a.urutan - b.urutan;
+          return String(a.id).localeCompare(String(b.id));
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function resolveQueueFromInitialDataRes(res) {
+      if (!res) return [];
+      if (Array.isArray(res.notifQueue) && res.notifQueue.length > 0) {
+        return res.notifQueue;
+      }
+      const fromSettings = extractNotifQueueFromSettings(res.settings || appState.settings);
+      if (fromSettings.length > 0) return fromSettings;
+      return Array.isArray(res.notifQueue) ? res.notifQueue : [];
+    }
+
+    function buildSettingsNotifQueuePatch(nextQueue, changedIds, deletedIds) {
+      const patch = {};
+      const list = Array.isArray(nextQueue) ? nextQueue : [];
+      const metaArr = list.map(function (it) {
+        const rawImg = String(it.gambarUrl || '').trim();
+        let imgMode = '';
+        let imgExtUrl = '';
+        if (rawImg) {
+          if (rawImg.indexOf('data:') !== 0 && rawImg.length <= 2000) {
+            imgMode = 'url';
+            imgExtUrl = rawImg;
+          } else {
+            imgMode = 'chunks';
+          }
+        }
+        return {
+          id: it.id,
+          mode: it.mode || 'ROTASI_HARIAN',
+          tanggalMulai: it.tanggalMulai || '',
+          tanggalSelesai: it.tanggalSelesai || '',
+          hariRutin: it.hariRutin || '-',
+          urutan: parseInt(it.urutan, 10) || 1,
+          target: it.target || 'SEMUA',
+          gaya: it.gaya || 'umum',
+          judul: it.judul || '',
+          pesan: it.pesan || '',
+          tombol: it.tombol || 'Terima Kasih & Tutup',
+          imgMode: imgMode,
+          imgExtUrl: imgExtUrl,
+          status: it.status || 'Aktif',
+          updatedAt: it.updatedAt || String(Date.now())
+        };
+      });
+
+      const curSettings = appState.settings || {};
+      const metaJson = JSON.stringify(metaArr);
+      for (let m = 1; m <= 8; m++) {
+        const sIdx = (m - 1) * NOTIF_IMG_CHUNK_SIZE;
+        const mKey = 'NOTIF_QUEUE_META_P' + m;
+        if (metaJson.length > sIdx) {
+          patch[mKey] = metaJson.slice(sIdx, sIdx + NOTIF_IMG_CHUNK_SIZE);
+        } else if (curSettings[mKey]) {
+          patch[mKey] = '';
+        }
+      }
+
+      const itemById = {};
+      list.forEach(function (it) { itemById[it.id] = it; });
+
+      (changedIds || []).forEach(function (cid) {
+        const it = itemById[cid];
+        const prefix = getNotifQueueImgKeyPrefix(cid);
+        const rawImg = it ? String(it.gambarUrl || '').trim() : '';
+        const storeChunks = rawImg && (rawImg.indexOf('data:') === 0 || rawImg.length > 2000);
+        for (let c = 1; c <= NOTIF_IMG_MAX_CHUNKS; c++) {
+          const startIdx = (c - 1) * NOTIF_IMG_CHUNK_SIZE;
+          const cKey = prefix + '_P' + c;
+          if (storeChunks && rawImg.length > startIdx) {
+            patch[cKey] = rawImg.slice(startIdx, startIdx + NOTIF_IMG_CHUNK_SIZE);
+          } else if (curSettings[cKey]) {
+            patch[cKey] = '';
+          }
+        }
+      });
+
+      (deletedIds || []).forEach(function (did) {
+        const prefix = getNotifQueueImgKeyPrefix(did);
+        for (let c = 1; c <= NOTIF_IMG_MAX_CHUNKS; c++) {
+          const dKey = prefix + '_P' + c;
+          if (curSettings[dKey]) patch[dKey] = '';
+        }
+      });
+
+      return patch;
+    }
+
+    function clearNotifFallbackShadowIfNeeded() {
+      const s = appState.settings || {};
+      const clearPatch = {};
+      let hasShadow = false;
+      for (let m = 1; m <= 8; m++) {
+        if (s['NOTIF_QUEUE_META_P' + m]) {
+          clearPatch['NOTIF_QUEUE_META_P' + m] = '';
+          hasShadow = true;
+        }
+      }
+      if (hasShadow) {
+        Object.assign(appState.settings, clearPatch);
+        callBackend('apiUpdateSettings', clearPatch, function () {});
+      }
+    }
+
+    function syncQueueToSettingsFallback(nextQueue, changedIds, deletedIds, onSuccess, onError) {
+      const patch = buildSettingsNotifQueuePatch(nextQueue, changedIds, deletedIds);
+      callBackend('apiUpdateSettings', patch, function (res) {
+        if (res && res.success) {
+          appState.settings = Object.assign(appState.settings, patch);
+          appState.notifQueue = nextQueue.slice();
+          invalidateLocalCache('initialData');
+          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
+          if (onSuccess) onSuccess(appState.notifQueue, res);
+        } else {
+          if (onError) onError(res);
+          showToast(res ? res.message : 'Gagal menyinkronkan daftar notifikasi.', 'error');
+        }
+      }, function (err) {
+        if (onError) onError(err);
+      });
+    }
+
+    function saveNotifItemsWithFallback(rawItems, isBatch, onSuccess, onError) {
+      const arg = isBatch ? { items: rawItems } : rawItems[0];
+      callBackend('apiSaveDaftarNotifikasi', arg, function (res) {
+        if (res && res.success) {
+          if (Array.isArray(res.data)) appState.notifQueue = res.data;
+          clearNotifFallbackShadowIfNeeded();
+          invalidateLocalCache('initialData');
+          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
+          if (onSuccess) onSuccess(appState.notifQueue, res, false);
+        } else if (isApiNotRegisteredError(res)) {
+          const nextQueue = Array.isArray(appState.notifQueue) ? appState.notifQueue.slice() : [];
+          let maxSeq = 0;
+          nextQueue.forEach(function (row) {
+            const m = String(row.id || '').match(/(\d+)$/);
+            if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10) || 0);
+          });
+          const changedIds = [];
+          rawItems.forEach(function (rawIt, idx) {
+            const copy = Object.assign({}, rawIt);
+            if (!copy.id) {
+              maxSeq++;
+              copy.id = 'NTF-' + ('000' + maxSeq).slice(-3);
+            }
+            copy.urutan = parseInt(copy.urutan, 10) || (nextQueue.length + idx + 1);
+            copy.updatedAt = String(Date.now());
+            const pos = nextQueue.findIndex(function (r) { return r.id === copy.id; });
+            if (pos !== -1) nextQueue[pos] = copy;
+            else nextQueue.push(copy);
+            changedIds.push(copy.id);
+          });
+          nextQueue.sort(function (a, b) {
+            if (a.urutan !== b.urutan) return a.urutan - b.urutan;
+            return String(a.id).localeCompare(String(b.id));
+          });
+          syncQueueToSettingsFallback(nextQueue, changedIds, [], function (savedList, fbRes) {
+            if (onSuccess) onSuccess(savedList, fbRes, true);
+          }, onError);
+        } else {
+          if (onError) onError(res);
+          showToast(res ? res.message : 'Gagal menyimpan daftar notifikasi.', 'error');
+        }
+      }, function (err) {
+        if (onError) onError(err);
+      });
+    }
+
     function fetchDaftarNotifikasi(showNotice) {
       callBackend('apiGetDaftarNotifikasi', undefined, function (res) {
         if (res && res.success && Array.isArray(res.data)) {
-          appState.notifQueue = res.data;
+          appState.notifQueue = res.data.length > 0
+            ? res.data
+            : extractNotifQueueFromSettings(appState.settings);
           renderDaftarNotifikasiUI();
-          if (showNotice) showToast('Daftar jadwal notifikasi disinkronkan (' + res.data.length + ' item).', 'success');
+          if (showNotice) showToast('Daftar jadwal notifikasi disinkronkan (' + appState.notifQueue.length + ' item).', 'success');
+        } else if (isApiNotRegisteredError(res)) {
+          appState.notifQueue = extractNotifQueueFromSettings(appState.settings);
+          renderDaftarNotifikasiUI();
+          if (showNotice) showToast('Daftar jadwal dimuat dari pengaturan tersimpan (' + appState.notifQueue.length + ' item).', 'info');
         } else if (showNotice && res && res.message) {
           showToast(res.message, 'error');
         }
@@ -12352,21 +12575,16 @@
         status: (document.getElementById('notifAdminAktif') && document.getElementById('notifAdminAktif').value === 'TIDAK') ? 'Nonaktif' : 'Aktif'
       };
 
-      callBackend('apiSaveDaftarNotifikasi', itemPayload, function (res) {
+      saveNotifItemsWithFallback([itemPayload], false, function (savedList, res, usedFallback) {
         if (btn) {
           btn.disabled = false;
           btn.innerText = origText;
         }
-        if (res && res.success) {
-          if (Array.isArray(res.data)) appState.notifQueue = res.data;
-          invalidateLocalCache('initialData');
-          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
-          resetNotifEditorMode();
-          switchNotifAdminTab('daftar');
-          showToast(res.message || 'Item berhasil disimpan ke daftar jadwal harian!', 'success');
-        } else {
-          showToast(res ? res.message : 'Gagal menyimpan daftar notifikasi.', 'error');
-        }
+        resetNotifEditorMode();
+        switchNotifAdminTab('daftar');
+        showToast(usedFallback
+          ? 'Item berhasil disimpan ke daftar jadwal harian!'
+          : (res.message || 'Item berhasil disimpan ke daftar jadwal harian!'), 'success');
       }, function () {
         if (btn) {
           btn.disabled = false;
@@ -12380,14 +12598,9 @@
       if (!it) return;
       const nextStatus = String(it.status || 'Aktif').toLowerCase() === 'nonaktif' ? 'Aktif' : 'Nonaktif';
       const payload = Object.assign({}, it, { status: nextStatus });
-      callBackend('apiSaveDaftarNotifikasi', payload, function (res) {
-        if (res && res.success) {
-          if (Array.isArray(res.data)) appState.notifQueue = res.data;
-          invalidateLocalCache('initialData');
-          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
-          renderDaftarNotifikasiUI();
-          showToast('Status item "' + it.judul + '" diubah ke ' + nextStatus + '.', 'info');
-        }
+      saveNotifItemsWithFallback([payload], false, function () {
+        renderDaftarNotifikasiUI();
+        showToast('Status item "' + it.judul + '" diubah ke ' + nextStatus + '.', 'info');
       });
     }
 
@@ -12398,10 +12611,17 @@
       callBackend('apiDeleteDaftarNotifikasi', id, function (res) {
         if (res && res.success) {
           if (Array.isArray(res.data)) appState.notifQueue = res.data;
+          clearNotifFallbackShadowIfNeeded();
           invalidateLocalCache('initialData');
           try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
           renderDaftarNotifikasiUI();
           showToast(res.message || 'Item berhasil dihapus.', 'success');
+        } else if (isApiNotRegisteredError(res)) {
+          const nextQueue = (appState.notifQueue || []).filter(function (row) { return row.id !== id; });
+          syncQueueToSettingsFallback(nextQueue, [], [id], function () {
+            renderDaftarNotifikasiUI();
+            showToast('Item berhasil dihapus dari daftar jadwal.', 'success');
+          });
         } else {
           showToast(res ? res.message : 'Gagal menghapus item.', 'error');
         }
@@ -12504,20 +12724,13 @@
         }
       ];
 
-      callBackend('apiSaveDaftarNotifikasi', { items: sampleItems }, function (res) {
+      saveNotifItemsWithFallback(sampleItems, true, function () {
         if (btn) {
           btn.disabled = false;
           btn.innerText = '✨ Isi Contoh Daftar 7 Hari';
         }
-        if (res && res.success) {
-          if (Array.isArray(res.data)) appState.notifQueue = res.data;
-          invalidateLocalCache('initialData');
-          try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) {}
-          renderDaftarNotifikasiUI();
-          showToast('7 ucapan & poster harian otomatis berhasil dibuat! Setiap hari berganti otomatis.', 'success');
-        } else {
-          showToast(res ? res.message : 'Gagal membuat paket daftar 7 hari.', 'error');
-        }
+        renderDaftarNotifikasiUI();
+        showToast('7 ucapan & poster harian otomatis berhasil dibuat! Setiap hari berganti otomatis.', 'success');
       }, function () {
         if (btn) {
           btn.disabled = false;
