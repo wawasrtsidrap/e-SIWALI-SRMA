@@ -564,6 +564,359 @@
         text-align: center !important;
       }
     }
+
+    /* =========================================================================
+       e-SIWALI UI SYSTEM v6.3 — DESIGN TOKENS & ENTERPRISE COMPONENTS (5 TEMA)
+       ========================================================================= */
+    :root,
+    [data-theme="academic"] {
+      --esi-accent: #0B2545;
+      --esi-accent-alt: #881337;
+      --esi-accent-soft: rgba(11, 37, 69, 0.07);
+      --esi-surface: #FFFFFF;
+      --esi-surface-subtle: #F8FAFC;
+      --esi-surface-muted: #F1F5F9;
+      --esi-border: #E2E8F0;
+      --esi-border-strong: #CBD5E1;
+      --esi-text: #0F172A;
+      --esi-text-muted: #64748B;
+      --esi-tab-bg: #F1F5F9;
+      --esi-tab-active-bg: #FFFFFF;
+      --esi-tab-active-text: #0B2545;
+      --esi-ring: rgba(11, 37, 69, 0.24);
+      --esi-hdr-stripe: linear-gradient(180deg, #0B2545 0%, #881337 100%);
+      --esi-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    [data-theme="neon"] {
+      --esi-accent: #22D3EE;
+      --esi-accent-alt: #38BDF8;
+      --esi-accent-soft: rgba(34, 211, 238, 0.14);
+      --esi-surface: #091322;
+      --esi-surface-subtle: #050E1A;
+      --esi-surface-muted: #0C1A30;
+      --esi-border: rgba(34, 211, 238, 0.24);
+      --esi-border-strong: rgba(34, 211, 238, 0.42);
+      --esi-text: #F8FAFC;
+      --esi-text-muted: #94A3B8;
+      --esi-tab-bg: #050E1A;
+      --esi-tab-active-bg: linear-gradient(135deg, #0E7490 0%, #0369A1 100%);
+      --esi-tab-active-text: #FFFFFF;
+      --esi-ring: rgba(34, 211, 238, 0.4);
+      --esi-hdr-stripe: linear-gradient(180deg, #22D3EE 0%, #3B82F6 100%);
+      --esi-shadow: 0 8px 26px -6px rgba(2, 6, 23, 0.65);
+    }
+
+    [data-theme="emerald"] {
+      --esi-accent: #047857;
+      --esi-accent-alt: #059669;
+      --esi-accent-soft: rgba(16, 185, 129, 0.10);
+      --esi-surface: #FFFFFF;
+      --esi-surface-subtle: #ECFDF5;
+      --esi-surface-muted: #D1FAE5;
+      --esi-border: #A7F3D0;
+      --esi-border-strong: #6EE7B7;
+      --esi-text: #064E3B;
+      --esi-text-muted: #047857;
+      --esi-tab-bg: #ECFDF5;
+      --esi-tab-active-bg: #FFFFFF;
+      --esi-tab-active-text: #065F46;
+      --esi-ring: rgba(16, 185, 129, 0.3);
+      --esi-hdr-stripe: linear-gradient(180deg, #10B981 0%, #047857 100%);
+      --esi-shadow: 0 4px 20px -4px rgba(6, 78, 59, 0.08), 0 1px 3px rgba(6, 78, 59, 0.04);
+    }
+
+    [data-theme="maroon"] {
+      --esi-accent: #9F1239;
+      --esi-accent-alt: #E11D48;
+      --esi-accent-soft: rgba(225, 29, 72, 0.09);
+      --esi-surface: #FFFFFF;
+      --esi-surface-subtle: #FFF1F2;
+      --esi-surface-muted: #FFE4E6;
+      --esi-border: #FECDD3;
+      --esi-border-strong: #FDA4AF;
+      --esi-text: #4C0519;
+      --esi-text-muted: #9F1239;
+      --esi-tab-bg: #FFF1F2;
+      --esi-tab-active-bg: #FFFFFF;
+      --esi-tab-active-text: #881337;
+      --esi-ring: rgba(225, 29, 72, 0.28);
+      --esi-hdr-stripe: linear-gradient(180deg, #E11D48 0%, #881337 100%);
+      --esi-shadow: 0 4px 20px -4px rgba(136, 19, 55, 0.08), 0 1px 3px rgba(136, 19, 55, 0.04);
+    }
+
+    [data-theme="amethyst"] {
+      --esi-accent: #C084FC;
+      --esi-accent-alt: #A855F7;
+      --esi-accent-soft: rgba(168, 85, 247, 0.16);
+      --esi-surface: #120824;
+      --esi-surface-subtle: #0C0418;
+      --esi-surface-muted: #1D0E38;
+      --esi-border: rgba(168, 85, 247, 0.28);
+      --esi-border-strong: rgba(192, 132, 252, 0.48);
+      --esi-text: #FAF5FF;
+      --esi-text-muted: #D8B4FE;
+      --esi-tab-bg: #0C0418;
+      --esi-tab-active-bg: linear-gradient(135deg, #7E22CE 0%, #6D28D9 100%);
+      --esi-tab-active-text: #FFFFFF;
+      --esi-ring: rgba(192, 132, 252, 0.42);
+      --esi-hdr-stripe: linear-gradient(180deg, #C084FC 0%, #7E22CE 100%);
+      --esi-shadow: 0 8px 26px -6px rgba(12, 4, 24, 0.72);
+    }
+
+    /* Unified Page Header Banner */
+    .esi-page-header {
+      position: relative;
+      overflow: hidden;
+      background: var(--esi-surface);
+      border: 1px solid var(--esi-border);
+      border-radius: 1rem;
+      padding: 1rem 1.25rem 1rem 1.4rem;
+      box-shadow: var(--esi-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .esi-page-header::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--esi-hdr-stripe);
+    }
+    @media (min-width: 640px) {
+      .esi-page-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.15rem 1.5rem 1.15rem 1.65rem;
+      }
+    }
+    .esi-header-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      min-width: 0;
+    }
+    .esi-header-icon {
+      width: 2.65rem;
+      height: 2.65rem;
+      border-radius: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.16);
+    }
+    .esi-header-title {
+      font-size: 1.18rem;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--esi-text);
+    }
+    @media (min-width: 640px) {
+      .esi-header-title {
+        font-size: 1.38rem;
+      }
+    }
+    .esi-header-subtitle {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--esi-text-muted);
+      margin-top: 0.2rem;
+    }
+    .esi-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Unified Tactile Action Buttons (preserves Tailwind hidden/flex toggling) */
+    .esi-btn {
+      min-height: 2.25rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .esi-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.22);
+    }
+    .esi-btn:active {
+      transform: scale(0.98);
+    }
+    .esi-btn:focus-visible,
+    .esi-tab-btn:focus-visible,
+    #desktopSidebar button:focus-visible,
+    #mobileBottomNav button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--esi-ring);
+    }
+
+    /* Segmented Pill Sub-Tabs */
+    .esi-tab-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      border-radius: 0.95rem;
+      background: var(--esi-tab-bg);
+      border: 1px solid var(--esi-border);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+      max-width: 100%;
+    }
+    .esi-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.7rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--esi-text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .esi-tab-btn:not(.is-active):hover {
+      color: var(--esi-text);
+      background: var(--esi-accent-soft);
+    }
+    .esi-tab-btn.is-active {
+      background: var(--esi-tab-active-bg);
+      color: var(--esi-tab-active-text);
+      font-weight: 700;
+      border-color: var(--esi-border-strong);
+      box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Filter Toolbars & Data Table Cards */
+    .esi-filter-card {
+      background: var(--esi-surface);
+      border: 1px solid var(--esi-border);
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--esi-shadow);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .esi-table-card {
+      background: var(--esi-surface);
+      border: 1px solid var(--esi-border);
+      border-radius: 1rem;
+      box-shadow: var(--esi-shadow);
+      overflow: hidden;
+    }
+    .esi-table-card thead th {
+      font-size: 0.76rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .esi-table-card tbody tr {
+      transition: background-color 0.15s ease;
+    }
+    [data-theme="neon"] .esi-table-card tbody tr:hover,
+    [data-theme="amethyst"] .esi-table-card tbody tr:hover {
+      background-color: rgba(255, 255, 255, 0.04) !important;
+    }
+
+    /* Mini KPI Stat Cards with Crisp SVG Containers */
+    .esi-mini-stat {
+      background: var(--esi-surface);
+      border: 1px solid var(--esi-border);
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      box-shadow: 0 2px 10px -3px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .esi-mini-stat:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.12);
+    }
+    .esi-stat-icon {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Beranda Quick Summary Showcase Cards */
+    .esi-showcase-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--esi-surface);
+      border: 1px solid var(--esi-border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: var(--esi-shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .esi-showcase-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--esi-border-strong);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+    .esi-showcase-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    /* Mobile Bottom Nav Active Indicator */
+    .bnav-item {
+      position: relative;
+    }
+    .bnav-item.is-bnav-active::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 24%;
+      right: 24%;
+      height: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #22D3EE, #38BDF8);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+    }
+
+    /* High-Contrast Dark Mode Polish for Mini Stat Cards & Badges */
+    [data-theme="neon"] .esi-mini-stat .text-emerald-700,
+    [data-theme="amethyst"] .esi-mini-stat .text-emerald-700 { color: #34D399 !important; }
+    [data-theme="neon"] .esi-mini-stat .text-rose-700,
+    [data-theme="amethyst"] .esi-mini-stat .text-rose-700 { color: #FB7185 !important; }
+    [data-theme="neon"] .esi-mini-stat .text-amber-700,
+    [data-theme="amethyst"] .esi-mini-stat .text-amber-700 { color: #FBBF24 !important; }
+    [data-theme="neon"] .esi-mini-stat .text-cyan-700,
+    [data-theme="amethyst"] .esi-mini-stat .text-cyan-700 { color: #22D3EE !important; }
+    [data-theme="neon"] .esi-mini-stat .text-slate-700,
+    [data-theme="amethyst"] .esi-mini-stat .text-slate-700 { color: #CBD5E1 !important; }
+    [data-theme="neon"] .esi-mini-stat .esi-stat-icon,
+    [data-theme="amethyst"] .esi-mini-stat .esi-stat-icon {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
   </style>
 </head>
 
@@ -705,14 +1058,26 @@
       <!-- 9. Pengaturan Tema Website (Khusus Akun Admin) -->
       <button onclick="openModalThemeSettings()" id="nav-tema-admin"
         class="nav-btn hidden w-full px-3 py-2 rounded-xl transition-all duration-200 flex items-center space-x-2.5 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-bold border border-amber-400/30 mt-2 shadow-sm">
-        <span class="w-5 h-5 rounded-lg bg-amber-500/25 flex items-center justify-center text-[11px] flex-shrink-0 shadow-sm">🎨</span>
+        <span class="w-5 h-5 rounded-lg bg-amber-500/25 flex items-center justify-center flex-shrink-0 shadow-sm text-amber-300">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
+            </path>
+          </svg>
+        </span>
         <span class="truncate">Ganti Tema (Admin)</span>
       </button>
 
       <!-- 10. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin) -->
       <button onclick="openModalNotifAdmin()" id="nav-notif-admin"
         class="nav-btn hidden w-full px-3 py-2 rounded-xl transition-all duration-200 flex items-center space-x-2.5 text-cyan-200 hover:text-white hover:bg-cyan-500/20 text-xs font-bold border border-cyan-400/30 mt-1.5 shadow-sm">
-        <span class="w-5 h-5 rounded-lg bg-cyan-500/25 flex items-center justify-center text-[11px] flex-shrink-0 shadow-sm">📢</span>
+        <span class="w-5 h-5 rounded-lg bg-cyan-500/25 flex items-center justify-center flex-shrink-0 shadow-sm text-cyan-300">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+            </path>
+          </svg>
+        </span>
         <span class="truncate">Atur Notifikasi (Admin)</span>
       </button>
     </div>
@@ -809,13 +1174,21 @@
             <!-- Tombol Ganti Tema Khusus Admin di Header -->
             <button id="btnThemeAdminHeader" onclick="openModalThemeSettings()" title="Pusat Pengaturan Tema Website (Khusus Admin)"
               class="hidden bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-950 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl transition-all border border-amber-400/40 text-[10px] sm:text-[10.5px] font-bold items-center space-x-1 sm:space-x-1.5 flex-shrink-0 shadow-sm active:scale-95">
-              <span>🎨</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
+                </path>
+              </svg>
               <span class="hidden sm:inline">Tema</span>
             </button>
             <!-- Tombol Atur Notifikasi Khusus Admin di Header -->
             <button id="btnNotifAdminHeader" onclick="openModalNotifAdmin()" title="Atur Notifikasi & Ucapan Pembuka (Khusus Admin)"
               class="hidden bg-cyan-400/20 hover:bg-cyan-400 text-cyan-200 hover:text-slate-950 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl transition-all border border-cyan-400/40 text-[10px] sm:text-[10.5px] font-bold items-center space-x-1 sm:space-x-1.5 flex-shrink-0 shadow-sm active:scale-95">
-              <span>📢</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+                </path>
+              </svg>
               <span class="hidden sm:inline">Notif</span>
             </button>
             <button onclick="doLogout()" title="Keluar dari Sesi"
@@ -929,14 +1302,26 @@
         <!-- 9. Pengaturan Tema Website (Khusus Akun Admin di Mobile) -->
         <button onclick="openModalThemeSettings()" id="mobnav-tema-admin"
           class="w-full text-left px-3 py-2 rounded-xl text-amber-300 font-bold hidden items-center space-x-3 bg-amber-500/15 border border-amber-400/30 shadow-sm mt-2">
-          <span class="w-6 h-6 rounded-lg bg-amber-500/25 flex items-center justify-center text-xs">🎨</span>
+          <span class="w-6 h-6 rounded-lg bg-amber-500/25 flex items-center justify-center flex-shrink-0 text-amber-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
+              </path>
+            </svg>
+          </span>
           <span>9. Ganti Tema Website (Admin)</span>
         </button>
 
         <!-- 10. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin di Mobile) -->
         <button onclick="openModalNotifAdmin()" id="mobnav-notif-admin"
           class="w-full text-left px-3 py-2 rounded-xl text-cyan-200 font-bold hidden items-center space-x-3 bg-cyan-500/15 border border-cyan-400/30 shadow-sm mt-1">
-          <span class="w-6 h-6 rounded-lg bg-cyan-500/25 flex items-center justify-center text-xs">📢</span>
+          <span class="w-6 h-6 rounded-lg bg-cyan-500/25 flex items-center justify-center flex-shrink-0 text-cyan-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+              </path>
+            </svg>
+          </span>
           <span>10. Atur Notifikasi & Ucapan (Admin)</span>
         </button>
       </div>
@@ -1044,8 +1429,9 @@
 
         <!-- Quick Summary Row -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start space-x-4">
-            <div class="p-3 bg-maroon-50 text-maroon rounded-lg">
+          <div class="esi-showcase-card">
+            <div class="esi-showcase-stripe bg-gradient-to-r from-rose-600 via-maroon to-rose-400"></div>
+            <div class="p-3 bg-rose-50 text-maroon border border-rose-200/70 rounded-xl shadow-sm flex-shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
@@ -1053,26 +1439,28 @@
               </svg>
             </div>
             <div>
-              <h3 class="text-sm font-bold text-slate-800">Pengasuhan Berkarakter</h3>
-              <p class="text-xs text-slate-500 mt-1">Pemantauan intensif oleh Wali Asuh dalam pembinaan adab, asesmen
+              <h3 class="text-sm font-extrabold text-slate-800">Pengasuhan Berkarakter</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pemantauan intensif oleh Wali Asuh dalam pembinaan adab, asesmen
                 perkembangan, dan kesehatan siswa(i).</p>
             </div>
           </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start space-x-4">
-            <div class="p-3 bg-navy-50 text-navy rounded-lg">
+          <div class="esi-showcase-card">
+            <div class="esi-showcase-stripe bg-gradient-to-r from-navy via-blue-600 to-cyan-500"></div>
+            <div class="p-3 bg-blue-50 text-navy border border-blue-200/70 rounded-xl shadow-sm flex-shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
               </svg>
             </div>
             <div>
-              <h3 class="text-sm font-bold text-slate-800">Absensi 11 Sesi & QR</h3>
-              <p class="text-xs text-slate-500 mt-1">Pemindaian QR Code ID Card digital untuk 11 sesi ibadah shalat
+              <h3 class="text-sm font-extrabold text-slate-800">Absensi 11 Sesi & QR</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pemindaian QR Code ID Card digital untuk 11 sesi ibadah shalat
                 berjamaah, makan bersama siswa(i), dan apel malam.</p>
             </div>
           </div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start space-x-4">
-            <div class="p-3 bg-amber-50 text-amber-700 rounded-lg">
+          <div class="esi-showcase-card">
+            <div class="esi-showcase-stripe bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400"></div>
+            <div class="p-3 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl shadow-sm flex-shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
@@ -1080,10 +1468,9 @@
               </svg>
             </div>
             <div>
-              <h3 class="text-sm font-bold text-slate-800">Izin Terautentikasi</h3>
-              <p class="text-xs text-slate-500 mt-1">Surat izin pulang rutin, darurat, dan keluar ringkas dilengkapi
-                foto
-                penjemput dan verifikasi waktu kembali.</p>
+              <h3 class="text-sm font-extrabold text-slate-800">Izin Terautentikasi</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Surat izin pulang rutin, darurat, dan keluar ringkas dilengkapi
+                foto penjemput dan verifikasi waktu kembali.</p>
             </div>
           </div>
         </div>
@@ -1092,16 +1479,23 @@
       <!-- VIEW 2: DASHBOARD UTAMA -->
       <section id="view-dashboard" class="hidden space-y-6">
         <!-- Header Dashboard & Tombol Pengaturan Logo (Admin Only) -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dashboard Utama Keasramaan</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Statistik real-time kondisi siswa(i) dan pengasuh asrama
-              Sekolah Rakyat Kabupaten Sidenreng
-              Rappang</p>
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#0B2545] to-[#1E3A8A] text-cyan-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                </path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="esi-header-title">Dashboard Utama Keasramaan</h2>
+              <p class="esi-header-subtitle">Statistik real-time kondisi siswa(i) dan pengasuh asrama Sekolah Rakyat Kabupaten Sidenreng Rappang</p>
+            </div>
           </div>
-          <div class="flex items-center space-x-2">
+          <div class="esi-header-actions">
             <button onclick="refreshDashboardData()"
-              class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium text-xs px-3 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5">
+              class="esi-btn bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 flex items-center space-x-1.5">
               <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
@@ -1110,7 +1504,7 @@
               <span>Segarkan Data</span>
             </button>
             <button id="btnSettingsAdmin" onclick="openModalSettings()"
-              class="hidden bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5">
+              class="esi-btn hidden bg-navy hover:bg-navy-700 text-white items-center space-x-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
@@ -1121,17 +1515,21 @@
               <span>Pengaturan Logo & Instansi</span>
             </button>
             <button id="btnThemeAdmin" onclick="openModalThemeSettings()"
-              class="hidden bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xs px-3 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5 border border-amber-300/40">
+              class="esi-btn hidden bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white items-center space-x-1.5 border border-amber-300/40">
               <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M7 21a4 4 0 01-4-4 4 4 0 014-4h2v8H7zm0 0h10a4 4 0 004-4 4 4 0 00-4-4h-2v8h2zm0-8a4 4 0 01-4-4 4 4 0 014-4h2v8H7zm0 0h10a4 4 0 004-4 4 4 0 00-4-4h-2v8h2z">
+                  d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
                 </path>
               </svg>
-              <span>🎨 Ganti Tema Sistem</span>
+              <span>Ganti Tema Sistem</span>
             </button>
             <button id="btnNotifAdmin" onclick="openModalNotifAdmin()"
-              class="hidden bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white font-bold text-xs px-3 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5 border border-cyan-300/40">
-              <span>📢</span>
+              class="esi-btn hidden bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white items-center space-x-1.5 border border-cyan-300/40">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+                </path>
+              </svg>
               <span>Atur Notifikasi</span>
             </button>
           </div>
@@ -1496,22 +1894,30 @@
 
       <!-- VIEW 3: WALI ASUH & WALI ASRAMA -->
       <section id="view-wali" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Wali Asuh dan Wali Asrama</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Direktori Wali Asuh dan Wali Asrama serta jadwal shift piket
-            </p>
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#0B2545] to-[#1D4ED8] text-cyan-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                </path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="esi-header-title">Wali Asuh dan Wali Asrama</h2>
+              <p class="esi-header-subtitle">Direktori Wali Asuh dan Wali Asrama serta jadwal shift piket</p>
+            </div>
           </div>
-          <div class="flex items-center space-x-2">
+          <div class="esi-header-actions">
             <button id="btnTambahWali" onclick="openModalWali()"
-              class="hidden bg-maroon hover:bg-maroon-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5">
+              class="esi-btn hidden bg-maroon hover:bg-maroon-700 text-white items-center space-x-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
               </svg>
               <span>Tambah Wali Baru</span>
             </button>
             <button id="btnKelolaUserAdmin" onclick="openModalKelolaUser()"
-              class="hidden bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5">
+              class="esi-btn hidden bg-navy hover:bg-navy-700 text-white items-center space-x-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z">
@@ -1523,9 +1929,9 @@
         </div>
 
         <!-- Sub-Tab Navigasi: 1. Direktori Profil | 2. Jadwal Shift & Piket -->
-        <div class="flex border-b border-slate-200 space-x-4">
+        <div class="esi-tab-group">
           <button onclick="switchWaliSubTab('profil')" id="tabWaliProfil"
-            class="pb-2 text-sm font-bold text-navy border-b-2 border-navy transition-colors flex items-center space-x-1.5">
+            class="esi-tab-btn is-active">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
@@ -1534,7 +1940,7 @@
             <span>1. Direktori Profil Wali</span>
           </button>
           <button onclick="switchWaliSubTab('shift')" id="tabWaliShift"
-            class="pb-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors flex items-center space-x-1.5">
+            class="esi-tab-btn">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
@@ -1558,7 +1964,7 @@
           <!-- REKAP LENGKAP JADWAL SHIFT (KHUSUS SETELAH LOGIN AKUN) -->
           <div id="rekapJadwalShiftWrapper" class="hidden space-y-4">
             <!-- Filter Pencarian Ringkas & Tombol Admin Tambah Shift -->
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div class="esi-filter-card space-y-3">
               <div
                 class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
                 <h4 class="font-extrabold text-sm text-slate-800 flex items-center space-x-2">
@@ -1613,7 +2019,7 @@
             </div>
 
             <!-- Tabel Responsif Jadwal Shift -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="esi-table-card">
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead
@@ -1674,15 +2080,23 @@
 
       <!-- VIEW 4: SISWA DAN QR -->
       <section id="view-siswa" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Data Siswa & QR Code</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Pusat data induk siswa(i), penerbitan ID Card ber-QR, dan
-              Portofolio</p>
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#881337] to-[#BE123C] text-rose-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2H9.17A3.001 3.001 0 0112 14z">
+                </path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="esi-header-title">Data Siswa & QR Code</h2>
+              <p class="esi-header-subtitle">Pusat data induk siswa(i), penerbitan ID Card ber-QR, dan Portofolio</p>
+            </div>
           </div>
-          <div class="flex items-center space-x-2">
+          <div class="esi-header-actions">
             <button id="btnTambahSiswa" onclick="openModalSiswa()"
-              class="hidden bg-maroon hover:bg-maroon-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5">
+              class="esi-btn hidden bg-maroon hover:bg-maroon-700 text-white items-center space-x-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
               </svg>
@@ -1692,11 +2106,11 @@
         </div>
 
         <!-- Filter Pencarian Siswa -->
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+        <div class="esi-filter-card flex flex-col sm:flex-row gap-3">
           <div class="flex-1 relative">
             <input type="text" id="searchSiswaInput" oninput="filterSiswaTable()"
               placeholder="Cari Nama Lengkap, NISN, atau No Kamar..."
-              class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy">
+              class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1704,7 +2118,7 @@
             </svg>
           </div>
           <select id="filterGenderSiswa" onchange="filterSiswaTable()"
-            class="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy">
+            class="px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy font-medium">
             <option value="">Semua Jenis Kelamin</option>
             <option value="Laki-laki">Laki-laki</option>
             <option value="Perempuan">Perempuan</option>
@@ -1712,7 +2126,7 @@
         </div>
 
         <!-- Tabel Responsif Siswa -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="esi-table-card">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead
@@ -1738,23 +2152,30 @@
 
       <!-- VIEW 5: ABSENSI KEGIATAN SISWA & RIWAYAT -->
       <section id="view-absensi" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
-          <div>
-            <div class="flex items-center space-x-2">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Absensi 11 Sesi & Riwayat Kegiatan</h2>
-              <span
-                class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 bg-amber-50 border border-amber-200 text-amber-900 rounded-full text-[11px] font-semibold">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="witaClockBadge">WITA (UTC+8)</span>
-              </span>
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#047857] to-[#059669] text-emerald-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4">
+                </path>
+              </svg>
             </div>
-            <p class="text-xs sm:text-sm text-slate-500">Pemindaian QR Code ID Card digital, pencatatan presensi sesi,
-              dan
-              rekap riwayat kegiatan zona resmi Sulawesi Selatan</p>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="esi-header-title">Absensi 11 Sesi & Riwayat Kegiatan</h2>
+                <span
+                  class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 bg-amber-50 border border-amber-200 text-amber-900 rounded-full text-[11px] font-bold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span id="witaClockBadge">WITA (UTC+8)</span>
+                </span>
+              </div>
+              <p class="esi-header-subtitle">Pemindaian QR Code ID Card digital, pencatatan presensi sesi, dan rekap riwayat kegiatan zona resmi Sulawesi Selatan</p>
+            </div>
           </div>
-          <div class="flex items-center space-x-2">
+          <div class="esi-header-actions">
             <button id="btnSimpanAbsensiBatch" onclick="simpanAbsensiBatch()"
-              class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs px-4 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5">
+              class="esi-btn bg-emerald-600 hover:bg-emerald-700 text-white flex items-center space-x-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4">
@@ -1766,9 +2187,9 @@
         </div>
 
         <!-- Tab Navigasi Sub-Modul Absensi -->
-        <div class="flex border-b border-slate-200 space-x-4">
+        <div class="esi-tab-group">
           <button onclick="switchAbsensiSubTab('catat')" id="tabAbsensiCatat"
-            class="pb-2 text-sm font-bold text-navy border-b-2 border-navy transition-colors flex items-center space-x-1.5">
+            class="esi-tab-btn is-active">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z">
@@ -1777,7 +2198,7 @@
             <span>1. Pencatatan Sesi & Scan QR</span>
           </button>
           <button onclick="switchAbsensiSubTab('riwayat')" id="tabAbsensiRiwayat"
-            class="pb-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors flex items-center space-x-1.5">
+            class="esi-tab-btn">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4">
@@ -1790,7 +2211,7 @@
         <!-- KONTEN SUB-TAB 1: PENCATATAN SESI & SCAN QR -->
         <div id="subtabAbsensiCatat" class="space-y-6">
           <!-- Bar Pilihan Sesi & Tanggal -->
-          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="esi-filter-card grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Kegiatan</label>
               <input type="date" id="absensiTanggalInput" onchange="loadAbsensiForSession()"
@@ -1912,9 +2333,13 @@
                     <span>Ganti Kamera Depan/Belakang</span>
                   </button>
                   <button type="button" id="btnTorchToggle" onclick="toggleCameraTorch()"
-                    class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-2 rounded-xl font-semibold transition border border-slate-200 flex items-center space-x-1"
+                    class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-2 rounded-xl font-semibold transition border border-slate-200 flex items-center space-x-1.5"
                     title="Nyalakan / Matikan Senter Flashlight">
-                    <span>💡</span>
+                    <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                      </path>
+                    </svg>
                     <span class="hidden sm:inline">Senter</span>
                   </button>
                 </div>
@@ -1966,7 +2391,7 @@
         <!-- KONTEN SUB-TAB 2: REKAP RIWAYAT KEGIATAN SISWA (DILENGKAPI FILTER REAL-TIME) -->
         <div id="subtabAbsensiRiwayat" class="hidden space-y-6">
           <!-- Bar Filter Riwayat -->
-          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="esi-filter-card space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <h3 class="font-extrabold text-sm text-slate-900 flex items-center space-x-2">
                 <svg class="w-4 h-4 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2052,62 +2477,71 @@
 
           <!-- Mini Stats Rekap Riwayat -->
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between">
+            <div class="esi-mini-stat">
               <div>
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Entri</p>
                 <h4 id="statRiwayatTotal" class="text-lg font-black text-slate-800">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 font-bold text-xs">
-                📋</div>
+              <div class="esi-stat-icon bg-slate-100 text-slate-600 border border-slate-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                  </path>
+                </svg>
+              </div>
             </div>
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-emerald-200 shadow-sm flex items-center justify-between bg-emerald-50/20">
+            <div class="esi-mini-stat border-emerald-200">
               <div>
                 <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Hadir</p>
                 <h4 id="statRiwayatHadir" class="text-lg font-black text-emerald-700">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
-                ✓</div>
+              <div class="esi-stat-icon bg-emerald-100 text-emerald-700 border border-emerald-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
             </div>
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-rose-200 shadow-sm flex items-center justify-between bg-rose-50/20">
+            <div class="esi-mini-stat border-rose-200">
               <div>
                 <p class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Sakit</p>
                 <h4 id="statRiwayatSakit" class="text-lg font-black text-rose-700">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs">
-                🩺
+              <div class="esi-stat-icon bg-rose-100 text-rose-700 border border-rose-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                  </path>
+                </svg>
               </div>
             </div>
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-amber-200 shadow-sm flex items-center justify-between bg-amber-50/20">
+            <div class="esi-mini-stat border-amber-200">
               <div>
                 <p class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Izin</p>
                 <h4 id="statRiwayatIzin" class="text-lg font-black text-amber-700">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs">
-                📝</div>
+              <div class="esi-stat-icon bg-amber-100 text-amber-700 border border-amber-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                  </path>
+                </svg>
+              </div>
             </div>
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-slate-300 shadow-sm flex items-center justify-between bg-slate-100/40">
+            <div class="esi-mini-stat border-slate-300">
               <div>
                 <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Alpa</p>
                 <h4 id="statRiwayatAlpa" class="text-lg font-black text-slate-700">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs">
-                ✕</div>
+              <div class="esi-stat-icon bg-slate-200 text-slate-700 border border-slate-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </div>
             </div>
           </div>
 
           <!-- Tabel Riwayat Kegiatan Siswa -->
-          <div id="printAreaRiwayatAbsensi"
-            class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div id="printAreaRiwayatAbsensi" class="esi-table-card">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead
@@ -2136,15 +2570,23 @@
 
       <!-- VIEW 6: SURAT IZIN PULANG DAN KELUAR -->
       <section id="view-izin" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Surat Izin Pulang dan Keluar</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Penerbitan surat izin, tracking siswa(i) di luar asrama, dan
-              verifikasi kedatangan</p>
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#B45309] to-[#D97706] text-amber-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2">
+                </path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="esi-header-title">Surat Izin Pulang dan Keluar</h2>
+              <p class="esi-header-subtitle">Penerbitan surat izin, tracking siswa(i) di luar asrama, dan verifikasi kedatangan</p>
+            </div>
           </div>
-          <div class="flex items-center space-x-2">
+          <div class="esi-header-actions">
             <button id="btnToggleRekapIzin" onclick="toggleIzinRekapView()"
-              class="bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5">
+              class="esi-btn bg-navy hover:bg-navy-700 text-white flex items-center space-x-1.5">
               <svg id="iconToggleRekapIzin" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor"
                 viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -2154,7 +2596,7 @@
               <span id="btnToggleRekapIzinText">Rekap & Cetak Laporan Izin</span>
             </button>
             <button id="btnTambahIzin" onclick="openModalTambahIzin()"
-              class="hidden bg-maroon hover:bg-maroon-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5">
+              class="esi-btn hidden bg-maroon hover:bg-maroon-700 text-white items-center space-x-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
               </svg>
@@ -2164,16 +2606,29 @@
         </div>
 
         <!-- Tab Sub-Menu: Izin Aktif & Riwayat -->
-        <div class="flex border-b border-slate-200 space-x-4">
+        <div class="esi-tab-group">
           <button onclick="switchIzinSubTab('aktif')" id="tabIzinAktif"
-            class="pb-2 text-sm font-bold text-maroon border-b-2 border-maroon">1. Izin Aktif di Luar Asrama</button>
+            class="esi-tab-btn is-active">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>1. Izin Aktif di Luar Asrama</span>
+          </button>
           <button onclick="switchIzinSubTab('riwayat')" id="tabIzinRiwayat"
-            class="pb-2 text-sm font-medium text-slate-500 hover:text-slate-800">2. Riwayat Izin Siswa(i)</button>
+            class="esi-tab-btn">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+              </path>
+            </svg>
+            <span>2. Riwayat Izin Siswa(i)</span>
+          </button>
         </div>
 
         <!-- Panel Daftar Tabel Izin (Aktif & Riwayat) -->
         <div id="panelIzinDaftar" class="space-y-4">
-          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="esi-table-card">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead
@@ -2201,7 +2656,7 @@
         <!-- Panel 3: Rekapitulasi & Cetak Surat Izin (Filter Bulan & Tahun) -->
         <div id="panelIzinRekap" class="hidden space-y-5">
           <!-- Filter Bar Rekap Izin -->
-          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4 no-print">
+          <div class="esi-filter-card space-y-4 no-print">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <h3 class="font-extrabold text-sm text-slate-900 flex items-center space-x-2">
                 <svg class="w-4 h-4 text-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2287,44 +2742,56 @@
 
           <!-- Cards Mini Stats Rekap Izin -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 no-print">
-            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div class="esi-mini-stat">
               <div>
                 <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Surat Izin</p>
                 <h4 id="statRekapIzinTotal" class="text-lg font-black text-slate-900">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs">
-                📋</div>
+              <div class="esi-stat-icon bg-slate-100 text-slate-700 border border-slate-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                  </path>
+                </svg>
+              </div>
             </div>
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-amber-200 shadow-sm flex items-center justify-between bg-amber-50/20">
+            <div class="esi-mini-stat border-amber-200">
               <div>
                 <p class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Pulang Rutin</p>
                 <h4 id="statRekapIzinRutin" class="text-lg font-black text-amber-700">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs">
-                🏠</div>
+              <div class="esi-stat-icon bg-amber-100 text-amber-700 border border-amber-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                  </path>
+                </svg>
+              </div>
             </div>
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-rose-200 shadow-sm flex items-center justify-between bg-rose-50/20">
+            <div class="esi-mini-stat border-rose-200">
               <div>
                 <p class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Darurat / Sakit</p>
                 <h4 id="statRekapIzinDarurat" class="text-lg font-black text-rose-700">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs">
-                ⚠️</div>
+              <div class="esi-stat-icon bg-rose-100 text-rose-700 border border-rose-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                  </path>
+                </svg>
+              </div>
             </div>
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-cyan-200 shadow-sm flex items-center justify-between bg-cyan-50/20">
+            <div class="esi-mini-stat border-cyan-200">
               <div>
                 <p class="text-[10px] font-bold text-cyan-600 uppercase tracking-wider">Keluar Ringkas</p>
                 <h4 id="statRekapIzinRingkas" class="text-lg font-black text-cyan-700">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold text-xs">
-                ⏱️</div>
+              <div class="esi-stat-icon bg-cyan-100 text-cyan-700 border border-cyan-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -2398,15 +2865,23 @@
 
       <!-- VIEW 7: PENANGANAN KHUSUS (SAKIT & ASESMEN) -->
       <section id="view-penanganan" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Penanganan Khusus Siswa(i)</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Pencatatan siswa(i) sakit di asrama dan asesmen pembinaan
-              perilaku</p>
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#BE123C] to-[#E11D48] text-rose-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                </path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="esi-header-title">Penanganan Khusus Siswa(i)</h2>
+              <p class="esi-header-subtitle">Pencatatan siswa(i) sakit di asrama dan asesmen pembinaan perilaku</p>
+            </div>
           </div>
-          <div class="flex items-center space-x-2">
+          <div class="esi-header-actions">
             <button id="btnToggleRekapSakit" onclick="togglePenangananRekapView()"
-              class="bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5">
+              class="esi-btn bg-navy hover:bg-navy-700 text-white flex items-center space-x-1.5">
               <svg id="iconToggleRekapSakit" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor"
                 viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -2419,19 +2894,33 @@
         </div>
 
         <!-- Nav Sub-Tab Penanganan -->
-        <div class="flex border-b border-slate-200 space-x-4">
+        <div class="esi-tab-group">
           <button onclick="switchPenangananSubTab('sakit')" id="tabSakit"
-            class="pb-2 text-sm font-bold text-rose-700 border-b-2 border-rose-700">1. Siswa(i) Sakit di Asrama</button>
+            class="esi-tab-btn is-active">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+              </path>
+            </svg>
+            <span>1. Siswa(i) Sakit di Asrama</span>
+          </button>
           <button onclick="switchPenangananSubTab('asesmen')" id="tabAsesmen"
-            class="pb-2 text-sm font-medium text-slate-500 hover:text-slate-800">2. Pelanggaran & Asesmen Anak</button>
+            class="esi-tab-btn">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4">
+              </path>
+            </svg>
+            <span>2. Pelanggaran & Asesmen Anak</span>
+          </button>
         </div>
 
         <!-- Panel 1: Siswa Sakit -->
         <div id="subtab-sakit" class="space-y-4">
-          <div class="flex justify-between items-center">
+          <div class="flex justify-between items-center gap-3">
             <h3 class="text-sm font-bold text-slate-800">Daftar Siswa(i) Sakit Aktif di Asrama</h3>
             <button id="btnCatatSakit" onclick="openModalCatatSakit()"
-              class="hidden bg-rose-700 hover:bg-rose-800 text-white font-medium text-xs px-3 py-1.5 rounded-lg shadow-sm items-center space-x-1">
+              class="esi-btn hidden bg-rose-700 hover:bg-rose-800 text-white items-center space-x-1">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
               </svg>
@@ -2439,7 +2928,7 @@
             </button>
           </div>
 
-          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="esi-table-card">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead
@@ -2467,10 +2956,10 @@
 
         <!-- Panel 2: Pelanggaran & Asesmen Anak -->
         <div id="subtab-asesmen" class="hidden space-y-4">
-          <div class="flex justify-between items-center">
+          <div class="flex justify-between items-center gap-3">
             <h3 class="text-sm font-bold text-slate-800">Catatan Asesmen & Pembinaan Karakter</h3>
             <button id="btnCatatAsesmen" onclick="openModalCatatAsesmen()"
-              class="hidden bg-slate-800 hover:bg-slate-900 text-white font-medium text-xs px-3 py-1.5 rounded-lg shadow-sm items-center space-x-1">
+              class="esi-btn hidden bg-slate-800 hover:bg-slate-900 text-white items-center space-x-1">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
               </svg>
@@ -2478,7 +2967,7 @@
             </button>
           </div>
 
-          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="esi-table-card">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead
@@ -2505,7 +2994,7 @@
         <!-- Panel 3: Rekapitulasi & Cetak Siswa Sakit di Asrama (Filter Bulan & Tahun) -->
         <div id="subtab-rekap-sakit" class="hidden space-y-5">
           <!-- Filter Bar Rekap Sakit -->
-          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4 no-print">
+          <div class="esi-filter-card space-y-4 no-print">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <h3 class="font-extrabold text-sm text-slate-900 flex items-center space-x-2">
                 <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -2580,34 +3069,41 @@
 
           <!-- Cards Mini Stats Rekap Sakit -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 no-print">
-            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div class="esi-mini-stat">
               <div>
                 <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Kasus Sakit</p>
                 <h4 id="statRekapSakitTotal" class="text-lg font-black text-slate-900">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs">
-                🩺</div>
+              <div class="esi-stat-icon bg-slate-100 text-slate-700 border border-slate-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12h6m-3-3v6m-7 5h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v11a2 2 0 002 2z"></path>
+                </svg>
+              </div>
             </div>
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-rose-200 shadow-sm flex items-center justify-between bg-rose-50/20">
+            <div class="esi-mini-stat border-rose-200">
               <div>
                 <p class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Sakit di Asrama (Aktif)</p>
                 <h4 id="statRekapSakitAktif" class="text-lg font-black text-rose-700">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs">
-                🛏️</div>
+              <div class="esi-stat-icon bg-rose-100 text-rose-700 border border-rose-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                  </path>
+                </svg>
+              </div>
             </div>
-            <div
-              class="bg-white p-3.5 rounded-2xl border border-emerald-200 shadow-sm flex items-center justify-between bg-emerald-50/20">
+            <div class="esi-mini-stat border-emerald-200">
               <div>
                 <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Sudah Sembuh / Sehat</p>
                 <h4 id="statRekapSakitSembuh" class="text-lg font-black text-emerald-700">0</h4>
               </div>
-              <div
-                class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">
-                ✓</div>
+              <div class="esi-stat-icon bg-emerald-100 text-emerald-700 border border-emerald-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -2681,15 +3177,22 @@
 
       <!-- VIEW 8: RENCANA KEBUTUHAN & INVENTARIS ASRAMA -->
       <section id="view-kebutuhan" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Rencana Kebutuhan & Inventaris Asrama</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Siklus pengusulan kebutuhan hingga penerimaan fisik barang
-              inventaris</p>
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#4338CA] to-[#3B82F6] text-indigo-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="esi-header-title">Rencana Kebutuhan & Inventaris Asrama</h2>
+              <p class="esi-header-subtitle">Siklus pengusulan kebutuhan hingga penerimaan fisik barang inventaris</p>
+            </div>
           </div>
-          <div class="flex items-center space-x-2">
+          <div class="esi-header-actions">
             <button id="btnTambahKebutuhan" onclick="openModalTambahKebutuhan()"
-              class="hidden bg-maroon hover:bg-maroon-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all items-center space-x-1.5">
+              class="esi-btn hidden bg-maroon hover:bg-maroon-700 text-white items-center space-x-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
               </svg>
@@ -2699,16 +3202,28 @@
         </div>
 
         <!-- Sub-Tab Kebutuhan vs Inventaris -->
-        <div class="flex border-b border-slate-200 space-x-4">
+        <div class="esi-tab-group">
           <button onclick="switchKebutuhanSubTab('usulan')" id="tabUsulanKebutuhan"
-            class="pb-2 text-sm font-bold text-navy border-b-2 border-navy">1. Daftar Usulan Kebutuhan</button>
+            class="esi-tab-btn is-active">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+              </path>
+            </svg>
+            <span>1. Daftar Usulan Kebutuhan</span>
+          </button>
           <button onclick="switchKebutuhanSubTab('inventaris')" id="tabInventarisAset"
-            class="pb-2 text-sm font-medium text-slate-500 hover:text-slate-800">2. Daftar Barang Inventaris
-            Asrama</button>
+            class="esi-tab-btn">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+            </svg>
+            <span>2. Daftar Barang Inventaris Asrama</span>
+          </button>
         </div>
 
         <!-- Panel Usulan Kebutuhan -->
-        <div id="subtab-kebutuhan-usulan" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div id="subtab-kebutuhan-usulan" class="esi-table-card">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead
@@ -2733,7 +3248,7 @@
 
         <!-- Panel Inventaris Barang -->
         <div id="subtab-kebutuhan-inventaris"
-          class="hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          class="hidden esi-table-card">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead
@@ -2785,7 +3300,7 @@
     class="fixed bottom-0 inset-x-0 z-40 bg-gradient-to-r from-[#030B17]/95 via-[#061833]/95 to-[#030B17]/95 backdrop-blur-2xl border-t border-cyan-500/20 shadow-2xl py-1.5 px-1 flex items-center justify-around lg:hidden transition-all duration-300">
     <!-- 1. Beranda -->
     <button onclick="navigateMenu('beranda')" id="bnav-beranda"
-      class="flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-bold text-cyan-400 transition-colors">
+      class="bnav-item is-bnav-active flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-bold text-cyan-400 transition-colors">
       <svg class="w-5 h-5 mb-0.5 text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]" fill="none"
         stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -2797,7 +3312,7 @@
 
     <!-- 2. Dashboard -->
     <button onclick="navigateMenu('dashboard')" id="bnav-dashboard"
-      class="flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
+      class="bnav-item flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
       <svg class="w-5 h-5 mb-0.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
@@ -2808,7 +3323,7 @@
 
     <!-- 3. Wali Asuh & Asrama (Shift Piket) -->
     <button onclick="navigateMenu('wali')" id="bnav-wali"
-      class="flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
+      class="bnav-item flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
       <svg class="w-5 h-5 mb-0.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
@@ -2819,7 +3334,7 @@
 
     <!-- 4. Siswa & QR -->
     <button onclick="navigateMenu('siswa')" id="bnav-siswa"
-      class="flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
+      class="bnav-item flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
       <svg class="w-5 h-5 mb-0.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2H9.17A3.001 3.001 0 0112 14z">
@@ -2830,7 +3345,7 @@
 
     <!-- 5. Menu Lainnya (Buka Drawer) -->
     <button onclick="toggleMobileMenu()" id="bnav-menu"
-      class="flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
+      class="bnav-item flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
       <svg class="w-5 h-5 mb-0.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
       </svg>
@@ -6507,13 +7022,13 @@
         if (btn) {
           const svg = btn.querySelector('svg');
           if (m === menuId) {
-            btn.className = 'flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-bold text-cyan-400 transition-colors';
+            btn.className = 'bnav-item is-bnav-active flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-bold text-cyan-400 transition-colors';
             if (svg) {
               svg.classList.remove('text-slate-400', 'text-rose-400', 'text-amber-300');
               svg.classList.add('text-cyan-400', 'drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]');
             }
           } else {
-            btn.className = 'flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors';
+            btn.className = 'bnav-item flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors';
             if (svg) {
               svg.classList.remove('text-cyan-400', 'drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]', 'text-rose-400', 'text-amber-300');
               svg.classList.add('text-slate-400');
@@ -7068,8 +7583,8 @@
       const secShift = document.getElementById('subtabWaliShift');
 
       if (tab === 'profil') {
-        if (tabProfil) tabProfil.className = 'pb-2 text-sm font-bold text-navy border-b-2 border-navy transition-colors flex items-center space-x-1.5';
-        if (tabShift) tabShift.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors flex items-center space-x-1.5';
+        if (tabProfil) tabProfil.className = 'esi-tab-btn is-active';
+        if (tabShift) tabShift.className = 'esi-tab-btn';
         if (secProfil) secProfil.classList.remove('hidden');
         if (secShift) secShift.classList.add('hidden');
         if (appState.cache.wali && appState.cache.wali.length > 0) {
@@ -7078,8 +7593,8 @@
           fetchWaliData(false);
         }
       } else {
-        if (tabProfil) tabProfil.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors flex items-center space-x-1.5';
-        if (tabShift) tabShift.className = 'pb-2 text-sm font-bold text-navy border-b-2 border-navy transition-colors flex items-center space-x-1.5';
+        if (tabProfil) tabProfil.className = 'esi-tab-btn';
+        if (tabShift) tabShift.className = 'esi-tab-btn is-active';
         if (secProfil) secProfil.classList.add('hidden');
         if (secShift) secShift.classList.remove('hidden');
 
@@ -9082,14 +9597,14 @@
       const btnBatch = document.getElementById('btnSimpanAbsensiBatch');
 
       if (tabName === 'catat') {
-        tabCatat.className = 'pb-2 text-sm font-bold text-navy border-b-2 border-navy transition-colors flex items-center space-x-1.5';
-        tabRiwayat.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors flex items-center space-x-1.5';
+        if (tabCatat) tabCatat.className = 'esi-tab-btn is-active';
+        if (tabRiwayat) tabRiwayat.className = 'esi-tab-btn';
         subCatat.classList.remove('hidden');
         subRiwayat.classList.add('hidden');
         if (btnBatch) btnBatch.classList.remove('hidden');
       } else {
-        tabRiwayat.className = 'pb-2 text-sm font-bold text-navy border-b-2 border-navy transition-colors flex items-center space-x-1.5';
-        tabCatat.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors flex items-center space-x-1.5';
+        if (tabRiwayat) tabRiwayat.className = 'esi-tab-btn is-active';
+        if (tabCatat) tabCatat.className = 'esi-tab-btn';
         subRiwayat.classList.remove('hidden');
         subCatat.classList.add('hidden');
         if (btnBatch) btnBatch.classList.add('hidden');
@@ -9483,29 +9998,29 @@
       const btnToggle = document.getElementById('btnToggleRekapIzin');
       const btnToggleText = document.getElementById('btnToggleRekapIzinText');
 
-      const inactiveClass = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1';
+      const inactiveClass = 'esi-tab-btn';
       if (tAktif) tAktif.className = inactiveClass;
       if (tRiwayat) tRiwayat.className = inactiveClass;
 
       if (tab === 'aktif') {
-        if (tAktif) tAktif.className = 'pb-2 text-sm font-bold text-maroon border-b-2 border-maroon flex items-center space-x-1';
+        if (tAktif) tAktif.className = 'esi-tab-btn is-active';
         if (pDaftar) pDaftar.classList.remove('hidden');
         if (pRekap) pRekap.classList.add('hidden');
         if (btnToggleText) btnToggleText.innerText = 'Rekap & Cetak Laporan Izin';
-        if (btnToggle) btnToggle.className = 'bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
+        if (btnToggle) btnToggle.className = 'esi-btn bg-navy hover:bg-navy-700 text-white flex items-center space-x-1.5';
         if (appState.cache.izin) renderIzinTable(appState.cache.izin);
       } else if (tab === 'riwayat') {
-        if (tRiwayat) tRiwayat.className = 'pb-2 text-sm font-bold text-maroon border-b-2 border-maroon flex items-center space-x-1';
+        if (tRiwayat) tRiwayat.className = 'esi-tab-btn is-active';
         if (pDaftar) pDaftar.classList.remove('hidden');
         if (pRekap) pRekap.classList.add('hidden');
         if (btnToggleText) btnToggleText.innerText = 'Rekap & Cetak Laporan Izin';
-        if (btnToggle) btnToggle.className = 'bg-navy hover:bg-navy-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
+        if (btnToggle) btnToggle.className = 'esi-btn bg-navy hover:bg-navy-700 text-white flex items-center space-x-1.5';
         if (appState.cache.izin) renderIzinTable(appState.cache.izin);
       } else if (tab === 'rekap') {
         if (pDaftar) pDaftar.classList.add('hidden');
         if (pRekap) pRekap.classList.remove('hidden');
-        if (btnToggleText) btnToggleText.innerText = '← Kembali ke Daftar Izin';
-        if (btnToggle) btnToggle.className = 'bg-slate-700 hover:bg-slate-800 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all flex items-center space-x-1.5';
+        if (btnToggleText) btnToggleText.innerText = 'Kembali ke Daftar Izin';
+        if (btnToggle) btnToggle.className = 'esi-btn bg-slate-700 hover:bg-slate-800 text-white flex items-center space-x-1.5';
         if (!appState.cache.izin) {
           fetchIzinData(false);
         } else {
@@ -10371,8 +10886,8 @@
       if (tab === 'sakit') {
         if (subSakit) subSakit.classList.remove('hidden');
         if (subAsesmen) subAsesmen.classList.add('hidden');
-        if (tabSakit) tabSakit.className = 'pb-2 text-sm font-bold text-rose-700 border-b-2 border-rose-700';
-        if (tabAsesmen) tabAsesmen.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
+        if (tabSakit) tabSakit.className = 'esi-tab-btn is-active';
+        if (tabAsesmen) tabAsesmen.className = 'esi-tab-btn';
         if (appState.cache.sakit) {
           renderSakitTable(appState.cache.sakit);
         } else {
@@ -10381,8 +10896,8 @@
       } else if (tab === 'asesmen') {
         if (subSakit) subSakit.classList.add('hidden');
         if (subAsesmen) subAsesmen.classList.remove('hidden');
-        if (tabAsesmen) tabAsesmen.className = 'pb-2 text-sm font-bold text-slate-800 border-b-2 border-slate-800';
-        if (tabSakit) tabSakit.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
+        if (tabAsesmen) tabAsesmen.className = 'esi-tab-btn is-active';
+        if (tabSakit) tabSakit.className = 'esi-tab-btn';
         if (appState.cache.pelanggaran) {
           renderPelanggaranTable(appState.cache.pelanggaran);
         } else {
@@ -10410,9 +10925,9 @@
         if (subSakit) subSakit.classList.add('hidden');
         if (subAsesmen) subAsesmen.classList.add('hidden');
         subRekap.classList.remove('hidden');
-        if (rekapBtnText) rekapBtnText.innerText = '← Kembali ke Tabel Sakit';
-        if (tabSakit) tabSakit.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
-        if (tabAsesmen) tabAsesmen.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
+        if (rekapBtnText) rekapBtnText.innerText = 'Kembali ke Tabel Sakit';
+        if (tabSakit) tabSakit.className = 'esi-tab-btn';
+        if (tabAsesmen) tabAsesmen.className = 'esi-tab-btn';
         filterRekapSakit();
       }
     }
@@ -11118,13 +11633,13 @@
       const pInv = document.getElementById('subtab-kebutuhan-inventaris');
 
       if (tab === 'usulan') {
-        tUsulan.className = 'pb-2 text-sm font-bold text-navy border-b-2 border-navy';
-        tInv.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
+        if (tUsulan) tUsulan.className = 'esi-tab-btn is-active';
+        if (tInv) tInv.className = 'esi-tab-btn';
         pUsulan.classList.remove('hidden');
         pInv.classList.add('hidden');
       } else {
-        tInv.className = 'pb-2 text-sm font-bold text-navy border-b-2 border-navy';
-        tUsulan.className = 'pb-2 text-sm font-medium text-slate-500 hover:text-slate-800';
+        if (tInv) tInv.className = 'esi-tab-btn is-active';
+        if (tUsulan) tUsulan.className = 'esi-tab-btn';
         pInv.classList.remove('hidden');
         pUsulan.classList.add('hidden');
       }
