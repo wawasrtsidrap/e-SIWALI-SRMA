@@ -563,6 +563,126 @@
         font-weight: 700 !important;
         text-align: center !important;
       }
+
+      /* FORMAT CETAK RESMI RAPOR KEASRAMAAN (A4 PORTRAIT PERSIS DOKUMEN KEMENSOS / SEKOLAH RAKYAT) */
+      body.printing-rapor > *:not(#printArea) {
+        display: none !important;
+      }
+      body.printing-rapor #printArea {
+        position: static !important;
+        width: 100% !important;
+        background: #ffffff !important;
+      }
+      .rapor-print-doc {
+        font-family: 'Georgia', 'Times New Roman', Times, serif !important;
+        color: #111827 !important;
+        background: #ffffff !important;
+        position: relative !important;
+        padding: 4mm 6mm 18mm 6mm !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .rapor-wm-fixed {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 122mm !important;
+        opacity: 0.14 !important;
+        z-index: 0 !important;
+        pointer-events: none !important;
+      }
+      .rapor-footer-ornament {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        height: 13mm !important;
+        z-index: 0 !important;
+        pointer-events: none !important;
+        overflow: hidden !important;
+      }
+      .rapor-print-body {
+        position: relative !important;
+        z-index: 2 !important;
+      }
+      .rapor-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 9pt !important;
+        line-height: 1.38 !important;
+      }
+      .rapor-table th,
+      .rapor-table td {
+        border: 1px solid #111827 !important;
+        padding: 4.5px 6.5px !important;
+        vertical-align: top !important;
+        color: #111827 !important;
+      }
+      .rapor-table thead {
+        display: table-header-group !important;
+      }
+      .rapor-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .rapor-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+
+    /* Pratinjau Kertas A4 Rapor Keasramaan di Layar (Sebelum Cetak) */
+    .rapor-paper-preview {
+      font-family: 'Georgia', 'Times New Roman', Times, serif;
+      color: #111827 !important;
+      background: #ffffff !important;
+      position: relative;
+      overflow: hidden;
+      padding: 28px 34px 58px 34px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.18);
+    }
+    .rapor-paper-preview * {
+      color: #111827;
+    }
+    .rapor-paper-preview .rapor-wm-fixed {
+      position: absolute;
+      top: 380px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 360px;
+      opacity: 0.12;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .rapor-paper-preview .rapor-footer-ornament {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .rapor-paper-preview .rapor-print-body {
+      position: relative;
+      z-index: 2;
+    }
+    .rapor-paper-preview .rapor-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .rapor-paper-preview .rapor-table th,
+    .rapor-paper-preview .rapor-table td {
+      border: 1px solid #111827;
+      padding: 6px 8px;
+      vertical-align: top;
+      color: #111827 !important;
     }
 
     /* =========================================================================
@@ -1055,6 +1175,17 @@
         <span class="truncate">Kebutuhan Asrama</span>
       </button>
 
+      <!-- 9. Rapor Keasramaan (Khusus Petugas / Login Saja) -->
+      <button onclick="navigateMenu('rapor')" id="nav-rapor"
+        class="nav-btn hidden w-full px-3 py-2.5 rounded-xl transition-all duration-200 flex items-center space-x-3 text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 text-xs font-semibold">
+        <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+          </path>
+        </svg>
+        <span class="truncate">Rapor Keasramaan</span>
+      </button>
+
       <!-- 9. Pengaturan Tema Website (Khusus Akun Admin) -->
       <button onclick="openModalThemeSettings()" id="nav-tema-admin"
         class="nav-btn hidden w-full px-3 py-2 rounded-xl transition-all duration-200 flex items-center space-x-2.5 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-bold border border-amber-400/30 mt-2 shadow-sm">
@@ -1299,7 +1430,17 @@
           <span>8. Rencana Kebutuhan Asrama</span>
         </button>
 
-        <!-- 9. Pengaturan Tema Website (Khusus Akun Admin di Mobile) -->
+        <button onclick="navigateMenu('rapor')" id="mobnav-rapor"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-medium hidden items-center space-x-3 hover:bg-white/10">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+            </path>
+          </svg>
+          <span>9. Rapor Keasramaan</span>
+        </button>
+
+        <!-- 10. Pengaturan Tema Website (Khusus Akun Admin di Mobile) -->
         <button onclick="openModalThemeSettings()" id="mobnav-tema-admin"
           class="w-full text-left px-3 py-2 rounded-xl text-amber-300 font-bold hidden items-center space-x-3 bg-amber-500/15 border border-amber-400/30 shadow-sm mt-2">
           <span class="w-6 h-6 rounded-lg bg-amber-500/25 flex items-center justify-center flex-shrink-0 text-amber-300">
@@ -1309,10 +1450,10 @@
               </path>
             </svg>
           </span>
-          <span>9. Ganti Tema Website (Admin)</span>
+          <span>10. Ganti Tema Website (Admin)</span>
         </button>
 
-        <!-- 10. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin di Mobile) -->
+        <!-- 11. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin di Mobile) -->
         <button onclick="openModalNotifAdmin()" id="mobnav-notif-admin"
           class="w-full text-left px-3 py-2 rounded-xl text-cyan-200 font-bold hidden items-center space-x-3 bg-cyan-500/15 border border-cyan-400/30 shadow-sm mt-1">
           <span class="w-6 h-6 rounded-lg bg-cyan-500/25 flex items-center justify-center flex-shrink-0 text-cyan-300">
@@ -1322,7 +1463,7 @@
               </path>
             </svg>
           </span>
-          <span>10. Atur Notifikasi & Ucapan (Admin)</span>
+          <span>11. Atur Notifikasi & Ucapan (Admin)</span>
         </button>
       </div>
     </header>
@@ -3272,6 +3413,304 @@
         </div>
       </section>
 
+      <!-- VIEW 9: RAPOR KEASRAMAAN SISWA(I) -->
+      <section id="view-rapor" class="hidden space-y-6">
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#0F766E] to-[#0D9488] text-teal-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                </path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="esi-header-title">Rapor Keasramaan Siswa(i)</h2>
+                <span id="raporScopeBadge"
+                  class="inline-flex items-center px-2.5 py-0.5 bg-teal-50 border border-teal-200 text-teal-800 rounded-full text-[11px] font-bold">
+                  Siswa Binaan
+                </span>
+              </div>
+              <p class="esi-header-subtitle">Penilaian 56 indikator keasramaan (id_nilai 1A01–4B06), deskripsi otomatis, pantauan progres Wali Asuh, dan cetak rapor resmi</p>
+            </div>
+          </div>
+          <div class="esi-header-actions">
+            <button type="button" onclick="fetchRaporData(true)"
+              class="esi-btn bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 flex items-center space-x-1.5">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                </path>
+              </svg>
+              <span>Segarkan</span>
+            </button>
+            <button id="btnRaporSettingsAdmin" type="button" onclick="openModalRaporSettings()"
+              class="esi-btn hidden bg-navy hover:bg-navy-700 text-white items-center space-x-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                </path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <span>Pengaturan Kop & TTD</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-Tab Navigasi Rapor -->
+        <div class="esi-tab-group">
+          <button onclick="switchRaporSubTab('daftar')" id="tabRaporDaftar" class="esi-tab-btn is-active">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+              </path>
+            </svg>
+            <span>1. Daftar & Pengisian Rapor Siswa</span>
+          </button>
+          <button onclick="switchRaporSubTab('progres')" id="tabRaporProgres" class="esi-tab-btn">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+              </path>
+            </svg>
+            <span>2. Progres Pengisian Wali Asuh</span>
+            <span id="badgeProgresWaliCount"
+              class="ml-1 px-1.5 py-0.5 bg-teal-100 text-teal-800 text-[10px] font-extrabold rounded-full">0%</span>
+          </button>
+        </div>
+
+        <!-- Bar Periode Rapor (Berlaku untuk Daftar & Progres) -->
+        <div class="esi-filter-card space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Tahun Ajaran</label>
+              <select id="filterRaporTahun" onchange="onRaporPeriodChange()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-semibold focus:ring-2 focus:ring-navy focus:outline-none">
+                <option value="2025/2026" selected>2025/2026</option>
+                <option value="2026/2027">2026/2027</option>
+                <option value="2024/2025">2024/2025</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Semester</label>
+              <select id="filterRaporSemester" onchange="onRaporPeriodChange()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-semibold focus:ring-2 focus:ring-navy focus:outline-none">
+                <option value="Ganjil">Semester Ganjil</option>
+                <option value="Genap" selected>Semester Genap</option>
+              </select>
+            </div>
+            <div id="filterRaporWaliWrap" class="hidden">
+              <label class="block font-semibold text-slate-700 mb-1">Filter Wali Asuh</label>
+              <select id="filterRaporWali" onchange="renderRaporViews()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-medium focus:ring-2 focus:ring-navy focus:outline-none">
+                <option value="">Semua Wali Asuh</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Status Pengisian</label>
+              <select id="filterRaporStatus" onchange="renderRaporViews()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-medium focus:ring-2 focus:ring-navy focus:outline-none">
+                <option value="">Semua Status</option>
+                <option value="Lengkap">Lengkap (56/56)</option>
+                <option value="Belum Lengkap">Belum Lengkap (Sebagian)</option>
+                <option value="Belum Diisi">Belum Diisi (0/56)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Cari Siswa / NISN</label>
+              <div class="relative">
+                <input type="text" id="filterRaporSearch" oninput="renderRaporViews()"
+                  placeholder="Nama siswa, NISN, kamar..."
+                  class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy focus:outline-none">
+                <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <!-- Bar Panduan Skala Predikat Resmi -->
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+            <span class="text-slate-500 uppercase tracking-wider text-[10px] font-extrabold">Ketentuan Predikat:</span>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">A: 81–100 (Sangat Baik)</span>
+            <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">B: 61–80 (Baik)</span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">C: 41–60 (Cukup Baik)</span>
+            <span class="px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-200">D: 21–40 (Kurang)</span>
+            <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">E: 1–20 (Butuh Bimbingan)</span>
+          </div>
+        </div>
+
+        <!-- PANEL 1: DAFTAR & PENGISIAN RAPOR SISWA -->
+        <div id="subtab-rapor-daftar" class="space-y-5">
+          <!-- KPI Ringkasan Cakupan Aktif -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="esi-mini-stat">
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Siswa Ditampilkan</p>
+                <h4 id="statRaporTotal" class="text-lg font-black text-slate-900">0</h4>
+              </div>
+              <div class="esi-stat-icon bg-slate-100 text-slate-700 border border-slate-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z">
+                  </path>
+                </svg>
+              </div>
+            </div>
+            <div class="esi-mini-stat border-emerald-200">
+              <div>
+                <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Lengkap (56/56)</p>
+                <h4 id="statRaporLengkap" class="text-lg font-black text-emerald-700">0</h4>
+              </div>
+              <div class="esi-stat-icon bg-emerald-100 text-emerald-700 border border-emerald-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="esi-mini-stat border-amber-200">
+              <div>
+                <p class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Belum Lengkap</p>
+                <h4 id="statRaporSebagian" class="text-lg font-black text-amber-700">0</h4>
+              </div>
+              <div class="esi-stat-icon bg-amber-100 text-amber-700 border border-amber-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="esi-mini-stat border-rose-200">
+              <div>
+                <p class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Belum Diisi</p>
+                <h4 id="statRaporKosong" class="text-lg font-black text-rose-700">0</h4>
+              </div>
+              <div class="esi-stat-icon bg-rose-100 text-rose-700 border border-rose-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                  </path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pesan Info untuk Role Wali Asrama -->
+          <div id="raporWaliAsramaNotice"
+            class="hidden esi-filter-card border-amber-200 bg-amber-50/40 text-xs text-amber-900 flex items-center justify-between gap-3">
+            <span>Akun <strong>Wali Asrama</strong> dapat memantau kelengkapan seluruh Wali Asuh secara transparan pada tab <strong>2. Progres Pengisian Wali Asuh</strong>.</span>
+            <button type="button" onclick="switchRaporSubTab('progres')"
+              class="esi-btn bg-navy text-white flex-shrink-0">Buka Progres Wali Asuh</button>
+          </div>
+
+          <!-- Tabel Daftar Siswa & Status Rapor -->
+          <div class="esi-table-card">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead
+                  class="bg-gradient-to-r from-[#071524] via-[#0B2138] to-[#071524] text-white font-semibold border-b-2 border-maroon-700/60">
+                  <tr>
+                    <th class="py-3 px-3 text-center w-10">No</th>
+                    <th class="py-3 px-4">Nama Peserta Didik & NISN</th>
+                    <th class="py-3 px-3">Kamar</th>
+                    <th class="py-3 px-3">Wali Asuh</th>
+                    <th class="py-3 px-3">Kelengkapan Butir</th>
+                    <th class="py-3 px-3 text-center">Rata-rata / Predikat</th>
+                    <th class="py-3 px-3 text-center">Status</th>
+                    <th class="py-3 px-4 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyRaporDaftar" class="divide-y divide-slate-100">
+                  <!-- Render Otomatis via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: PROGRES PENGISIAN WALI ASUH (TERBUKA UNTUK SEMUA USER LOGIN) -->
+        <div id="subtab-rapor-progres" class="hidden space-y-5">
+          <!-- KPI Progres Seluruh Wali Asuh -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="esi-mini-stat">
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Wali Asuh</p>
+                <h4 id="statProgTotalWali" class="text-lg font-black text-slate-900">0</h4>
+              </div>
+              <div class="esi-stat-icon bg-slate-100 text-slate-700 border border-slate-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                  </path>
+                </svg>
+              </div>
+            </div>
+            <div class="esi-mini-stat border-emerald-200">
+              <div>
+                <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Wali Sudah Lengkap</p>
+                <h4 id="statProgWaliLengkap" class="text-lg font-black text-emerald-700">0</h4>
+              </div>
+              <div class="esi-stat-icon bg-emerald-100 text-emerald-700 border border-emerald-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="esi-mini-stat border-rose-200">
+              <div>
+                <p class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Wali Belum Lengkap</p>
+                <h4 id="statProgWaliBelum" class="text-lg font-black text-rose-700">0</h4>
+              </div>
+              <div class="esi-stat-icon bg-rose-100 text-rose-700 border border-rose-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="esi-mini-stat border-cyan-200">
+              <div>
+                <p class="text-[10px] font-bold text-cyan-600 uppercase tracking-wider">Rapor Lengkap Total</p>
+                <h4 id="statProgSiswaRatio" class="text-lg font-black text-cyan-700">0 / 0</h4>
+              </div>
+              <div class="esi-stat-icon bg-cyan-100 text-cyan-700 border border-cyan-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Transparan Progres per Wali Asuh -->
+          <div class="esi-table-card">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead
+                  class="bg-gradient-to-r from-[#071524] via-[#0B2138] to-[#071524] text-white font-semibold border-b-2 border-maroon-700/60">
+                  <tr>
+                    <th class="py-3 px-3 text-center w-10">No</th>
+                    <th class="py-3 px-4">Nama Wali Asuh</th>
+                    <th class="py-3 px-3 text-center">Jumlah Binaan</th>
+                    <th class="py-3 px-3 text-center">Lengkap</th>
+                    <th class="py-3 px-3 text-center">Belum Lengkap</th>
+                    <th class="py-3 px-3 text-center">Belum Diisi</th>
+                    <th class="py-3 px-4 min-w-[180px]">Progres Kelengkapan</th>
+                    <th class="py-3 px-3 text-center">Status Wali Asuh</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyRaporProgres" class="divide-y divide-slate-100">
+                  <!-- Render Otomatis via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- ===================================================================== -->
@@ -4035,6 +4474,7 @@
           <label class="block font-semibold text-slate-700 mb-1">Peran (Role)</label>
           <select id="userEditRole" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
             <option value="Admin">Admin</option>
+            <option value="Kepala Sekolah">Kepala Sekolah</option>
             <option value="Wali Asuh">Wali Asuh</option>
             <option value="Wali Asrama">Wali Asrama</option>
           </select>
@@ -5533,6 +5973,217 @@
     </div>
   </div>
 
+  <!-- Modal Input & Edit Nilai Rapor Keasramaan (56 Butir id_nilai) -->
+  <div id="modalInputRapor"
+    class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+      <!-- Header Modal Rapor -->
+      <div class="px-5 py-4 bg-gradient-to-r from-[#071524] via-[#0B2545] to-[#0F3D5E] text-white flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="font-extrabold text-sm sm:text-base">Pengisian Rapor Keasramaan</h3>
+            <span id="raporModalPeriodBadge" class="px-2 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/40 text-cyan-200 text-[10px] font-bold">2025/2026 • Genap</span>
+          </div>
+          <p class="text-xs text-slate-200 mt-0.5">
+            Siswa: <strong id="raporModalNamaSiswa" class="text-white">-</strong>
+            &bull; NISN: <span id="raporModalNisn" class="font-mono text-cyan-200">-</span>
+            &bull; Kamar: <span id="raporModalKamar">-</span>
+            &bull; Wali Asuh: <span id="raporModalWali">-</span>
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div id="raporModalLiveProgress" class="text-xs font-extrabold text-emerald-300">0 / 56 Terisi</div>
+            <div id="raporModalLiveAvg" class="text-[11px] text-slate-300">Rata-rata: - (Predikat -)</div>
+          </div>
+          <button type="button" onclick="closeModalInputRapor()"
+            class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold text-lg transition">&times;</button>
+        </div>
+      </div>
+
+      <!-- Body Scrollable -->
+      <form id="formInputRapor" onsubmit="event.preventDefault(); submitRaporSiswa(false);" class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-5 space-y-4 text-xs">
+        <input type="hidden" id="raporInputNisn">
+
+        <!-- Bar Identitas Akademik & Ketidakhadiran -->
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Fase</label>
+            <input type="text" id="raporInputFase" value="E"
+              class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Jenjang</label>
+            <input type="text" id="raporInputJenjang" value="SRMA"
+              class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Program</label>
+            <input type="text" id="raporInputProgram" value="Persiapan"
+              class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-rose-700 mb-1">Sakit (hari)</label>
+            <input type="number" id="raporInputSakit" min="0" value="0"
+              class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-amber-700 mb-1">Izin (hari)</label>
+            <input type="number" id="raporInputIzin" min="0" value="0"
+              class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Alpa (hari)</label>
+            <input type="number" id="raporInputAlpa" min="0" value="0"
+              class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-bold">
+          </div>
+          <div class="col-span-2 sm:col-span-6 flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/80">
+            <span class="text-[11px] text-slate-500">Ketidakhadiran otomatis menghitung catatan Sakit, Izin &amp; Alpa siswa dan tetap dapat diubah manual.</span>
+            <button type="button" onclick="autoFillKetidakhadiranRapor()"
+              class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[11px] transition">
+              Hitung Ulang dari Data e-SIWALI
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigasi Filter 4 Indikator Utama & Isi Cepat -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+          <div class="flex flex-wrap gap-1.5" id="raporIndikatorTabs">
+            <button type="button" onclick="filterRaporFormGroup('ALL')" data-rgroup="ALL"
+              class="rapor-grp-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy text-white transition">Semua (56)</button>
+            <button type="button" onclick="filterRaporFormGroup('1')" data-rgroup="1"
+              class="rapor-grp-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1. Disiplin &amp; Aturan (14)</button>
+            <button type="button" onclick="filterRaporFormGroup('2')" data-rgroup="2"
+              class="rapor-grp-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. Keagamaan &amp; Sosial (20)</button>
+            <button type="button" onclick="filterRaporFormGroup('3')" data-rgroup="3"
+              class="rapor-grp-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Kemandirian &amp; Pimpin (13)</button>
+            <button type="button" onclick="filterRaporFormGroup('4')" data-rgroup="4"
+              class="rapor-grp-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. Karakter &amp; Pekerti (9)</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] text-slate-500 font-semibold">Isi Kosong Cepat:</span>
+            <button type="button" onclick="quickFillEmptyRaporScores(85)" title="Isi seluruh butir yang masih kosong dengan nilai 85 (A)"
+              class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-[11px] transition">85 (A)</button>
+            <button type="button" onclick="quickFillEmptyRaporScores(75)" title="Isi seluruh butir yang masih kosong dengan nilai 75 (B)"
+              class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-bold text-[11px] transition">75 (B)</button>
+          </div>
+        </div>
+
+        <!-- Kontainer 56 Butir Penilaian Dinamis -->
+        <div id="raporFormItemsContainer" class="space-y-4">
+          <!-- Render Otomatis via JS -->
+        </div>
+      </form>
+
+      <!-- Footer Sticky Modal -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-500">Skala: <strong>81–100 (A)</strong>, <strong>61–80 (B)</strong>, <strong>41–60 (C)</strong>, <strong>21–40 (D)</strong>, <strong>1–20 (E)</strong></span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeModalInputRapor()"
+            class="esi-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Batal</button>
+          <button type="button" id="btnSaveRapor" onclick="submitRaporSiswa(false)"
+            class="esi-btn bg-navy hover:bg-navy-700 text-white">Simpan Nilai Rapor</button>
+          <button type="button" id="btnSaveAndPrintRapor" onclick="submitRaporSiswa(true)"
+            class="esi-btn bg-emerald-600 hover:bg-emerald-700 text-white">Simpan &amp; Pratinjau Cetak</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pratinjau & Cetak Resmi Rapor Keasramaan (100% Model Dokumen A4) -->
+  <div id="modalPreviewRapor"
+    class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-slate-100 rounded-2xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl overflow-hidden border border-slate-300">
+      <div class="px-5 py-3.5 bg-[#071524] text-white flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base">Pratinjau Cetak Resmi — Rapor Keasramaan (A4)</h3>
+          <p class="text-[11px] text-slate-300">Gunakan tombol Cetak / Simpan PDF dan pastikan opsi "Background graphics" aktif pada dialog Print browser.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="printActiveRaporDoc()"
+            class="esi-btn bg-emerald-500 hover:bg-emerald-600 text-white flex items-center space-x-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+              </path>
+            </svg>
+            <span>Cetak / Simpan PDF (A4)</span>
+          </button>
+          <button type="button" onclick="closeModalPreviewRapor()"
+            class="esi-btn bg-white/10 hover:bg-white/20 text-white">Tutup</button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6">
+        <div id="raporPrintContent" class="rapor-paper-preview max-w-[820px] mx-auto">
+          <!-- Render Otomatis via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan Kop & Penandatangan Rapor (Khusus Admin) -->
+  <div id="modalRaporSettings"
+    class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+        <h3 class="font-extrabold text-base text-navy">Pengaturan Kop &amp; Penandatangan Rapor</h3>
+        <button type="button" onclick="closeModalRaporSettings()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
+      </div>
+      <form id="formRaporSettings" onsubmit="event.preventDefault(); submitRaporSettings();" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Sekolah pada Kop Surat</label>
+          <input type="text" id="setRaporKopSekolah" required
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Sekolah Ringkas (Identitas Rapor)</label>
+          <input type="text" id="setRaporNamaSekolah" required
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Alamat Sekolah Lengkap</label>
+          <textarea id="setRaporAlamat" rows="2" required
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tempat &amp; Tanggal Rapor (TTD)</label>
+          <input type="text" id="setRaporTanggalCetak" required placeholder="Sidenreng Rappang, 18 Juni 2026"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nama Kepala Sekolah</label>
+            <input type="text" id="setRaporKepsekNama" required
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">NIP Kepala Sekolah</label>
+            <input type="text" id="setRaporKepsekNip" required
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nama Wali Asrama (Penandatangan)</label>
+            <input type="text" id="setRaporWaliAsramaNama" required
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">NIP / NI PPPK Wali Asrama</label>
+            <input type="text" id="setRaporWaliAsramaNip" required
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end space-x-2">
+          <button type="button" onclick="closeModalRaporSettings()"
+            class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold">Batal</button>
+          <button type="submit" id="btnSaveRaporSettings"
+            class="px-4 py-2 rounded-lg bg-navy text-white font-bold">Simpan Pengaturan Rapor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification System Kustom -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
@@ -5652,6 +6303,7 @@
       izinSubTab: 'aktif',
       penangananSubTab: 'sakit',
       kebutuhanSubTab: 'usulan',
+      raporSubTab: 'daftar',
       settings: {
         NAMA_INSTANSI: 'Sekolah Rakyat Kabupaten Sidenreng Rappang Jenjang SRMA',
         LOGO_URL: DEFAULT_SRMA_LOGO,
@@ -5680,7 +6332,8 @@
         sakit: null,
         pelanggaran: null,
         kebutuhan: null,
-        inventaris: null
+        inventaris: null,
+        rapor: null
       },
       pagination: {
         shift: { page: 1, limit: 10 },
@@ -5698,7 +6351,11 @@
       kamarFilter: 'all',
       notifQueue: [],
       notifAdminTab: 'daftar',
-      notifEditId: ''
+      notifEditId: '',
+      raporActiveGroup: 'ALL',
+      raporEditingNisn: '',
+      raporWorkingNilai: {},
+      raporPreviewNisn: ''
     };
 
     // Inisialisasi Saat Halaman Dimuat
@@ -6950,7 +7607,7 @@
      * Dilengkapi Transisi Halus, Active Pill Highlight & Ikon Reaktif
      */
     function navigateMenu(menuId) {
-      const authOnlyMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan'];
+      const authOnlyMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor'];
       if (!appState.currentUser && authOnlyMenus.indexOf(menuId) !== -1) {
         showToast('Menu ini khusus untuk petugas terdaftar. Silakan login terlebih dahulu.', 'warning');
         openModalLogin();
@@ -6959,7 +7616,7 @@
 
       appState.activeMenu = menuId;
 
-      const views = ['beranda', 'dashboard', 'wali', 'siswa', 'absensi', 'izin', 'penanganan', 'kebutuhan'];
+      const views = ['beranda', 'dashboard', 'wali', 'siswa', 'absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor'];
 
       views.forEach(function (v) {
         // Sembunyikan section view
@@ -7089,6 +7746,8 @@
       } else if (menuId === 'kebutuhan') {
         if (!appState.cache.kebutuhan) fetchKebutuhanInventarisData(false);
         else renderKebutuhanDanInventarisTables();
+      } else if (menuId === 'rapor') {
+        initAndRenderRaporMenu();
       }
     }
 
@@ -7103,7 +7762,8 @@
         sakit: null,
         pelanggaran: null,
         kebutuhan: null,
-        inventaris: null
+        inventaris: null,
+        rapor: null
       };
       showToast('Menyinkronkan data live dari spreadsheet...', 'info');
       fetchInitialData(true);
@@ -7116,6 +7776,9 @@
       fetchKebutuhanInventarisData();
       if (appState.activeMenu === 'absensi') {
         loadRiwayatAbsensi(true);
+      }
+      if (appState.activeMenu === 'rapor') {
+        fetchRaporData(true);
       }
     }
 
@@ -7179,6 +7842,7 @@
       const isLogged = !!appState.currentUser;
       const role = isLogged ? (appState.currentUser.role || '').toLowerCase() : '';
       const isAdmin = role === 'admin';
+      const isKepsek = role.indexOf('kepala') !== -1 || role.indexOf('kepsek') !== -1;
       const isAsuh = role.indexOf('asuh') !== -1;
       const isAsrama = role.indexOf('asrama') !== -1;
 
@@ -7208,8 +7872,8 @@
         }
       }
 
-      // Pengaturan Visibilitas Menu (Public: Beranda, Dashboard, Wali, Siswa; Auth: Absensi, Izin, Penanganan, Kebutuhan)
-      const authMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan'];
+      // Pengaturan Visibilitas Menu (Public: Beranda, Dashboard, Wali, Siswa; Auth: Absensi, Izin, Penanganan, Kebutuhan, Rapor)
+      const authMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor'];
       authMenus.forEach(function (m) {
         const dBtn = document.getElementById('nav-' + m);
         const mBtn = document.getElementById('mobnav-' + m);
@@ -7243,6 +7907,7 @@
       toggleBtn('btnKelolaUserAdmin', isAdmin);
       toggleBtn('btnTambahWali', isAdmin);
       toggleBtn('btnTambahShift', isAdmin);
+      toggleBtn('btnRaporSettingsAdmin', isAdmin);
       toggleBtn('btnTambahSiswa', isAdmin || isAsuh);
       toggleBtn('btnTambahIzin', isAdmin || isAsrama || isAsuh);
       toggleBtn('btnCatatSakit', isAdmin || isAsuh || isAsrama);
@@ -8759,7 +9424,6 @@
       });
     }
 
-    // Modal Preview ID Card dengan Generator QR Code
     function previewIdCardByIndex(idx) {
       if (!appState.currentUser) {
         showToast('Aksi cetak ID Card khusus untuk petugas terdaftar. Silakan login.', 'warning');
@@ -9011,7 +9675,7 @@
       cloneBack.classList.add('idcard-print-target');
 
       // Pastikan semua gambar dan kanvas tercetak tajam
-      [{ orig: front, clone: cloneFront }, { orig: back, clone: cloneBack }].forEach(function (pair) {
+      [ { orig: front, clone: cloneFront }, { orig: back, clone: cloneBack } ].forEach(function (pair) {
         const cloneImgs = pair.clone.querySelectorAll('img');
         const origImgs = pair.orig.querySelectorAll('img');
         for (let i = 0; i < cloneImgs.length; i++) {
@@ -9061,10 +9725,7 @@
         return;
       }
       const s = getSiswaByIdOrIndex(idx);
-      if (!s) {
-        showToast('Data portofolio siswa tidak ditemukan.', 'error');
-        return;
-      }
+      if (!s) return;
 
       const defaultSiswaAvatar = s.jenisKelamin === 'Perempuan' ? DEFAULT_AVATAR_FEMALE : DEFAULT_AVATAR_MALE;
       const portoFotoEl = document.getElementById('portoFoto');
@@ -9072,7 +9733,7 @@
         safeSetImageWithDataUri(portoFotoEl, s.fotoUrl, defaultSiswaAvatar);
       }
       document.getElementById('portoNama').innerText = s.nama;
-      document.getElementById('portoNisnNik').innerText = (s.nisn || '-') + ' / ' + (s.nik || '-');
+      document.getElementById('portoNisnNik').innerText = s.nisn + ' / ' + (s.nik || '-');
       document.getElementById('portoTtl').innerText = (s.tempatLahir || '-') + ', ' + (s.tanggalLahir || '-');
       document.getElementById('portoJk').innerText = s.jenisKelamin;
       document.getElementById('portoKamar').innerText = s.noKamar || '-';
@@ -9260,7 +9921,12 @@
       const supportedFormats = (typeof Html5QrcodeSupportedFormats !== 'undefined') ? [
         Html5QrcodeSupportedFormats.QR_CODE,
         Html5QrcodeSupportedFormats.CODE_128,
-        Html5QrcodeSupportedFormats.CODE_39
+        Html5QrcodeSupportedFormats.CODE_39,
+        Html5QrcodeSupportedFormats.EAN_13,
+        Html5QrcodeSupportedFormats.EAN_8,
+        Html5QrcodeSupportedFormats.UPC_A,
+        Html5QrcodeSupportedFormats.UPC_E,
+        Html5QrcodeSupportedFormats.CODABAR
       ] : undefined;
 
       if (!appState.html5QrCode) {
@@ -12117,6 +12783,1314 @@
     }
 
     // =====================================================================
+    // MODUL 9: RAPOR KEASRAMAAN (56 ID_NILAI, PROGRES WALI ASUH & CETAK A4)
+    // =====================================================================
+
+    const RAPOR_INDIKATOR_LABELS = {
+      '1': 'DISIPLIN, TANGGUNG JAWAB DAN KETAATAN ATURAN ASRAMA',
+      '2': 'KEGIATAN KEAGAMAAN DAN SOSIAL',
+      '3': 'KEMANDIRIAN DAN KEPEMIMPINAN',
+      '4': 'KARAKTER DAN BUDI PEKERTI'
+    };
+
+    const RAPOR_RUBRIK_56 = [
+      // 1. Disiplin tanggung jawab dan ketaatan aturan asrama (14 butir)
+      { id: '1A01', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Kehadiran dan Kepatuhan jadwal harian', det: 'Menghadiri semua kegiatan belajar dan kegiatan asrama tepat waktu', core: 'menghadiri seluruh kegiatan belajar dan kegiatan asrama secara tepat waktu', extra: 'kedisiplinan terhadap jadwal harian sekolah dan asrama' },
+      { id: '1A02', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Kehadiran dan Kepatuhan jadwal harian', det: 'Mengikuti jadwal belajar malam secara mandiri', core: 'mengikuti jadwal belajar malam secara mandiri dan tertib', extra: 'kemandirian dalam memanfaatkan waktu belajar malam di asrama' },
+      { id: '1A03', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Kehadiran dan Kepatuhan jadwal harian', det: 'Bangun dan tidur sesuai jadwal yang ditetapkan', core: 'mengatur pola bangun pagi dan waktu istirahat malam sesuai jadwal asrama', extra: 'keteraturan waktu istirahat untuk mendukung kebugaran sehari-hari' },
+      { id: '1B01', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Partisipasi dalam kegiatan kebersihan', det: 'Membersihkan kamar secara rutin', core: 'membersihkan serta merapikan kamar asrama secara rutin', extra: 'tanggung jawab menjaga kebersihan ruang tempat tinggal bersama' },
+      { id: '1B02', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Partisipasi dalam kegiatan kebersihan', det: 'Membersihkan MCK/WC', core: 'berpartisipasi aktif membersihkan fasilitas MCK/WC asrama', extra: 'kepedulian terhadap kebersihan dan kenyamanan fasilitas umum' },
+      { id: '1B03', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Partisipasi dalam kegiatan kebersihan', det: 'Membantu menjaga kebersihan lingkungan asrama', core: 'membantu menjaga kebersihan halaman dan lingkungan sekitar asrama', extra: 'semangat gotong royong mewujudkan lingkungan asrama yang asri' },
+      { id: '1B04', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Partisipasi dalam kegiatan kebersihan', det: 'Membuang sampah pada tempatnya', core: 'membiasakan diri membuang sampah pada tempatnya dengan tertib', extra: 'kesadaran menjaga kebersihan lingkungan dari sampah sehari-hari' },
+      { id: '1C01', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Perilaku hidup sehat', det: 'Mandi minimal 2 kali sehari', core: 'membiasakan mandi minimal dua kali sehari secara teratur', extra: 'perawatan kebersihan diri dan kesegaran tubuh setiap hari' },
+      { id: '1C02', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Perilaku hidup sehat', det: 'Menggosok gigi', core: 'menjaga kesehatan gigi dan mulut dengan rutin menggosok gigi', extra: 'kebiasaan hidup bersih untuk menjaga kesehatan mulut' },
+      { id: '1C03', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Perilaku hidup sehat', det: 'Menjaga kebersihan pakaian, kuku dan rambut', core: 'menjaga kebersihan serta kerapian pakaian, kuku, dan rambut', extra: 'penampilan yang rapi, bersih, dan sesuai tata tertib asrama' },
+      { id: '1C04', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Perilaku hidup sehat', det: 'Berolahraga secara teratur', core: 'mengikuti kegiatan olahraga secara teratur dan bersemangat', extra: 'upaya menjaga kebugaran fisik dan kesehatan tubuh' },
+      { id: '1D01', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Ketaatan ibadah', det: 'Melaksanakan ibadah wajib sesuai agama', core: 'melaksanakan ibadah wajib sesuai tuntunan agama dengan tertib', extra: 'ketaatan menjalankan kewajiban ibadah sehari-hari' },
+      { id: '1D02', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Ketaatan ibadah', det: 'Berpartisipasi dalam ibadah berjamaah/kelompok', core: 'berpartisipasi aktif dalam kegiatan ibadah berjamaah maupun berkelompok', extra: 'kebersamaan dan kekhusyukan dalam kegiatan ibadah di asrama' },
+      { id: '1D03', grp: '1', ind: 'Disiplin tanggung jawab dan ketaatan aturan asrama', sub: 'Ketaatan ibadah', det: 'Menunjukkan etika dan sopan santun saat beribadah', core: 'menunjukkan etika, ketenangan, dan sopan santun saat beribadah', extra: 'sikap hormat dan tertib selama berada di tempat ibadah' },
+
+      // 2. Kegiatan dan Keagamaan dan Sosial (20 butir)
+      { id: '2A01', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Tanggung Jawab', det: 'Menyelesaikan tugas pribadi dan akademik tepat waktu', core: 'menyelesaikan tugas pribadi maupun tugas akademik tepat pada waktunya', extra: 'rasa tanggung jawab terhadap kewajiban belajar sehari-hari' },
+      { id: '2A02', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Tanggung Jawab', det: 'Menjaga barang pribadi dan fasilitas asrama', core: 'menjaga keamanan barang pribadi serta merawat fasilitas asrama', extra: 'kepedulian dalam merawat sarana bersama agar tetap terawat' },
+      { id: '2A03', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Tanggung Jawab', det: 'Mematuhi peraturan asrama dan sekolah', core: 'mematuhi seluruh tata tertib serta peraturan asrama dan sekolah', extra: 'kepatuhan terhadap aturan demi terciptanya ketertiban bersama' },
+      { id: '2B01', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kejujuran', det: 'Mengakui jika melakukan kesalahan', core: 'berani mengakui kesalahan secara jujur serta bersedia memperbaikinya', extra: 'integritas dan keterbukaan dalam mengevaluasi diri' },
+      { id: '2B02', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kejujuran', det: 'Bersikap jujur dalam tugas dan interaksi sosial', core: 'menunjukkan sikap jujur dalam mengerjakan tugas dan berinteraksi sosial', extra: 'kejujuran yang membangun kepercayaan di antara teman dan pembina' },
+      { id: '2B03', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kejujuran', det: 'Mengembalikan barang yang bukan miliknya', core: 'mengembalikan barang pinjaman maupun barang temuan kepada pemiliknya', extra: 'sikap amanah dan penghargaan terhadap hak milik orang lain' },
+      { id: '2C01', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kepedulian dan empati', det: 'Membantu teman yang membutuhkan', core: 'menunjukkan kepekaan dan kesediaan membantu teman yang membutuhkan', extra: 'rasa empati dalam membangun kebersamaan di asrama' },
+      { id: '2C02', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kepedulian dan empati', det: 'Mendengarkan teman saat ada masalah', core: 'mendengarkan teman dengan penuh perhatian saat menghadapi masalah', extra: 'sikap saling mendukung dan menghargai dalam pertemanan' },
+      { id: '2C03', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kepedulian dan empati', det: 'Menghargai perasaan orang lain', core: 'menghargai perasaan orang lain dalam bertutur kata dan bersikap', extra: 'kepekaan emosional untuk menjaga keharmonisan pergaulan' },
+      { id: '2C04', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kepedulian dan empati', det: 'Mencegah dan menghindari kekerasan atau konflik', core: 'menghindari tindakan perundungan, kekerasan, maupun pemicu konflik', extra: 'peran aktif menciptakan lingkungan asrama yang aman dan damai' },
+      { id: '2D01', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kerjasama', det: 'Aktif bekerja sama dalam kegiatan kelompok', core: 'bekerja sama secara aktif dan kompak dalam kegiatan kelompok', extra: 'kolaborasi yang baik bersama teman sekamar maupun regu kegiatan' },
+      { id: '2D02', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kerjasama', det: 'Menghargai pendapat teman', core: 'mendengarkan dan menghargai perbedaan pendapat teman saat berdiskusi', extra: 'sikap terbuka dan demokratis dalam musyawarah kelompok' },
+      { id: '2D03', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Kerjasama', det: 'Berkontribusi untuk mencapai tujuan kelompok', core: 'memberikan kontribusi nyata untuk menyelesaikan target bersama kelompok', extra: 'komitmen mendukung keberhasilan tugas tim di asrama' },
+      { id: '2E01', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Keterampilan sosial', det: 'Berkomunikasi dengan sopan dan jelas', core: 'berkomunikasi menggunakan bahasa yang santun, runtut, dan mudah dipahami', extra: 'kelancaran penyampaian pesan kepada pembina maupun sesama siswa' },
+      { id: '2E02', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Keterampilan sosial', det: 'Mampu mengelola emosi', core: 'mengendalikan dan mengelola emosi secara tenang dalam berbagai situasi', extra: 'kematangan sikap saat menghadapi perbedaan atau tekanan' },
+      { id: '2E03', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Keterampilan sosial', det: 'Menjalin relasi secara demokratis', core: 'menjalin hubungan pertemanan yang sehat, setara, dan demokratis', extra: 'keterampilan bergaul secara positif dengan beragam latar belakang' },
+      { id: '2E04', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Keterampilan sosial', det: 'Mampu menyelesaikan konflik dengan baik', core: 'menyelesaikan perbedaan maupun konflik melalui dialog yang konstruktif', extra: 'kebijaksanaan dalam mencari solusi damai bersama teman' },
+      { id: '2F01', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Sikap terhadap sesama & warga lain', det: 'Menghormati teman dan staf', core: 'menghormati sesama teman, Wali Asuh, guru, dan seluruh staf asrama', extra: 'tata krama dan adab pergaulan yang terpuji di lingkungan sekolah' },
+      { id: '2F02', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Sikap terhadap sesama & warga lain', det: 'Menjaga ketertiban lingkungan asrama', core: 'menjaga ketenangan dan ketertiban lingkungan asrama secara konsisten', extra: 'kesadaran menciptakan suasana kondusif untuk belajar dan beristirahat' },
+      { id: '2F03', grp: '2', ind: 'Kegiatan dan Keagamaan dan Sosial', sub: 'Sikap terhadap sesama & warga lain', det: 'Memelihara hubungan baik dengan semua warga asrama', core: 'memelihara hubungan persaudaraan yang harmonis dengan seluruh warga asrama', extra: 'keramahan dan sikap saling menghargai dalam kehidupan berasrama' },
+
+      // 3. Kemandirian dan Kepemimpinan (13 butir)
+      { id: '3A01', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Kemampuan mengelola diri', det: 'Mengambil keputusan sendiri dengan tepat', core: 'mengambil keputusan pribadi secara mandiri, rasional, dan tepat', extra: 'kepercayaan diri dalam menimbang pilihan serta tanggung jawabnya' },
+      { id: '3A02', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Kemampuan mengelola diri', det: 'Mengatur waktu dan jadwal pribadi', core: 'mengatur waktu dan jadwal kegiatan pribadi secara mandiri dan teratur', extra: 'kemampuan menyeimbangkan waktu belajar, ibadah, dan istirahat' },
+      { id: '3A03', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Kemampuan mengelola diri', det: 'Menjaga barang milik pribadi', core: 'menata dan menjaga perlengkapan serta barang milik pribadi dengan rapi', extra: 'kemandirian merawat barang pribadi agar selalu tertata dan aman' },
+      { id: '3B01', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Pengembangan diri', det: 'Mengikuti organisasi atau kegiatan ekstrakurikuler', core: 'berpartisipasi aktif dalam organisasi siswa maupun kegiatan ekstrakurikuler', extra: 'minat mengembangkan bakat dan pengalaman berorganisasi' },
+      { id: '3B02', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Pengembangan diri', det: 'Menunjukkan prestasi dan berkarya', core: 'menunjukkan semangat berkarya serta berupaya meraih prestasi', extra: 'kreativitas dan ketekunan mengasah potensi diri secara optimal' },
+      { id: '3B03', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Pengembangan diri', det: 'Memiliki cita-cita dan rencana pendidikan', core: 'memiliki gambaran cita-cita serta rencana pendidikan masa depan yang jelas', extra: 'motivasi belajar yang terarah untuk menggapai tujuan hidup' },
+      { id: '3C01', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Inisiatif', det: 'Memberikan ide atau solusi dalam kegiatan asrama', core: 'mengajukan ide dan solusi yang membangun dalam kegiatan asrama', extra: 'kepekaan melihat peluang perbaikan dalam aktivitas bersama' },
+      { id: '3C02', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Inisiatif', det: 'Aktif berpartisipasi tanpa menunggu instruksi', core: 'mengambil peran secara proaktif tanpa harus selalu menunggu instruksi', extra: 'kemandirian bertindak dan kepedulian tinggi pada tugas bersama' },
+      { id: '3C03', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Inisiatif', det: 'Berani mengemukakan pendapat berbeda dengan sopan', core: 'berani menyampaikan pendapat berbeda secara santun dan argumentatif', extra: 'keberanian berpikir kritis sambil tetap menjaga etika komunikasi' },
+      { id: '3D01', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Peran dalam struktur organisasi', det: 'Menjalankan tugas sebagai pengurus OSIS / Ketua asrama / Ketua kamar dengan baik', core: 'menjalankan amanah kepengurusan OSIS, ketua asrama, atau ketua kamar dengan baik', extra: 'keteladanan dan tanggung jawab dalam mengemban tugas kepemimpinan' },
+      { id: '3D02', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Peran dalam struktur organisasi', det: 'Menunjukkan kreativitas dan inovasi dalam kegiatan', core: 'menunjukkan kreativitas dan gagasan inovatif dalam pelaksanaan kegiatan', extra: 'kemampuan menghadirkan variasi kegiatan yang positif dan menarik' },
+      { id: '3D03', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Peran dalam struktur organisasi', det: 'Mengorganisasi kegiatan dengan tertib dan efektif', core: 'mengorganisasi agenda dan pembagian tugas kegiatan secara tertib dan efektif', extra: 'kemampuan mengoordinasikan teman agar kegiatan berjalan lancar' },
+      { id: '3D04', grp: '3', ind: 'Kemandirian dan Kepemimpinan', sub: 'Peran dalam struktur organisasi', det: 'Menjalin relasi secara demokratis dan adil', core: 'membangun relasi kepemimpinan yang demokratis, terbuka, dan adil', extra: 'sikap mengayomi seluruh anggota tanpa membeda-bedakan' },
+
+      // 4. Karakter dan Budi Pekerti (9 butir)
+      { id: '4A01', grp: '4', ind: 'Karakter dan Budi Pekerti', sub: 'Partisipasi kegiatan sosial', det: 'Aktif mengikuti kegiatan sosial di asrama atau masyarakat', core: 'aktif terlibat dalam kegiatan sosial di lingkungan asrama maupun masyarakat', extra: 'jiwa sosial dan kepedulian terhadap lingkungan sekitar' },
+      { id: '4A02', grp: '4', ind: 'Karakter dan Budi Pekerti', sub: 'Partisipasi kegiatan sosial', det: 'Membantu teman dan lingkungan yang membutuhkan', core: 'ringan tangan membantu teman serta warga lingkungan yang membutuhkan', extra: 'ketulusan berbagi dan kepedulian nyata dalam keseharian' },
+      { id: '4A03', grp: '4', ind: 'Karakter dan Budi Pekerti', sub: 'Partisipasi kegiatan sosial', det: 'Menunjukkan kepedulian terhadap orang lain', core: 'menunjukkan kepedulian dan perhatian yang tulus terhadap sesama', extra: 'sikap peka terhadap kebutuhan dan kondisi orang lain di sekitar' },
+      { id: '4B01', grp: '4', ind: 'Karakter dan Budi Pekerti', sub: 'Partisipasi kegiatan spiritual / keagamaan', det: 'Mengikuti kegiatan ibadah sesuai agama dan keyakinan', core: 'mengikuti rangkaian kegiatan ibadah sesuai agama dan keyakinan dengan baik', extra: 'kesungguhan memperdalam nilai spiritual dalam kehidupan sehari-hari' },
+      { id: '4B02', grp: '4', ind: 'Karakter dan Budi Pekerti', sub: 'Partisipasi kegiatan spiritual / keagamaan', det: 'Menunjukkan konsistensi dalam beribadah', core: 'menunjukkan konsistensi dan keistiqamahan dalam menjalankan ibadah rutin', extra: 'kedisiplinan spiritual yang tercermin dalam perilaku sehari-hari' },
+      { id: '4B03', grp: '4', ind: 'Karakter dan Budi Pekerti', sub: 'Partisipasi kegiatan spiritual / keagamaan', det: 'Bersikap toleran terhadap teman yang berbeda agama', core: 'bersikap toleran dan menghormati teman yang berbeda agama maupun keyakinan', extra: 'semangat kerukunan dan saling menghargai dalam keberagaman' },
+      { id: '4B04', grp: '4', ind: 'Karakter dan Budi Pekerti', sub: 'Partisipasi kegiatan spiritual / keagamaan', det: 'Menjaga etika dan sopan santun dalam ibadah', core: 'menjaga adab, ketertiban, dan sopan santun selama pelaksanaan ibadah', extra: 'penghormatan terhadap nilai dan kekhidmatan kegiatan keagamaan' },
+      { id: '4B05', grp: '4', ind: 'Karakter dan Budi Pekerti', sub: 'Partisipasi kegiatan spiritual / keagamaan', det: 'Membaca kitab suci', core: 'membiasakan diri membaca kitab suci secara rutin dan tekun', extra: 'kecintaan pada pembacaan kitab suci dalam pembinaan rohani asrama' },
+      { id: '4B06', grp: '4', ind: 'Karakter dan Budi Pekerti', sub: 'Partisipasi kegiatan spiritual / keagamaan', det: 'Menghafal do\'a / kitab suci', core: 'berusaha menghafal doa sehari-hari serta ayat kitab suci secara bertahap', extra: 'ketekunan memperkuat hafalan doa dan pembiasaan ibadah harian' }
+    ];
+
+    function getRaporPredikatFromScore(rawScore) {
+      const s = Number(rawScore);
+      if (!rawScore && rawScore !== 0) return { predikat: '', label: '-' };
+      if (isNaN(s) || s < 1) return { predikat: '', label: '-' };
+      if (s >= 81) return { predikat: 'A', label: 'Sangat Baik' };
+      if (s >= 61) return { predikat: 'B', label: 'Baik' };
+      if (s >= 41) return { predikat: 'C', label: 'Cukup Baik' };
+      if (s >= 21) return { predikat: 'D', label: 'Kurang' };
+      return { predikat: 'E', label: 'Butuh Bimbingan' };
+    }
+
+    function getRaporPredikatBadgeClass(predikat) {
+      if (predikat === 'A') return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+      if (predikat === 'B') return 'bg-blue-100 text-blue-800 border-blue-300';
+      if (predikat === 'C') return 'bg-amber-100 text-amber-800 border-amber-300';
+      if (predikat === 'D') return 'bg-orange-100 text-orange-800 border-orange-300';
+      if (predikat === 'E') return 'bg-rose-100 text-rose-800 border-rose-300';
+      return 'bg-slate-100 text-slate-500 border-slate-200';
+    }
+
+    function generateDeskripsiRaporById(idNilai, predikat) {
+      const item = RAPOR_RUBRIK_56.find(function (r) { return r.id === idNilai; });
+      if (!item || !predikat) return '';
+      if (predikat === 'A') {
+        return 'Ananda menunjukkan capaian yang sangat baik dan konsisten dalam ' + item.core + '. Hal ini mencerminkan ' + item.extra + ' yang patut dipertahankan dan menjadi teladan positif.';
+      }
+      if (predikat === 'B') {
+        return 'Ananda mampu ' + item.core + ' dengan baik. Terus pertahankan dan tingkatkan ' + item.extra + ' agar capaian semakin optimal.';
+      }
+      if (predikat === 'C') {
+        return 'Ananda cukup mampu ' + item.core + '. Namun, masih perlu meningkatkan konsistensi serta ' + item.extra + ' dalam kegiatan sehari-hari.';
+      }
+      if (predikat === 'D') {
+        return 'Ananda masih perlu meningkatkan upaya dalam ' + item.core + '. Diharapkan lebih aktif berlatih serta memperkuat ' + item.extra + ' dengan pendampingan Wali Asuh.';
+      }
+      return 'Ananda membutuhkan bimbingan dan pendampingan intensif dalam ' + item.core + '. Diperlukan pembiasaan bertahap untuk menumbuhkan ' + item.extra + '.';
+    }
+
+    function getRaporMetaConfig() {
+      const s = appState.settings || {};
+      return {
+        kopSekolah: s.RAPOR_KOP_SEKOLAH || 'Sekolah Rakyat Terintegrasi 66 Sidenreng Rappang',
+        namaSekolah: s.RAPOR_NAMA_SEKOLAH || 'SRT 66 Sidenreng Rappang',
+        alamatKop: s.RAPOR_ALAMAT || 'Jalan Pendidikan No. 7, Kel. Majjelling, Kec. Maritengngae, Kabupaten Sidenreng Rappang, Provinsi Sulawesi Selatan 91611',
+        alamatIdentitas: (s.RAPOR_ALAMAT || 'Jalan Pendidikan No. 7, Kel. Majjelling, Kec. Maritengngae, Kabupaten Sidenreng Rappang, Provinsi Sulawesi Selatan').replace(/\s+91611$/, ''),
+        tanggalCetak: s.RAPOR_TANGGAL_CETAK || 'Sidenreng Rappang, 18 Juni 2026',
+        kepsekNama: s.RAPOR_KEPSEK_NAMA || 'Ridwan, S.S, M.Pd',
+        kepsekNip: s.RAPOR_KEPSEK_NIP || 'NIP. 198608112011011003',
+        waliAsramaNama: s.RAPOR_WALI_ASRAMA_NAMA || 'Fajri Husain, S.Pd',
+        waliAsramaNip: s.RAPOR_WALI_ASRAMA_NIP || 'NI PPPK. 199208112026221001'
+      };
+    }
+
+    function normalizeRaporPersonName(name) {
+      return String(name || '')
+        .toLowerCase()
+        .replace(/^(ustzh?\.?|ustadz(ah)?\.?|bpk\.?|ibu\.?|drs?\.?|h\.?|hj\.?)\s+/gi, '')
+        .replace(/,.*$/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getRaporRoleInfo() {
+      const user = appState.currentUser;
+      const role = user ? String(user.role || '').toLowerCase() : '';
+      const isAdmin = role === 'admin';
+      const isKepsek = role.indexOf('kepala') !== -1 || role.indexOf('kepsek') !== -1;
+      const isWaliAsuh = role.indexOf('asuh') !== -1;
+      const isWaliAsrama = role.indexOf('asrama') !== -1;
+      const canViewAll = isAdmin || isKepsek;
+      const canEditAny = isAdmin;
+      const canEditOwn = isWaliAsuh;
+      return { user: user, role: role, isAdmin: isAdmin, isKepsek: isKepsek, isWaliAsuh: isWaliAsuh, isWaliAsrama: isWaliAsrama, canViewAll: canViewAll, canEditAny: canEditAny, canEditOwn: canEditOwn };
+    }
+
+    function isSiswaOwnedByWaliAsuh(siswa, waliName) {
+      if (!siswa || !waliName) return false;
+      const sRaw = String(siswa.namaWaliAsuh || '').trim().toLowerCase();
+      const wRaw = String(waliName || '').trim().toLowerCase();
+      if (!sRaw || !wRaw) return false;
+      if (sRaw === wRaw) return true;
+      const sCore = normalizeRaporPersonName(sRaw);
+      const wCore = normalizeRaporPersonName(wRaw);
+      if (sCore.length >= 4 && wCore.length >= 4 && (sCore === wCore || sCore.indexOf(wCore) !== -1 || wCore.indexOf(sCore) !== -1)) {
+        return true;
+      }
+      return false;
+    }
+
+    function getRaporActivePeriod() {
+      const thEl = document.getElementById('filterRaporTahun');
+      const smEl = document.getElementById('filterRaporSemester');
+      return {
+        tahunAjaran: thEl ? thEl.value : '2025/2026',
+        semester: smEl ? smEl.value : 'Genap'
+      };
+    }
+
+    function makeRaporFallbackKey(tahun, sem, nisn) {
+      return 'RAPOR_FB_' + String(tahun || '').replace(/[^a-zA-Z0-9]/g, '') + '_' + String(sem || '').replace(/[^a-zA-Z0-9]/g, '') + '_' + String(nisn || '').replace(/[^a-zA-Z0-9]/g, '');
+    }
+
+    function getRaporFallbackRecordsForPeriod(tahun, sem) {
+      const s = appState.settings || {};
+      let idxList = [];
+      try { idxList = JSON.parse(s.RAPOR_FB_INDEX || '[]'); } catch (e) { idxList = []; }
+      if (!Array.isArray(idxList)) idxList = [];
+      const prefix = 'RAPOR_FB_' + String(tahun || '').replace(/[^a-zA-Z0-9]/g, '') + '_' + String(sem || '').replace(/[^a-zA-Z0-9]/g, '') + '_';
+      const out = [];
+      idxList.forEach(function (k) {
+        if (String(k).indexOf(prefix) === 0 && s[k]) {
+          try {
+            const parsed = JSON.parse(s[k]);
+            if (parsed && parsed.nisn) out.push(parsed);
+          } catch (e) {}
+        }
+      });
+      return out;
+    }
+
+    function mergeRaporListWithFallback(nativeList, tahun, sem) {
+      const map = {};
+      (Array.isArray(nativeList) ? nativeList : []).forEach(function (r) {
+        if (r && r.nisn) map[String(r.nisn).trim()] = r;
+      });
+      getRaporFallbackRecordsForPeriod(tahun, sem).forEach(function (fbRec) {
+        const key = String(fbRec.nisn || '').trim();
+        if (!key) return;
+        const cur = map[key];
+        if (!cur || (Number(fbRec.savedTs || 0) >= Number(cur.savedTs || 0) && fbRec.totalTerisi >= (cur.totalTerisi || 0))) {
+          map[key] = fbRec;
+        }
+      });
+      return Object.keys(map).map(function (k) { return map[k]; });
+    }
+
+    function clearRaporFallbackKey(tahun, sem, nisn) {
+      const s = appState.settings || {};
+      const key = makeRaporFallbackKey(tahun, sem, nisn);
+      if (!s[key]) return;
+      let idxList = [];
+      try { idxList = JSON.parse(s.RAPOR_FB_INDEX || '[]'); } catch (e) { idxList = []; }
+      idxList = Array.isArray(idxList) ? idxList.filter(function (x) { return x !== key; }) : [];
+      const patch = { RAPOR_FB_INDEX: JSON.stringify(idxList) };
+      patch[key] = '';
+      appState.settings = Object.assign(appState.settings || {}, patch);
+      callBackend('apiUpdateSettings', patch, function () {});
+    }
+
+    function initAndRenderRaporMenu() {
+      const roleInfo = getRaporRoleInfo();
+      const scopeBadge = document.getElementById('raporScopeBadge');
+      const waliWrap = document.getElementById('filterRaporWaliWrap');
+      const asramaNotice = document.getElementById('raporWaliAsramaNotice');
+
+      if (scopeBadge) {
+        if (roleInfo.isAdmin) scopeBadge.innerText = 'Akses Penuh Admin (Semua Siswa)';
+        else if (roleInfo.isKepsek) scopeBadge.innerText = 'Akses Kepala Sekolah (Semua Siswa)';
+        else if (roleInfo.isWaliAsuh) scopeBadge.innerText = 'Siswa Binaan: ' + (roleInfo.user ? roleInfo.user.namaLengkap : '-');
+        else scopeBadge.innerText = 'Mode Pemantauan Progres';
+      }
+      if (waliWrap) waliWrap.classList.toggle('hidden', !roleInfo.canViewAll);
+      if (asramaNotice) asramaNotice.classList.toggle('hidden', !roleInfo.isWaliAsrama);
+      toggleBtn('btnRaporSettingsAdmin', roleInfo.isAdmin);
+
+      if (!appState.cache.siswa) {
+        fetchSiswaData(function () { fetchRaporData(false); }, false);
+      } else {
+        fetchRaporData(false);
+      }
+      if (!appState.cache.wali) fetchWaliData(false);
+      if (!appState.cache.sakit) fetchSakitData(false);
+      if (!appState.cache.izin) fetchIzinData(false);
+      if (roleInfo.isWaliAsrama && appState.raporSubTab === 'daftar') {
+        switchRaporSubTab('progres');
+      }
+    }
+
+    function onRaporPeriodChange() {
+      appState.cache.rapor = null;
+      fetchRaporData(true);
+    }
+
+    function switchRaporSubTab(tab) {
+      appState.raporSubTab = tab;
+      const tDaftar = document.getElementById('tabRaporDaftar');
+      const tProgres = document.getElementById('tabRaporProgres');
+      const pDaftar = document.getElementById('subtab-rapor-daftar');
+      const pProgres = document.getElementById('subtab-rapor-progres');
+
+      if (tab === 'daftar') {
+        if (tDaftar) tDaftar.className = 'esi-tab-btn is-active';
+        if (tProgres) tProgres.className = 'esi-tab-btn';
+        if (pDaftar) pDaftar.classList.remove('hidden');
+        if (pProgres) pProgres.classList.add('hidden');
+      } else {
+        if (tProgres) tProgres.className = 'esi-tab-btn is-active';
+        if (tDaftar) tDaftar.className = 'esi-tab-btn';
+        if (pProgres) pProgres.classList.remove('hidden');
+        if (pDaftar) pDaftar.classList.add('hidden');
+      }
+      renderRaporViews();
+    }
+
+    function fetchRaporData(forceRefresh) {
+      const period = getRaporActivePeriod();
+      const cacheKey = period.tahunAjaran + '|' + period.semester;
+      if (!forceRefresh && appState.cache.rapor && appState.cache.rapor.key === cacheKey) {
+        renderRaporViews();
+        return;
+      }
+
+      callBackend('apiGetRaporList', [period.tahunAjaran, period.semester], function (res) {
+        let nativeList = [];
+        if (res && res.success && Array.isArray(res.data)) {
+          nativeList = res.data;
+        }
+        const merged = mergeRaporListWithFallback(nativeList, period.tahunAjaran, period.semester);
+        appState.cache.rapor = { key: cacheKey, data: merged };
+        renderRaporViews();
+      }, function () {
+        const merged = mergeRaporListWithFallback([], period.tahunAjaran, period.semester);
+        appState.cache.rapor = { key: cacheKey, data: merged };
+        renderRaporViews();
+      });
+    }
+
+    function getRaporRecordMap() {
+      const map = {};
+      const list = (appState.cache.rapor && Array.isArray(appState.cache.rapor.data)) ? appState.cache.rapor.data : [];
+      list.forEach(function (r) {
+        if (r && r.nisn) map[String(r.nisn).trim()] = r;
+      });
+      return map;
+    }
+
+    function populateRaporWaliFilterDropdown(allSiswa) {
+      const sel = document.getElementById('filterRaporWali');
+      if (!sel) return;
+      const curVal = sel.value;
+      const namesSet = {};
+      (allSiswa || []).forEach(function (s) {
+        const n = String(s.namaWaliAsuh || '').trim();
+        if (n && n !== '-') namesSet[n] = true;
+      });
+      const names = Object.keys(namesSet).sort();
+      let html = '<option value="">Semua Wali Asuh (' + names.length + ')</option>';
+      names.forEach(function (n) {
+        html += '<option value="' + escapeNotifHtml(n) + '">' + escapeNotifHtml(n) + '</option>';
+      });
+      sel.innerHTML = html;
+      if (curVal && namesSet[curVal]) sel.value = curVal;
+    }
+
+    function renderRaporViews() {
+      const allSiswa = Array.isArray(appState.cache.siswa) ? appState.cache.siswa : [];
+      const recMap = getRaporRecordMap();
+      const roleInfo = getRaporRoleInfo();
+
+      populateRaporWaliFilterDropdown(allSiswa);
+      renderRaporProgresTable(allSiswa, recMap, roleInfo);
+      renderRaporDaftarTable(allSiswa, recMap, roleInfo);
+    }
+
+    function renderRaporDaftarTable(allSiswa, recMap, roleInfo) {
+      const tbody = document.getElementById('tbodyRaporDaftar');
+      if (!tbody) return;
+
+      // Filter hak akses peran: Wali Asuh hanya melihat siswa binaannya sendiri; Admin & Kepsek lihat semua
+      let scopedSiswa = [];
+      if (roleInfo.canViewAll) {
+        scopedSiswa = allSiswa.slice();
+      } else if (roleInfo.isWaliAsuh && roleInfo.user) {
+        scopedSiswa = allSiswa.filter(function (s) {
+          return isSiswaOwnedByWaliAsuh(s, roleInfo.user.namaLengkap);
+        });
+      } else {
+        scopedSiswa = [];
+      }
+
+      // Hitung KPI cakupan aktif (sebelum filter cari/status)
+      let cntLengkap = 0;
+      let cntSebagian = 0;
+      let cntKosong = 0;
+      scopedSiswa.forEach(function (s) {
+        const rec = recMap[String(s.nisn || '').trim()];
+        const filled = rec ? (parseInt(rec.totalTerisi, 10) || 0) : 0;
+        if (filled >= 56) cntLengkap++;
+        else if (filled > 0) cntSebagian++;
+        else cntKosong++;
+      });
+
+      const elTot = document.getElementById('statRaporTotal');
+      const elL = document.getElementById('statRaporLengkap');
+      const elS = document.getElementById('statRaporSebagian');
+      const elK = document.getElementById('statRaporKosong');
+      if (elTot) elTot.innerText = scopedSiswa.length;
+      if (elL) elL.innerText = cntLengkap;
+      if (elS) elS.innerText = cntSebagian;
+      if (elK) elK.innerText = cntKosong;
+
+      // Terapkan filter UI
+      const fWali = (document.getElementById('filterRaporWali') ? document.getElementById('filterRaporWali').value : '').trim().toLowerCase();
+      const fStatus = (document.getElementById('filterRaporStatus') ? document.getElementById('filterRaporStatus').value : '').trim();
+      const fSearch = (document.getElementById('filterRaporSearch') ? document.getElementById('filterRaporSearch').value : '').trim().toLowerCase();
+
+      const filtered = scopedSiswa.filter(function (s) {
+        const rec = recMap[String(s.nisn || '').trim()];
+        const filled = rec ? (parseInt(rec.totalTerisi, 10) || 0) : 0;
+        const statusStr = filled >= 56 ? 'Lengkap' : (filled > 0 ? 'Belum Lengkap' : 'Belum Diisi');
+        if (roleInfo.canViewAll && fWali && String(s.namaWaliAsuh || '').trim().toLowerCase() !== fWali) return false;
+        if (fStatus && statusStr !== fStatus) return false;
+        if (fSearch) {
+          const hay = (String(s.nama || '') + ' ' + String(s.nisn || '') + ' ' + String(s.noKamar || '') + ' ' + String(s.namaWaliAsuh || '')).toLowerCase();
+          if (hay.indexOf(fSearch) === -1) return false;
+        }
+        return true;
+      });
+
+      tbody.innerHTML = '';
+      if (filtered.length === 0) {
+        let emptyMsg = 'Tidak ada data siswa yang cocok dengan filter.';
+        if (roleInfo.isWaliAsuh && scopedSiswa.length === 0) {
+          emptyMsg = 'Belum ada siswa binaan yang terhubung ke nama Wali Asuh "' + escapeNotifHtml(roleInfo.user ? roleInfo.user.namaLengkap : '') + '". Pastikan kolom Wali Asuh pada Menu Data Siswa sesuai.';
+        } else if (roleInfo.isWaliAsrama) {
+          emptyMsg = 'Akun Wali Asrama dapat memantau kelengkapan rapor seluruh Wali Asuh melalui tab "2. Progres Pengisian Wali Asuh".';
+        }
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 px-4 text-center text-slate-400 text-xs">' + emptyMsg + '</td></tr>';
+        return;
+      }
+
+      filtered.forEach(function (s, idx) {
+        const nisn = String(s.nisn || '').trim();
+        const rec = recMap[nisn];
+        const filled = rec ? (parseInt(rec.totalTerisi, 10) || 0) : 0;
+        const pct = Math.round((filled / 56) * 100);
+        const avg = rec && rec.rataRataSkor ? Number(rec.rataRataSkor).toFixed(1) : '-';
+        const pred = rec && rec.predikatAkhir && rec.predikatAkhir !== '-' ? rec.predikatAkhir : '-';
+        const predCls = getRaporPredikatBadgeClass(pred);
+
+        let statusBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Belum Diisi</span>';
+        let barColor = 'bg-slate-300';
+        if (filled >= 56) {
+          statusBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Lengkap</span>';
+          barColor = 'bg-emerald-500';
+        } else if (filled > 0) {
+          statusBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Belum Lengkap</span>';
+          barColor = 'bg-amber-500';
+        }
+
+        const canEditRow = roleInfo.canEditAny || (roleInfo.canEditOwn && isSiswaOwnedByWaliAsuh(s, roleInfo.user ? roleInfo.user.namaLengkap : ''));
+        const safeNisnAttr = escapeNotifHtml(nisn);
+
+        let actionBtns = '<div class="flex flex-wrap items-center justify-center gap-1.5">';
+        if (canEditRow) {
+          actionBtns += '<button type="button" data-nisn="' + safeNisnAttr + '" onclick="openInputRaporByNisn(this.getAttribute(\'data-nisn\'))" class="px-2.5 py-1.5 rounded-lg bg-navy hover:bg-navy-700 text-white text-[11px] font-bold shadow-sm transition">' + (filled > 0 ? 'Edit Nilai' : 'Isi Rapor') + '</button>';
+        }
+        actionBtns += '<button type="button" data-nisn="' + safeNisnAttr + '" onclick="openPreviewRaporByNisn(this.getAttribute(\'data-nisn\'))" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition">Pratinjau &amp; Cetak</button>';
+        actionBtns += '</div>';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML =
+          '<td class="py-2.5 px-3 text-center font-semibold text-slate-500">' + (idx + 1) + '</td>' +
+          '<td class="py-2.5 px-4">' +
+            '<div class="font-bold text-slate-900">' + escapeNotifHtml(s.nama) + '</div>' +
+            '<div class="text-[11px] font-mono text-slate-500">NISN: ' + escapeNotifHtml(nisn) + '</div>' +
+          '</td>' +
+          '<td class="py-2.5 px-3 text-slate-700 font-medium">' + escapeNotifHtml(s.noKamar || '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-slate-700 font-semibold">' + escapeNotifHtml(s.namaWaliAsuh || '-') + '</td>' +
+          '<td class="py-2.5 px-3">' +
+            '<div class="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1"><span>' + filled + ' / 56</span><span>' + pct + '%</span></div>' +
+            '<div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ' + barColor + ' rounded-full transition-all" style="width:' + pct + '%"></div></div>' +
+          '</td>' +
+          '<td class="py-2.5 px-3 text-center">' +
+            '<span class="font-bold text-slate-800 mr-1">' + avg + '</span>' +
+            '<span class="inline-block px-2 py-0.5 rounded-md border text-[11px] font-extrabold ' + predCls + '">' + pred + '</span>' +
+          '</td>' +
+          '<td class="py-2.5 px-3 text-center">' + statusBadge + '</td>' +
+          '<td class="py-2.5 px-4 text-center">' + actionBtns + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderRaporProgresTable(allSiswa, recMap, roleInfo) {
+      const tbody = document.getElementById('tbodyRaporProgres');
+      if (!tbody) return;
+
+      const waliGroups = {};
+      (allSiswa || []).forEach(function (s) {
+        const wName = String(s.namaWaliAsuh || '').trim() || 'Belum Ditentukan';
+        if (!waliGroups[wName]) {
+          waliGroups[wName] = { nama: wName, total: 0, lengkap: 0, sebagian: 0, kosong: 0 };
+        }
+        waliGroups[wName].total++;
+        const rec = recMap[String(s.nisn || '').trim()];
+        const filled = rec ? (parseInt(rec.totalTerisi, 10) || 0) : 0;
+        if (filled >= 56) waliGroups[wName].lengkap++;
+        else if (filled > 0) waliGroups[wName].sebagian++;
+        else waliGroups[wName].kosong++;
+      });
+
+      const list = Object.keys(waliGroups).map(function (k) {
+        const g = waliGroups[k];
+        g.pct = g.total > 0 ? Math.round((g.lengkap / g.total) * 100) : 0;
+        g.isComplete = g.total > 0 && g.lengkap === g.total;
+        return g;
+      }).sort(function (a, b) {
+        if (a.isComplete !== b.isComplete) return a.isComplete ? 1 : -1; // Belum Lengkap tampil lebih dulu agar mudah dipantau
+        if (a.pct !== b.pct) return a.pct - b.pct;
+        return a.nama.localeCompare(b.nama);
+      });
+
+      let waliCompleteCount = 0;
+      let totalSiswaAll = 0;
+      let totalLengkapAll = 0;
+      list.forEach(function (g) {
+        if (g.isComplete) waliCompleteCount++;
+        totalSiswaAll += g.total;
+        totalLengkapAll += g.lengkap;
+      });
+      const globalPct = totalSiswaAll > 0 ? Math.round((totalLengkapAll / totalSiswaAll) * 100) : 0;
+
+      const elWTotal = document.getElementById('statProgTotalWali');
+      const elWLeng = document.getElementById('statProgWaliLengkap');
+      const elWBel = document.getElementById('statProgWaliBelum');
+      const elRatio = document.getElementById('statProgSiswaRatio');
+      const elBadge = document.getElementById('badgeProgresWaliCount');
+      if (elWTotal) elWTotal.innerText = list.length;
+      if (elWLeng) elWLeng.innerText = waliCompleteCount;
+      if (elWBel) elWBel.innerText = Math.max(0, list.length - waliCompleteCount);
+      if (elRatio) elRatio.innerText = totalLengkapAll + ' / ' + totalSiswaAll;
+      if (elBadge) elBadge.innerText = globalPct + '%';
+
+      tbody.innerHTML = '';
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400 text-xs">Belum ada data siswa &amp; Wali Asuh untuk dihitung progresnya.</td></tr>';
+        return;
+      }
+
+      list.forEach(function (g, idx) {
+        const isCurrentUserWali = roleInfo.isWaliAsuh && roleInfo.user && isSiswaOwnedByWaliAsuh({ namaWaliAsuh: g.nama }, roleInfo.user.namaLengkap);
+        const sisa = g.total - g.lengkap;
+        const barColor = g.isComplete ? 'bg-emerald-500' : (g.pct >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+        const statusHtml = g.isComplete
+          ? '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">Sudah Lengkap</span>'
+          : '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300">Belum Lengkap (Kurang ' + sisa + ' Siswa)</span>';
+
+        const tr = document.createElement('tr');
+        tr.className = isCurrentUserWali ? 'bg-teal-50/40 hover:bg-teal-50/70 transition' : 'hover:bg-slate-50 transition';
+        const clickableName = roleInfo.canViewAll
+          ? '<button type="button" data-wali="' + escapeNotifHtml(g.nama) + '" onclick="filterDaftarByWaliAsuhFromProgres(this.getAttribute(\'data-wali\'))" class="text-left font-bold text-navy hover:underline">' + escapeNotifHtml(g.nama) + '</button>'
+          : '<span class="font-bold text-slate-900">' + escapeNotifHtml(g.nama) + '</span>';
+
+        tr.innerHTML =
+          '<td class="py-3 px-3 text-center font-semibold text-slate-500">' + (idx + 1) + '</td>' +
+          '<td class="py-3 px-4">' + clickableName + (isCurrentUserWali ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-extrabold">Anda</span>' : '') + '</td>' +
+          '<td class="py-3 px-3 text-center font-bold text-slate-800">' + g.total + ' Siswa</td>' +
+          '<td class="py-3 px-3 text-center font-bold text-emerald-700">' + g.lengkap + '</td>' +
+          '<td class="py-3 px-3 text-center font-bold text-amber-700">' + g.sebagian + '</td>' +
+          '<td class="py-3 px-3 text-center font-bold text-rose-700">' + g.kosong + '</td>' +
+          '<td class="py-3 px-4">' +
+            '<div class="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1"><span>' + g.lengkap + ' / ' + g.total + ' Lengkap</span><span>' + g.pct + '%</span></div>' +
+            '<div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ' + barColor + ' rounded-full transition-all" style="width:' + g.pct + '%"></div></div>' +
+          '</td>' +
+          '<td class="py-3 px-3 text-center">' + statusHtml + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterDaftarByWaliAsuhFromProgres(waliName) {
+      const sel = document.getElementById('filterRaporWali');
+      if (sel) sel.value = waliName || '';
+      switchRaporSubTab('daftar');
+    }
+
+    function computeAutoKetidakhadiran(siswa) {
+      const nisn = String(siswa.nisn || '').trim();
+      const namaLow = String(siswa.nama || '').trim().toLowerCase();
+      let sakitCnt = 0;
+      let izinCnt = 0;
+      let alpaCnt = 0;
+
+      (appState.cache.sakit || []).forEach(function (it) {
+        if ((nisn && String(it.nisn || '').trim() === nisn) || (namaLow && String(it.nama || '').trim().toLowerCase() === namaLow)) {
+          const lamaMatch = String(it.lamaSakit || '').match(/(\d+)/);
+          sakitCnt += lamaMatch ? Math.max(1, parseInt(lamaMatch[1], 10)) : 1;
+        }
+      });
+      (appState.cache.izin || []).forEach(function (it) {
+        if ((nisn && String(it.nisn || '').trim() === nisn) || (namaLow && String(it.nama || '').trim().toLowerCase() === namaLow)) {
+          izinCnt++;
+        }
+      });
+      (appState.cache.riwayatAbsensi || []).forEach(function (it) {
+        if (String(it.status || '').toLowerCase() === 'alpa' &&
+            ((nisn && String(it.nisn || '').trim() === nisn) || (namaLow && String(it.nama || '').trim().toLowerCase() === namaLow))) {
+          alpaCnt++;
+        }
+      });
+      return { sakit: sakitCnt, izin: izinCnt, alpa: alpaCnt };
+    }
+
+    function autoFillKetidakhadiranRapor() {
+      const siswa = (appState.cache.siswa || []).find(function (s) { return String(s.nisn || '').trim() === appState.raporEditingNisn; });
+      if (!siswa) return;
+      const calc = computeAutoKetidakhadiran(siswa);
+      document.getElementById('raporInputSakit').value = calc.sakit;
+      document.getElementById('raporInputIzin').value = calc.izin;
+      document.getElementById('raporInputAlpa').value = calc.alpa;
+      showToast('Ketidakhadiran dihitung otomatis dari catatan Sakit/Izin/Absensi e-SIWALI.', 'info');
+    }
+
+    function openInputRaporByNisn(nisn) {
+      const cleanNisn = String(nisn || '').trim();
+      const siswa = (appState.cache.siswa || []).find(function (s) { return String(s.nisn || '').trim() === cleanNisn; });
+      if (!siswa) {
+        showToast('Data siswa tidak ditemukan.', 'error');
+        return;
+      }
+
+      const roleInfo = getRaporRoleInfo();
+      const allowed = roleInfo.canEditAny || (roleInfo.canEditOwn && isSiswaOwnedByWaliAsuh(siswa, roleInfo.user ? roleInfo.user.namaLengkap : ''));
+      if (!allowed) {
+        showToast('Anda hanya dapat mengisi rapor siswa binaan Anda sendiri.', 'warning');
+        return;
+      }
+
+      const period = getRaporActivePeriod();
+      const recMap = getRaporRecordMap();
+      const existing = recMap[cleanNisn];
+
+      appState.raporEditingNisn = cleanNisn;
+      appState.raporActiveGroup = 'ALL';
+      appState.raporWorkingNilai = {};
+
+      if (existing && existing.nilai && typeof existing.nilai === 'object') {
+        Object.keys(existing.nilai).forEach(function (k) {
+          const e = existing.nilai[k];
+          if (e) {
+            appState.raporWorkingNilai[k] = {
+              skor: e.skor || '',
+              predikat: e.predikat || '',
+              deskripsi: e.deskripsi || ''
+            };
+          }
+        });
+      }
+
+      document.getElementById('raporInputNisn').value = cleanNisn;
+      document.getElementById('raporModalPeriodBadge').innerText = period.tahunAjaran + ' • Semester ' + period.semester;
+      document.getElementById('raporModalNamaSiswa').innerText = siswa.nama || '-';
+      document.getElementById('raporModalNisn').innerText = cleanNisn;
+      document.getElementById('raporModalKamar').innerText = siswa.noKamar || '-';
+      document.getElementById('raporModalWali').innerText = siswa.namaWaliAsuh || '-';
+
+      document.getElementById('raporInputFase').value = (existing && existing.fase) || 'E';
+      document.getElementById('raporInputJenjang').value = (existing && existing.jenjang) || 'SRMA';
+      document.getElementById('raporInputProgram').value = (existing && existing.program) || 'Persiapan';
+
+      const autoAbs = computeAutoKetidakhadiran(siswa);
+      const absSrc = (existing && existing.ketidakhadiran) ? existing.ketidakhadiran : autoAbs;
+      document.getElementById('raporInputSakit').value = absSrc.sakit !== undefined ? absSrc.sakit : autoAbs.sakit;
+      document.getElementById('raporInputIzin').value = absSrc.izin !== undefined ? absSrc.izin : autoAbs.izin;
+      document.getElementById('raporInputAlpa').value = absSrc.alpa !== undefined ? absSrc.alpa : autoAbs.alpa;
+
+      filterRaporFormGroup('ALL');
+      updateRaporModalLiveStats();
+      document.getElementById('modalInputRapor').classList.remove('hidden');
+    }
+
+    function closeModalInputRapor() {
+      document.getElementById('modalInputRapor').classList.add('hidden');
+    }
+
+    function filterRaporFormGroup(grp) {
+      appState.raporActiveGroup = grp || 'ALL';
+      const btns = document.querySelectorAll('#raporIndikatorTabs .rapor-grp-btn');
+      btns.forEach(function (b) {
+        const g = b.getAttribute('data-rgroup');
+        if (g === appState.raporActiveGroup) {
+          b.className = 'rapor-grp-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy text-white transition';
+        } else {
+          b.className = 'rapor-grp-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderRaporFormItems();
+    }
+
+    function renderRaporFormItems() {
+      const container = document.getElementById('raporFormItemsContainer');
+      if (!container) return;
+
+      const items = RAPOR_RUBRIK_56.filter(function (r) {
+        return appState.raporActiveGroup === 'ALL' || r.grp === appState.raporActiveGroup;
+      });
+
+      // Kelompokkan per indikator -> sub_indikator
+      const grouped = [];
+      const idxMap = {};
+      items.forEach(function (r) {
+        const k = r.grp + '::' + r.sub;
+        if (!idxMap[k]) {
+          idxMap[k] = { grp: r.grp, ind: r.ind, sub: r.sub, rows: [] };
+          grouped.push(idxMap[k]);
+        }
+        idxMap[k].rows.push(r);
+      });
+
+      let html = '';
+      grouped.forEach(function (g) {
+        html += '<div class="rounded-xl border border-slate-200 overflow-hidden bg-white shadow-sm">';
+        html += '<div class="px-3.5 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">';
+        html += '<div><div class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700">Indikator ' + escapeNotifHtml(g.grp) + ': ' + escapeNotifHtml(g.ind) + '</div><div class="text-xs font-extrabold text-slate-900">' + escapeNotifHtml(g.sub) + '</div></div>';
+        html += '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">' + g.rows.length + ' Butir</span>';
+        html += '</div>';
+        html += '<div class="divide-y divide-slate-100">';
+
+        g.rows.forEach(function (r) {
+          const valObj = appState.raporWorkingNilai[r.id] || { skor: '', predikat: '', deskripsi: '' };
+          const pred = valObj.predikat || '';
+          const predCls = getRaporPredikatBadgeClass(pred);
+          html += '<div class="p-3 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">';
+          html += '<div class="lg:col-span-4">';
+          html += '<span class="inline-block font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-navy/10 text-navy border border-navy/20 mb-1">' + escapeNotifHtml(r.id) + '</span>';
+          html += '<div class="text-xs font-bold text-slate-800 leading-snug">' + escapeNotifHtml(r.det) + '</div>';
+          html += '</div>';
+
+          html += '<div class="lg:col-span-2 flex items-center gap-2">';
+          html += '<input type="number" min="1" max="100" id="rSkor_' + r.id + '" value="' + escapeNotifHtml(valObj.skor) + '" placeholder="1-100" oninput="onRaporScoreInput(\'' + r.id + '\', this.value)" class="w-20 px-2.5 py-1.5 border border-slate-300 rounded-lg font-extrabold text-center text-xs bg-white focus:ring-2 focus:ring-navy focus:outline-none">';
+          html += '<span id="rPred_' + r.id + '" class="inline-flex items-center justify-center min-w-[2.25rem] px-2 py-1 rounded-lg border text-xs font-black ' + predCls + '">' + (pred || '-') + '</span>';
+          html += '</div>';
+
+          html += '<div class="lg:col-span-6 space-y-1">';
+          html += '<div class="flex items-center justify-between">';
+          html += '<span class="text-[10px] font-bold text-slate-500">Deskripsi Nilai (' + escapeNotifHtml(r.id) + ')</span>';
+          html += '<button type="button" onclick="resetRaporItemDesc(\'' + r.id + '\')" class="text-[10px] font-bold text-teal-700 hover:underline">Auto Deskripsi</button>';
+          html += '</div>';
+          html += '<textarea id="rDesc_' + r.id + '" rows="2" oninput="onRaporDescInput(\'' + r.id + '\', this.value)" placeholder="Otomatis terisi saat nilai 1–100 dimasukkan..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs leading-relaxed bg-white focus:ring-2 focus:ring-navy focus:outline-none">' + escapeNotifHtml(valObj.deskripsi) + '</textarea>';
+          html += '</div>';
+
+          html += '</div>';
+        });
+
+        html += '</div></div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function onRaporScoreInput(idNilai, rawVal) {
+      let cleanStr = String(rawVal || '').trim();
+      if (!cleanStr) {
+        delete appState.raporWorkingNilai[idNilai];
+        const pEl = document.getElementById('rPred_' + idNilai);
+        const dEl = document.getElementById('rDesc_' + idNilai);
+        if (pEl) { pEl.innerText = '-'; pEl.className = 'inline-flex items-center justify-center min-w-[2.25rem] px-2 py-1 rounded-lg border text-xs font-black ' + getRaporPredikatBadgeClass(''); }
+        if (dEl) dEl.value = '';
+        updateRaporModalLiveStats();
+        return;
+      }
+
+      let num = parseInt(cleanStr, 10);
+      if (isNaN(num)) return;
+      if (num > 100) {
+        num = 100;
+        const inp = document.getElementById('rSkor_' + idNilai);
+        if (inp) inp.value = 100;
+      }
+      if (num < 1) num = 1;
+
+      const info = getRaporPredikatFromScore(num);
+      const prev = appState.raporWorkingNilai[idNilai];
+      const predChanged = !prev || prev.predikat !== info.predikat || !String(prev.deskripsi || '').trim();
+      const autoDesc = predChanged ? generateDeskripsiRaporById(idNilai, info.predikat) : prev.deskripsi;
+
+      appState.raporWorkingNilai[idNilai] = {
+        skor: num,
+        predikat: info.predikat,
+        deskripsi: autoDesc
+      };
+
+      const pEl = document.getElementById('rPred_' + idNilai);
+      const dEl = document.getElementById('rDesc_' + idNilai);
+      if (pEl) {
+        pEl.innerText = info.predikat;
+        pEl.className = 'inline-flex items-center justify-center min-w-[2.25rem] px-2 py-1 rounded-lg border text-xs font-black ' + getRaporPredikatBadgeClass(info.predikat);
+      }
+      if (dEl && predChanged) dEl.value = autoDesc;
+
+      updateRaporModalLiveStats();
+    }
+
+    function onRaporDescInput(idNilai, textVal) {
+      if (!appState.raporWorkingNilai[idNilai]) {
+        appState.raporWorkingNilai[idNilai] = { skor: '', predikat: '', deskripsi: textVal };
+      } else {
+        appState.raporWorkingNilai[idNilai].deskripsi = textVal;
+      }
+    }
+
+    function resetRaporItemDesc(idNilai) {
+      const entry = appState.raporWorkingNilai[idNilai];
+      if (!entry || !entry.predikat) {
+        showToast('Masukkan nilai angka (1–100) terlebih dahulu untuk membuat deskripsi otomatis.', 'warning');
+        return;
+      }
+      const desc = generateDeskripsiRaporById(idNilai, entry.predikat);
+      entry.deskripsi = desc;
+      const dEl = document.getElementById('rDesc_' + idNilai);
+      if (dEl) dEl.value = desc;
+    }
+
+    function quickFillEmptyRaporScores(defaultScore) {
+      const info = getRaporPredikatFromScore(defaultScore);
+      let countFilled = 0;
+      RAPOR_RUBRIK_56.forEach(function (r) {
+        const cur = appState.raporWorkingNilai[r.id];
+        if (!cur || !cur.skor) {
+          appState.raporWorkingNilai[r.id] = {
+            skor: defaultScore,
+            predikat: info.predikat,
+            deskripsi: generateDeskripsiRaporById(r.id, info.predikat)
+          };
+          countFilled++;
+        }
+      });
+      renderRaporFormItems();
+      updateRaporModalLiveStats();
+      showToast(countFilled > 0 ? (countFilled + ' butir kosong diisi cepat dengan nilai ' + defaultScore + ' (' + info.predikat + '). Silakan sesuaikan butir yang perlu diubah.') : 'Seluruh 56 butir sudah terisi.', 'info');
+    }
+
+    function updateRaporModalLiveStats() {
+      let filled = 0;
+      let sum = 0;
+      RAPOR_RUBRIK_56.forEach(function (r) {
+        const e = appState.raporWorkingNilai[r.id];
+        const sk = e ? Number(e.skor) : 0;
+        if (sk >= 1 && sk <= 100) {
+          filled++;
+          sum += sk;
+        }
+      });
+      const avg = filled > 0 ? (Math.round((sum / filled) * 10) / 10) : 0;
+      const pInfo = filled > 0 ? getRaporPredikatFromScore(avg) : { predikat: '-', label: '-' };
+
+      const pEl = document.getElementById('raporModalLiveProgress');
+      const aEl = document.getElementById('raporModalLiveAvg');
+      if (pEl) {
+        pEl.innerText = filled + ' / 56 Terisi' + (filled >= 56 ? ' (Lengkap)' : '');
+        pEl.className = filled >= 56 ? 'text-xs font-extrabold text-emerald-300' : 'text-xs font-extrabold text-amber-300';
+      }
+      if (aEl) {
+        aEl.innerText = 'Rata-rata: ' + (filled > 0 ? avg : '-') + ' (Predikat ' + pInfo.predikat + ')';
+      }
+    }
+
+    function buildRaporSavePayload() {
+      const nisn = appState.raporEditingNisn;
+      const siswa = (appState.cache.siswa || []).find(function (s) { return String(s.nisn || '').trim() === nisn; }) || {};
+      const period = getRaporActivePeriod();
+      const cleanNilai = {};
+      let filled = 0;
+      let sum = 0;
+
+      RAPOR_RUBRIK_56.forEach(function (r) {
+        const e = appState.raporWorkingNilai[r.id];
+        const sk = e ? Number(e.skor) : 0;
+        if (sk >= 1 && sk <= 100) {
+          const pInfo = getRaporPredikatFromScore(sk);
+          const desc = String(e.deskripsi || '').trim() || generateDeskripsiRaporById(r.id, pInfo.predikat);
+          cleanNilai[r.id] = { skor: sk, predikat: pInfo.predikat, deskripsi: desc };
+          filled++;
+          sum += sk;
+        }
+      });
+
+      const avg = filled > 0 ? Math.round((sum / filled) * 10) / 10 : 0;
+      const pAkhir = filled > 0 ? getRaporPredikatFromScore(avg).predikat : '-';
+      const statusLengkap = filled >= 56 ? 'Lengkap' : (filled > 0 ? 'Belum Lengkap' : 'Belum Diisi');
+
+      return {
+        tahunAjaran: period.tahunAjaran,
+        semester: period.semester,
+        nisn: nisn,
+        namaSiswa: siswa.nama || '',
+        noKamar: siswa.noKamar || '',
+        namaWaliAsuh: siswa.namaWaliAsuh || '',
+        fase: (document.getElementById('raporInputFase').value || 'E').trim(),
+        jenjang: (document.getElementById('raporInputJenjang').value || 'SRMA').trim(),
+        program: (document.getElementById('raporInputProgram').value || 'Persiapan').trim(),
+        nilai: cleanNilai,
+        totalTerisi: filled,
+        statusLengkap: statusLengkap,
+        rataRataSkor: avg,
+        predikatAkhir: pAkhir,
+        ketidakhadiran: {
+          sakit: Math.max(0, parseInt(document.getElementById('raporInputSakit').value, 10) || 0),
+          izin: Math.max(0, parseInt(document.getElementById('raporInputIzin').value, 10) || 0),
+          alpa: Math.max(0, parseInt(document.getElementById('raporInputAlpa').value, 10) || 0)
+        },
+        catatanWali: '',
+        petugas: appState.currentUser ? appState.currentUser.namaLengkap : 'Wali Asuh',
+        updatedAt: getWitaDateDisplay() + ' ' + getWitaTimeString(),
+        savedTs: Date.now()
+      };
+    }
+
+    function upsertRaporIntoCache(record) {
+      const period = getRaporActivePeriod();
+      const cacheKey = period.tahunAjaran + '|' + period.semester;
+      if (!appState.cache.rapor || appState.cache.rapor.key !== cacheKey) {
+        appState.cache.rapor = { key: cacheKey, data: [] };
+      }
+      const list = appState.cache.rapor.data;
+      const idx = list.findIndex(function (r) { return String(r.nisn || '').trim() === String(record.nisn || '').trim(); });
+      if (idx !== -1) list[idx] = record;
+      else list.push(record);
+    }
+
+    function saveRaporFallbackViaSettings(payload, onDone) {
+      const s = appState.settings || {};
+      const key = makeRaporFallbackKey(payload.tahunAjaran, payload.semester, payload.nisn);
+      let idxList = [];
+      try { idxList = JSON.parse(s.RAPOR_FB_INDEX || '[]'); } catch (e) { idxList = []; }
+      if (!Array.isArray(idxList)) idxList = [];
+      if (idxList.indexOf(key) === -1) idxList.push(key);
+
+      const compactRec = Object.assign({}, payload);
+      const serialized = JSON.stringify(compactRec);
+      const patch = { RAPOR_FB_INDEX: JSON.stringify(idxList) };
+      patch[key] = serialized;
+
+      callBackend('apiUpdateSettings', patch, function (res) {
+        if (res && res.success) {
+          appState.settings = Object.assign(appState.settings || {}, patch);
+          invalidateLocalCache('initialData');
+          onDone(true, 'Rapor Keasramaan ' + payload.namaSiswa + ' berhasil disimpan (' + payload.totalTerisi + '/56 butir — ' + payload.statusLengkap + ')!', compactRec);
+        } else {
+          onDone(false, (res && res.message) ? res.message : 'Gagal menyimpan rapor via fallback.', null);
+        }
+      }, function () {
+        onDone(false, 'Koneksi gagal saat menyimpan data rapor.', null);
+      });
+    }
+
+    function submitRaporSiswa(openPrintAfter) {
+      const payload = buildRaporSavePayload();
+      const btn = document.getElementById('btnSaveRapor');
+      const btnP = document.getElementById('btnSaveAndPrintRapor');
+      if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan...'; }
+      if (btnP) { btnP.disabled = true; }
+
+      const restoreBtns = function () {
+        if (btn) { btn.disabled = false; btn.innerText = 'Simpan Nilai Rapor'; }
+        if (btnP) { btnP.disabled = false; }
+      };
+
+      callBackend('apiSaveRaporSiswa', payload, function (res) {
+        if (res && res.success) {
+          restoreBtns();
+          const savedRec = res.record || payload;
+          clearRaporFallbackKey(payload.tahunAjaran, payload.semester, payload.nisn);
+          upsertRaporIntoCache(savedRec);
+          closeModalInputRapor();
+          renderRaporViews();
+          showToast(res.message || 'Nilai rapor berhasil disimpan!', 'success');
+          if (openPrintAfter) openPreviewRaporByNisn(payload.nisn);
+        } else if (isApiNotRegisteredError(res)) {
+          saveRaporFallbackViaSettings(payload, function (ok, msg, savedRec) {
+            restoreBtns();
+            if (ok && savedRec) {
+              upsertRaporIntoCache(savedRec);
+              closeModalInputRapor();
+              renderRaporViews();
+              showToast(msg, 'success');
+              if (openPrintAfter) openPreviewRaporByNisn(payload.nisn);
+            } else {
+              showToast(msg, 'error');
+            }
+          });
+        } else {
+          restoreBtns();
+          showToast(res ? res.message : 'Gagal menyimpan rapor siswa.', 'error');
+        }
+      }, function () {
+        restoreBtns();
+      });
+    }
+
+    function openModalRaporSettings() {
+      const cfg = getRaporMetaConfig();
+      document.getElementById('setRaporKopSekolah').value = cfg.kopSekolah;
+      document.getElementById('setRaporNamaSekolah').value = cfg.namaSekolah;
+      document.getElementById('setRaporAlamat').value = cfg.alamatKop;
+      document.getElementById('setRaporTanggalCetak').value = cfg.tanggalCetak;
+      document.getElementById('setRaporKepsekNama').value = cfg.kepsekNama;
+      document.getElementById('setRaporKepsekNip').value = cfg.kepsekNip;
+      document.getElementById('setRaporWaliAsramaNama').value = cfg.waliAsramaNama;
+      document.getElementById('setRaporWaliAsramaNip').value = cfg.waliAsramaNip;
+      document.getElementById('modalRaporSettings').classList.remove('hidden');
+    }
+
+    function closeModalRaporSettings() {
+      document.getElementById('modalRaporSettings').classList.add('hidden');
+    }
+
+    function submitRaporSettings() {
+      const patch = {
+        RAPOR_KOP_SEKOLAH: document.getElementById('setRaporKopSekolah').value.trim(),
+        RAPOR_NAMA_SEKOLAH: document.getElementById('setRaporNamaSekolah').value.trim(),
+        RAPOR_ALAMAT: document.getElementById('setRaporAlamat').value.trim(),
+        RAPOR_TANGGAL_CETAK: document.getElementById('setRaporTanggalCetak').value.trim(),
+        RAPOR_KEPSEK_NAMA: document.getElementById('setRaporKepsekNama').value.trim(),
+        RAPOR_KEPSEK_NIP: document.getElementById('setRaporKepsekNip').value.trim(),
+        RAPOR_WALI_ASRAMA_NAMA: document.getElementById('setRaporWaliAsramaNama').value.trim(),
+        RAPOR_WALI_ASRAMA_NIP: document.getElementById('setRaporWaliAsramaNip').value.trim()
+      };
+      const btn = document.getElementById('btnSaveRaporSettings');
+      if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan...'; }
+
+      callBackend('apiUpdateSettings', patch, function (res) {
+        if (btn) { btn.disabled = false; btn.innerText = 'Simpan Pengaturan Rapor'; }
+        if (res && res.success) {
+          appState.settings = Object.assign(appState.settings || {}, patch);
+          invalidateLocalCache('initialData');
+          closeModalRaporSettings();
+          showToast('Pengaturan kop & penandatangan rapor berhasil disimpan!', 'success');
+        } else {
+          showToast(res ? res.message : 'Gagal menyimpan pengaturan rapor.', 'error');
+        }
+      }, function () {
+        if (btn) { btn.disabled = false; btn.innerText = 'Simpan Pengaturan Rapor'; }
+      });
+    }
+
+    // =====================================================================
+    // ENGINE CETAK RESMI RAPOR KEASRAMAAN (100% MODEL DOKUMEN PDF A4)
+    // =====================================================================
+
+    function getSvgLogoKemensos() {
+      return '<svg viewBox="0 0 110 92" width="66" height="56" xmlns="http://www.w3.org/2000/svg">' +
+        '<circle cx="17" cy="24" r="6" fill="#0B5EA8"/>' +
+        '<path d="M8 33 C20 30 33 42 36 58 C22 50 14 43 8 33 Z" fill="#0B5EA8"/>' +
+        '<path d="M22 14 C33 18 42 31 43 49 C34 38 27 27 22 14 Z" fill="#0E7C5B"/>' +
+        '<path d="M35 8 C46 16 53 31 52 50 C44 37 39 24 35 8 Z" fill="#22A06B"/>' +
+        '<path d="M51 9 C60 20 64 36 59 54 C54 40 52 26 51 9 Z" fill="#65B946"/>' +
+        '<path d="M72 18 C75 31 71 45 62 58 C65 44 68 31 72 18 Z" fill="#0E7C5B"/>' +
+        '<path d="M10 56 C24 67 44 73 66 70 C81 68 94 60 102 49 C95 66 78 78 58 80 C37 82 19 72 10 56 Z" fill="#F59E0B"/>' +
+        '<path d="M16 66 C31 75 49 79 68 75 C81 73 91 66 98 58 C90 72 76 82 57 84 C39 86 24 78 16 66 Z" fill="#FBBF24"/>' +
+      '</svg>';
+    }
+
+    function getSvgLogoSekolahRakyat(isWatermark) {
+      const roofCol = isWatermark ? '#9CA3AF' : '#8B1E24';
+      const txtCol = isWatermark ? '#9CA3AF' : '#262626';
+      const penCol = isWatermark ? '#9CA3AF' : '#374151';
+      const wAttr = isWatermark ? 'width="100%" height="auto"' : 'width="74" height="58"';
+      return '<svg viewBox="0 0 180 140" ' + wAttr + ' xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M18 52 L82 14 L142 50 L132 58 L82 28 L28 60 Z" fill="' + roofCol + '"/>' +
+        '<path d="M150 22 L162 28 L138 92 L126 88 Z" fill="' + penCol + '"/>' +
+        '<path d="M126 88 L138 92 L126 105 Z" fill="' + roofCol + '"/>' +
+        '<text x="82" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-weight="700" fill="' + txtCol + '">Sekolah</text>' +
+        '<text x="82" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="700" fill="' + txtCol + '">Rakyat</text>' +
+        '<path d="M22 104 C44 96 64 98 82 110 C100 98 120 96 142 104 L136 116 C117 109 98 111 82 122 C66 111 47 109 28 116 Z" fill="' + roofCol + '"/>' +
+        '<path d="M36 119 C54 114 69 117 82 126 C95 117 110 114 128 119 L124 126 C108 122 95 125 82 132 C69 125 56 122 40 126 Z" fill="' + penCol + '"/>' +
+      '</svg>';
+    }
+
+    function getSvgBatikFooterOrnament() {
+      let tiles = '';
+      for (let i = 0; i < 12; i++) {
+        const x = i * 70;
+        tiles += '<g transform="translate(' + x + ',0)">' +
+          '<path d="M5 42 C5 18 28 6 44 16 C56 24 48 40 34 38 C24 36 22 25 30 22 C36 20 40 26 36 30" fill="none" stroke="#C4C9D4" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<path d="M40 4 C54 8 65 20 66 42" fill="none" stroke="#D1D5DB" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<circle cx="16" cy="14" r="4" fill="#D1D5DB"/>' +
+          '<circle cx="58" cy="12" r="3.5" fill="#C4C9D4"/>' +
+        '</g>';
+      }
+      return '<svg viewBox="0 0 840 46" preserveAspectRatio="none" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' + tiles + '</svg>';
+    }
+
+    function findWaliProfileByName(waliName) {
+      if (!waliName || !Array.isArray(appState.cache.wali)) return null;
+      const target = String(waliName || '').trim().toLowerCase();
+      const targetCore = normalizeRaporPersonName(target);
+      return appState.cache.wali.find(function (w) {
+        const wn = String(w.nama || '').trim().toLowerCase();
+        if (wn === target) return true;
+        const wc = normalizeRaporPersonName(wn);
+        return targetCore.length >= 4 && wc.length >= 4 && (wc === targetCore || wc.indexOf(targetCore) !== -1 || targetCore.indexOf(wc) !== -1);
+      }) || null;
+    }
+
+    function buildRaporOfficialHtml(siswa, record) {
+      const cfg = getRaporMetaConfig();
+      const period = getRaporActivePeriod();
+      const nilaiMap = (record && record.nilai) ? record.nilai : {};
+      const fase = (record && record.fase) || 'E';
+      const jenjang = (record && record.jenjang) || 'SRMA';
+      const program = (record && record.program) || 'Persiapan';
+      const thAjaran = (record && record.tahunAjaran) || period.tahunAjaran;
+      const abs = (record && record.ketidakhadiran) ? record.ketidakhadiran : computeAutoKetidakhadiran(siswa);
+
+      const waliProfile = findWaliProfileByName(siswa.namaWaliAsuh);
+      const waliAsuhNama = (siswa.namaWaliAsuh && siswa.namaWaliAsuh !== '-') ? siswa.namaWaliAsuh : (waliProfile ? waliProfile.nama : '.................................');
+      const waliAsuhNip = (waliProfile && waliProfile.nip && waliProfile.nip !== '-') ? ('NI PPPK. ' + waliProfile.nip) : 'NI PPPK. ............................';
+
+      // Susun baris tabel A: 4 Indikator Utama -> 16 Sub-Indikator -> 56 id_nilai
+      let rowsHtml = '';
+      let lastGrp = '';
+      let lastSub = '';
+      let subRowNum = 0;
+
+      RAPOR_RUBRIK_56.forEach(function (r) {
+        if (r.grp !== lastGrp) {
+          lastGrp = r.grp;
+          rowsHtml += '<tr style="background-color:#F3F4F6;">' +
+            '<td colspan="4" style="font-weight:700; text-transform:uppercase; letter-spacing:0.02em; padding:6px 8px;">' +
+            escapeNotifHtml(r.grp + '. ' + (RAPOR_INDIKATOR_LABELS[r.grp] || r.ind)) +
+            '</td></tr>';
+        }
+        if (r.sub !== lastSub) {
+          lastSub = r.sub;
+          subRowNum = 0;
+          rowsHtml += '<tr>' +
+            '<td colspan="4" style="font-weight:700; text-transform:uppercase; padding:5px 8px; background-color:#FAFAFA;">' +
+            escapeNotifHtml(r.sub) +
+            '</td></tr>';
+        }
+        subRowNum++;
+        const entry = nilaiMap[r.id];
+        const pred = (entry && entry.predikat) ? entry.predikat : '-';
+        const desc = (entry && entry.deskripsi) ? entry.deskripsi : (pred !== '-' ? generateDeskripsiRaporById(r.id, pred) : 'Belum dinilai.');
+
+        rowsHtml += '<tr>' +
+          '<td style="text-align:center; width:6%;">' + subRowNum + '.</td>' +
+          '<td style="width:33%;">' +
+            '<div>' + escapeNotifHtml(r.det) + '</div>' +
+            '<div style="font-size:7.5pt; color:#64748B; margin-top:2px;">[' + escapeNotifHtml(r.id) + ']</div>' +
+          '</td>' +
+          '<td style="text-align:center; font-weight:700; width:10%;">' + escapeNotifHtml(pred) + '</td>' +
+          '<td style="text-align:justify; width:51%;">' + escapeNotifHtml(desc) + '</td>' +
+        '</tr>';
+      });
+
+      const fmtHari = function (v) {
+        const n = parseInt(v, 10) || 0;
+        return n > 0 ? (': ' + n + ' hari') : ': - hari';
+      };
+
+      return '<div class="rapor-wm-fixed">' + getSvgLogoSekolahRakyat(true) + '</div>' +
+        '<div class="rapor-footer-ornament">' + getSvgBatikFooterOrnament() + '</div>' +
+        '<div class="rapor-print-body">' +
+          // KOP SURAT RESMI KEMENSOS + SEKOLAH RAKYAT
+          '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px;">' +
+            '<div style="flex-shrink:0;">' + getSvgLogoKemensos() + '</div>' +
+            '<div style="flex:1; text-align:center; line-height:1.25;">' +
+              '<div style="font-size:15pt; font-weight:700; color:#111827;">Kementerian Sosial Republik Indonesia</div>' +
+              '<div style="font-size:13pt; font-weight:700; color:#111827; margin-top:2px;">' + escapeNotifHtml(cfg.kopSekolah) + '</div>' +
+              '<div style="font-size:8.5pt; color:#1F2937; margin-top:3px;">' + escapeNotifHtml(cfg.alamatKop) + '</div>' +
+            '</div>' +
+            '<div style="flex-shrink:0;">' + getSvgLogoSekolahRakyat(false) + '</div>' +
+          '</div>' +
+          '<div style="border-top:2.5px solid #111827; border-bottom:1px solid #111827; height:3px; margin:2px 0 12px 0;"></div>' +
+
+          // JUDUL RAPOR
+          '<div style="text-align:center; font-size:12pt; font-weight:700; letter-spacing:0.04em; margin-bottom:12px;">RAPOR KEASRAMAAN</div>' +
+
+          // BLOK IDENTITAS 2 KOLOM
+          '<table style="width:100%; border-collapse:collapse; font-size:9.5pt; margin-bottom:14px; line-height:1.4;">' +
+            '<tr>' +
+              '<td style="width:19%; padding:2px 4px; vertical-align:top;">Nama Sekolah</td>' +
+              '<td style="width:2%; padding:2px 2px; vertical-align:top;">:</td>' +
+              '<td style="width:45%; padding:2px 6px 2px 2px; vertical-align:top;">' + escapeNotifHtml(cfg.namaSekolah) + '</td>' +
+              '<td style="width:15%; padding:2px 4px; vertical-align:top;">Fase</td>' +
+              '<td style="width:2%; padding:2px 2px; vertical-align:top;">:</td>' +
+              '<td style="width:17%; padding:2px 2px; vertical-align:top;">' + escapeNotifHtml(fase) + '</td>' +
+            '</tr>' +
+            '<tr>' +
+              '<td style="padding:2px 4px; vertical-align:top;">Alamat</td>' +
+              '<td style="padding:2px 2px; vertical-align:top;">:</td>' +
+              '<td style="padding:2px 8px 2px 2px; vertical-align:top;">' + escapeNotifHtml(cfg.alamatIdentitas) + '</td>' +
+              '<td style="padding:2px 4px; vertical-align:top;">Jenjang</td>' +
+              '<td style="padding:2px 2px; vertical-align:top;">:</td>' +
+              '<td style="padding:2px 2px; vertical-align:top;">' + escapeNotifHtml(jenjang) + '</td>' +
+            '</tr>' +
+            '<tr>' +
+              '<td style="padding:2px 4px; vertical-align:top;">Nama Peserta Didik</td>' +
+              '<td style="padding:2px 2px; vertical-align:top;">:</td>' +
+              '<td style="padding:2px 6px 2px 2px; vertical-align:top; font-weight:700; text-transform:uppercase;">' + escapeNotifHtml(siswa.nama || '-') + '</td>' +
+              '<td style="padding:2px 4px; vertical-align:top;">Program</td>' +
+              '<td style="padding:2px 2px; vertical-align:top;">:</td>' +
+              '<td style="padding:2px 2px; vertical-align:top;">' + escapeNotifHtml(program) + '</td>' +
+            '</tr>' +
+            '<tr>' +
+              '<td style="padding:2px 4px; vertical-align:top;">NISN / Kamar</td>' +
+              '<td style="padding:2px 2px; vertical-align:top;">:</td>' +
+              '<td style="padding:2px 6px 2px 2px; vertical-align:top;">' + escapeNotifHtml((siswa.nisn || '-') + ' / ' + (siswa.noKamar || '-')) + '</td>' +
+              '<td style="padding:2px 4px; vertical-align:top;">Tahun Ajaran</td>' +
+              '<td style="padding:2px 2px; vertical-align:top;">:</td>' +
+              '<td style="padding:2px 2px; vertical-align:top;">' + escapeNotifHtml(thAjaran) + '</td>' +
+            '</tr>' +
+          '</table>' +
+
+          // BAGIAN A: NILAI KEASRAMAAN
+          '<div style="font-size:10pt; font-weight:700; margin-bottom:6px;">A. NILAI KEASRAMAAN</div>' +
+          '<table class="rapor-table" style="margin-bottom:16px;">' +
+            '<thead>' +
+              '<tr style="background-color:#F8FAFC;">' +
+                '<th style="text-align:center; width:6%;">No</th>' +
+                '<th style="text-align:center; width:33%;">Indikator</th>' +
+                '<th style="text-align:center; width:10%;">Predikat</th>' +
+                '<th style="text-align:center; width:51%;">Deskripsi</th>' +
+              '</tr>' +
+            '</thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+          '</table>' +
+
+          // BAGIAN B, C & BLOK TANDA TANGAN 4 PIHAK
+          '<div class="rapor-avoid-break" style="margin-top:14px;">' +
+            '<div style="font-size:10pt; font-weight:700; margin-bottom:5px;">B. KETERANGAN PREDIKAT</div>' +
+            '<table class="rapor-table" style="width:54%; margin-bottom:16px;">' +
+              '<thead>' +
+                '<tr style="background-color:#F8FAFC;">' +
+                  '<th colspan="2" style="text-align:center;">Nilai</th>' +
+                  '<th style="text-align:center;">Keterangan</th>' +
+                '</tr>' +
+              '</thead>' +
+              '<tbody>' +
+                '<tr><td style="text-align:center; width:28%;">81-100</td><td style="text-align:center; width:18%; font-weight:700;">A</td><td style="text-align:center;">Sangat Baik</td></tr>' +
+                '<tr><td style="text-align:center;">61-80</td><td style="text-align:center; font-weight:700;">B</td><td style="text-align:center;">Baik</td></tr>' +
+                '<tr><td style="text-align:center;">41-60</td><td style="text-align:center; font-weight:700;">C</td><td style="text-align:center;">Cukup Baik</td></tr>' +
+                '<tr><td style="text-align:center;">21-40</td><td style="text-align:center; font-weight:700;">D</td><td style="text-align:center;">Kurang</td></tr>' +
+                '<tr><td style="text-align:center;">1-20</td><td style="text-align:center; font-weight:700;">E</td><td style="text-align:center;">Butuh Bimbingan</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+
+            '<div style="font-size:10pt; font-weight:700; margin-bottom:5px;">C. KETIDAKHADIRAN</div>' +
+            '<table class="rapor-table" style="width:54%; margin-bottom:22px;">' +
+              '<tbody>' +
+                '<tr><td style="width:62%;">Sakit</td><td>' + escapeNotifHtml(fmtHari(abs.sakit)) + '</td></tr>' +
+                '<tr><td>Izin</td><td>' + escapeNotifHtml(fmtHari(abs.izin)) + '</td></tr>' +
+                '<tr><td>Tanpa Keterangan</td><td>' + escapeNotifHtml(fmtHari(abs.alpa)) + '</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+
+            // TANDA TANGAN 4 PIHAK (PERSIS HALAMAN 11 DOKUMEN PDF)
+            '<table style="width:100%; border-collapse:collapse; font-size:9.5pt; line-height:1.4;">' +
+              '<tr>' +
+                '<td style="width:50%; text-align:center; padding-bottom:2px;">&nbsp;</td>' +
+                '<td style="width:50%; text-align:center; padding-bottom:2px;">' + escapeNotifHtml(cfg.tanggalCetak) + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td style="text-align:center; vertical-align:top; padding-bottom:58px;">Wali Asrama,</td>' +
+                '<td style="text-align:center; vertical-align:top; padding-bottom:58px;">Wali Asuh,</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td style="text-align:center; vertical-align:top; padding-bottom:28px;">' +
+                  '<div style="font-weight:700; text-decoration:underline;">' + escapeNotifHtml(cfg.waliAsramaNama) + '</div>' +
+                  '<div>' + escapeNotifHtml(cfg.waliAsramaNip) + '</div>' +
+                '</td>' +
+                '<td style="text-align:center; vertical-align:top; padding-bottom:28px;">' +
+                  '<div style="font-weight:700; text-decoration:underline;">' + escapeNotifHtml(waliAsuhNama) + '</div>' +
+                  '<div>' + escapeNotifHtml(waliAsuhNip) + '</div>' +
+                '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td style="text-align:center; vertical-align:top; padding-bottom:58px;">Orang Tua/Wali Murid</td>' +
+                '<td style="text-align:center; vertical-align:top; padding-bottom:58px;">Kepala Sekolah</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td style="text-align:center; vertical-align:top;">' +
+                  '<div>.............................................</div>' +
+                '</td>' +
+                '<td style="text-align:center; vertical-align:top;">' +
+                  '<div style="font-weight:700; text-decoration:underline;">' + escapeNotifHtml(cfg.kepsekNama) + '</div>' +
+                  '<div>' + escapeNotifHtml(cfg.kepsekNip) + '</div>' +
+                '</td>' +
+              '</tr>' +
+            '</table>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function openPreviewRaporByNisn(nisn) {
+      const cleanNisn = String(nisn || '').trim();
+      const siswa = (appState.cache.siswa || []).find(function (s) { return String(s.nisn || '').trim() === cleanNisn; });
+      if (!siswa) {
+        showToast('Data siswa tidak ditemukan.', 'error');
+        return;
+      }
+      const recMap = getRaporRecordMap();
+      const rec = recMap[cleanNisn] || null;
+      appState.raporPreviewNisn = cleanNisn;
+
+      const wrap = document.getElementById('raporPrintContent');
+      if (wrap) wrap.innerHTML = buildRaporOfficialHtml(siswa, rec);
+      document.getElementById('modalPreviewRapor').classList.remove('hidden');
+    }
+
+    function closeModalPreviewRapor() {
+      document.getElementById('modalPreviewRapor').classList.add('hidden');
+    }
+
+    function printActiveRaporDoc() {
+      const src = document.getElementById('raporPrintContent');
+      if (!src) return;
+
+      const oldPrint = document.getElementById('printArea');
+      if (oldPrint && oldPrint.parentNode) oldPrint.parentNode.removeChild(oldPrint);
+
+      const printArea = document.createElement('div');
+      printArea.id = 'printArea';
+      printArea.className = 'rapor-print-doc';
+      printArea.innerHTML = src.innerHTML;
+
+      document.body.classList.add('printing-rapor');
+      document.body.appendChild(printArea);
+
+      setTimeout(function () {
+        window.print();
+        setTimeout(function () {
+          document.body.classList.remove('printing-rapor');
+          if (printArea.parentNode) printArea.parentNode.removeChild(printArea);
+        }, 300);
+      }, 150);
+    }
+
+    // =====================================================================
     // SISTEM TEMA WEBSITE (5 TEMA RESMI KHUSUS ADMIN)
     // =====================================================================
 
@@ -14934,10 +16908,16 @@
             serverTime: '20/11/2026 08:00:00'
           });
         } else if (fn === 'apiLogin') {
-          const u = args[0];
+          const u = String((args && args[0]) || '').trim();
+          const uLow = u.toLowerCase();
+          let demoRole = 'Wali Asrama';
+          let demoName = 'Petugas Demo';
+          if (uLow === 'admin') { demoRole = 'Admin'; demoName = 'Drs. H. Rahman, M.Pd.'; }
+          else if (uLow.indexOf('kepsek') !== -1 || uLow.indexOf('kepala') !== -1) { demoRole = 'Kepala Sekolah'; demoName = 'Ridwan, S.S, M.Pd'; }
+          else if (uLow.indexOf('asuh') !== -1) { demoRole = 'Wali Asuh'; demoName = 'Ust. Abdullah, S.Pd.I'; }
           cb({
             success: true,
-            user: { userId: 'USR-001', username: u, namaLengkap: 'Petugas Demo', role: u === 'admin' ? 'Admin' : (u.indexOf('asuh') !== -1 ? 'Wali Asuh' : 'Wali Asrama'), status: 'Aktif' }
+            user: { userId: 'USR-001', username: u, namaLengkap: demoName, role: demoRole, status: 'Aktif' }
           });
         } else if (fn === 'apiGetWaliList') {
           cb({
@@ -15250,6 +17230,30 @@
           cb({ success: true, message: 'Data inventaris berhasil diperbarui (mode demo)!' });
         } else if (fn === 'apiSaveUserCredentials') {
           cb({ success: true, message: 'Kredensial pengguna berhasil disimpan (mode demo)!' });
+        } else if (fn === 'apiGetRaporList') {
+          var mockRapor = [];
+          try { mockRapor = JSON.parse(localStorage.getItem('esiwali_mock_rapor') || '[]'); } catch (e) { mockRapor = []; }
+          if (!Array.isArray(mockRapor)) mockRapor = [];
+          const fTh = (args && args[0]) ? String(args[0]) : '';
+          const fSem = (args && args[1]) ? String(args[1]) : '';
+          const resList = mockRapor.filter(function (r) {
+            if (fTh && fTh !== 'SEMUA' && r.tahunAjaran !== fTh) return false;
+            if (fSem && fSem !== 'SEMUA' && r.semester !== fSem) return false;
+            return true;
+          });
+          cb({ success: true, data: resList });
+        } else if (fn === 'apiSaveRaporSiswa') {
+          const rec = (args && args[0]) ? args[0] : (args || {});
+          var mockRapor = [];
+          try { mockRapor = JSON.parse(localStorage.getItem('esiwali_mock_rapor') || '[]'); } catch (e) { mockRapor = []; }
+          if (!Array.isArray(mockRapor)) mockRapor = [];
+          const pos = mockRapor.findIndex(function (r) {
+            return r.tahunAjaran === rec.tahunAjaran && r.semester === rec.semester && r.nisn === rec.nisn;
+          });
+          if (pos !== -1) mockRapor[pos] = rec;
+          else mockRapor.push(rec);
+          try { localStorage.setItem('esiwali_mock_rapor', JSON.stringify(mockRapor)); } catch (e) {}
+          cb({ success: true, message: 'Rapor Keasramaan ' + (rec.namaSiswa || rec.nisn) + ' berhasil disimpan (mode demo)!', record: rec });
         } else if (fn === 'apiUpdateSettings') {
           const payload = (args && typeof args[0] === 'object' && args[0] !== null) ? args[0] : (args || {});
           appState.settings = Object.assign(appState.settings, payload);
