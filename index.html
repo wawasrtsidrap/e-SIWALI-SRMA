@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+    href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=Great+Vibes&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- QR Code Generator & HTML5 QR Scanner CDN -->
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -574,7 +574,7 @@
         background: #ffffff !important;
       }
       .rapor-print-doc {
-        font-family: 'Georgia', 'Times New Roman', Times, serif !important;
+        font-family: 'Cambria', 'Caladea', 'Liberation Serif', Georgia, 'Times New Roman', serif !important;
         color: #111827 !important;
         background: #ffffff !important;
         position: relative !important;
@@ -582,15 +582,19 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
+      .rapor-print-doc * {
+        font-family: 'Cambria', 'Caladea', 'Liberation Serif', Georgia, 'Times New Roman', serif !important;
+      }
       .rapor-wm-fixed {
         position: fixed !important;
         top: 50% !important;
         left: 50% !important;
         transform: translate(-50%, -50%) !important;
-        width: 122mm !important;
-        opacity: 0.14 !important;
+        width: var(--rapor-wm-size, 122mm) !important;
+        opacity: var(--rapor-wm-opacity, 0.14) !important;
         z-index: 0 !important;
         pointer-events: none !important;
+        text-align: center !important;
       }
       .rapor-footer-ornament {
         position: fixed !important;
@@ -634,7 +638,7 @@
 
     /* Pratinjau Kertas A4 Rapor Keasramaan di Layar (Sebelum Cetak) */
     .rapor-paper-preview {
-      font-family: 'Georgia', 'Times New Roman', Times, serif;
+      font-family: 'Cambria', 'Caladea', 'Liberation Serif', Georgia, 'Times New Roman', serif !important;
       color: #111827 !important;
       background: #ffffff !important;
       position: relative;
@@ -642,20 +646,22 @@
       padding: 28px 34px 58px 34px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.22);
     }
     .rapor-paper-preview * {
       color: #111827;
+      font-family: 'Cambria', 'Caladea', 'Liberation Serif', Georgia, 'Times New Roman', serif;
     }
     .rapor-paper-preview .rapor-wm-fixed {
       position: absolute;
       top: 380px;
       left: 50%;
       transform: translateX(-50%);
-      width: 360px;
-      opacity: 0.12;
+      width: var(--rapor-wm-size-screen, 360px);
+      opacity: var(--rapor-wm-opacity, 0.14);
       z-index: 0;
       pointer-events: none;
+      text-align: center;
     }
     .rapor-paper-preview .rapor-footer-ornament {
       position: absolute;
@@ -1037,6 +1043,173 @@
       background-color: rgba(255, 255, 255, 0.08) !important;
       border-color: rgba(255, 255, 255, 0.16) !important;
     }
+
+    /* =========================================================================
+       e-SIWALI VISUAL POLISH v6.5 — HUMAN-CRAFTED LUXURY DEPTH & MICRO-MOTION
+       ========================================================================= */
+    :root,
+    [data-theme="academic"] {
+      --esi-canvas-dot: rgba(15, 23, 42, 0.055);
+      --esi-aura-1: rgba(11, 37, 69, 0.055);
+      --esi-aura-2: rgba(136, 19, 55, 0.045);
+      --esi-row-hover: rgba(11, 37, 69, 0.035);
+    }
+    [data-theme="neon"] {
+      --esi-canvas-dot: rgba(34, 211, 238, 0.09);
+      --esi-aura-1: rgba(34, 211, 238, 0.09);
+      --esi-aura-2: rgba(59, 130, 246, 0.08);
+      --esi-row-hover: rgba(34, 211, 238, 0.06);
+    }
+    [data-theme="emerald"] {
+      --esi-canvas-dot: rgba(4, 120, 87, 0.065);
+      --esi-aura-1: rgba(16, 185, 129, 0.075);
+      --esi-aura-2: rgba(245, 158, 11, 0.045);
+      --esi-row-hover: rgba(16, 185, 129, 0.055);
+    }
+    [data-theme="maroon"] {
+      --esi-canvas-dot: rgba(136, 19, 55, 0.06);
+      --esi-aura-1: rgba(225, 29, 72, 0.065);
+      --esi-aura-2: rgba(122, 28, 40, 0.045);
+      --esi-row-hover: rgba(225, 29, 72, 0.045);
+    }
+    [data-theme="amethyst"] {
+      --esi-canvas-dot: rgba(192, 132, 252, 0.09);
+      --esi-aura-1: rgba(168, 85, 247, 0.11);
+      --esi-aura-2: rgba(99, 102, 241, 0.08);
+      --esi-row-hover: rgba(192, 132, 252, 0.07);
+    }
+
+    main {
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 0%, var(--esi-aura-1), transparent 36%),
+        radial-gradient(circle at 88% 8%, var(--esi-aura-2), transparent 34%),
+        radial-gradient(var(--esi-canvas-dot) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      background-attachment: fixed;
+    }
+
+    @keyframes esiViewFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .esi-view-enter {
+      animation: esiViewFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes esiModalScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    div[id^="modal"]:not(.hidden) > div {
+      animation: esiModalScaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Refined Specular Highlights & Tabular Figures on KPI Cards */
+    .stat-card-3d {
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+    }
+    .stat-card-3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      pointer-events: none;
+    }
+    .stat-card-3d:hover {
+      transform: translateY(-4px) scale(1.012);
+    }
+
+    .esi-mini-stat,
+    .esi-page-header,
+    .esi-table-card,
+    .esi-filter-card {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .esi-page-header {
+      background: linear-gradient(180deg, var(--esi-surface) 0%, var(--esi-surface-subtle) 100%);
+      box-shadow: var(--esi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    [data-theme="neon"] .esi-page-header,
+    [data-theme="amethyst"] .esi-page-header {
+      box-shadow: var(--esi-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .esi-table-card tbody tr {
+      position: relative;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .esi-table-card tbody tr:hover {
+      background-color: var(--esi-row-hover) !important;
+      box-shadow: inset 3px 0 0 var(--esi-accent);
+    }
+
+    .esi-showcase-card {
+      cursor: pointer;
+    }
+    .esi-showcase-card .esi-showcase-arrow {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      opacity: 0.45;
+    }
+    .esi-showcase-card:hover .esi-showcase-arrow {
+      transform: translateX(4px);
+      opacity: 1;
+    }
+
+    /* Glassy Hero Pill & Live Metrics Strip */
+    .esi-hero-stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      border-radius: 0.85rem;
+      padding: 0.55rem 0.85rem;
+      transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .esi-hero-stat-pill:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+
+    /* Crisp Input Focus Glow Across All Forms */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--esi-ring);
+      border-color: var(--esi-accent) !important;
+    }
+
+    /* Subtle Active Indicator Badge on Topbar */
+    .esi-topbar-module-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.34);
+      color: #A5F3FC;
+    }
   </style>
 </head>
 
@@ -1262,10 +1435,12 @@
 
           <!-- Breadcrumb Title untuk Desktop (hidden lg:flex) -->
           <div class="hidden lg:flex items-center space-x-2 text-xs text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span class="font-bold text-slate-200 tracking-wide">Sistem Digital Keasramaan & Pengasuhan</span>
-            <span class="text-slate-500">•</span>
-            <span class="text-slate-300 font-medium truncate max-w-md">SEKOLAH RAKYAT KABUPATEN SIDENRENG RAPPANG</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)] animate-pulse"></span>
+            <span class="font-bold text-slate-100 tracking-wide">e-SIWALI</span>
+            <span class="text-slate-500">/</span>
+            <span id="topbarActiveMenuLabel" class="esi-topbar-module-pill">Beranda</span>
+            <span class="text-slate-600 hidden xl:inline">&bull;</span>
+            <span class="text-slate-300/90 font-medium truncate max-w-md hidden xl:inline">SEKOLAH RAKYAT KABUPATEN SIDENRENG RAPPANG</span>
           </div>
         </div>
 
@@ -1510,15 +1685,32 @@
                 <span>Sistem Digital Keasramaan & Pengasuhan</span>
               </div>
               <h1
-                class="text-2xl sm:text-4xl lg:text-3xl xl:text-4xl font-black tracking-tight leading-tight text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                Selamat Datang di e-SIWALI
+                class="text-2xl sm:text-4xl lg:text-3xl xl:text-[2.45rem] font-black tracking-tight leading-[1.14] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
+                Selamat Datang di <span class="bg-gradient-to-r from-amber-200 via-amber-300 to-cyan-200 bg-clip-text text-transparent">e-SIWALI</span>
               </h1>
               <p
-                class="text-slate-200 text-xs sm:text-sm leading-relaxed max-w-xl drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                class="text-slate-200/95 text-xs sm:text-sm leading-relaxed max-w-xl drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
                 Aplikasi resmi <strong id="heroInstansiName" class="text-white font-extrabold">SEKOLAH RAKYAT KABUPATEN
                   SIDENRENG RAPPANG (JENJANG SRMA)</strong>. Cerdas Bersama Tumbuh Setara, Bersaudara dan Saling
                 Menjaga.
               </p>
+
+              <!-- Ringkasan Live Real-Time dari Database -->
+              <div class="grid grid-cols-3 gap-2 pt-1 max-w-md">
+                <div class="esi-hero-stat-pill">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Total Siswa</div>
+                  <div id="heroLiveSiswa" class="text-lg sm:text-xl font-black text-white leading-tight mt-0.5 tabular-nums">-</div>
+                </div>
+                <div class="esi-hero-stat-pill">
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-300/90 font-semibold">Di Asrama</div>
+                  <div id="heroLiveHadir" class="text-lg sm:text-xl font-black text-emerald-300 leading-tight mt-0.5 tabular-nums">-</div>
+                </div>
+                <div class="esi-hero-stat-pill">
+                  <div class="text-[10px] uppercase tracking-wider text-amber-200/90 font-semibold">Pembina</div>
+                  <div id="heroLivePembina" class="text-lg sm:text-xl font-black text-amber-300 leading-tight mt-0.5 tabular-nums">-</div>
+                </div>
+              </div>
+
               <div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <button onclick="navigateMenu('dashboard')"
                   class="bg-white hover:bg-slate-100 text-[#071524] font-black text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 border border-white">
@@ -1568,9 +1760,9 @@
           </div>
         </div>
 
-        <!-- Quick Summary Row -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="esi-showcase-card">
+        <!-- Quick Summary Row (4 Kartu Pintasan Modul Interaktif) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          <div class="esi-showcase-card" onclick="navigateMenu('wali')">
             <div class="esi-showcase-stripe bg-gradient-to-r from-rose-600 via-maroon to-rose-400"></div>
             <div class="p-3 bg-rose-50 text-maroon border border-rose-200/70 rounded-xl shadow-sm flex-shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1579,13 +1771,17 @@
                 </path>
               </svg>
             </div>
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-800">Pengasuhan Berkarakter</h3>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pemantauan intensif oleh Wali Asuh dalam pembinaan adab, asesmen
-                perkembangan, dan kesehatan siswa(i).</p>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-slate-800">Pengasuhan Berkarakter</h3>
+                <svg class="w-4 h-4 text-maroon esi-showcase-arrow flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pemantauan intensif Wali Asuh &amp; Wali Asrama dalam pembinaan adab dan jadwal piket.</p>
             </div>
           </div>
-          <div class="esi-showcase-card">
+          <div class="esi-showcase-card" onclick="navigateMenu('absensi')">
             <div class="esi-showcase-stripe bg-gradient-to-r from-navy via-blue-600 to-cyan-500"></div>
             <div class="p-3 bg-blue-50 text-navy border border-blue-200/70 rounded-xl shadow-sm flex-shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1593,13 +1789,17 @@
                   d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
               </svg>
             </div>
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-800">Absensi 11 Sesi & QR</h3>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pemindaian QR Code ID Card digital untuk 11 sesi ibadah shalat
-                berjamaah, makan bersama siswa(i), dan apel malam.</p>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-slate-800">Absensi 11 Sesi &amp; QR</h3>
+                <svg class="w-4 h-4 text-navy esi-showcase-arrow flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pemindaian QR ID Card digital untuk 11 sesi ibadah, makan bersama, dan apel malam.</p>
             </div>
           </div>
-          <div class="esi-showcase-card">
+          <div class="esi-showcase-card" onclick="navigateMenu('izin')">
             <div class="esi-showcase-stripe bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400"></div>
             <div class="p-3 bg-amber-50 text-amber-700 border border-amber-200/70 rounded-xl shadow-sm flex-shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1608,10 +1808,33 @@
                 </path>
               </svg>
             </div>
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-800">Izin Terautentikasi</h3>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Surat izin pulang rutin, darurat, dan keluar ringkas dilengkapi
-                foto penjemput dan verifikasi waktu kembali.</p>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-slate-800">Izin Terautentikasi</h3>
+                <svg class="w-4 h-4 text-amber-600 esi-showcase-arrow flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Surat izin pulang rutin, darurat, dan keluar dilengkapi bukti foto serta verifikasi kembali.</p>
+            </div>
+          </div>
+          <div class="esi-showcase-card" onclick="navigateMenu('rapor')">
+            <div class="esi-showcase-stripe bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-500"></div>
+            <div class="p-3 bg-emerald-50 text-emerald-700 border border-emerald-200/70 rounded-xl shadow-sm flex-shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                </path>
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-slate-800">Rapor Keasramaan</h3>
+                <svg class="w-4 h-4 text-emerald-600 esi-showcase-arrow flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Penilaian 56 butir karakter &amp; kemandirian siswa lengkap dengan progres dan cetak resmi A4.</p>
             </div>
           </div>
         </div>
@@ -2250,7 +2473,7 @@
         <div class="esi-filter-card flex flex-col sm:flex-row gap-3">
           <div class="flex-1 relative">
             <input type="text" id="searchSiswaInput" oninput="filterSiswaTable()"
-              placeholder="Cari Nama Lengkap, NISN, atau No Kamar..."
+              placeholder="Cari Nama Lengkap, NISN, Kamar, Wali Asuh, atau Wali Asrama..."
               class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
@@ -2277,7 +2500,7 @@
                   <th class="py-3 px-3">NISN</th>
                   <th class="py-3 px-3">JK</th>
                   <th class="py-3 px-3">Kamar Asrama</th>
-                  <th class="py-3 px-3">Wali Asuh</th>
+                  <th class="py-3 px-3">Wali Asuh &amp; Asrama</th>
                   <th class="py-3 px-3">Status</th>
                   <th id="thAksiSiswa" class="py-3 px-4 text-center hidden">Aksi / Dokumen</th>
                 </tr>
@@ -3454,7 +3677,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
               </svg>
-              <span>Pengaturan Kop & TTD</span>
+              <span>Pengaturan Kop, Logo &amp; Footer</span>
             </button>
           </div>
         </div>
@@ -4596,14 +4819,22 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Nama Wali Asuh Pembina</label>
-            <input type="text" id="sisWaliAsuh" placeholder="Ust. Abdullah, S.Pd.I"
+            <input type="text" id="sisWaliAsuh" list="datalistWaliAsuh" placeholder="Pilih / ketik nama Wali Asuh..."
               class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+            <datalist id="datalistWaliAsuh"></datalist>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Alamat Lengkap</label>
-            <input type="text" id="sisAlamat" placeholder="Jl. Poros Sidrap No. 45"
+            <label class="block font-semibold text-slate-700 mb-1">Nama Wali Asrama</label>
+            <input type="text" id="sisWaliAsrama" list="datalistWaliAsrama" placeholder="Pilih / ketik nama Wali Asrama..."
               class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+            <datalist id="datalistWaliAsrama"></datalist>
           </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Alamat Lengkap</label>
+          <input type="text" id="sisAlamat" placeholder="Jl. Poros Sidrap No. 45"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -4961,6 +5192,9 @@
             </div>
             <div><span class="text-slate-500">Wali Asuh Pembina:</span>
               <p id="portoWaliAsuh" class="font-bold text-navy">-</p>
+            </div>
+            <div><span class="text-slate-500">Wali Asrama:</span>
+              <p id="portoWaliAsrama" class="font-bold text-indigo-700">-</p>
             </div>
           </div>
         </div>
@@ -6100,6 +6334,15 @@
           <p class="text-[11px] text-slate-300">Gunakan tombol Cetak / Simpan PDF dan pastikan opsi "Background graphics" aktif pada dialog Print browser.</p>
         </div>
         <div class="flex items-center gap-2">
+          <button id="btnPreviewRaporSettingsAdmin" type="button" onclick="openModalRaporSettings()"
+            class="esi-btn hidden bg-amber-500 hover:bg-amber-600 text-slate-950 items-center space-x-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+              </path>
+            </svg>
+            <span>Atur Logo, Watermark &amp; Footer</span>
+          </button>
           <button type="button" onclick="printActiveRaporDoc()"
             class="esi-btn bg-emerald-500 hover:bg-emerald-600 text-white flex items-center space-x-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -6121,64 +6364,239 @@
     </div>
   </div>
 
-  <!-- Modal Pengaturan Kop & Penandatangan Rapor (Khusus Admin) -->
+  <!-- Modal Pengaturan Kop, Logo, Watermark, Footer & Penandatangan Rapor (Khusus Admin) -->
   <div id="modalRaporSettings"
-    class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
-      <div class="flex justify-between items-center pb-2 border-b border-slate-100">
-        <h3 class="font-extrabold text-base text-navy">Pengaturan Kop &amp; Penandatangan Rapor</h3>
-        <button type="button" onclick="closeModalRaporSettings()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
+    class="fixed inset-0 z-[60] hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="font-extrabold text-base text-navy">Pengaturan Kop, Logo, Watermark &amp; Footer Rapor</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Kustomisasi tampilan dokumen Rapor Keasramaan (Font resmi: Cambria)</p>
+        </div>
+        <button type="button" onclick="closeModalRaporSettings()"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-lg font-bold transition">&times;</button>
       </div>
-      <form id="formRaporSettings" onsubmit="event.preventDefault(); submitRaporSettings();" class="space-y-3 text-xs">
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Nama Sekolah pada Kop Surat</label>
-          <input type="text" id="setRaporKopSekolah" required
-            class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Nama Sekolah Ringkas (Identitas Rapor)</label>
-          <input type="text" id="setRaporNamaSekolah" required
-            class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Alamat Sekolah Lengkap</label>
-          <textarea id="setRaporAlamat" rows="2" required
-            class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Tempat &amp; Tanggal Rapor (TTD)</label>
-          <input type="text" id="setRaporTanggalCetak" required placeholder="Sidenreng Rappang, 18 Juni 2026"
-            class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Nama Kepala Sekolah</label>
-            <input type="text" id="setRaporKepsekNama" required
-              class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+
+      <form id="formRaporSettings" onsubmit="event.preventDefault(); submitRaporSettings();" class="space-y-4 text-xs">
+        <!-- BAGIAN 1: TEKS KOP & PENANDATANGAN -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="font-extrabold text-navy uppercase tracking-wider text-[11px]">1. Identitas Kop &amp; Penandatangan Default</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Nama Sekolah pada Kop Surat</label>
+              <input type="text" id="setRaporKopSekolah" required oninput="refreshRaporSettingsPreview()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Nama Sekolah Ringkas (Identitas Rapor)</label>
+              <input type="text" id="setRaporNamaSekolah" required
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
           </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">NIP Kepala Sekolah</label>
-            <input type="text" id="setRaporKepsekNip" required
-              class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 mb-1">Alamat Sekolah Lengkap</label>
+              <input type="text" id="setRaporAlamat" required oninput="refreshRaporSettingsPreview()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Tempat &amp; Tanggal Rapor (TTD)</label>
+              <input type="text" id="setRaporTanggalCetak" required placeholder="Sidenreng Rappang, 18 Juni 2026"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Nama Kepala Sekolah</label>
+              <input type="text" id="setRaporKepsekNama" required
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">NIP Kepala Sekolah</label>
+              <input type="text" id="setRaporKepsekNip" required
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Wali Asrama Default (Jika Data Siswa Kosong)</label>
+              <input type="text" id="setRaporWaliAsramaNama" required
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">NIP / NI PPPK Wali Asrama Default</label>
+              <input type="text" id="setRaporWaliAsramaNip" required
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Nama Wali Asrama (Penandatangan)</label>
-            <input type="text" id="setRaporWaliAsramaNama" required
-              class="w-full px-3 py-2 border border-slate-300 rounded-lg">
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">NIP / NI PPPK Wali Asrama</label>
-            <input type="text" id="setRaporWaliAsramaNip" required
-              class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+
+        <!-- BAGIAN 2: LOGO KOP KIRI & KANAN -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="font-extrabold text-navy uppercase tracking-wider text-[11px]">2. Logo Kop Surat Rapor (Upload PNG/JPG/SVG atau URL)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Logo Kiri -->
+            <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800">Logo Kop Kiri (Default: Kemensos)</span>
+                <button type="button" onclick="resetRaporAssetField('logoKiri')"
+                  class="text-[11px] font-semibold text-rose-600 hover:underline">Reset Default</button>
+              </div>
+              <div class="flex items-center gap-3">
+                <div id="prevRaporLogoKiri" class="w-14 h-14 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center p-1 overflow-hidden flex-shrink-0"></div>
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <input type="file" id="setRaporLogoKiriFile" accept="image/*" onchange="onRaporAssetFileSelected('logoKiri', this)"
+                    class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-navy/10 file:text-navy file:font-semibold">
+                  <input type="text" id="setRaporLogoKiriUrl" oninput="refreshRaporSettingsPreview()"
+                    placeholder="Kosong = Logo Kemensos bawaan, atau paste URL..."
+                    class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-[11px]">
+                </div>
+              </div>
+            </div>
+            <!-- Logo Kanan -->
+            <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800">Logo Kop Kanan (Default: Sekolah Rakyat)</span>
+                <button type="button" onclick="resetRaporAssetField('logoKanan')"
+                  class="text-[11px] font-semibold text-rose-600 hover:underline">Reset Default</button>
+              </div>
+              <div class="flex items-center gap-3">
+                <div id="prevRaporLogoKanan" class="w-14 h-14 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center p-1 overflow-hidden flex-shrink-0"></div>
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <input type="file" id="setRaporLogoKananFile" accept="image/*" onchange="onRaporAssetFileSelected('logoKanan', this)"
+                    class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-maroon/10 file:text-maroon file:font-semibold">
+                  <input type="text" id="setRaporLogoKananUrl" oninput="refreshRaporSettingsPreview()"
+                    placeholder="Kosong = Logo Sekolah Rakyat bawaan, atau paste URL..."
+                    class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-[11px]">
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- BAGIAN 3: WATERMARK RAPOR -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="font-extrabold text-navy uppercase tracking-wider text-[11px]">3. Pengaturan Watermark Halaman</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Mode Watermark</label>
+              <select id="setRaporWmMode" onchange="onRaporWmModeChange()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
+                <option value="logo_kanan">Logo Kop Kanan (Default)</option>
+                <option value="custom_image">Upload / URL Gambar Khusus</option>
+                <option value="text">Teks Watermark Diagonal</option>
+                <option value="none">Tanpa Watermark</option>
+              </select>
+            </div>
+            <div>
+              <label class="flex items-center justify-between font-semibold text-slate-700 mb-1">
+                <span>Transparansi (Opacity)</span>
+                <span id="lblRaporWmOpacity" class="font-mono text-navy font-bold">14%</span>
+              </label>
+              <input type="range" id="setRaporWmOpacity" min="0.05" max="0.30" step="0.01" value="0.14"
+                oninput="refreshRaporSettingsPreview()" class="w-full accent-navy mt-1.5">
+            </div>
+            <div>
+              <label class="flex items-center justify-between font-semibold text-slate-700 mb-1">
+                <span>Ukuran Watermark</span>
+                <span id="lblRaporWmSize" class="font-mono text-navy font-bold">122 mm</span>
+              </label>
+              <input type="range" id="setRaporWmSize" min="70" max="160" step="2" value="122"
+                oninput="refreshRaporSettingsPreview()" class="w-full accent-navy mt-1.5">
+            </div>
+          </div>
+          <div id="boxRaporWmCustom" class="hidden p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-slate-700">Gambar Watermark Khusus (PNG Transparan disarankan)</span>
+              <button type="button" onclick="resetRaporAssetField('watermark')"
+                class="text-[11px] font-semibold text-rose-600 hover:underline">Bersihkan</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="file" id="setRaporWmFile" accept="image/*" onchange="onRaporAssetFileSelected('watermark', this)"
+                class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-slate-200 file:text-slate-700 file:font-semibold">
+              <input type="text" id="setRaporWmUrl" oninput="refreshRaporSettingsPreview()"
+                placeholder="Atau paste URL gambar watermark..."
+                class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-[11px]">
+            </div>
+          </div>
+          <div id="boxRaporWmText" class="hidden p-3 rounded-xl bg-white border border-slate-200">
+            <label class="block font-semibold text-slate-700 mb-1">Teks Watermark</label>
+            <input type="text" id="setRaporWmText" oninput="refreshRaporSettingsPreview()"
+              placeholder="Contoh: SEKOLAH RAKYAT SIDRAP"
+              class="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-xs">
+          </div>
+        </div>
+
+        <!-- BAGIAN 4: DESAIN FOOTER RAPOR -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="font-extrabold text-navy uppercase tracking-wider text-[11px]">4. Desain Ornamen Footer Rapor</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Gaya Desain Footer</label>
+              <select id="setRaporFooterStyle" onchange="onRaporFooterStyleChange()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
+                <option value="batik">Batik Klasik (Default Kemensos)</option>
+                <option value="gelombang">Gelombang Resmi Modern</option>
+                <option value="geometris">Geometris Tenun Nusantara</option>
+                <option value="garis_resmi">Garis Ganda Elegan + Teks</option>
+                <option value="custom_image">Upload / URL Gambar Footer</option>
+                <option value="none">Polos Tanpa Ornamen Footer</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Warna Aksen Ornamen</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="setRaporFooterColor" value="#C4C9D4" oninput="refreshRaporSettingsPreview()"
+                  class="w-9 h-8 rounded border border-slate-300 cursor-pointer p-0.5 bg-white">
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="pickRaporFooterColor('#C4C9D4')" title="Abu Resmi" class="w-5 h-5 rounded-full border border-slate-400" style="background:#C4C9D4;"></button>
+                  <button type="button" onclick="pickRaporFooterColor('#1E3A5F')" title="Navy Resmi" class="w-5 h-5 rounded-full border border-slate-400" style="background:#1E3A5F;"></button>
+                  <button type="button" onclick="pickRaporFooterColor('#8B1E24')" title="Maroon SRMA" class="w-5 h-5 rounded-full border border-slate-400" style="background:#8B1E24;"></button>
+                  <button type="button" onclick="pickRaporFooterColor('#B45309')" title="Emas Klasik" class="w-5 h-5 rounded-full border border-slate-400" style="background:#B45309;"></button>
+                  <button type="button" onclick="pickRaporFooterColor('#047857')" title="Zamrud" class="w-5 h-5 rounded-full border border-slate-400" style="background:#047857;"></button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Teks Kaki Halaman (Opsional)</label>
+              <input type="text" id="setRaporFooterText" oninput="refreshRaporSettingsPreview()"
+                placeholder="Contoh: Dokumen Resmi e-SIWALI"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+          </div>
+          <div id="boxRaporFooterCustom" class="hidden p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-slate-700">Gambar Banner Footer Khusus (Rasio Lebar/Horizontal disarankan)</span>
+              <button type="button" onclick="resetRaporAssetField('footer')"
+                class="text-[11px] font-semibold text-rose-600 hover:underline">Bersihkan</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="file" id="setRaporFooterFile" accept="image/*" onchange="onRaporAssetFileSelected('footer', this)"
+                class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-slate-200 file:text-slate-700 file:font-semibold">
+              <input type="text" id="setRaporFooterUrl" oninput="refreshRaporSettingsPreview()"
+                placeholder="Atau paste URL gambar footer..."
+                class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-[11px]">
+            </div>
+          </div>
+        </div>
+
+        <!-- MINI LIVE PREVIEW KERTAS RAPOR (FONT CAMBRIA) -->
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Pratinjau Langsung (Font Cambria)</span>
+            <span class="text-[10px] font-semibold text-slate-500">Kop + Watermark + Footer</span>
+          </div>
+          <div id="raporSettingsMiniPreview"
+            class="relative overflow-hidden bg-white border border-slate-300 rounded-lg p-4 pb-11 shadow-sm"
+            style="font-family: 'Cambria', 'Caladea', 'Liberation Serif', Georgia, serif; color: #111827; min-height: 155px;">
+          </div>
+        </div>
+
         <div class="pt-2 flex justify-end space-x-2">
           <button type="button" onclick="closeModalRaporSettings()"
-            class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold">Batal</button>
+            class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">Batal</button>
           <button type="submit" id="btnSaveRaporSettings"
-            class="px-4 py-2 rounded-lg bg-navy text-white font-bold">Simpan Pengaturan Rapor</button>
+            class="px-4 py-2 rounded-lg bg-navy hover:bg-navy-700 text-white font-bold shadow-sm transition">Simpan Pengaturan Rapor</button>
         </div>
       </form>
     </div>
@@ -7093,6 +7511,11 @@
       // Total Siswa
       setEl('cardTotalSiswa', m.totalSiswa.total);
       setEl('cardTotalSiswaL', m.totalSiswa.L);
+
+      // Sinkronisasi Ringkasan Live di Hero Beranda (100% Data Asli)
+      setEl('heroLiveSiswa', m.totalSiswa.total);
+      setEl('heroLiveHadir', m.hadirAsrama ? m.hadirAsrama.total : m.totalSiswa.total);
+      setEl('heroLivePembina', (parseInt(m.waliAsuh.total, 10) || 0) + (parseInt(m.waliAsrama.total, 10) || 0));
       setEl('cardTotalSiswaP', m.totalSiswa.P);
 
       // Hadir di Asrama
@@ -7646,9 +8069,29 @@
         }
       });
 
-      // Aktifkan section view terpilih
+      // Aktifkan section view terpilih dengan transisi masuk halus
       const targetSec = document.getElementById('view-' + menuId);
-      if (targetSec) targetSec.classList.remove('hidden');
+      if (targetSec) {
+        targetSec.classList.remove('hidden');
+        targetSec.classList.remove('esi-view-enter');
+        void targetSec.offsetWidth;
+        targetSec.classList.add('esi-view-enter');
+      }
+
+      // Perbarui label modul aktif pada topbar desktop
+      const menuLabels = {
+        beranda: 'Beranda',
+        dashboard: 'Dashboard Utama',
+        wali: 'Wali Asuh & Asrama',
+        siswa: 'Data Siswa & QR',
+        absensi: 'Absensi 11 Sesi',
+        izin: 'Surat Izin Pulang & Keluar',
+        penanganan: 'Penanganan Khusus',
+        kebutuhan: 'Kebutuhan & Inventaris',
+        rapor: 'Rapor Keasramaan'
+      };
+      const topbarLabelEl = document.getElementById('topbarActiveMenuLabel');
+      if (topbarLabelEl) topbarLabelEl.innerText = menuLabels[menuId] || 'Beranda';
 
       // Aktifkan tombol navigasi desktop (Pita Aksen Navy Neon)
       const targetNav = document.getElementById('nav-' + menuId);
@@ -9269,8 +9712,11 @@
           '</td>' +
           '<td class="py-2.5 px-3 font-mono font-medium text-slate-600">' + displayNisn + '</td>' +
           '<td class="py-2.5 px-3 text-slate-600">' + (s.jenisKelamin === 'Laki-laki' ? 'L' : 'P') + '</td>' +
-          '<td class="py-2.5 px-3 font-medium text-navy">' + (s.noKamar || '-') + '</td>' +
-          '<td class="py-2.5 px-3 text-slate-600">' + (s.namaWaliAsuh || '-') + '</td>' +
+          '<td class="py-2.5 px-3 font-medium text-navy">' + escapeNotifHtml(s.noKamar || '-') + '</td>' +
+          '<td class="py-2.5 px-3">' +
+            '<div class="text-slate-800 font-semibold leading-snug"><span class="inline-block text-[10px] font-bold uppercase tracking-wide text-slate-400 mr-1">Asuh:</span>' + escapeNotifHtml(s.namaWaliAsuh || '-') + '</div>' +
+            '<div class="text-slate-600 text-[11px] leading-snug mt-0.5"><span class="inline-block text-[10px] font-bold uppercase tracking-wide text-indigo-500 mr-1">Asrama:</span>' + escapeNotifHtml(s.namaWaliAsrama || '-') + '</div>' +
+          '</td>' +
           '<td class="py-2.5 px-3">' + statusBadge + '</td>' +
           aksiTd;
         tbody.appendChild(tr);
@@ -9287,7 +9733,9 @@
       const filtered = appState.cache.siswa.filter(function (s) {
         const matchQ = !q || (s.nama && s.nama.toLowerCase().indexOf(q) !== -1) ||
           (s.nisn && s.nisn.indexOf(q) !== -1) ||
-          (s.noKamar && s.noKamar.toLowerCase().indexOf(q) !== -1);
+          (s.noKamar && s.noKamar.toLowerCase().indexOf(q) !== -1) ||
+          (s.namaWaliAsuh && s.namaWaliAsuh.toLowerCase().indexOf(q) !== -1) ||
+          (s.namaWaliAsrama && s.namaWaliAsrama.toLowerCase().indexOf(q) !== -1);
         const matchG = !g || s.jenisKelamin === g;
         return matchQ && matchG;
       });
@@ -9297,12 +9745,51 @@
       renderSiswaTable(filtered);
     }
 
+    function populateSiswaWaliDatalists() {
+      const dlAsuh = document.getElementById('datalistWaliAsuh');
+      const dlAsrama = document.getElementById('datalistWaliAsrama');
+      if (!dlAsuh && !dlAsrama) return;
+
+      const setAsuh = {};
+      const setAsrama = {};
+      const waliList = Array.isArray(appState.cache.wali) ? appState.cache.wali : [];
+      waliList.forEach(function (w) {
+        const nm = String(w.nama || '').trim();
+        if (!nm) return;
+        const jb = String(w.jabatan || '').toLowerCase();
+        if (jb.indexOf('asrama') !== -1) setAsrama[nm] = true;
+        else if (jb.indexOf('asuh') !== -1) setAsuh[nm] = true;
+        else { setAsuh[nm] = true; setAsrama[nm] = true; }
+      });
+      const siswaList = Array.isArray(appState.cache.siswa) ? appState.cache.siswa : [];
+      siswaList.forEach(function (s) {
+        if (s.namaWaliAsuh && String(s.namaWaliAsuh).trim() !== '' && s.namaWaliAsuh !== '-') {
+          setAsuh[String(s.namaWaliAsuh).trim()] = true;
+        }
+        if (s.namaWaliAsrama && String(s.namaWaliAsrama).trim() !== '' && s.namaWaliAsrama !== '-') {
+          setAsrama[String(s.namaWaliAsrama).trim()] = true;
+        }
+      });
+
+      if (dlAsuh) {
+        dlAsuh.innerHTML = Object.keys(setAsuh).sort().map(function (n) {
+          return '<option value="' + escapeNotifHtml(n) + '"></option>';
+        }).join('');
+      }
+      if (dlAsrama) {
+        dlAsrama.innerHTML = Object.keys(setAsrama).sort().map(function (n) {
+          return '<option value="' + escapeNotifHtml(n) + '"></option>';
+        }).join('');
+      }
+    }
+
     function openModalSiswa() {
       document.getElementById('formSiswa').reset();
       document.getElementById('sisOriginalNisn').value = '';
       document.getElementById('sisOriginalNama').value = '';
       document.getElementById('sisRowIndex').value = '';
       document.getElementById('sisIsEdit').value = '0';
+      populateSiswaWaliDatalists();
       document.getElementById('modalSiswaTitle').innerText = 'Tambah Data Siswa(i) Baru';
       document.getElementById('modalSiswa').classList.remove('hidden');
     }
@@ -9337,6 +9824,10 @@
       document.getElementById('sisIbu').value = s.ortuIbu || '';
       document.getElementById('sisNoHpOrtu').value = s.noHpOrtu || '';
       document.getElementById('sisWaliAsuh').value = s.namaWaliAsuh || '';
+      if (document.getElementById('sisWaliAsrama')) {
+        document.getElementById('sisWaliAsrama').value = s.namaWaliAsrama || '';
+      }
+      populateSiswaWaliDatalists();
       document.getElementById('sisAlamat').value = s.alamat || '';
       document.getElementById('sisNoBpjs').value = s.noBpjs || '';
       document.getElementById('sisFaskes').value = s.faskes || '';
@@ -9376,7 +9867,8 @@
         ortuAyah: document.getElementById('sisAyah').value,
         ortuIbu: document.getElementById('sisIbu').value,
         noHpOrtu: document.getElementById('sisNoHpOrtu').value,
-        namaWaliAsuh: document.getElementById('sisWaliAsuh').value,
+        namaWaliAsuh: document.getElementById('sisWaliAsuh').value.trim(),
+        namaWaliAsrama: document.getElementById('sisWaliAsrama') ? document.getElementById('sisWaliAsrama').value.trim() : '',
         alamat: document.getElementById('sisAlamat').value,
         noBpjs: document.getElementById('sisNoBpjs').value,
         faskes: document.getElementById('sisFaskes').value,
@@ -9738,6 +10230,9 @@
       document.getElementById('portoJk').innerText = s.jenisKelamin;
       document.getElementById('portoKamar').innerText = s.noKamar || '-';
       document.getElementById('portoWaliAsuh').innerText = s.namaWaliAsuh || '-';
+      if (document.getElementById('portoWaliAsrama')) {
+        document.getElementById('portoWaliAsrama').innerText = s.namaWaliAsrama || '-';
+      }
       document.getElementById('portoHobi').innerText = s.hobi || '-';
       document.getElementById('portoCitaCita').innerText = s.citaCita || '-';
       document.getElementById('portoEkskul').innerText = s.ekskul || '-';
@@ -12899,6 +13394,8 @@
 
     function getRaporMetaConfig() {
       const s = appState.settings || {};
+      const parsedOp = parseFloat(s.RAPOR_WATERMARK_OPACITY);
+      const parsedSize = parseInt(s.RAPOR_WATERMARK_SIZE, 10);
       return {
         kopSekolah: s.RAPOR_KOP_SEKOLAH || 'Sekolah Rakyat Terintegrasi 66 Sidenreng Rappang',
         namaSekolah: s.RAPOR_NAMA_SEKOLAH || 'SRT 66 Sidenreng Rappang',
@@ -12908,7 +13405,18 @@
         kepsekNama: s.RAPOR_KEPSEK_NAMA || 'Ridwan, S.S, M.Pd',
         kepsekNip: s.RAPOR_KEPSEK_NIP || 'NIP. 198608112011011003',
         waliAsramaNama: s.RAPOR_WALI_ASRAMA_NAMA || 'Fajri Husain, S.Pd',
-        waliAsramaNip: s.RAPOR_WALI_ASRAMA_NIP || 'NI PPPK. 199208112026221001'
+        waliAsramaNip: s.RAPOR_WALI_ASRAMA_NIP || 'NI PPPK. 199208112026221001',
+        logoKiriUrl: String(s.RAPOR_LOGO_KIRI_URL || '').trim(),
+        logoKananUrl: String(s.RAPOR_LOGO_KANAN_URL || '').trim(),
+        wmMode: String(s.RAPOR_WATERMARK_MODE || 'logo_kanan').trim(),
+        wmUrl: String(s.RAPOR_WATERMARK_URL || '').trim(),
+        wmText: String(s.RAPOR_WATERMARK_TEXT || 'SEKOLAH RAKYAT').trim(),
+        wmOpacity: (!isNaN(parsedOp) && parsedOp >= 0.03 && parsedOp <= 0.4) ? parsedOp : 0.14,
+        wmSizeMm: (!isNaN(parsedSize) && parsedSize >= 60 && parsedSize <= 180) ? parsedSize : 122,
+        footerStyle: String(s.RAPOR_FOOTER_STYLE || 'batik').trim(),
+        footerColor: String(s.RAPOR_FOOTER_COLOR || '#C4C9D4').trim(),
+        footerText: String(s.RAPOR_FOOTER_TEXT || '').trim(),
+        footerUrl: String(s.RAPOR_FOOTER_URL || '').trim()
       };
     }
 
@@ -13173,7 +13681,7 @@
         if (roleInfo.canViewAll && fWali && String(s.namaWaliAsuh || '').trim().toLowerCase() !== fWali) return false;
         if (fStatus && statusStr !== fStatus) return false;
         if (fSearch) {
-          const hay = (String(s.nama || '') + ' ' + String(s.nisn || '') + ' ' + String(s.noKamar || '') + ' ' + String(s.namaWaliAsuh || '')).toLowerCase();
+          const hay = (String(s.nama || '') + ' ' + String(s.nisn || '') + ' ' + String(s.noKamar || '') + ' ' + String(s.namaWaliAsuh || '') + ' ' + String(s.namaWaliAsrama || '')).toLowerCase();
           if (hay.indexOf(fSearch) === -1) return false;
         }
         return true;
@@ -13229,7 +13737,10 @@
             '<div class="text-[11px] font-mono text-slate-500">NISN: ' + escapeNotifHtml(nisn) + '</div>' +
           '</td>' +
           '<td class="py-2.5 px-3 text-slate-700 font-medium">' + escapeNotifHtml(s.noKamar || '-') + '</td>' +
-          '<td class="py-2.5 px-3 text-slate-700 font-semibold">' + escapeNotifHtml(s.namaWaliAsuh || '-') + '</td>' +
+          '<td class="py-2.5 px-3">' +
+            '<div class="text-slate-700 font-semibold">' + escapeNotifHtml(s.namaWaliAsuh || '-') + '</div>' +
+            (s.namaWaliAsrama ? ('<div class="text-[10.5px] text-indigo-600 font-medium mt-0.5">Asrama: ' + escapeNotifHtml(s.namaWaliAsrama) + '</div>') : '') +
+          '</td>' +
           '<td class="py-2.5 px-3">' +
             '<div class="flex items-center justify-between text-[11px] font-bold text-slate-700 mb-1"><span>' + filled + ' / 56</span><span>' + pct + '%</span></div>' +
             '<div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ' + barColor + ' rounded-full transition-all" style="width:' + pct + '%"></div></div>' +
@@ -13750,8 +14261,170 @@
       });
     }
 
+    const raporPendingUploads = {
+      logoKiri: '',
+      logoKanan: '',
+      watermark: '',
+      footer: ''
+    };
+
+    function prepareRaporImageBase64(file, maxDim, callback) {
+      if (!file) { callback(''); return; }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const rawData = ev.target.result || '';
+        if (file.type === 'image/svg+xml') {
+          callback(rawData);
+          return;
+        }
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            callback(canvas.toDataURL('image/png'));
+          } catch (e) {
+            callback(rawData);
+          }
+        };
+        img.onerror = function () { callback(rawData); };
+        img.src = rawData;
+      };
+      reader.onerror = function () { callback(''); };
+      reader.readAsDataURL(file);
+    }
+
+    function onRaporAssetFileSelected(slot, inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const maxDim = (slot === 'footer') ? 1100 : 600;
+      prepareRaporImageBase64(file, maxDim, function (b64) {
+        raporPendingUploads[slot] = b64 || '';
+        refreshRaporSettingsPreview();
+      });
+    }
+
+    function resetRaporAssetField(slot) {
+      raporPendingUploads[slot] = '';
+      if (slot === 'logoKiri') {
+        if (document.getElementById('setRaporLogoKiriUrl')) document.getElementById('setRaporLogoKiriUrl').value = '';
+        if (document.getElementById('setRaporLogoKiriFile')) document.getElementById('setRaporLogoKiriFile').value = '';
+      } else if (slot === 'logoKanan') {
+        if (document.getElementById('setRaporLogoKananUrl')) document.getElementById('setRaporLogoKananUrl').value = '';
+        if (document.getElementById('setRaporLogoKananFile')) document.getElementById('setRaporLogoKananFile').value = '';
+      } else if (slot === 'watermark') {
+        if (document.getElementById('setRaporWmUrl')) document.getElementById('setRaporWmUrl').value = '';
+        if (document.getElementById('setRaporWmFile')) document.getElementById('setRaporWmFile').value = '';
+      } else if (slot === 'footer') {
+        if (document.getElementById('setRaporFooterUrl')) document.getElementById('setRaporFooterUrl').value = '';
+        if (document.getElementById('setRaporFooterFile')) document.getElementById('setRaporFooterFile').value = '';
+      }
+      refreshRaporSettingsPreview();
+    }
+
+    function onRaporWmModeChange() {
+      const mode = document.getElementById('setRaporWmMode') ? document.getElementById('setRaporWmMode').value : 'logo_kanan';
+      const boxCustom = document.getElementById('boxRaporWmCustom');
+      const boxText = document.getElementById('boxRaporWmText');
+      if (boxCustom) boxCustom.classList.toggle('hidden', mode !== 'custom_image');
+      if (boxText) boxText.classList.toggle('hidden', mode !== 'text');
+      refreshRaporSettingsPreview();
+    }
+
+    function onRaporFooterStyleChange() {
+      const style = document.getElementById('setRaporFooterStyle') ? document.getElementById('setRaporFooterStyle').value : 'batik';
+      const boxCustom = document.getElementById('boxRaporFooterCustom');
+      if (boxCustom) boxCustom.classList.toggle('hidden', style !== 'custom_image');
+      refreshRaporSettingsPreview();
+    }
+
+    function pickRaporFooterColor(hexColor) {
+      const inp = document.getElementById('setRaporFooterColor');
+      if (inp) inp.value = hexColor;
+      refreshRaporSettingsPreview();
+    }
+
+    function getDraftRaporMetaFromModal() {
+      const base = getRaporMetaConfig();
+      const opVal = parseFloat(document.getElementById('setRaporWmOpacity') ? document.getElementById('setRaporWmOpacity').value : base.wmOpacity);
+      const szVal = parseInt(document.getElementById('setRaporWmSize') ? document.getElementById('setRaporWmSize').value : base.wmSizeMm, 10);
+      return {
+        kopSekolah: (document.getElementById('setRaporKopSekolah') ? document.getElementById('setRaporKopSekolah').value.trim() : '') || base.kopSekolah,
+        namaSekolah: (document.getElementById('setRaporNamaSekolah') ? document.getElementById('setRaporNamaSekolah').value.trim() : '') || base.namaSekolah,
+        alamatKop: (document.getElementById('setRaporAlamat') ? document.getElementById('setRaporAlamat').value.trim() : '') || base.alamatKop,
+        logoKiriUrl: raporPendingUploads.logoKiri || (document.getElementById('setRaporLogoKiriUrl') ? document.getElementById('setRaporLogoKiriUrl').value.trim() : ''),
+        logoKananUrl: raporPendingUploads.logoKanan || (document.getElementById('setRaporLogoKananUrl') ? document.getElementById('setRaporLogoKananUrl').value.trim() : ''),
+        wmMode: document.getElementById('setRaporWmMode') ? document.getElementById('setRaporWmMode').value : base.wmMode,
+        wmUrl: raporPendingUploads.watermark || (document.getElementById('setRaporWmUrl') ? document.getElementById('setRaporWmUrl').value.trim() : ''),
+        wmText: (document.getElementById('setRaporWmText') ? document.getElementById('setRaporWmText').value.trim() : '') || 'SEKOLAH RAKYAT',
+        wmOpacity: isNaN(opVal) ? 0.14 : opVal,
+        wmSizeMm: isNaN(szVal) ? 122 : szVal,
+        footerStyle: document.getElementById('setRaporFooterStyle') ? document.getElementById('setRaporFooterStyle').value : base.footerStyle,
+        footerColor: (document.getElementById('setRaporFooterColor') ? document.getElementById('setRaporFooterColor').value : '') || '#C4C9D4',
+        footerText: document.getElementById('setRaporFooterText') ? document.getElementById('setRaporFooterText').value.trim() : '',
+        footerUrl: raporPendingUploads.footer || (document.getElementById('setRaporFooterUrl') ? document.getElementById('setRaporFooterUrl').value.trim() : '')
+      };
+    }
+
+    function refreshRaporSettingsPreview() {
+      const draft = getDraftRaporMetaFromModal();
+      const lblOp = document.getElementById('lblRaporWmOpacity');
+      const lblSz = document.getElementById('lblRaporWmSize');
+      if (lblOp) lblOp.innerText = Math.round(draft.wmOpacity * 100) + '%';
+      if (lblSz) lblSz.innerText = draft.wmSizeMm + ' mm';
+
+      const prevKiri = document.getElementById('prevRaporLogoKiri');
+      const prevKanan = document.getElementById('prevRaporLogoKanan');
+      if (prevKiri) prevKiri.innerHTML = renderRaporLogoKiriHtml(draft, 44);
+      if (prevKanan) prevKanan.innerHTML = renderRaporLogoKananHtml(draft, 44);
+
+      const mini = document.getElementById('raporSettingsMiniPreview');
+      if (!mini) return;
+      const wmInner = renderRaporWatermarkHtml(draft, true);
+      const footerInner = renderRaporFooterHtml(draft);
+      const wmBlock = wmInner
+        ? ('<div style="position:absolute; top:55%; left:50%; transform:translate(-50%,-50%); width:' + Math.round(draft.wmSizeMm * 1.1) + 'px; opacity:' + draft.wmOpacity + '; pointer-events:none; z-index:0; text-align:center;">' + wmInner + '</div>')
+        : '';
+      const footerBlock = footerInner
+        ? ('<div style="position:absolute; left:0; right:0; bottom:0; height:32px; z-index:0; pointer-events:none; overflow:hidden;">' + footerInner + '</div>')
+        : '';
+
+      mini.innerHTML =
+        wmBlock +
+        footerBlock +
+        '<div style="position:relative; z-index:2;">' +
+          '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:5px;">' +
+            '<div style="flex-shrink:0;">' + renderRaporLogoKiriHtml(draft, 38) + '</div>' +
+            '<div style="flex:1; text-align:center; line-height:1.25;">' +
+              '<div style="font-size:12px; font-weight:700; color:#111827;">Kementerian Sosial Republik Indonesia</div>' +
+              '<div style="font-size:10.5px; font-weight:700; color:#111827;">' + escapeNotifHtml(draft.kopSekolah) + '</div>' +
+              '<div style="font-size:8px; color:#374151; margin-top:2px;">' + escapeNotifHtml(draft.alamatKop) + '</div>' +
+            '</div>' +
+            '<div style="flex-shrink:0;">' + renderRaporLogoKananHtml(draft, 38) + '</div>' +
+          '</div>' +
+          '<div style="border-top:2px solid #111827; border-bottom:1px solid #111827; height:3px; margin-bottom:8px;"></div>' +
+          '<div style="text-align:center; font-size:10.5px; font-weight:700; letter-spacing:0.04em; color:#111827;">RAPOR KEASRAMAAN</div>' +
+          '<div style="text-align:center; font-size:9px; color:#4B5563; margin-top:3px;">Contoh tipografi resmi menggunakan font <strong>Cambria</strong> pada kertas A4.</div>' +
+        '</div>';
+    }
+
     function openModalRaporSettings() {
       const cfg = getRaporMetaConfig();
+      raporPendingUploads.logoKiri = '';
+      raporPendingUploads.logoKanan = '';
+      raporPendingUploads.watermark = '';
+      raporPendingUploads.footer = '';
+
       document.getElementById('setRaporKopSekolah').value = cfg.kopSekolah;
       document.getElementById('setRaporNamaSekolah').value = cfg.namaSekolah;
       document.getElementById('setRaporAlamat').value = cfg.alamatKop;
@@ -13760,6 +14433,28 @@
       document.getElementById('setRaporKepsekNip').value = cfg.kepsekNip;
       document.getElementById('setRaporWaliAsramaNama').value = cfg.waliAsramaNama;
       document.getElementById('setRaporWaliAsramaNip').value = cfg.waliAsramaNip;
+
+      if (document.getElementById('setRaporLogoKiriUrl')) document.getElementById('setRaporLogoKiriUrl').value = cfg.logoKiriUrl;
+      if (document.getElementById('setRaporLogoKananUrl')) document.getElementById('setRaporLogoKananUrl').value = cfg.logoKananUrl;
+      if (document.getElementById('setRaporLogoKiriFile')) document.getElementById('setRaporLogoKiriFile').value = '';
+      if (document.getElementById('setRaporLogoKananFile')) document.getElementById('setRaporLogoKananFile').value = '';
+
+      if (document.getElementById('setRaporWmMode')) document.getElementById('setRaporWmMode').value = cfg.wmMode;
+      if (document.getElementById('setRaporWmUrl')) document.getElementById('setRaporWmUrl').value = cfg.wmUrl;
+      if (document.getElementById('setRaporWmFile')) document.getElementById('setRaporWmFile').value = '';
+      if (document.getElementById('setRaporWmText')) document.getElementById('setRaporWmText').value = cfg.wmText;
+      if (document.getElementById('setRaporWmOpacity')) document.getElementById('setRaporWmOpacity').value = cfg.wmOpacity;
+      if (document.getElementById('setRaporWmSize')) document.getElementById('setRaporWmSize').value = cfg.wmSizeMm;
+
+      if (document.getElementById('setRaporFooterStyle')) document.getElementById('setRaporFooterStyle').value = cfg.footerStyle;
+      if (document.getElementById('setRaporFooterColor')) document.getElementById('setRaporFooterColor').value = cfg.footerColor;
+      if (document.getElementById('setRaporFooterText')) document.getElementById('setRaporFooterText').value = cfg.footerText;
+      if (document.getElementById('setRaporFooterUrl')) document.getElementById('setRaporFooterUrl').value = cfg.footerUrl;
+      if (document.getElementById('setRaporFooterFile')) document.getElementById('setRaporFooterFile').value = '';
+
+      onRaporWmModeChange();
+      onRaporFooterStyleChange();
+      refreshRaporSettingsPreview();
       document.getElementById('modalRaporSettings').classList.remove('hidden');
     }
 
@@ -13776,18 +14471,58 @@
         RAPOR_KEPSEK_NAMA: document.getElementById('setRaporKepsekNama').value.trim(),
         RAPOR_KEPSEK_NIP: document.getElementById('setRaporKepsekNip').value.trim(),
         RAPOR_WALI_ASRAMA_NAMA: document.getElementById('setRaporWaliAsramaNama').value.trim(),
-        RAPOR_WALI_ASRAMA_NIP: document.getElementById('setRaporWaliAsramaNip').value.trim()
+        RAPOR_WALI_ASRAMA_NIP: document.getElementById('setRaporWaliAsramaNip').value.trim(),
+        RAPOR_LOGO_KIRI_URL: document.getElementById('setRaporLogoKiriUrl') ? document.getElementById('setRaporLogoKiriUrl').value.trim() : '',
+        RAPOR_LOGO_KANAN_URL: document.getElementById('setRaporLogoKananUrl') ? document.getElementById('setRaporLogoKananUrl').value.trim() : '',
+        RAPOR_WATERMARK_MODE: document.getElementById('setRaporWmMode') ? document.getElementById('setRaporWmMode').value : 'logo_kanan',
+        RAPOR_WATERMARK_URL: document.getElementById('setRaporWmUrl') ? document.getElementById('setRaporWmUrl').value.trim() : '',
+        RAPOR_WATERMARK_TEXT: document.getElementById('setRaporWmText') ? document.getElementById('setRaporWmText').value.trim() : 'SEKOLAH RAKYAT',
+        RAPOR_WATERMARK_OPACITY: document.getElementById('setRaporWmOpacity') ? document.getElementById('setRaporWmOpacity').value : '0.14',
+        RAPOR_WATERMARK_SIZE: document.getElementById('setRaporWmSize') ? document.getElementById('setRaporWmSize').value : '122',
+        RAPOR_FOOTER_STYLE: document.getElementById('setRaporFooterStyle') ? document.getElementById('setRaporFooterStyle').value : 'batik',
+        RAPOR_FOOTER_COLOR: document.getElementById('setRaporFooterColor') ? document.getElementById('setRaporFooterColor').value : '#C4C9D4',
+        RAPOR_FOOTER_TEXT: document.getElementById('setRaporFooterText') ? document.getElementById('setRaporFooterText').value.trim() : '',
+        RAPOR_FOOTER_URL: document.getElementById('setRaporFooterUrl') ? document.getElementById('setRaporFooterUrl').value.trim() : ''
       };
+
+      if (raporPendingUploads.logoKiri) patch.raporLogoKiriBase64 = raporPendingUploads.logoKiri;
+      if (raporPendingUploads.logoKanan) patch.raporLogoKananBase64 = raporPendingUploads.logoKanan;
+      if (raporPendingUploads.watermark) patch.raporWatermarkBase64 = raporPendingUploads.watermark;
+      if (raporPendingUploads.footer) patch.raporFooterBase64 = raporPendingUploads.footer;
+
       const btn = document.getElementById('btnSaveRaporSettings');
-      if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan...'; }
+      if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan Aset & Pengaturan...'; }
 
       callBackend('apiUpdateSettings', patch, function (res) {
         if (btn) { btn.disabled = false; btn.innerText = 'Simpan Pengaturan Rapor'; }
         if (res && res.success) {
-          appState.settings = Object.assign(appState.settings || {}, patch);
+          const cleanPatch = Object.assign({}, patch);
+          delete cleanPatch.raporLogoKiriBase64;
+          delete cleanPatch.raporLogoKananBase64;
+          delete cleanPatch.raporWatermarkBase64;
+          delete cleanPatch.raporFooterBase64;
+          if (res.updatedSettings && typeof res.updatedSettings === 'object') {
+            Object.assign(cleanPatch, res.updatedSettings);
+          } else {
+            if (raporPendingUploads.logoKiri) cleanPatch.RAPOR_LOGO_KIRI_URL = raporPendingUploads.logoKiri;
+            if (raporPendingUploads.logoKanan) cleanPatch.RAPOR_LOGO_KANAN_URL = raporPendingUploads.logoKanan;
+            if (raporPendingUploads.watermark) cleanPatch.RAPOR_WATERMARK_URL = raporPendingUploads.watermark;
+            if (raporPendingUploads.footer) cleanPatch.RAPOR_FOOTER_URL = raporPendingUploads.footer;
+          }
+          appState.settings = Object.assign(appState.settings || {}, cleanPatch);
+          raporPendingUploads.logoKiri = '';
+          raporPendingUploads.logoKanan = '';
+          raporPendingUploads.watermark = '';
+          raporPendingUploads.footer = '';
           invalidateLocalCache('initialData');
           closeModalRaporSettings();
-          showToast('Pengaturan kop & penandatangan rapor berhasil disimpan!', 'success');
+          showToast('Pengaturan kop, logo, watermark & footer rapor berhasil disimpan!', 'success');
+
+          // Jika modal pratinjau rapor sedang terbuka, perbarui tampilannya seketika
+          const prevModal = document.getElementById('modalPreviewRapor');
+          if (prevModal && !prevModal.classList.contains('hidden') && appState.raporPreviewNisn) {
+            openPreviewRaporByNisn(appState.raporPreviewNisn);
+          }
         } else {
           showToast(res ? res.message : 'Gagal menyimpan pengaturan rapor.', 'error');
         }
@@ -13797,11 +14532,13 @@
     }
 
     // =====================================================================
-    // ENGINE CETAK RESMI RAPOR KEASRAMAAN (100% MODEL DOKUMEN PDF A4)
+    // ENGINE CETAK RESMI RAPOR KEASRAMAAN (100% MODEL DOKUMEN PDF A4 + CAMBRIA)
     // =====================================================================
 
-    function getSvgLogoKemensos() {
-      return '<svg viewBox="0 0 110 92" width="66" height="56" xmlns="http://www.w3.org/2000/svg">' +
+    function getSvgLogoKemensos(maxH) {
+      const h = maxH || 56;
+      const w = Math.round(h * (110 / 92));
+      return '<svg viewBox="0 0 110 92" width="' + w + '" height="' + h + '" xmlns="http://www.w3.org/2000/svg">' +
         '<circle cx="17" cy="24" r="6" fill="#0B5EA8"/>' +
         '<path d="M8 33 C20 30 33 42 36 58 C22 50 14 43 8 33 Z" fill="#0B5EA8"/>' +
         '<path d="M22 14 C33 18 42 31 43 49 C34 38 27 27 22 14 Z" fill="#0E7C5B"/>' +
@@ -13813,34 +14550,137 @@
       '</svg>';
     }
 
-    function getSvgLogoSekolahRakyat(isWatermark) {
+    function getSvgLogoSekolahRakyat(isWatermark, maxH) {
       const roofCol = isWatermark ? '#9CA3AF' : '#8B1E24';
       const txtCol = isWatermark ? '#9CA3AF' : '#262626';
       const penCol = isWatermark ? '#9CA3AF' : '#374151';
-      const wAttr = isWatermark ? 'width="100%" height="auto"' : 'width="74" height="58"';
+      const h = maxH || 58;
+      const w = Math.round(h * (180 / 140));
+      const wAttr = isWatermark ? 'width="100%" height="auto"' : ('width="' + w + '" height="' + h + '"');
       return '<svg viewBox="0 0 180 140" ' + wAttr + ' xmlns="http://www.w3.org/2000/svg">' +
         '<path d="M18 52 L82 14 L142 50 L132 58 L82 28 L28 60 Z" fill="' + roofCol + '"/>' +
         '<path d="M150 22 L162 28 L138 92 L126 88 Z" fill="' + penCol + '"/>' +
         '<path d="M126 88 L138 92 L126 105 Z" fill="' + roofCol + '"/>' +
-        '<text x="82" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="23" font-weight="700" fill="' + txtCol + '">Sekolah</text>' +
-        '<text x="82" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="700" fill="' + txtCol + '">Rakyat</text>' +
+        '<text x="82" y="66" text-anchor="middle" font-family="Cambria, Caladea, Georgia, serif" font-size="23" font-weight="700" fill="' + txtCol + '">Sekolah</text>' +
+        '<text x="82" y="92" text-anchor="middle" font-family="Cambria, Caladea, Georgia, serif" font-size="25" font-weight="700" fill="' + txtCol + '">Rakyat</text>' +
         '<path d="M22 104 C44 96 64 98 82 110 C100 98 120 96 142 104 L136 116 C117 109 98 111 82 122 C66 111 47 109 28 116 Z" fill="' + roofCol + '"/>' +
         '<path d="M36 119 C54 114 69 117 82 126 C95 117 110 114 128 119 L124 126 C108 122 95 125 82 132 C69 125 56 122 40 126 Z" fill="' + penCol + '"/>' +
       '</svg>';
     }
 
-    function getSvgBatikFooterOrnament() {
+    function renderRaporLogoKiriHtml(cfg, maxH) {
+      const h = maxH || 56;
+      if (cfg && cfg.logoKiriUrl) {
+        const src = cfg.logoKiriUrl.indexOf('data:') === 0 ? cfg.logoKiriUrl : formatImageUrl(cfg.logoKiriUrl, DEFAULT_SRMA_LOGO);
+        return '<img src="' + escapeNotifHtml(src) + '" alt="Logo Kop Kiri" style="max-height:' + h + 'px; max-width:' + Math.round(h * 1.35) + 'px; object-fit:contain; display:block;">';
+      }
+      return getSvgLogoKemensos(h);
+    }
+
+    function renderRaporLogoKananHtml(cfg, maxH) {
+      const h = maxH || 58;
+      if (cfg && cfg.logoKananUrl) {
+        const src = cfg.logoKananUrl.indexOf('data:') === 0 ? cfg.logoKananUrl : formatImageUrl(cfg.logoKananUrl, DEFAULT_SRMA_LOGO);
+        return '<img src="' + escapeNotifHtml(src) + '" alt="Logo Kop Kanan" style="max-height:' + h + 'px; max-width:' + Math.round(h * 1.4) + 'px; object-fit:contain; display:block;">';
+      }
+      return getSvgLogoSekolahRakyat(false, h);
+    }
+
+    function renderRaporWatermarkHtml(cfg, isMini) {
+      const mode = (cfg && cfg.wmMode) ? cfg.wmMode : 'logo_kanan';
+      if (mode === 'none') return '';
+      if (mode === 'text') {
+        const txt = (cfg && cfg.wmText) ? cfg.wmText : 'SEKOLAH RAKYAT';
+        const fz = isMini ? '16px' : '38pt';
+        return '<div style="transform:rotate(-26deg); font-family:Cambria, Caladea, Georgia, serif; font-size:' + fz + '; font-weight:700; color:#475569; letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap; text-align:center;">' + escapeNotifHtml(txt) + '</div>';
+      }
+      if (mode === 'custom_image' && cfg && cfg.wmUrl) {
+        const src = cfg.wmUrl.indexOf('data:') === 0 ? cfg.wmUrl : formatImageUrl(cfg.wmUrl, DEFAULT_SRMA_LOGO);
+        return '<img src="' + escapeNotifHtml(src) + '" alt="Watermark Rapor" style="width:100%; height:auto; object-fit:contain; filter:grayscale(100%); display:block; margin:0 auto;">';
+      }
+      if (cfg && cfg.logoKananUrl) {
+        const srcKanan = cfg.logoKananUrl.indexOf('data:') === 0 ? cfg.logoKananUrl : formatImageUrl(cfg.logoKananUrl, DEFAULT_SRMA_LOGO);
+        return '<img src="' + escapeNotifHtml(srcKanan) + '" alt="Watermark Rapor" style="width:100%; height:auto; object-fit:contain; filter:grayscale(100%); display:block; margin:0 auto;">';
+      }
+      return getSvgLogoSekolahRakyat(true);
+    }
+
+    function getSvgBatikFooterOrnament(accentHex) {
+      const c1 = accentHex || '#C4C9D4';
       let tiles = '';
       for (let i = 0; i < 12; i++) {
         const x = i * 70;
         tiles += '<g transform="translate(' + x + ',0)">' +
-          '<path d="M5 42 C5 18 28 6 44 16 C56 24 48 40 34 38 C24 36 22 25 30 22 C36 20 40 26 36 30" fill="none" stroke="#C4C9D4" stroke-width="5.5" stroke-linecap="round"/>' +
-          '<path d="M40 4 C54 8 65 20 66 42" fill="none" stroke="#D1D5DB" stroke-width="4.5" stroke-linecap="round"/>' +
-          '<circle cx="16" cy="14" r="4" fill="#D1D5DB"/>' +
-          '<circle cx="58" cy="12" r="3.5" fill="#C4C9D4"/>' +
+          '<path d="M5 42 C5 18 28 6 44 16 C56 24 48 40 34 38 C24 36 22 25 30 22 C36 20 40 26 36 30" fill="none" stroke="' + escapeNotifHtml(c1) + '" stroke-opacity="0.72" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<path d="M40 4 C54 8 65 20 66 42" fill="none" stroke="' + escapeNotifHtml(c1) + '" stroke-opacity="0.48" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<circle cx="16" cy="14" r="4" fill="' + escapeNotifHtml(c1) + '" fill-opacity="0.5"/>' +
+          '<circle cx="58" cy="12" r="3.5" fill="' + escapeNotifHtml(c1) + '" fill-opacity="0.65"/>' +
         '</g>';
       }
       return '<svg viewBox="0 0 840 46" preserveAspectRatio="none" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' + tiles + '</svg>';
+    }
+
+    function getSvgWaveFooterOrnament(accentHex) {
+      const c1 = accentHex || '#1E3A5F';
+      return '<svg viewBox="0 0 840 46" preserveAspectRatio="none" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M0 24 Q 140 2, 280 22 T 560 18 T 840 24 L 840 46 L 0 46 Z" fill="' + escapeNotifHtml(c1) + '" fill-opacity="0.22"/>' +
+        '<path d="M0 32 Q 210 10, 420 28 T 840 20 L 840 46 L 0 46 Z" fill="' + escapeNotifHtml(c1) + '" fill-opacity="0.45"/>' +
+        '<path d="M0 38 Q 280 24, 560 36 T 840 30 L 840 46 L 0 46 Z" fill="' + escapeNotifHtml(c1) + '" fill-opacity="0.72"/>' +
+      '</svg>';
+    }
+
+    function getSvgGeometricFooterOrnament(accentHex) {
+      const c1 = accentHex || '#8B1E24';
+      let tiles = '';
+      for (let i = 0; i < 21; i++) {
+        const x = i * 40;
+        tiles += '<g transform="translate(' + x + ',0)">' +
+          '<polygon points="20,6 36,24 20,42 4,24" fill="none" stroke="' + escapeNotifHtml(c1) + '" stroke-opacity="0.55" stroke-width="2.2"/>' +
+          '<polygon points="20,14 28,24 20,34 12,24" fill="' + escapeNotifHtml(c1) + '" fill-opacity="0.32"/>' +
+          '<circle cx="20" cy="24" r="2.2" fill="' + escapeNotifHtml(c1) + '" fill-opacity="0.7"/>' +
+        '</g>';
+      }
+      return '<svg viewBox="0 0 840 46" preserveAspectRatio="none" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+        '<line x1="0" y1="3" x2="840" y2="3" stroke="' + escapeNotifHtml(c1) + '" stroke-opacity="0.65" stroke-width="2"/>' +
+        tiles +
+      '</svg>';
+    }
+
+    function renderRaporFooterHtml(cfg) {
+      const style = (cfg && cfg.footerStyle) ? cfg.footerStyle : 'batik';
+      const color = (cfg && cfg.footerColor) ? cfg.footerColor : '#C4C9D4';
+      const caption = (cfg && cfg.footerText) ? cfg.footerText : '';
+      if (style === 'none') return '';
+
+      if (style === 'garis_resmi') {
+        const lineText = caption || ((cfg && cfg.kopSekolah ? cfg.kopSekolah : 'Sekolah Rakyat') + ' — Dokumen Resmi Rapor Keasramaan');
+        return '<div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content:flex-end; padding:0 24px 6px 24px; box-sizing:border-box;">' +
+          '<div style="border-top:2px solid ' + escapeNotifHtml(color) + '; border-bottom:1px solid ' + escapeNotifHtml(color) + '; height:3px; margin-bottom:4px;"></div>' +
+          '<div style="text-align:center; font-family:Cambria, Caladea, Georgia, serif; font-size:8pt; font-style:italic; color:#4B5563;">' + escapeNotifHtml(lineText) + '</div>' +
+        '</div>';
+      }
+
+      let visualHtml = '';
+      if (style === 'custom_image' && cfg && cfg.footerUrl) {
+        const src = cfg.footerUrl.indexOf('data:') === 0 ? cfg.footerUrl : formatImageUrl(cfg.footerUrl, '');
+        visualHtml = '<img src="' + escapeNotifHtml(src) + '" alt="Footer Rapor" style="width:100%; height:100%; object-fit:cover; display:block;">';
+      } else if (style === 'gelombang') {
+        visualHtml = getSvgWaveFooterOrnament(color);
+      } else if (style === 'geometris') {
+        visualHtml = getSvgGeometricFooterOrnament(color);
+      } else {
+        visualHtml = getSvgBatikFooterOrnament(color);
+      }
+
+      if (caption) {
+        return '<div style="position:relative; width:100%; height:100%;">' +
+          visualHtml +
+          '<div style="position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px;">' +
+            '<span style="background:rgba(255,255,255,0.82); padding:1px 10px; border-radius:4px; font-family:Cambria, Caladea, Georgia, serif; font-size:7.5pt; font-style:italic; color:#374151;">' + escapeNotifHtml(caption) + '</span>' +
+          '</div>' +
+        '</div>';
+      }
+      return visualHtml;
     }
 
     function findWaliProfileByName(waliName) {
@@ -13865,9 +14705,18 @@
       const thAjaran = (record && record.tahunAjaran) || period.tahunAjaran;
       const abs = (record && record.ketidakhadiran) ? record.ketidakhadiran : computeAutoKetidakhadiran(siswa);
 
+      // Wali Asuh siswa (otomatis dari Data Siswa + NIP dari Sheet Wali)
       const waliProfile = findWaliProfileByName(siswa.namaWaliAsuh);
       const waliAsuhNama = (siswa.namaWaliAsuh && siswa.namaWaliAsuh !== '-') ? siswa.namaWaliAsuh : (waliProfile ? waliProfile.nama : '.................................');
       const waliAsuhNip = (waliProfile && waliProfile.nip && waliProfile.nip !== '-') ? ('NI PPPK. ' + waliProfile.nip) : 'NI PPPK. ............................';
+
+      // Wali Asrama siswa (prioritas dari Data Siswa -> fallback ke Pengaturan Rapor)
+      const hasSiswaWaliAsrama = siswa.namaWaliAsrama && String(siswa.namaWaliAsrama).trim() !== '' && String(siswa.namaWaliAsrama).trim() !== '-';
+      const waliAsramaProfile = hasSiswaWaliAsrama ? findWaliProfileByName(siswa.namaWaliAsrama) : null;
+      const waliAsramaNamaFinal = hasSiswaWaliAsrama ? String(siswa.namaWaliAsrama).trim() : cfg.waliAsramaNama;
+      const waliAsramaNipFinal = hasSiswaWaliAsrama
+        ? ((waliAsramaProfile && waliAsramaProfile.nip && waliAsramaProfile.nip !== '-') ? ('NI PPPK. ' + waliAsramaProfile.nip) : cfg.waliAsramaNip)
+        : cfg.waliAsramaNip;
 
       // Susun baris tabel A: 4 Indikator Utama -> 16 Sub-Indikator -> 56 id_nilai
       let rowsHtml = '';
@@ -13912,18 +14761,28 @@
         return n > 0 ? (': ' + n + ' hari') : ': - hari';
       };
 
-      return '<div class="rapor-wm-fixed">' + getSvgLogoSekolahRakyat(true) + '</div>' +
-        '<div class="rapor-footer-ornament">' + getSvgBatikFooterOrnament() + '</div>' +
+      const wmContent = renderRaporWatermarkHtml(cfg, false);
+      const wmScreenPx = Math.round(cfg.wmSizeMm * 2.95);
+      const wmDivHtml = wmContent
+        ? ('<div class="rapor-wm-fixed" style="--rapor-wm-opacity:' + cfg.wmOpacity + '; --rapor-wm-size:' + cfg.wmSizeMm + 'mm; --rapor-wm-size-screen:' + wmScreenPx + 'px;">' + wmContent + '</div>')
+        : '';
+      const footerContent = renderRaporFooterHtml(cfg);
+      const footerDivHtml = footerContent
+        ? ('<div class="rapor-footer-ornament">' + footerContent + '</div>')
+        : '';
+
+      return wmDivHtml +
+        footerDivHtml +
         '<div class="rapor-print-body">' +
-          // KOP SURAT RESMI KEMENSOS + SEKOLAH RAKYAT
+          // KOP SURAT RESMI KEMENSOS + SEKOLAH RAKYAT (DINAMIS DARI PENGATURAN ADMIN)
           '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px;">' +
-            '<div style="flex-shrink:0;">' + getSvgLogoKemensos() + '</div>' +
+            '<div style="flex-shrink:0;">' + renderRaporLogoKiriHtml(cfg, 56) + '</div>' +
             '<div style="flex:1; text-align:center; line-height:1.25;">' +
               '<div style="font-size:15pt; font-weight:700; color:#111827;">Kementerian Sosial Republik Indonesia</div>' +
               '<div style="font-size:13pt; font-weight:700; color:#111827; margin-top:2px;">' + escapeNotifHtml(cfg.kopSekolah) + '</div>' +
               '<div style="font-size:8.5pt; color:#1F2937; margin-top:3px;">' + escapeNotifHtml(cfg.alamatKop) + '</div>' +
             '</div>' +
-            '<div style="flex-shrink:0;">' + getSvgLogoSekolahRakyat(false) + '</div>' +
+            '<div style="flex-shrink:0;">' + renderRaporLogoKananHtml(cfg, 58) + '</div>' +
           '</div>' +
           '<div style="border-top:2.5px solid #111827; border-bottom:1px solid #111827; height:3px; margin:2px 0 12px 0;"></div>' +
 
@@ -14020,8 +14879,8 @@
               '</tr>' +
               '<tr>' +
                 '<td style="text-align:center; vertical-align:top; padding-bottom:28px;">' +
-                  '<div style="font-weight:700; text-decoration:underline;">' + escapeNotifHtml(cfg.waliAsramaNama) + '</div>' +
-                  '<div>' + escapeNotifHtml(cfg.waliAsramaNip) + '</div>' +
+                  '<div style="font-weight:700; text-decoration:underline;">' + escapeNotifHtml(waliAsramaNamaFinal) + '</div>' +
+                  '<div>' + escapeNotifHtml(waliAsramaNipFinal) + '</div>' +
                 '</td>' +
                 '<td style="text-align:center; vertical-align:top; padding-bottom:28px;">' +
                   '<div style="font-weight:700; text-decoration:underline;">' + escapeNotifHtml(waliAsuhNama) + '</div>' +
@@ -14059,6 +14918,8 @@
 
       const wrap = document.getElementById('raporPrintContent');
       if (wrap) wrap.innerHTML = buildRaporOfficialHtml(siswa, rec);
+      const roleInfo = getRaporRoleInfo();
+      toggleBtn('btnPreviewRaporSettingsAdmin', roleInfo.isAdmin);
       document.getElementById('modalPreviewRapor').classList.remove('hidden');
     }
 
@@ -14081,13 +14942,34 @@
       document.body.classList.add('printing-rapor');
       document.body.appendChild(printArea);
 
-      setTimeout(function () {
+      // Pastikan seluruh gambar kop/watermark/footer selesai dimuat sebelum mencetak
+      const imgs = Array.prototype.slice.call(printArea.querySelectorAll('img'));
+      let printed = false;
+      const triggerPrintNow = function () {
+        if (printed) return;
+        printed = true;
         window.print();
         setTimeout(function () {
           document.body.classList.remove('printing-rapor');
           if (printArea.parentNode) printArea.parentNode.removeChild(printArea);
-        }, 300);
-      }, 150);
+        }, 350);
+      };
+
+      const pendingImgs = imgs.filter(function (im) { return !im.complete; });
+      if (pendingImgs.length === 0) {
+        setTimeout(triggerPrintNow, 150);
+      } else {
+        let doneCnt = 0;
+        const onImgDone = function () {
+          doneCnt++;
+          if (doneCnt >= pendingImgs.length) setTimeout(triggerPrintNow, 120);
+        };
+        pendingImgs.forEach(function (im) {
+          im.addEventListener('load', onImgDone, { once: true });
+          im.addEventListener('error', onImgDone, { once: true });
+        });
+        setTimeout(triggerPrintNow, 1200);
+      }
     }
 
     // =====================================================================
