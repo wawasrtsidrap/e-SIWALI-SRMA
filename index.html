@@ -11645,11 +11645,133 @@
       }
     }
 
+    function getKebutuhanFallbackState() {
+      const def = { receivedIds: {}, inventarisAdded: [], inventarisEdits: {} };
+      try {
+        const raw = (appState.settings && appState.settings.KEBUTUHAN_FB_STATE) || '';
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        return {
+          receivedIds: (parsed && parsed.receivedIds && typeof parsed.receivedIds === 'object') ? parsed.receivedIds : {},
+          inventarisAdded: (parsed && Array.isArray(parsed.inventarisAdded)) ? parsed.inventarisAdded : [],
+          inventarisEdits: (parsed && parsed.inventarisEdits && typeof parsed.inventarisEdits === 'object') ? parsed.inventarisEdits : {}
+        };
+      } catch (e) {
+        return def;
+      }
+    }
+
+    function compressImageDataUrlForSettings(dataUrl, maxDim, quality, cb) {
+      if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.indexOf('data:') !== 0) {
+        cb('');
+        return;
+      }
+      const img = new Image();
+      img.onload = function () {
+        try {
+          const w = img.naturalWidth || img.width || 1;
+          const h = img.naturalHeight || img.height || 1;
+          const scale = Math.min(1, (maxDim || 480) / Math.max(w, h));
+          const cw = Math.max(1, Math.round(w * scale));
+          const ch = Math.max(1, Math.round(h * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          const out = canvas.toDataURL('image/jpeg', quality || 0.65);
+          cb(out.length <= 42000 ? out : canvas.toDataURL('image/jpeg', 0.45).slice(0, 45000));
+        } catch (err) {
+          cb('');
+        }
+      };
+      img.onerror = function () { cb(''); };
+      img.src = dataUrl;
+    }
+
+    function mergeKebutuhanInventarisWithFallback(rawKebutuhan, rawInventaris) {
+      const fb = getKebutuhanFallbackState();
+      const s = appState.settings || {};
+      const nativeKebutuhan = Array.isArray(rawKebutuhan) ? rawKebutuhan : [];
+      const nativeInventaris = Array.isArray(rawInventaris) ? rawInventaris : [];
+
+      const mergedKebutuhan = nativeKebutuhan.map(function (item) {
+        const copy = Object.assign({}, item);
+        const alreadyReceived = (copy.status || '').toLowerCase().indexOf('diterima') !== -1;
+        if (!alreadyReceived && fb.receivedIds[copy.id]) {
+          copy.status = 'Sudah Diterima';
+        }
+        return copy;
+      });
+
+      const nativeRefSet = {};
+      const mergedInventaris = nativeInventaris.map(function (item) {
+        const copy = Object.assign({}, item);
+        if (copy.idKebutuhanRef) nativeRefSet[copy.idKebutuhanRef] = true;
+        const ed = fb.inventarisEdits[copy.noBarang];
+        if (ed) {
+          if (ed.jumlah !== undefined) copy.jumlah = ed.jumlah;
+          if (ed.kondisi) copy.kondisi = ed.kondisi;
+          if (ed.lokasiKamar !== undefined) copy.lokasiKamar = ed.lokasiKamar;
+        }
+        return copy;
+      });
+
+      const addedToPrepend = [];
+      fb.inventarisAdded.forEach(function (added) {
+        if (added.idKebutuhanRef && nativeRefSet[added.idKebutuhanRef]) return;
+        const copy = Object.assign({}, added);
+        if (copy.fotoKey && s[copy.fotoKey]) {
+          copy.fotoBarang = s[copy.fotoKey];
+        }
+        const ed = fb.inventarisEdits[copy.noBarang];
+        if (ed) {
+          if (ed.jumlah !== undefined) copy.jumlah = ed.jumlah;
+          if (ed.kondisi) copy.kondisi = ed.kondisi;
+          if (ed.lokasiKamar !== undefined) copy.lokasiKamar = ed.lokasiKamar;
+        }
+        addedToPrepend.push(copy);
+      });
+
+      return {
+        kebutuhan: mergedKebutuhan,
+        inventaris: addedToPrepend.concat(mergedInventaris)
+      };
+    }
+
+    function clearKebutuhanFallbackItem(idKebutuhan, noBarang) {
+      const fb = getKebutuhanFallbackState();
+      let changed = false;
+      if (idKebutuhan && fb.receivedIds[idKebutuhan]) {
+        delete fb.receivedIds[idKebutuhan];
+        changed = true;
+      }
+      if (idKebutuhan) {
+        const nextAdded = fb.inventarisAdded.filter(function (it) { return it.idKebutuhanRef !== idKebutuhan; });
+        if (nextAdded.length !== fb.inventarisAdded.length) {
+          fb.inventarisAdded = nextAdded;
+          changed = true;
+        }
+      }
+      if (noBarang && fb.inventarisEdits[noBarang]) {
+        delete fb.inventarisEdits[noBarang];
+        changed = true;
+      }
+      if (changed) {
+        const patch = { KEBUTUHAN_FB_STATE: JSON.stringify(fb) };
+        appState.settings = Object.assign(appState.settings || {}, patch);
+        callBackend('apiUpdateSettings', patch, function () {});
+      }
+    }
+
     function fetchKebutuhanInventarisData() {
       callBackend('apiGetKebutuhanDanInventaris', undefined, function(res) {
         if (res && res.success) {
-          appState.cache.kebutuhan = res.kebutuhan;
-          appState.cache.inventaris = res.inventaris;
+          const merged = mergeKebutuhanInventarisWithFallback(res.kebutuhan, res.inventaris);
+          appState.cache.kebutuhan = merged.kebutuhan;
+          appState.cache.inventaris = merged.inventaris;
           renderKebutuhanDanInventarisTables();
         }
       });
@@ -11665,7 +11787,7 @@
         } else {
           const isAsramaOrAdmin = appState.currentUser && (appState.currentUser.role.toLowerCase() === 'admin' || appState.currentUser.role.toLowerCase().indexOf('asrama') !== -1);
 
-          listK.forEach(function(item) {
+          listK.forEach(function(item, idx) {
             const isDiterima = (item.status || '').toLowerCase().indexOf('diterima') !== -1;
             const statusBadge = isDiterima
               ? '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">Sudah Diterima</span>'
@@ -11673,17 +11795,18 @@
 
             let btnTerima = '';
             if (!isDiterima && isAsramaOrAdmin) {
-              btnTerima = '<button onclick="openTerimaKebutuhanModal(\'' + item.id + '\', \'' + item.namaBarang + '\', ' + item.jumlah + ')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold shadow-sm transition">Tandai Diterima & Masuk Aset</button>';
+              btnTerima = '<button onclick="openTerimaKebutuhanByIndex(' + idx + ')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold shadow-sm transition">Tandai Diterima & Masuk Aset</button>';
             }
 
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-slate-50 transition';
+            const jmlStr = (item.jumlah === 0 || item.jumlah === '0') ? '0' : escapeNotifHtml(item.jumlah);
             tr.innerHTML = 
-              '<td class="py-2.5 px-4 font-bold text-slate-800">' + item.namaBarang + '</td>' +
-              '<td class="py-2.5 px-3 font-semibold text-slate-900">' + item.jumlah + ' Unit</td>' +
+              '<td class="py-2.5 px-4 font-bold text-slate-800">' + escapeNotifHtml(item.namaBarang) + '</td>' +
+              '<td class="py-2.5 px-3 font-semibold text-slate-900">' + jmlStr + ' Unit</td>' +
               '<td class="py-2.5 px-3 font-mono text-slate-600">Rp ' + Number(item.estimasiHarga || 0).toLocaleString('id-ID') + '</td>' +
-              '<td class="py-2.5 px-3 text-slate-500">' + item.tanggal + '</td>' +
-              '<td class="py-2.5 px-3 text-slate-600">' + item.pemohon + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-500">' + escapeNotifHtml(item.tanggal) + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-600">' + escapeNotifHtml(item.pemohon) + '</td>' +
               '<td class="py-2.5 px-3">' + statusBadge + '</td>' +
               '<td class="py-2.5 px-4 text-center">' + btnTerima + '</td>';
             tbodyK.appendChild(tr);
@@ -11701,7 +11824,8 @@
           const isAsramaOrAdmin = appState.currentUser && (appState.currentUser.role.toLowerCase() === 'admin' || appState.currentUser.role.toLowerCase().indexOf('asrama') !== -1);
 
           listInv.forEach(function(item, idx) {
-            const foto = item.fotoBarang || 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=300';
+            const fotoFallback = 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=300';
+            const foto = formatImageUrl(item.fotoBarang, fotoFallback);
             let editBtn = '';
             if (isAsramaOrAdmin) {
               editBtn = '<button onclick="openEditInventarisByIndex(' + idx + ')" class="px-2.5 py-1 bg-navy hover:bg-navy-700 text-white rounded text-xs font-medium">Edit Jumlah/Kondisi</button>';
@@ -11709,16 +11833,17 @@
 
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-slate-50 transition';
+            const invJmlStr = (item.jumlah === 0 || item.jumlah === '0') ? '0' : escapeNotifHtml(item.jumlah);
             tr.innerHTML = 
-              '<td class="py-2.5 px-3 font-mono font-bold text-navy">' + item.noBarang + '</td>' +
+              '<td class="py-2.5 px-3 font-mono font-bold text-navy">' + escapeNotifHtml(item.noBarang) + '</td>' +
               '<td class="py-2.5 px-4 flex items-center space-x-3">' +
-                '<img src="' + foto + '" class="w-10 h-10 object-cover rounded border border-slate-200">' +
-                '<div><span class="font-bold text-slate-900">' + item.namaBarang + '</span></div>' +
+                '<img src="' + foto + '" onerror="this.onerror=null;this.src=\'' + fotoFallback + '\';" class="w-10 h-10 object-cover rounded border border-slate-200">' +
+                '<div><span class="font-bold text-slate-900">' + escapeNotifHtml(item.namaBarang) + '</span></div>' +
               '</td>' +
-              '<td class="py-2.5 px-2 font-bold text-slate-800">' + item.jumlah + ' Unit</td>' +
-              '<td class="py-2.5 px-3 font-semibold text-emerald-700">' + item.kondisi + '</td>' +
-              '<td class="py-2.5 px-3 text-slate-600">' + (item.lokasiKamar || '-') + '</td>' +
-              '<td class="py-2.5 px-3 text-slate-500">' + item.tanggalTerima + '</td>' +
+              '<td class="py-2.5 px-2 font-bold text-slate-800">' + invJmlStr + ' Unit</td>' +
+              '<td class="py-2.5 px-3 font-semibold text-emerald-700">' + escapeNotifHtml(item.kondisi) + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-600">' + escapeNotifHtml(item.lokasiKamar || '-') + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-500">' + escapeNotifHtml(item.tanggalTerima) + '</td>' +
               '<td class="py-2.5 px-3 text-center">' + editBtn + '</td>';
             tbodyInv.appendChild(tr);
           });
@@ -11764,15 +11889,79 @@
       });
     }
 
+    function openTerimaKebutuhanByIndex(idx) {
+      const list = appState.cache.kebutuhan || [];
+      const item = list[idx];
+      if (!item) return;
+      openTerimaKebutuhanModal(item.id, item.namaBarang, item.jumlah);
+    }
+
     function openTerimaKebutuhanModal(id, nama, jml) {
       document.getElementById('terimaIdKebutuhan').value = id;
-      document.getElementById('terimaNamaBarang').innerText = nama;
-      document.getElementById('terimaJumlah').value = jml;
+      document.getElementById('terimaNamaBarang').innerText = nama || '-';
+      document.getElementById('terimaJumlah').value = jml || 1;
+      const kondisiEl = document.getElementById('terimaKondisi');
+      const lokasiEl = document.getElementById('terimaLokasi');
+      const fotoEl = document.getElementById('terimaFotoFile');
+      if (kondisiEl) kondisiEl.value = 'Baik';
+      if (lokasiEl) lokasiEl.value = '';
+      if (fotoEl) fotoEl.value = '';
       document.getElementById('modalTerimaKebutuhan').classList.remove('hidden');
     }
 
     function closeModalTerimaKebutuhan() {
       document.getElementById('modalTerimaKebutuhan').classList.add('hidden');
+    }
+
+    function saveTerimaKebutuhanFallback(payload, onDone) {
+      const fb = getKebutuhanFallbackState();
+      const targetItem = (appState.cache.kebutuhan || []).find(function (it) { return it.id === payload.idKebutuhan; });
+      const existingInv = appState.cache.inventaris || [];
+      let maxSeq = 0;
+      existingInv.forEach(function (inv) {
+        const m = String(inv.noBarang || '').match(/(\d+)$/);
+        if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10) || 0);
+      });
+      const noBarang = 'INV-SRT1-' + ('00' + (maxSeq + 1)).slice(-3);
+      const nowD = new Date();
+      const tglStr = ('0' + nowD.getDate()).slice(-2) + '/' + ('0' + (nowD.getMonth() + 1)).slice(-2) + '/' + nowD.getFullYear();
+
+      compressImageDataUrlForSettings(payload.fotoBase64, 480, 0.65, function (thumbDataUrl) {
+        const fotoKey = thumbDataUrl ? ('INV_FB_IMG_' + noBarang.replace(/[^a-zA-Z0-9]/g, '_')) : '';
+        const newInv = {
+          noBarang: noBarang,
+          idKebutuhanRef: payload.idKebutuhan,
+          namaBarang: targetItem ? targetItem.namaBarang : (document.getElementById('terimaNamaBarang').innerText || 'Barang Asrama'),
+          jumlah: payload.jumlahDiterima,
+          kondisi: payload.kondisi || 'Baik',
+          fotoKey: fotoKey,
+          fotoBarang: thumbDataUrl || '',
+          tanggalTerima: tglStr,
+          lokasiKamar: payload.lokasiKamar || 'Gudang Asrama',
+          petugas: payload.petugas || 'Wali Asrama'
+        };
+
+        fb.receivedIds[payload.idKebutuhan] = true;
+        fb.inventarisAdded = fb.inventarisAdded.filter(function (it) { return it.idKebutuhanRef !== payload.idKebutuhan; });
+        fb.inventarisAdded.unshift(Object.assign({}, newInv, { fotoBarang: '' }));
+
+        const patch = { KEBUTUHAN_FB_STATE: JSON.stringify(fb) };
+        if (fotoKey && thumbDataUrl) {
+          patch[fotoKey] = thumbDataUrl;
+        }
+
+        callBackend('apiUpdateSettings', patch, function (sRes) {
+          if (sRes && sRes.success) {
+            appState.settings = Object.assign(appState.settings || {}, patch);
+            invalidateLocalCache('initialData');
+            onDone(true, 'Barang berhasil diverifikasi tiba di asrama dan masuk Inventaris (' + noBarang + ')!');
+          } else {
+            onDone(false, (sRes && sRes.message) ? sRes.message : 'Gagal menyimpan verifikasi barang.');
+          }
+        }, function () {
+          onDone(false, 'Koneksi gagal saat menyimpan data ke inventaris.');
+        });
+      });
     }
 
     function submitTerimaKebutuhan() {
@@ -11786,7 +11975,16 @@
       btn.disabled = true;
       btn.innerText = 'Menyimpan...';
 
+      const finishReset = function () {
+        btn.disabled = false;
+        btn.innerText = 'Terima & Registrasi Aset';
+      };
+
       const reader = new FileReader();
+      reader.onerror = function () {
+        finishReset();
+        showToast('Gagal membaca file gambar. Coba pilih ulang foto.', 'error');
+      };
       reader.onload = function(e) {
         const payload = {
           idKebutuhan: document.getElementById('terimaIdKebutuhan').value,
@@ -11798,20 +11996,31 @@
         };
 
         callBackend('apiTerimaKebutuhanKeInventaris', payload, function(res) {
-          btn.disabled = false;
-          btn.innerText = 'Terima & Registrasi Aset';
           if (res && res.success) {
+            finishReset();
+            clearKebutuhanFallbackItem(payload.idKebutuhan, null);
             closeModalTerimaKebutuhan();
             showToast(res.message, 'success');
             appState.cache.kebutuhan = null;
             appState.cache.inventaris = null;
             fetchKebutuhanInventarisData();
+          } else if (isApiNotRegisteredError(res)) {
+            saveTerimaKebutuhanFallback(payload, function (ok, msg) {
+              finishReset();
+              if (ok) {
+                closeModalTerimaKebutuhan();
+                showToast(msg, 'success');
+                fetchKebutuhanInventarisData();
+              } else {
+                showToast(msg, 'error');
+              }
+            });
           } else {
+            finishReset();
             showToast(res ? res.message : 'Gagal registrasi barang.', 'error');
           }
         }, function() {
-          btn.disabled = false;
-          btn.innerText = 'Terima & Registrasi Aset';
+          finishReset();
         });
       };
       reader.readAsDataURL(fileInput.files[0]);
@@ -11833,6 +12042,34 @@
       document.getElementById('modalEditInventaris').classList.add('hidden');
     }
 
+    function saveUpdateInventarisFallback(data, onDone) {
+      const fb = getKebutuhanFallbackState();
+      const addedIdx = fb.inventarisAdded.findIndex(function (it) { return it.noBarang === data.noBarang; });
+      if (addedIdx !== -1) {
+        fb.inventarisAdded[addedIdx].jumlah = data.jumlah;
+        fb.inventarisAdded[addedIdx].kondisi = data.kondisi;
+        fb.inventarisAdded[addedIdx].lokasiKamar = data.lokasiKamar;
+      } else {
+        fb.inventarisEdits[data.noBarang] = {
+          jumlah: data.jumlah,
+          kondisi: data.kondisi,
+          lokasiKamar: data.lokasiKamar
+        };
+      }
+      const patch = { KEBUTUHAN_FB_STATE: JSON.stringify(fb) };
+      callBackend('apiUpdateSettings', patch, function (sRes) {
+        if (sRes && sRes.success) {
+          appState.settings = Object.assign(appState.settings || {}, patch);
+          invalidateLocalCache('initialData');
+          onDone(true, 'Data inventaris berhasil diperbarui!');
+        } else {
+          onDone(false, (sRes && sRes.message) ? sRes.message : 'Gagal memperbarui inventaris.');
+        }
+      }, function () {
+        onDone(false, 'Koneksi gagal saat memperbarui data inventaris.');
+      });
+    }
+
     function submitEditInventaris() {
       const data = {
         noBarang: document.getElementById('editInvNoBarang').value,
@@ -11846,20 +12083,36 @@
       btn.disabled = true;
       btn.innerText = 'Menyimpan...';
 
-      callBackend('apiUpdateInventaris', data, function(res) {
+      const finishReset = function () {
         btn.disabled = false;
         btn.innerText = 'Simpan Perubahan';
+      };
+
+      callBackend('apiUpdateInventaris', data, function(res) {
         if (res && res.success) {
+          finishReset();
+          clearKebutuhanFallbackItem(null, data.noBarang);
           closeModalEditInventaris();
           showToast(res.message, 'success');
           appState.cache.inventaris = null;
           fetchKebutuhanInventarisData();
+        } else if (isApiNotRegisteredError(res)) {
+          saveUpdateInventarisFallback(data, function (ok, msg) {
+            finishReset();
+            if (ok) {
+              closeModalEditInventaris();
+              showToast(msg, 'success');
+              fetchKebutuhanInventarisData();
+            } else {
+              showToast(msg, 'error');
+            }
+          });
         } else {
+          finishReset();
           showToast(res ? res.message : 'Gagal.', 'error');
         }
       }, function() {
-        btn.disabled = false;
-        btn.innerText = 'Simpan Perubahan';
+        finishReset();
       });
     }
 
@@ -14922,6 +15175,81 @@
           mockQueue = mockQueue.filter(function(r) { return r.id !== targetId; });
           try { localStorage.setItem('esiwali_mock_notif_queue', JSON.stringify(mockQueue)); } catch (e) {}
           cb({ success: true, message: 'Item berhasil dihapus dari daftar jadwal.', data: mockQueue });
+        } else if (fn === 'apiGetKebutuhanDanInventaris') {
+          var mockKeb = [];
+          var mockInv = [];
+          try {
+            mockKeb = JSON.parse(localStorage.getItem('esiwali_mock_kebutuhan') || '[]');
+            mockInv = JSON.parse(localStorage.getItem('esiwali_mock_inventaris') || '[]');
+          } catch (e) {}
+          if (!Array.isArray(mockKeb) || mockKeb.length === 0) {
+            mockKeb = [
+              { id: 'KBT-202612-001', namaBarang: 'Lemari Pakaian Santri', jumlah: '10', estimasiHarga: '750000', status: 'Diusulkan', tanggal: '01/12/2026 09:00 WITA', pemohon: 'Wali Asrama' }
+            ];
+            try { localStorage.setItem('esiwali_mock_kebutuhan', JSON.stringify(mockKeb)); } catch (e) {}
+          }
+          if (!Array.isArray(mockInv)) mockInv = [];
+          cb({ success: true, kebutuhan: mockKeb, inventaris: mockInv });
+        } else if (fn === 'apiSaveKebutuhan') {
+          const item = (args && args[0]) ? args[0] : (args || {});
+          var mockKeb = [];
+          try { mockKeb = JSON.parse(localStorage.getItem('esiwali_mock_kebutuhan') || '[]'); } catch (e) { mockKeb = []; }
+          const copy = Object.assign({
+            id: 'KBT-202612-' + ('00' + (mockKeb.length + 1)).slice(-3),
+            status: 'Diusulkan',
+            tanggal: new Date().toLocaleString('id-ID') + ' WITA',
+            pemohon: 'Wali Asrama'
+          }, item);
+          mockKeb.unshift(copy);
+          try { localStorage.setItem('esiwali_mock_kebutuhan', JSON.stringify(mockKeb)); } catch (e) {}
+          cb({ success: true, message: 'Rencana kebutuhan barang berhasil diajukan (mode demo)!' });
+        } else if (fn === 'apiTerimaKebutuhanKeInventaris') {
+          const payload = (args && args[0]) ? args[0] : (args || {});
+          var mockKeb = [];
+          var mockInv = [];
+          try {
+            mockKeb = JSON.parse(localStorage.getItem('esiwali_mock_kebutuhan') || '[]');
+            mockInv = JSON.parse(localStorage.getItem('esiwali_mock_inventaris') || '[]');
+          } catch (e) {}
+          let namaBrg = 'Barang Asrama';
+          mockKeb.forEach(function (it) {
+            if (it.id === payload.idKebutuhan) {
+              it.status = 'Sudah Diterima';
+              namaBrg = it.namaBarang || namaBrg;
+            }
+          });
+          const noBrg = 'INV-SRT1-' + ('00' + (mockInv.length + 1)).slice(-3);
+          mockInv.unshift({
+            noBarang: noBrg,
+            idKebutuhanRef: payload.idKebutuhan,
+            namaBarang: namaBrg,
+            jumlah: payload.jumlahDiterima,
+            kondisi: payload.kondisi || 'Baik',
+            fotoBarang: payload.fotoBase64 || '',
+            tanggalTerima: new Date().toLocaleDateString('id-ID'),
+            lokasiKamar: payload.lokasiKamar || 'Gudang Asrama',
+            petugas: payload.petugas || 'Wali Asrama'
+          });
+          try {
+            localStorage.setItem('esiwali_mock_kebutuhan', JSON.stringify(mockKeb));
+            localStorage.setItem('esiwali_mock_inventaris', JSON.stringify(mockInv));
+          } catch (e) {}
+          cb({ success: true, message: 'Barang berhasil diverifikasi tiba di asrama dan diregistrasi ke Inventaris dengan No: ' + noBrg });
+        } else if (fn === 'apiUpdateInventaris') {
+          const itemObj = (args && args[0]) ? args[0] : (args || {});
+          var mockInv = [];
+          try { mockInv = JSON.parse(localStorage.getItem('esiwali_mock_inventaris') || '[]'); } catch (e) { mockInv = []; }
+          mockInv.forEach(function (inv) {
+            if (inv.noBarang === itemObj.noBarang) {
+              if (itemObj.jumlah !== undefined) inv.jumlah = itemObj.jumlah;
+              if (itemObj.kondisi) inv.kondisi = itemObj.kondisi;
+              if (itemObj.lokasiKamar !== undefined) inv.lokasiKamar = itemObj.lokasiKamar;
+            }
+          });
+          try { localStorage.setItem('esiwali_mock_inventaris', JSON.stringify(mockInv)); } catch (e) {}
+          cb({ success: true, message: 'Data inventaris berhasil diperbarui (mode demo)!' });
+        } else if (fn === 'apiSaveUserCredentials') {
+          cb({ success: true, message: 'Kredensial pengguna berhasil disimpan (mode demo)!' });
         } else if (fn === 'apiUpdateSettings') {
           const payload = (args && typeof args[0] === 'object' && args[0] !== null) ? args[0] : (args || {});
           appState.settings = Object.assign(appState.settings, payload);
