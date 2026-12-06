@@ -1172,19 +1172,22 @@
       opacity: 1;
     }
 
-    /* Glassy Hero Pill & Live Metrics Strip */
-    .esi-hero-stat-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      border-radius: 0.85rem;
-      padding: 0.55rem 0.85rem;
-      transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    /* Anti-Overlap Badge / Lencana Global di Seluruh Tampilan (Desktop, Tablet & HP) */
+    td span[class*="rounded"][class*="px-"],
+    .esi-table-card span[class*="rounded"][class*="px-"],
+    .esi-filter-card span[class*="rounded"][class*="px-"],
+    div[id^="modal"] span[class*="rounded"][class*="px-"],
+    #piketHariIniGrid span[class*="rounded"][class*="px-"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      line-height: 1.3;
+      vertical-align: middle;
+      max-width: 100%;
     }
-    .esi-hero-stat-pill:hover {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: rgba(255, 255, 255, 0.28);
-      transform: translateY(-2px);
+    td span[class*="rounded"][class*="px-"] {
+      white-space: nowrap;
     }
 
     /* Crisp Input Focus Glow Across All Forms */
@@ -1694,22 +1697,6 @@
                   SIDENRENG RAPPANG (JENJANG SRMA)</strong>. Cerdas Bersama Tumbuh Setara, Bersaudara dan Saling
                 Menjaga.
               </p>
-
-              <!-- Ringkasan Live Real-Time dari Database -->
-              <div class="grid grid-cols-3 gap-2 pt-1 max-w-md">
-                <div class="esi-hero-stat-pill">
-                  <div class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Total Siswa</div>
-                  <div id="heroLiveSiswa" class="text-lg sm:text-xl font-black text-white leading-tight mt-0.5 tabular-nums">-</div>
-                </div>
-                <div class="esi-hero-stat-pill">
-                  <div class="text-[10px] uppercase tracking-wider text-emerald-300/90 font-semibold">Di Asrama</div>
-                  <div id="heroLiveHadir" class="text-lg sm:text-xl font-black text-emerald-300 leading-tight mt-0.5 tabular-nums">-</div>
-                </div>
-                <div class="esi-hero-stat-pill">
-                  <div class="text-[10px] uppercase tracking-wider text-amber-200/90 font-semibold">Pembina</div>
-                  <div id="heroLivePembina" class="text-lg sm:text-xl font-black text-amber-300 leading-tight mt-0.5 tabular-nums">-</div>
-                </div>
-              </div>
 
               <div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <button onclick="navigateMenu('dashboard')"
@@ -3767,11 +3754,11 @@
           <!-- Bar Panduan Skala Predikat Resmi -->
           <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
             <span class="text-slate-500 uppercase tracking-wider text-[10px] font-extrabold">Ketentuan Predikat:</span>
-            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">A: 81–100 (Sangat Baik)</span>
-            <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">B: 61–80 (Baik)</span>
-            <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">C: 41–60 (Cukup Baik)</span>
-            <span class="px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-200">D: 21–40 (Kurang)</span>
-            <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">E: 1–20 (Butuh Bimbingan)</span>
+            <span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">A: 81–100 (Sangat Baik)</span>
+            <span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">B: 61–80 (Baik)</span>
+            <span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">C: 41–60 (Cukup Baik)</span>
+            <span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-200">D: 21–40 (Kurang)</span>
+            <span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">E: 1–20 (Butuh Bimbingan)</span>
           </div>
         </div>
 
@@ -7520,11 +7507,6 @@
       // Total Siswa
       setEl('cardTotalSiswa', m.totalSiswa.total);
       setEl('cardTotalSiswaL', m.totalSiswa.L);
-
-      // Sinkronisasi Ringkasan Live di Hero Beranda (100% Data Asli)
-      setEl('heroLiveSiswa', m.totalSiswa.total);
-      setEl('heroLiveHadir', m.hadirAsrama ? m.hadirAsrama.total : m.totalSiswa.total);
-      setEl('heroLivePembina', (parseInt(m.waliAsuh.total, 10) || 0) + (parseInt(m.waliAsrama.total, 10) || 0));
       setEl('cardTotalSiswaP', m.totalSiswa.P);
 
       // Hadir di Asrama
@@ -9192,11 +9174,11 @@
 
         card.innerHTML =
           '<div class="h-1 w-full absolute top-0 left-0 bg-gradient-to-r ' + topBarColor + '"></div>' +
-          '<div class="flex items-center justify-between gap-1">' +
-          '<span class="text-[9.5px] font-black px-2.5 py-0.5 rounded-md ' + badgeColor + ' uppercase tracking-wider">' + jab + '</span>' +
-          '<div class="flex items-center space-x-1.5 flex-wrap">' +
+          '<div class="flex items-center justify-between gap-1.5 flex-wrap">' +
+          '<span class="inline-flex items-center whitespace-nowrap leading-tight text-[9.5px] font-black px-2.5 py-0.5 rounded-md ' + badgeColor + ' uppercase tracking-wider">' + jab + '</span>' +
+          '<div class="flex items-center gap-1.5 flex-wrap">' +
           statusPill +
-          '<span class="text-[9.5px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">' + (item.shift || 'Shift') + '</span>' +
+          '<span class="inline-flex items-center whitespace-nowrap leading-tight text-[9.5px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">' + (item.shift || 'Shift') + '</span>' +
           '</div>' +
           '</div>' +
           '<div class="pt-0.5">' +
@@ -9676,17 +9658,17 @@
         const stLower = st.toLowerCase();
         let statusBadge = '';
         if (stLower.indexOf('hadir') !== -1) {
-          statusBadge = '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">Hadir di Asrama</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">Hadir di Asrama</span>';
         } else if (stLower.indexOf('rutin') !== -1) {
-          statusBadge = '<span class="bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200 animate-pulse">Izin Pulang Rutin</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200 animate-pulse">Izin Pulang Rutin</span>';
         } else if (stLower.indexOf('darurat') !== -1 || (stLower.indexOf('sakit') !== -1 && stLower.indexOf('izin') !== -1)) {
-          statusBadge = '<span class="bg-rose-50 text-rose-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-rose-200 animate-pulse">Izin Darurat / Sakit</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-rose-50 text-rose-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-rose-200 animate-pulse">Izin Darurat / Sakit</span>';
         } else if (stLower.indexOf('keluar') !== -1) {
-          statusBadge = '<span class="bg-cyan-50 text-cyan-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-cyan-200 animate-pulse">Izin Keluar Ringkas</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-cyan-50 text-cyan-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-cyan-200 animate-pulse">Izin Keluar Ringkas</span>';
         } else if (stLower.indexOf('sakit') !== -1) {
-          statusBadge = '<span class="bg-pink-50 text-pink-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-pink-200 animate-pulse">Sakit di Asrama</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-pink-50 text-pink-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-pink-200 animate-pulse">Sakit di Asrama</span>';
         } else {
-          statusBadge = '<span class="bg-slate-50 text-slate-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-slate-200">' + st + '</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-slate-50 text-slate-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-slate-200">' + st + '</span>';
         }
 
         // Buat kunci unik siswa yang tahan terhadap NISN kosong & karakter khusus
@@ -10302,16 +10284,16 @@
           const stLower = s.statusAsrama.toLowerCase();
           if (stLower.indexOf('darurat') !== -1 || (stLower.indexOf('sakit') !== -1 && stLower.indexOf('izin') !== -1)) {
             defaultStatus = 'Izin';
-            badgeHtml = ' <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 ml-1">Izin Darurat/Sakit</span>';
+            badgeHtml = ' <span class="inline-flex items-center whitespace-nowrap leading-tight px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 ml-1">Izin Darurat/Sakit</span>';
           } else if (stLower.indexOf('rutin') !== -1) {
             defaultStatus = 'Izin';
-            badgeHtml = ' <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 border border-amber-200 ml-1">Izin Rutin</span>';
+            badgeHtml = ' <span class="inline-flex items-center whitespace-nowrap leading-tight px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 border border-amber-200 ml-1">Izin Rutin</span>';
           } else if (stLower.indexOf('keluar') !== -1) {
             defaultStatus = 'Izin';
-            badgeHtml = ' <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-100 text-cyan-700 border border-cyan-200 ml-1">Izin Keluar</span>';
+            badgeHtml = ' <span class="inline-flex items-center whitespace-nowrap leading-tight px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-100 text-cyan-700 border border-cyan-200 ml-1">Izin Keluar</span>';
           } else if (stLower.indexOf('sakit') !== -1) {
             defaultStatus = 'Sakit';
-            badgeHtml = ' <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-pink-100 text-pink-700 border border-pink-200 ml-1">Sakit Asrama</span>';
+            badgeHtml = ' <span class="inline-flex items-center whitespace-nowrap leading-tight px-1.5 py-0.5 rounded text-[10px] font-bold bg-pink-100 text-pink-700 border border-pink-200 ml-1">Sakit Asrama</span>';
           }
         }
         const curStatus = mapExisting[s.nisn] || defaultStatus;
@@ -11240,20 +11222,20 @@
       pag.items.forEach(function (item) {
         const isAktif = (item.status || '').toLowerCase().indexOf('aktif') !== -1;
         const jLower = (item.jenisIzin || '').toLowerCase();
-        let jenisBadge = '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">' + escapeNotifHtml(item.jenisIzin || '-') + '</span>';
+        let jenisBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded text-[11px] font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">' + escapeNotifHtml(item.jenisIzin || '-') + '</span>';
         if (jLower.indexOf('rutin') !== -1) {
-          jenisBadge = '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">' + escapeNotifHtml(item.jenisIzin) + '</span>';
+          jenisBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">' + escapeNotifHtml(item.jenisIzin) + '</span>';
         } else if (jLower.indexOf('darurat') !== -1 || jLower.indexOf('sakit') !== -1) {
-          jenisBadge = '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-800 border border-rose-200">' + escapeNotifHtml(item.jenisIzin) + '</span>';
+          jenisBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-800 border border-rose-200">' + escapeNotifHtml(item.jenisIzin) + '</span>';
         }
 
         const statusBadge = isAktif
-          ? '<span class="bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200 animate-pulse">Aktif Keluar</span>'
-          : '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">' + escapeNotifHtml(item.status || 'Sudah Kembali') + '</span>';
+          ? '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200 animate-pulse">Aktif Keluar</span>'
+          : '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">' + escapeNotifHtml(item.status || 'Sudah Kembali') + '</span>';
 
         const jkBadge = (item.jenisKelamin || '').toLowerCase().indexOf('perempuan') !== -1
-          ? '<span class="ml-1 text-[10px] font-bold text-pink-600 bg-pink-50 px-1 py-0.2 rounded border border-pink-200">P</span>'
-          : '<span class="ml-1 text-[10px] font-bold text-blue-600 bg-blue-50 px-1 py-0.2 rounded border border-blue-200">L</span>';
+          ? '<span class="inline-flex items-center whitespace-nowrap leading-none ml-1 text-[10px] font-bold text-pink-600 bg-pink-50 px-1 py-0.5 rounded border border-pink-200">P</span>'
+          : '<span class="inline-flex items-center whitespace-nowrap leading-none ml-1 text-[10px] font-bold text-blue-600 bg-blue-50 px-1 py-0.5 rounded border border-blue-200">L</span>';
 
         const safeNoSurat = String(item.noSurat || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const verifBtn = (isAktif && isLogged)
@@ -11382,8 +11364,8 @@
       filtered.forEach(function (item, idx) {
         const isAktif = (item.status || '').toLowerCase().indexOf('aktif') !== -1;
         const statusBadge = isAktif
-          ? '<span class="bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-amber-300">Aktif Keluar</span>'
-          : '<span class="bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-emerald-300">' + escapeNotifHtml(item.status || 'Sudah Kembali') + '</span>';
+          ? '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-amber-300">Aktif Keluar</span>'
+          : '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-emerald-300">' + escapeNotifHtml(item.status || 'Sudah Kembali') + '</span>';
         const kamar = escapeNotifHtml(item.noKamar || '-');
         const penjemput = escapeNotifHtml((item.namaPenjemput || '-') + (item.hubungan ? ' (' + item.hubungan + ')' : ''));
 
@@ -12143,26 +12125,26 @@
         
         let statusBadge = '';
         if (isSakit) {
-          statusBadge = '<span class="bg-rose-50 text-rose-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-rose-200 animate-pulse">Sakit di Asrama</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-rose-50 text-rose-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-rose-200 animate-pulse">Sakit di Asrama</span>';
         } else if (isDirujuk) {
-          statusBadge = '<span class="bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200">Dirujuk ke Faskes</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200">Dirujuk ke Faskes</span>';
         } else {
-          statusBadge = '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">' + (item.status || 'Sembuh/Sehat') + '</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">' + (item.status || 'Sembuh/Sehat') + '</span>';
         }
 
         let aksiBtn = '<span class="text-xs text-slate-400 font-medium">Selesai</span>';
         if (isSakit && isAsramaOrAdmin) {
           aksiBtn = '<div class="flex items-center space-x-1.5 justify-center">' +
-            '<button onclick="tandaiSembuhById(\'' + item.id + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold shadow-sm transition" title="Tandai Sudah Sembuh">Tandai Sembuh</button>' +
-            '<button onclick="bukaModalRujukFaskes(\'' + item.id + '\')" class="px-2 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded text-xs font-semibold shadow-sm transition" title="Rujuk ke Puskesmas/Faskes">Rujuk Faskes</button>' +
+            '<button onclick="tandaiSembuhById(\'' + item.id + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold shadow-sm transition whitespace-nowrap" title="Tandai Sudah Sembuh">Tandai Sembuh</button>' +
+            '<button onclick="bukaModalRujukFaskes(\'' + item.id + '\')" class="px-2 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded text-xs font-semibold shadow-sm transition whitespace-nowrap" title="Rujuk ke Puskesmas/Faskes">Rujuk Faskes</button>' +
             '</div>';
         } else if (isDirujuk) {
-          aksiBtn = '<span class="text-xs text-amber-700 font-semibold px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200">Di Faskes</span>';
+          aksiBtn = '<span class="inline-flex items-center whitespace-nowrap leading-tight text-xs text-amber-700 font-semibold px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200">Di Faskes</span>';
         }
 
         const jkBadge = (item.jenisKelamin || '').toLowerCase().indexOf('perempuan') !== -1
-          ? '<span class="ml-1 text-[10px] font-bold text-pink-600 bg-pink-50 px-1 py-0.2 rounded border border-pink-200">P</span>'
-          : '<span class="ml-1 text-[10px] font-bold text-blue-600 bg-blue-50 px-1 py-0.2 rounded border border-blue-200">L</span>';
+          ? '<span class="inline-flex items-center whitespace-nowrap leading-none ml-1 text-[10px] font-bold text-pink-600 bg-pink-50 px-1 py-0.5 rounded border border-pink-200">P</span>'
+          : '<span class="inline-flex items-center whitespace-nowrap leading-none ml-1 text-[10px] font-bold text-blue-600 bg-blue-50 px-1 py-0.5 rounded border border-blue-200">L</span>';
 
         const tandaVital = (item.suhu ? item.suhu + '°C' : '-') + ' / ' + (item.tensi ? item.tensi : '-');
         const faskesBpjs = '<div class="font-medium text-slate-800">' + (item.faskes || '-') + '</div><div class="text-[10px] text-slate-400 font-mono">BPJS: ' + (item.noBpjs || '-') + '</div>';
@@ -12296,8 +12278,8 @@
       filtered.forEach(function (item, idx) {
         const isSakit = (item.status || '').toLowerCase().indexOf('sakit') !== -1;
         const statusBadge = isSakit
-          ? '<span class="bg-rose-100 text-rose-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-rose-300">Sakit di Asrama</span>'
-          : '<span class="bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-emerald-300">Sembuh/Sehat</span>';
+          ? '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-rose-100 text-rose-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-rose-300">Sakit di Asrama</span>'
+          : '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded text-[10px] border border-emerald-300">Sembuh/Sehat</span>';
 
         const kamar = item.noKamar || getSiswaKamarByName(item.nama) || '-';
         const tandaVital = (item.suhu ? item.suhu + '°C' : '-') + (item.tensi ? ' / ' + item.tensi : '');
@@ -12961,8 +12943,8 @@
           listK.forEach(function(item, idx) {
             const isDiterima = (item.status || '').toLowerCase().indexOf('diterima') !== -1;
             const statusBadge = isDiterima
-              ? '<span class="bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">Sudah Diterima</span>'
-              : '<span class="bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200">Diusulkan</span>';
+              ? '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-emerald-200">Sudah Diterima</span>'
+              : '<span class="inline-flex items-center whitespace-nowrap leading-tight bg-amber-50 text-amber-700 font-semibold px-2 py-0.5 rounded text-[11px] border border-amber-200">Diusulkan</span>';
 
             let btnTerima = '';
             if (!isDiterima && isAsramaOrAdmin) {
@@ -13719,13 +13701,13 @@
         const pred = rec && rec.predikatAkhir && rec.predikatAkhir !== '-' ? rec.predikatAkhir : '-';
         const predCls = getRaporPredikatBadgeClass(pred);
 
-        let statusBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Belum Diisi</span>';
+        let statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Belum Diisi</span>';
         let barColor = 'bg-slate-300';
         if (filled >= 56) {
-          statusBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Lengkap</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Lengkap</span>';
           barColor = 'bg-emerald-500';
         } else if (filled > 0) {
-          statusBadge = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Belum Lengkap</span>';
+          statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Belum Lengkap</span>';
           barColor = 'bg-amber-500';
         }
 
@@ -13838,7 +13820,7 @@
 
         tr.innerHTML =
           '<td class="py-3 px-3 text-center font-semibold text-slate-500">' + (idx + 1) + '</td>' +
-          '<td class="py-3 px-4">' + clickableName + (isCurrentUserWali ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-extrabold">Anda</span>' : '') + '</td>' +
+          '<td class="py-3 px-4">' + clickableName + (isCurrentUserWali ? ' <span class="inline-flex items-center whitespace-nowrap leading-tight ml-1 px-1.5 py-0.5 rounded bg-teal-100 text-teal-800 text-[10px] font-extrabold">Anda</span>' : '') + '</td>' +
           '<td class="py-3 px-3 text-center font-bold text-slate-800">' + g.total + ' Siswa</td>' +
           '<td class="py-3 px-3 text-center font-bold text-emerald-700">' + g.lengkap + '</td>' +
           '<td class="py-3 px-3 text-center font-bold text-amber-700">' + g.sebagian + '</td>' +
@@ -14177,6 +14159,7 @@
         tahunAjaran: period.tahunAjaran,
         semester: period.semester,
         nisn: nisn,
+        nik: siswa.nik || '',
         namaSiswa: siswa.nama || '',
         noKamar: siswa.noKamar || '',
         namaWaliAsuh: siswa.namaWaliAsuh || '',
@@ -14269,7 +14252,7 @@
               upsertRaporIntoCache(savedRec);
               closeModalInputRapor();
               renderRaporViews();
-              showToast(msg + ' (Info Admin: Deploy ulang code.gs versi baru agar rincian juga tampil di tab DetailRaporKeasramaan)', 'success');
+              showToast(msg + ' (Info Admin: Deploy ulang code.gs versi baru agar rincian juga tampil di tab NilaiRaporSiswa)', 'success');
               if (openPrintAfter) openPreviewRaporByNisn(payload.nisn);
             } else {
               showToast(msg, 'error');
@@ -16126,9 +16109,9 @@
           thumbHtml +
           '<div class="min-w-0 flex-1 space-y-1">' +
           '<div class="flex items-center gap-1.5 flex-wrap">' +
-          '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">' + escapeNotifHtml(getNotifScheduleBadgeText(it)) + '</span>' +
-          '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">' + escapeNotifHtml(targetLabel) + '</span>' +
-          (isTodayWinner ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white">TAYANG HARI INI</span>' : '') +
+          '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">' + escapeNotifHtml(getNotifScheduleBadgeText(it)) + '</span>' +
+          '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">' + escapeNotifHtml(targetLabel) + '</span>' +
+          (isTodayWinner ? '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white">TAYANG HARI INI</span>' : '') +
           '</div>' +
           '<h4 class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">' + escapeNotifHtml(it.judul) + '</h4>' +
           '<p class="text-[11px] text-slate-600 leading-relaxed line-clamp-2">' + escapeNotifHtml(it.pesan) + '</p>' +
