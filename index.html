@@ -3662,7 +3662,7 @@
                   d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4">
                 </path>
               </svg>
-              <span>Sinkron Detail ke Sheet</span>
+              <span>Sinkron ke NilaiRaporSiswa</span>
             </button>
             <button id="btnRaporSettingsAdmin" type="button" onclick="openModalRaporSettings()"
               class="esi-btn hidden bg-navy hover:bg-navy-700 text-white items-center space-x-1.5">
@@ -14286,11 +14286,11 @@
 
     function syncAllRaporToSpreadsheet() {
       const btn = document.getElementById('btnSyncRaporDetailAdmin');
-      if (btn) { btn.disabled = true; btn.innerText = 'Menyinkronkan ke Sheet...'; }
+      if (btn) { btn.disabled = true; btn.innerText = 'Menyinkronkan NilaiRaporSiswa...'; }
       const restoreBtn = function () {
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg><span>Sinkron Detail ke Sheet</span>';
+          btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg><span>Sinkron ke NilaiRaporSiswa</span>';
         }
       };
 
@@ -14298,7 +14298,7 @@
       callBackend('apiSyncAllRaporDetail', [fallbackRecs], function (res) {
         restoreBtn();
         if (res && res.success) {
-          // Bersihkan kunci fallback lama setelah berhasil dipindahkan ke tab RaporKeasramaan & DetailRaporKeasramaan
+          // Bersihkan kunci fallback lama setelah berhasil dipindahkan ke tab tunggal NilaiRaporSiswa
           if (fallbackRecs.length > 0) {
             fallbackRecs.forEach(function (fr) {
               clearRaporFallbackKey(fr.tahunAjaran, fr.semester, fr.nisn);
@@ -14306,11 +14306,11 @@
           }
           appState.cache.rapor = null;
           fetchRaporData(true);
-          showToast(res.message || 'Sinkronisasi nilai & deskripsi ke Spreadsheet berhasil!', 'success');
+          showToast(res.message || 'Sinkronisasi nilai & deskripsi ke tab NilaiRaporSiswa berhasil!', 'success');
         } else if (isApiNotRegisteredError(res)) {
           showToast('Endpoint apiSyncAllRaporDetail belum aktif di Apps Script. Salin code.gs terbaru lalu klik Deploy > New Version terlebih dahulu.', 'warning');
         } else {
-          showToast(res ? res.message : 'Gagal menyinkronkan detail rapor ke Spreadsheet.', 'error');
+          showToast(res ? res.message : 'Gagal menyinkronkan data rapor ke tab NilaiRaporSiswa.', 'error');
         }
       }, function () {
         restoreBtn();
