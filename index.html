@@ -3906,9 +3906,7 @@
               <label class="block font-semibold text-slate-700 mb-1">Tahun Ajaran</label>
               <select id="filterRaporTahun" onchange="onRaporPeriodChange()"
                 class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-semibold focus:ring-2 focus:ring-navy focus:outline-none">
-                <option value="2025/2026" selected>2025/2026</option>
-                <option value="2026/2027">2026/2027</option>
-                <option value="2024/2025">2024/2025</option>
+                <!-- Diisi otomatis sesuai Tahun Ajaran berjalan (+ sebelumnya & mendatang) -->
               </select>
             </div>
             <div>
@@ -3916,7 +3914,7 @@
               <select id="filterRaporSemester" onchange="onRaporPeriodChange()"
                 class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-semibold focus:ring-2 focus:ring-navy focus:outline-none">
                 <option value="Ganjil">Semester Ganjil</option>
-                <option value="Genap" selected>Semester Genap</option>
+                <option value="Genap">Semester Genap</option>
               </select>
             </div>
             <div id="filterRaporWaliWrap" class="hidden">
@@ -3950,24 +3948,34 @@
               </div>
             </div>
           </div>
-          <!-- Bar Panduan Skala Predikat Resmi -->
-          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-            <span class="text-slate-500 uppercase tracking-wider text-[10px] font-extrabold">Ketentuan Predikat:</span>
-            <span
-              class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">A:
-              81–100 (Sangat Baik)</span>
-            <span
-              class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">B:
-              61–80 (Baik)</span>
-            <span
-              class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">C:
-              41–60 (Cukup Baik)</span>
-            <span
-              class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-200">D:
-              21–40 (Kurang)</span>
-            <span
-              class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">E:
-              1–20 (Butuh Bimbingan)</span>
+          <!-- Bar Status Periode & Panduan Skala Predikat Resmi -->
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-slate-500 uppercase tracking-wider text-[10px] font-extrabold">Ketentuan Predikat:</span>
+              <span
+                class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">A:
+                81–100 (Sangat Baik)</span>
+              <span
+                class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">B:
+                61–80 (Baik)</span>
+              <span
+                class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200">C:
+                41–60 (Cukup Baik)</span>
+              <span
+                class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-200">D:
+                21–40 (Kurang)</span>
+              <span
+                class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">E:
+                1–20 (Butuh Bimbingan)</span>
+            </div>
+            <div id="raporPeriodStatusWrap" class="flex items-center gap-1.5 flex-wrap">
+              <span id="badgeRaporPeriodMode"
+                class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-bold">Periode Berjalan</span>
+              <button id="btnRaporBackToCurrent" type="button" onclick="resetRaporToCurrentPeriod()"
+                class="hidden inline-flex items-center whitespace-nowrap leading-tight px-2.5 py-1 rounded-lg bg-navy hover:bg-navy-700 text-white text-[10.5px] font-bold shadow-sm transition">
+                Kembali ke Periode Berjalan
+              </button>
+            </div>
           </div>
         </div>
 
@@ -7096,6 +7104,10 @@
       window._lastNotifWitaDay = today;
       const absTgl = document.getElementById('absensiTanggalInput');
       if (absTgl) absTgl.value = today;
+
+      // Otomatis isi Tahun Ajaran & Semester berjalan (Rapor) serta Tahun berjalan (Rekap Izin & Sakit)
+      if (typeof initRaporPeriodSelectors === 'function') initRaporPeriodSelectors([], false);
+      if (typeof initRekapYearSelectors === 'function') initRekapYearSelectors();
 
       // Jalankan interval jam live WITA
       updateWitaLiveClock();
@@ -11622,14 +11634,31 @@
       renderRekapIzin(filtered, bulanVal, tahunVal);
     }
 
+    function initRekapYearSelectors() {
+      const curYear = (typeof getWitaDateObj === 'function' ? getWitaDateObj() : new Date()).getFullYear();
+      const targetIds = ['filterRekapIzinTahun', 'filterRekapSakitTahun'];
+      targetIds.forEach(function (elId) {
+        const sel = document.getElementById(elId);
+        if (!sel) return;
+        let opts = '<option value="">Semua Tahun</option>';
+        for (let y = curYear - 3; y <= curYear + 3; y++) {
+          const lbl = (y === curYear) ? (y + ' (Berjalan)') : String(y);
+          opts += '<option value="' + y + '"' + (y === curYear ? ' selected' : '') + '>' + lbl + '</option>';
+        }
+        sel.innerHTML = opts;
+        sel.value = String(curYear);
+      });
+    }
+
     function resetFilterRekapIzin() {
       const bulanEl = document.getElementById('filterRekapIzinBulan');
       const tahunEl = document.getElementById('filterRekapIzinTahun');
       const jenisEl = document.getElementById('filterRekapIzinJenis');
       const statusEl = document.getElementById('filterRekapIzinStatus');
+      const curYear = String((typeof getWitaDateObj === 'function' ? getWitaDateObj() : new Date()).getFullYear());
 
       if (bulanEl) bulanEl.value = '';
-      if (tahunEl) tahunEl.value = '2026';
+      if (tahunEl) tahunEl.value = curYear;
       if (jenisEl) jenisEl.value = '';
       if (statusEl) statusEl.value = '';
 
@@ -12553,9 +12582,10 @@
       const bulanEl = document.getElementById('filterRekapSakitBulan');
       const tahunEl = document.getElementById('filterRekapSakitTahun');
       const statusEl = document.getElementById('filterRekapSakitStatus');
+      const curYear = String((typeof getWitaDateObj === 'function' ? getWitaDateObj() : new Date()).getFullYear());
 
       if (bulanEl) bulanEl.value = '';
-      if (tahunEl) tahunEl.value = '2026';
+      if (tahunEl) tahunEl.value = curYear;
       if (statusEl) statusEl.value = '';
 
       filterRekapSakit();
@@ -13791,12 +13821,96 @@
       return false;
     }
 
+    function getCurrentAcademicPeriod() {
+      const w = (typeof getWitaDateObj === 'function') ? getWitaDateObj() : new Date();
+      const y = w.getFullYear();
+      const m = w.getMonth() + 1; // 1..12
+      if (m >= 7) {
+        return { tahunAjaran: y + '/' + (y + 1), semester: 'Ganjil', startYear: y };
+      }
+      return { tahunAjaran: (y - 1) + '/' + y, semester: 'Genap', startYear: y - 1 };
+    }
+
+    function initRaporPeriodSelectors(extraYears, preserveSelection) {
+      const thEl = document.getElementById('filterRaporTahun');
+      const smEl = document.getElementById('filterRaporSemester');
+      const cur = getCurrentAcademicPeriod();
+      const prevTh = (preserveSelection && thEl && thEl.value) ? thEl.value : cur.tahunAjaran;
+      const prevSm = (preserveSelection && smEl && smEl.value) ? smEl.value : cur.semester;
+
+      if (thEl) {
+        const yearSet = {};
+        for (let offset = -3; offset <= 3; offset++) {
+          const sy = cur.startYear + offset;
+          yearSet[sy + '/' + (sy + 1)] = true;
+        }
+        if (Array.isArray(extraYears)) {
+          extraYears.forEach(function (yr) {
+            const clean = String(yr || '').trim();
+            if (/^\d{4}\/\d{4}$/.test(clean)) yearSet[clean] = true;
+          });
+        }
+        if (/^\d{4}\/\d{4}$/.test(prevTh)) yearSet[prevTh] = true;
+
+        const sortedYears = Object.keys(yearSet).sort();
+        let html = '';
+        sortedYears.forEach(function (yr) {
+          const lbl = (yr === cur.tahunAjaran) ? (yr + ' (Berjalan)') : yr;
+          html += '<option value="' + escapeNotifHtml(yr) + '">' + escapeNotifHtml(lbl) + '</option>';
+        });
+        thEl.innerHTML = html;
+        thEl.value = yearSet[prevTh] ? prevTh : cur.tahunAjaran;
+      }
+
+      if (smEl) {
+        const lblGanjil = 'Semester Ganjil' + (cur.semester === 'Ganjil' ? ' (Berjalan)' : '');
+        const lblGenap = 'Semester Genap' + (cur.semester === 'Genap' ? ' (Berjalan)' : '');
+        smEl.innerHTML =
+          '<option value="Ganjil">' + lblGanjil + '</option>' +
+          '<option value="Genap">' + lblGenap + '</option>';
+        smEl.value = (prevSm === 'Ganjil' || prevSm === 'Genap') ? prevSm : cur.semester;
+      }
+
+      updateRaporPeriodIndicator();
+    }
+
+    function updateRaporPeriodIndicator() {
+      const cur = getCurrentAcademicPeriod();
+      const sel = getRaporActivePeriod();
+      const badge = document.getElementById('badgeRaporPeriodMode');
+      const btnBack = document.getElementById('btnRaporBackToCurrent');
+      const isCurrent = (sel.tahunAjaran === cur.tahunAjaran && sel.semester === cur.semester);
+
+      if (badge) {
+        if (isCurrent) {
+          badge.className = 'inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-bold';
+          badge.innerText = 'Periode Berjalan: ' + cur.tahunAjaran + ' • ' + cur.semester;
+        } else {
+          const selStart = parseInt(String(sel.tahunAjaran || '').split('/')[0], 10) || cur.startYear;
+          const isFuture = (selStart > cur.startYear) || (selStart === cur.startYear && cur.semester === 'Ganjil' && sel.semester === 'Genap');
+          badge.className = isFuture
+            ? 'inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[10.5px] font-bold'
+            : 'inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10.5px] font-bold';
+          badge.innerText = (isFuture ? 'Periode Mendatang: ' : 'Arsip Sebelumnya: ') + sel.tahunAjaran + ' • ' + sel.semester;
+        }
+      }
+      if (btnBack) {
+        btnBack.classList.toggle('hidden', isCurrent);
+      }
+    }
+
+    function resetRaporToCurrentPeriod() {
+      initRaporPeriodSelectors(window._raporExtraYears || [], false);
+      onRaporPeriodChange();
+    }
+
     function getRaporActivePeriod() {
+      const cur = getCurrentAcademicPeriod();
       const thEl = document.getElementById('filterRaporTahun');
       const smEl = document.getElementById('filterRaporSemester');
       return {
-        tahunAjaran: thEl ? thEl.value : '2025/2026',
-        semester: smEl ? smEl.value : 'Genap'
+        tahunAjaran: (thEl && thEl.value) ? thEl.value : cur.tahunAjaran,
+        semester: (smEl && smEl.value) ? smEl.value : cur.semester
       };
     }
 
@@ -13882,6 +13996,7 @@
     }
 
     function onRaporPeriodChange() {
+      updateRaporPeriodIndicator();
       appState.cache.rapor = null;
       fetchRaporData(true);
     }
@@ -13919,6 +14034,10 @@
         let nativeList = [];
         if (res && res.success && Array.isArray(res.data)) {
           nativeList = res.data;
+          if (Array.isArray(res.availableYears) && res.availableYears.length > 0) {
+            window._raporExtraYears = res.availableYears;
+            initRaporPeriodSelectors(res.availableYears, true);
+          }
         }
         const merged = mergeRaporListWithFallback(nativeList, period.tahunAjaran, period.semester);
         appState.cache.rapor = { key: cacheKey, data: merged };
