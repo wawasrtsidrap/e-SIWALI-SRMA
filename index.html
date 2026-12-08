@@ -1549,6 +1549,17 @@
         <span class="truncate">Rapor Keasramaan</span>
       </button>
 
+      <!-- 10. Siswa Mengundurkan Diri (Khusus Petugas / Login Saja) -->
+      <button onclick="navigateMenu('mundur')" id="nav-mundur"
+        class="nav-btn hidden w-full px-3 py-2.5 rounded-xl transition-all duration-200 flex items-center space-x-3 text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 text-xs font-semibold">
+        <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6">
+          </path>
+        </svg>
+        <span class="truncate">Siswa Mundur</span>
+      </button>
+
       <!-- 9. Pengaturan Tema Website (Khusus Akun Admin) -->
       <button onclick="openModalThemeSettings()" id="nav-tema-admin"
         class="nav-btn hidden w-full px-3 py-2 rounded-xl transition-all duration-200 flex items-center space-x-2.5 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-bold border border-amber-400/30 mt-2 shadow-sm">
@@ -1811,7 +1822,17 @@
           <span>9. Rapor Keasramaan</span>
         </button>
 
-        <!-- 10. Pengaturan Tema Website (Khusus Akun Admin di Mobile) -->
+        <button onclick="navigateMenu('mundur')" id="mobnav-mundur"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-medium hidden items-center space-x-3 hover:bg-white/10">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6">
+            </path>
+          </svg>
+          <span>10. Siswa Mengundurkan Diri</span>
+        </button>
+
+        <!-- 11. Pengaturan Tema Website (Khusus Akun Admin di Mobile) -->
         <button onclick="openModalThemeSettings()" id="mobnav-tema-admin"
           class="w-full text-left px-3 py-2 rounded-xl text-amber-300 font-bold hidden items-center space-x-3 bg-amber-500/15 border border-amber-400/30 shadow-sm mt-2">
           <span
@@ -1822,10 +1843,10 @@
               </path>
             </svg>
           </span>
-          <span>10. Ganti Tema Website (Admin)</span>
+          <span>11. Ganti Tema Website (Admin)</span>
         </button>
 
-        <!-- 11. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin di Mobile) -->
+        <!-- 12. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin di Mobile) -->
         <button onclick="openModalNotifAdmin()" id="mobnav-notif-admin"
           class="w-full text-left px-3 py-2 rounded-xl text-cyan-200 font-bold hidden items-center space-x-3 bg-cyan-500/15 border border-cyan-400/30 shadow-sm mt-1">
           <span class="w-6 h-6 rounded-lg bg-cyan-500/25 flex items-center justify-center flex-shrink-0 text-cyan-300">
@@ -1835,7 +1856,7 @@
               </path>
             </svg>
           </span>
-          <span>11. Atur Notifikasi & Ucapan (Admin)</span>
+          <span>12. Atur Notifikasi & Ucapan (Admin)</span>
         </button>
       </div>
     </header>
@@ -4143,6 +4164,179 @@
               </table>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- VIEW 10: ARSIP & MANAJEMEN SISWA MENGUNDURKAN DIRI -->
+      <section id="view-mundur" class="hidden space-y-6">
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#7F1D1D] to-[#B91C1C] text-rose-100">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6">
+                </path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="esi-header-title">Siswa Mengundurkan Diri</h2>
+              <p class="esi-header-subtitle">Arsip resmi siswa(i) yang telah keluar / mengundurkan diri, bukti surat pernyataan, cetak rekap A4, &amp; pemulihan akun</p>
+            </div>
+          </div>
+          <div class="esi-header-actions">
+            <button type="button" onclick="fetchSiswaMundurData(true)"
+              class="esi-btn bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 flex items-center space-x-1.5">
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                </path>
+              </svg>
+              <span>Segarkan</span>
+            </button>
+            <button type="button" onclick="printRekapSiswaMundur()"
+              class="esi-btn bg-navy hover:bg-navy-700 text-white flex items-center space-x-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                </path>
+              </svg>
+              <span>Cetak Rekap A4</span>
+            </button>
+            <button id="btnCatatSiswaMundur" type="button" onclick="openModalSiswaMundur('active', '')"
+              class="esi-btn hidden bg-rose-700 hover:bg-rose-800 text-white items-center space-x-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+              </svg>
+              <span>Catat Pengunduran Diri</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Kartu KPI Ringkas (Grid Responsif 2-4 Kolom) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="esi-mini-stat border-rose-200">
+            <div>
+              <p class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Total Mengundurkan Diri</p>
+              <h4 id="statMundurTotal" class="text-xl font-black text-rose-700 tabular-nums">0</h4>
+            </div>
+            <div class="esi-stat-icon bg-rose-100 text-rose-700 border border-rose-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="esi-mini-stat border-blue-200">
+            <div>
+              <p class="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Siswa Putra (L)</p>
+              <h4 id="statMundurPutra" class="text-xl font-black text-blue-700 tabular-nums">0</h4>
+            </div>
+            <div class="esi-stat-icon bg-blue-100 text-blue-700 border border-blue-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="esi-mini-stat border-pink-200">
+            <div>
+              <p class="text-[10px] font-bold text-pink-600 uppercase tracking-wider">Siswi Putri (P)</p>
+              <h4 id="statMundurPutri" class="text-xl font-black text-pink-700 tabular-nums">0</h4>
+            </div>
+            <div class="esi-stat-icon bg-pink-100 text-pink-700 border border-pink-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="esi-mini-stat border-amber-200">
+            <div>
+              <p id="lblMundurTahunAktif" class="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Tahun Berjalan</p>
+              <h4 id="statMundurTahunIni" class="text-xl font-black text-amber-700 tabular-nums">0</h4>
+            </div>
+            <div class="esi-stat-icon bg-amber-100 text-amber-700 border border-amber-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Pencarian & Filter Arsip -->
+        <div class="esi-filter-card space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Cari Siswa / NISN / Alasan</label>
+              <div class="relative">
+                <input type="text" id="filterMundurSearch" oninput="filterSiswaMundurTable()"
+                  placeholder="Nama, NISN, kamar, alasan..."
+                  class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy focus:outline-none">
+                <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Filter Tahun</label>
+              <select id="filterMundurTahun" onchange="filterSiswaMundurTable()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-medium focus:ring-2 focus:ring-navy focus:outline-none">
+                <option value="">Semua Tahun</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Jenis Kelamin</label>
+              <select id="filterMundurGender" onchange="filterSiswaMundurTable()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-medium focus:ring-2 focus:ring-navy focus:outline-none">
+                <option value="">Semua Jenis Kelamin</option>
+                <option value="Laki-laki">Laki-laki (Putra)</option>
+                <option value="Perempuan">Perempuan (Putri)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Kategori Alasan</label>
+              <select id="filterMundurKategori" onchange="filterSiswaMundurTable()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-medium focus:ring-2 focus:ring-navy focus:outline-none">
+                <option value="">Semua Kategori Alasan</option>
+                <option value="Faktor Keluarga">Faktor Keluarga</option>
+                <option value="Pindah Sekolah">Pindah Sekolah</option>
+                <option value="Kondisi Kesehatan">Kondisi Kesehatan</option>
+                <option value="Tidak Betah / Adaptasi Asrama">Tidak Betah / Adaptasi Asrama</option>
+                <option value="Alasan Pribadi / Lainnya">Alasan Pribadi / Lainnya</option>
+              </select>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <span>Siswa yang dicatat di sini otomatis keluar dari daftar aktif (Dashboard, Absensi, Izin, Rapor), namun biodata lengkap &amp; riwayat lama tetap tersimpan aman.</span>
+            <button type="button" onclick="resetFilterSiswaMundur()"
+              class="text-navy hover:underline font-bold">Reset Filter</button>
+          </div>
+        </div>
+
+        <!-- Tabel 6 Kolom Bebas Geser Samping -->
+        <div class="esi-table-card">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead
+                class="bg-gradient-to-r from-[#071524] via-[#0B2138] to-[#071524] text-white font-semibold border-b-2 border-maroon-700/60">
+                <tr>
+                  <th class="py-3 px-3">Siswa(i) &amp; Kamar</th>
+                  <th class="py-3 px-2.5">Tanggal &amp; No. Surat</th>
+                  <th class="py-3 px-2.5">Alasan &amp; Keterangan</th>
+                  <th class="py-3 px-2.5">Pembina &amp; Ortu</th>
+                  <th class="py-3 px-2 text-center">Bukti Surat</th>
+                  <th class="py-3 px-2.5 text-center w-[126px]">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodySiswaMundur" class="divide-y divide-slate-100">
+                <!-- Render Otomatis via JS -->
+              </tbody>
+            </table>
+          </div>
+          <div id="paginationMundur"></div>
         </div>
       </section>
 
@@ -6920,6 +7114,200 @@
     </div>
   </div>
 
+  <!-- MODAL 1: FORM CATAT / EDIT SISWA MENGUNDURKAN DIRI -->
+  <div id="modalFormSiswaMundur"
+    class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-[#7F1D1D] to-[#991B1B] px-5 py-4 text-white flex justify-between items-center flex-shrink-0">
+        <div>
+          <h3 id="modalMundurTitle" class="font-extrabold text-base">Catat Pengunduran Diri Siswa</h3>
+          <p class="text-[11px] text-rose-100/90 mt-0.5">Arsip lengkap tersimpan di tab SiswaMengundurkanDiri Google Sheets</p>
+        </div>
+        <button type="button" onclick="closeModalSiswaMundur()" class="text-rose-200 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form id="formSiswaMundur" onsubmit="event.preventDefault(); submitFormSiswaMundur();"
+        class="p-5 space-y-4 overflow-y-auto text-xs flex-1">
+        <input type="hidden" id="mundurFormMode" value="active">
+        <input type="hidden" id="mundurEditId" value="">
+
+        <!-- Pemilih Mode (Hanya Saat Tambah Baru) -->
+        <div id="mundurModeSwitcher" class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200">
+          <button type="button" id="btnMundurModeActive" onclick="setMundurFormMode('active')"
+            class="px-3 py-2 rounded-lg font-bold text-xs bg-navy text-white shadow-sm transition">
+            1. Pindahkan dari Siswa Aktif
+          </button>
+          <button type="button" id="btnMundurModeManual" onclick="setMundurFormMode('manual')"
+            class="px-3 py-2 rounded-lg font-bold text-xs text-slate-600 hover:bg-white transition">
+            2. Input Manual Arsip Lama
+          </button>
+        </div>
+
+        <!-- Panel Mode 1: Pilih Siswa Aktif -->
+        <div id="panelMundurActivePicker" class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="font-bold text-rose-900">Pilih Siswa Aktif yang Mengundurkan Diri *</label>
+            <input type="text" id="mundurFilterActiveInput" oninput="filterMundurActiveDropdown()"
+              placeholder="Ketik nama / NISN..."
+              class="px-2.5 py-1 border border-rose-200 rounded-lg bg-white text-[11px] w-44 focus:outline-none focus:ring-2 focus:ring-rose-400">
+          </div>
+          <select id="mundurSelectSiswaAktif" onchange="onSelectMundurActiveSiswa()"
+            class="w-full px-3 py-2 border border-rose-300 rounded-xl bg-white font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
+            <option value="">-- Pilih Siswa Aktif --</option>
+          </select>
+          <div id="mundurSelectedSiswaPreview" class="hidden p-2.5 rounded-lg bg-white border border-rose-200 text-[11px] text-slate-700 space-y-0.5"></div>
+          <p class="text-[10.5px] text-rose-800 leading-snug">
+            <strong>Catatan Keamanan:</strong> Seluruh 21 data biodata siswa disalin utuh ke arsip <code>SiswaMengundurkanDiri</code> dan dikeluarkan dari daftar aktif. Jika salah pilih, Admin dapat mengklik <strong>Aktifkan Kembali</strong> kapan saja.
+          </p>
+        </div>
+
+        <!-- Panel Mode 2: Input Manual / Edit Biodata Ringkas -->
+        <div id="panelMundurManualFields" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="font-extrabold text-navy uppercase tracking-wider text-[10.5px]">Identitas Siswa (Arsip)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Nama Lengkap Siswa *</label>
+              <input type="text" id="mundurManualNama" placeholder="Nama lengkap siswa"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">NISN</label>
+              <input type="text" id="mundurManualNisn" placeholder="Contoh: 0071234561"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-mono">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Jenis Kelamin</label>
+              <select id="mundurManualJk" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Kamar Terakhir</label>
+              <input type="text" id="mundurManualKamar" placeholder="Contoh: A.Pa-K.01"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Wali Asuh</label>
+              <input type="text" id="mundurManualWaliAsuh" list="datalistWaliAsuh" placeholder="Nama Wali Asuh"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Wali Asrama</label>
+              <input type="text" id="mundurManualWaliAsrama" list="datalistWaliAsrama" placeholder="Nama Wali Asrama"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Nama Ayah / Orang Tua</label>
+              <input type="text" id="mundurManualAyah" placeholder="Nama orang tua / wali"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">No. HP Orang Tua</label>
+              <input type="text" id="mundurManualHpOrtu" placeholder="08xxxxxxxxxx"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-mono">
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Pengunduran Diri (Berlaku untuk Semua Mode) -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="font-extrabold text-navy uppercase tracking-wider text-[10.5px]">Rincian Pengunduran Diri</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Tanggal Mengundurkan Diri *</label>
+              <input type="date" id="mundurTanggal" required
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Kategori Alasan *</label>
+              <select id="mundurKategori" required
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium">
+                <option value="Faktor Keluarga">Faktor Keluarga</option>
+                <option value="Pindah Sekolah">Pindah Sekolah</option>
+                <option value="Kondisi Kesehatan">Kondisi Kesehatan</option>
+                <option value="Tidak Betah / Adaptasi Asrama">Tidak Betah / Adaptasi Asrama</option>
+                <option value="Alasan Pribadi / Lainnya">Alasan Pribadi / Lainnya</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 mb-1">No. Surat Pernyataan / Berita Acara (Opsional)</label>
+              <input type="text" id="mundurNoSurat" placeholder="Contoh: 001/SPMD-SRMA/XII/2026"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-mono">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-slate-700 mb-1">Uraian Alasan &amp; Keterangan *</label>
+              <textarea id="mundurAlasanDetail" rows="3" required
+                placeholder="Tuliskan alasan lengkap pengunduran diri, hasil mediasi/konseling, atau sekolah tujuan..."
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <div class="flex items-center justify-between mb-1">
+                <label class="font-semibold text-slate-700">Upload Foto / Scan Surat Pernyataan (Opsional)</label>
+                <button type="button" id="btnClearMundurBukti" onclick="clearMundurBuktiUpload()"
+                  class="hidden text-[11px] font-semibold text-rose-600 hover:underline">Hapus Lampiran</button>
+              </div>
+              <input type="file" id="mundurBuktiFile" accept="image/*" onchange="onMundurBuktiFileChange(this)"
+                class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-200 file:text-slate-700 file:font-semibold">
+              <input type="hidden" id="mundurBuktiExistingUrl" value="">
+              <div id="mundurBuktiPreviewWrap" class="hidden mt-2 flex items-center gap-3 p-2 rounded-lg bg-white border border-slate-200">
+                <img id="mundurBuktiPreviewImg" src="" alt="Preview Surat" class="w-16 h-16 object-cover rounded border border-slate-200">
+                <span id="mundurBuktiPreviewLabel" class="text-[11px] text-slate-600 font-medium">Lampiran siap disimpan ke Google Drive.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end space-x-2">
+          <button type="button" onclick="closeModalSiswaMundur()"
+            class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">Batal</button>
+          <button type="submit" id="btnSubmitSiswaMundur"
+            class="px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold shadow-sm transition">
+            Simpan Pengunduran Diri
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DETAIL ARSIP BIODATA & SURAT SISWA MENGUNDURKAN DIRI -->
+  <div id="modalDetailSiswaMundur"
+    class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
+      <div class="bg-gradient-to-r from-[#071524] to-[#0F2537] px-5 py-4 text-white flex justify-between items-center flex-shrink-0">
+        <div>
+          <h3 class="font-extrabold text-base">Detail Arsip Siswa Mengundurkan Diri</h3>
+          <p id="detailMundurIdLabel" class="text-[11px] text-cyan-200 font-mono mt-0.5">-</p>
+        </div>
+        <button type="button" onclick="closeModalDetailSiswaMundur()" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div id="detailMundurBody" class="p-5 overflow-y-auto text-xs space-y-4 flex-1"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2 flex-shrink-0">
+        <button type="button" onclick="closeModalDetailSiswaMundur()"
+          class="px-4 py-2 rounded-lg bg-navy hover:bg-navy-700 text-white font-bold text-xs transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: KONFIRMASI KUSTOM (AKTIFKAN KEMBALI / HAPUS ARSIP — BEBAS BROWSER CONFIRM) -->
+  <div id="modalKonfirmasiMundur"
+    class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div id="konfirmasiMundurHeader" class="px-5 py-4 text-white bg-emerald-700 flex items-center justify-between">
+        <h3 id="konfirmasiMundurTitle" class="font-extrabold text-sm">Konfirmasi Tindakan</h3>
+        <button type="button" onclick="closeModalKonfirmasiMundur()" class="text-white/80 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs text-slate-700 leading-relaxed">
+        <p id="konfirmasiMundurDesc"></p>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" onclick="closeModalKonfirmasiMundur()"
+          class="px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs transition">Batal</button>
+        <button type="button" id="btnKonfirmasiMundurOk" onclick="executeKonfirmasiMundur()"
+          class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification System Kustom -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
@@ -7069,7 +7457,8 @@
         pelanggaran: null,
         kebutuhan: null,
         inventaris: null,
-        rapor: null
+        rapor: null,
+        mundur: null
       },
       pagination: {
         shift: { page: 1, limit: 10 },
@@ -7079,7 +7468,8 @@
         sakit: { page: 1, limit: 10 },
         asesmen: { page: 1, limit: 10 },
         kebutuhan: { page: 1, limit: 10 },
-        inventaris: { page: 1, limit: 10 }
+        inventaris: { page: 1, limit: 10 },
+        mundur: { page: 1, limit: 10 }
       },
       html5QrCode: null,
       chartInstance: null,
@@ -8347,7 +8737,7 @@
      * Dilengkapi Transisi Halus, Active Pill Highlight & Ikon Reaktif
      */
     function navigateMenu(menuId) {
-      const authOnlyMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor'];
+      const authOnlyMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor', 'mundur'];
       if (!appState.currentUser && authOnlyMenus.indexOf(menuId) !== -1) {
         showToast('Menu ini khusus untuk petugas terdaftar. Silakan login terlebih dahulu.', 'warning');
         openModalLogin();
@@ -8356,7 +8746,7 @@
 
       appState.activeMenu = menuId;
 
-      const views = ['beranda', 'dashboard', 'wali', 'siswa', 'absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor'];
+      const views = ['beranda', 'dashboard', 'wali', 'siswa', 'absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor', 'mundur'];
 
       views.forEach(function (v) {
         // Sembunyikan section view
@@ -8405,7 +8795,8 @@
         izin: 'Surat Izin Pulang & Keluar',
         penanganan: 'Penanganan Khusus',
         kebutuhan: 'Kebutuhan & Inventaris',
-        rapor: 'Rapor Keasramaan'
+        rapor: 'Rapor Keasramaan',
+        mundur: 'Siswa Mengundurkan Diri'
       };
       const topbarLabelEl = document.getElementById('topbarActiveMenuLabel');
       if (topbarLabelEl) topbarLabelEl.innerText = menuLabels[menuId] || 'Beranda';
@@ -8508,6 +8899,8 @@
         else renderKebutuhanDanInventarisTables();
       } else if (menuId === 'rapor') {
         initAndRenderRaporMenu();
+      } else if (menuId === 'mundur') {
+        initMundurMenu();
       }
     }
 
@@ -8523,7 +8916,8 @@
         pelanggaran: null,
         kebutuhan: null,
         inventaris: null,
-        rapor: null
+        rapor: null,
+        mundur: null
       };
       showToast('Menyinkronkan data live dari spreadsheet...', 'info');
       fetchInitialData(true);
@@ -8632,8 +9026,8 @@
         }
       }
 
-      // Pengaturan Visibilitas Menu (Public: Beranda, Dashboard, Wali, Siswa; Auth: Absensi, Izin, Penanganan, Kebutuhan, Rapor)
-      const authMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor'];
+      // Pengaturan Visibilitas Menu (Public: Beranda, Dashboard, Wali, Siswa; Auth: Absensi, Izin, Penanganan, Kebutuhan, Rapor, Mundur)
+      const authMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor', 'mundur'];
       authMenus.forEach(function (m) {
         const dBtn = document.getElementById('nav-' + m);
         const mBtn = document.getElementById('mobnav-' + m);
@@ -8674,6 +9068,7 @@
       toggleBtn('btnCatatSakit', isAdmin || isAsuh || isAsrama);
       toggleBtn('btnCatatAsesmen', isAdmin || isAsuh || isAsrama);
       toggleBtn('btnTambahKebutuhan', isAdmin || isAsrama);
+      toggleBtn('btnCatatSiswaMundur', isAdmin || isAsuh || isAsrama);
 
       // Rekap Kolom Daftar Lengkap Shift (Hanya Ditampilkan Setelah Login)
       const rekapWrap = document.getElementById('rekapJadwalShiftWrapper');
@@ -10007,13 +10402,21 @@
         // Kolom Aksi / Dokumen hanya di-render untuk petugas login
         let aksiTd = '';
         if (isLogged) {
+          const userRoleLow = (appState.currentUser.role || '').toLowerCase();
+          const canProcessMundur = userRoleLow === 'admin' || userRoleLow.indexOf('asuh') !== -1 || userRoleLow.indexOf('asrama') !== -1;
           let editBtn = '';
           if (isAdminOrAsuh) {
             editBtn = '<button onclick="editSiswaByIndex(\'' + sKey + '\')" title="Edit Siswa" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg">' +
               '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>' +
               '</button>';
           }
-          aksiTd = '<td class="py-2.5 px-4 text-center space-x-1.5">' +
+          let mundurBtn = '';
+          if (canProcessMundur) {
+            mundurBtn = '<button onclick="openModalMundurFromSiswaKey(\'' + sKey + '\')" title="Proses Siswa Mengundurkan Diri" class="p-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 rounded-lg transition">' +
+              '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"></path></svg>' +
+              '</button>';
+          }
+          aksiTd = '<td class="py-2.5 px-4 text-center space-x-1.5 whitespace-nowrap">' +
             '<button onclick="previewIdCardByIndex(\'' + sKey + '\')" title="Cetak ID Card" class="p-1.5 bg-navy hover:bg-navy-700 text-white rounded-lg shadow-sm">' +
             '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2H9.17A3.001 3.001 0 0112 14z"></path></svg>' +
             '</button>' +
@@ -10021,6 +10424,7 @@
             '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>' +
             '</button>' +
             editBtn +
+            mundurBtn +
             '</td>';
         }
 
@@ -15525,6 +15929,740 @@
         });
         setTimeout(triggerPrintNow, 1200);
       }
+    }
+
+    // =====================================================================
+    // MENU 10: ARSIP & MANAJEMEN SISWA MENGUNDURKAN DIRI
+    // =====================================================================
+
+    let mundurPendingBuktiBase64 = '';
+    let mundurClearBuktiFlag = false;
+    let mundurConfirmAction = { type: '', id: '' };
+
+    function getMundurYearFromRecord(rec) {
+      const t = String((rec && (rec.tanggalMundur || rec.waktuCatat)) || '').trim();
+      const m4 = t.match(/(\d{4})/);
+      return m4 ? m4[1] : '';
+    }
+
+    function initMundurYearFilter(list) {
+      const sel = document.getElementById('filterMundurTahun');
+      if (!sel) return;
+      const prevVal = sel.value;
+      const curYear = (typeof getWitaDateObj === 'function' ? getWitaDateObj() : new Date()).getFullYear();
+      const lblEl = document.getElementById('lblMundurTahunAktif');
+      if (lblEl) lblEl.innerText = 'Mundur Tahun ' + curYear;
+
+      const yearSet = {};
+      for (let y = curYear - 3; y <= curYear + 3; y++) yearSet[String(y)] = true;
+      (Array.isArray(list) ? list : []).forEach(function (it) {
+        const yr = getMundurYearFromRecord(it);
+        if (yr) yearSet[yr] = true;
+      });
+      const sortedYears = Object.keys(yearSet).sort(function (a, b) { return Number(b) - Number(a); });
+      let html = '<option value="">Semua Tahun</option>';
+      sortedYears.forEach(function (yr) {
+        const lbl = (yr === String(curYear)) ? (yr + ' (Berjalan)') : yr;
+        html += '<option value="' + yr + '">' + lbl + '</option>';
+      });
+      sel.innerHTML = html;
+      if (prevVal && yearSet[prevVal]) sel.value = prevVal;
+      else sel.value = '';
+    }
+
+    function initMundurMenu() {
+      const role = appState.currentUser ? (appState.currentUser.role || '').toLowerCase() : '';
+      const canManage = role === 'admin' || role.indexOf('asuh') !== -1 || role.indexOf('asrama') !== -1;
+      toggleBtn('btnCatatSiswaMundur', canManage);
+      initMundurYearFilter(appState.cache.mundur || []);
+      if (!appState.cache.siswa) fetchSiswaData(null, false);
+      if (!appState.cache.mundur) fetchSiswaMundurData(false);
+      else renderSiswaMundurView(appState.cache.mundur);
+    }
+
+    function fetchSiswaMundurData(forceRefresh) {
+      if (!forceRefresh) {
+        const cached = getLocalCache('mundur');
+        if (cached && Array.isArray(cached.data)) {
+          appState.cache.mundur = cached.data;
+          initMundurYearFilter(cached.data);
+          renderSiswaMundurView(cached.data);
+          if (!cached.isExpired) return;
+        }
+      }
+
+      const tbody = document.getElementById('tbodySiswaMundur');
+      if (tbody && (!appState.cache.mundur || appState.cache.mundur.length === 0)) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">Memuat arsip siswa mengundurkan diri...</td></tr>';
+      }
+
+      callBackend('apiGetSiswaMundurList', [], function (res) {
+        if (res && res.success) {
+          const data = Array.isArray(res.data) ? res.data : [];
+          appState.cache.mundur = data;
+          setLocalCache('mundur', data);
+          initMundurYearFilter(data);
+          renderSiswaMundurView(data);
+        } else {
+          showToast(res ? res.message : 'Gagal memuat arsip siswa mengundurkan diri.', 'error');
+          if (tbody && (!appState.cache.mundur || appState.cache.mundur.length === 0)) {
+            tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-rose-500">Gagal memuat data. Pastikan code.gs terbaru sudah di-deploy.</td></tr>';
+          }
+        }
+      });
+    }
+
+    function getFilteredSiswaMundurList() {
+      const all = Array.isArray(appState.cache.mundur) ? appState.cache.mundur : [];
+      const q = (document.getElementById('filterMundurSearch') ? document.getElementById('filterMundurSearch').value : '').trim().toLowerCase();
+      const fTahun = (document.getElementById('filterMundurTahun') ? document.getElementById('filterMundurTahun').value : '').trim();
+      const fGender = (document.getElementById('filterMundurGender') ? document.getElementById('filterMundurGender').value : '').trim().toLowerCase();
+      const fKat = (document.getElementById('filterMundurKategori') ? document.getElementById('filterMundurKategori').value : '').trim().toLowerCase();
+
+      return all.filter(function (it) {
+        if (fTahun && getMundurYearFromRecord(it) !== fTahun) return false;
+        if (fGender && String(it.jenisKelamin || '').toLowerCase().indexOf(fGender) === -1) return false;
+        if (fKat && String(it.kategoriAlasan || '').toLowerCase() !== fKat) return false;
+        if (q) {
+          const hay = (
+            String(it.id || '') + ' ' + String(it.nama || '') + ' ' + String(it.nisn || '') + ' ' +
+            String(it.noKamar || '') + ' ' + String(it.kategoriAlasan || '') + ' ' +
+            String(it.alasanDetail || '') + ' ' + String(it.noSuratMundur || '') + ' ' +
+            String(it.namaWaliAsuh || '') + ' ' + String(it.namaWaliAsrama || '')
+          ).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function filterSiswaMundurTable() {
+      appState.pagination.mundur.page = 1;
+      renderSiswaMundurView(appState.cache.mundur || []);
+    }
+
+    function resetFilterSiswaMundur() {
+      if (document.getElementById('filterMundurSearch')) document.getElementById('filterMundurSearch').value = '';
+      if (document.getElementById('filterMundurTahun')) document.getElementById('filterMundurTahun').value = '';
+      if (document.getElementById('filterMundurGender')) document.getElementById('filterMundurGender').value = '';
+      if (document.getElementById('filterMundurKategori')) document.getElementById('filterMundurKategori').value = '';
+      appState.pagination.mundur.page = 1;
+      renderSiswaMundurView(appState.cache.mundur || []);
+    }
+
+    function changeMundurPage(p) {
+      appState.pagination.mundur.page = p;
+      renderSiswaMundurView(appState.cache.mundur || []);
+    }
+
+    function changeMundurLimit(lim) {
+      appState.pagination.mundur.limit = lim;
+      appState.pagination.mundur.page = 1;
+      renderSiswaMundurView(appState.cache.mundur || []);
+    }
+
+    function renderSiswaMundurView(fullList) {
+      const all = Array.isArray(fullList) ? fullList : [];
+      const curYear = String((typeof getWitaDateObj === 'function' ? getWitaDateObj() : new Date()).getFullYear());
+      let cPutra = 0, cPutri = 0, cTahunIni = 0;
+      all.forEach(function (it) {
+        if (String(it.jenisKelamin || '').toLowerCase().indexOf('perempuan') !== -1) cPutri++;
+        else cPutra++;
+        if (getMundurYearFromRecord(it) === curYear) cTahunIni++;
+      });
+      setEl('statMundurTotal', all.length);
+      setEl('statMundurPutra', cPutra);
+      setEl('statMundurPutri', cPutri);
+      setEl('statMundurTahunIni', cTahunIni);
+
+      const tbody = document.getElementById('tbodySiswaMundur');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const filtered = getFilteredSiswaMundurList();
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-slate-400 text-xs">' +
+          (all.length === 0
+            ? 'Belum ada catatan siswa yang mengundurkan diri.'
+            : 'Tidak ada data arsip yang cocok dengan filter pencarian.') +
+          '</td></tr>';
+        renderPaginationControls('paginationMundur', null);
+        return;
+      }
+
+      const pag = paginateList(filtered, appState.pagination.mundur.page, appState.pagination.mundur.limit);
+      appState.pagination.mundur.page = pag.page;
+
+      const role = appState.currentUser ? (appState.currentUser.role || '').toLowerCase() : '';
+      const isAdmin = role === 'admin';
+      const canManage = isAdmin || role.indexOf('asuh') !== -1 || role.indexOf('asrama') !== -1;
+
+      pag.items.forEach(function (it) {
+        const isP = String(it.jenisKelamin || '').toLowerCase().indexOf('perempuan') !== -1;
+        const jkBadge = isP
+          ? '<span class="inline-flex items-center whitespace-nowrap leading-none ml-1 text-[10px] font-bold text-pink-600 bg-pink-50 px-1 py-0.5 rounded border border-pink-200">P</span>'
+          : '<span class="inline-flex items-center whitespace-nowrap leading-none ml-1 text-[10px] font-bold text-blue-600 bg-blue-50 px-1 py-0.5 rounded border border-blue-200">L</span>';
+
+        const katBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded text-[10.5px] font-semibold bg-rose-50 text-rose-800 border border-rose-200">' + escapeNotifHtml(it.kategoriAlasan || 'Lainnya') + '</span>';
+
+        const buktiHtml = it.buktiDokumenUrl
+          ? '<a href="' + escapeNotifHtml(formatImageUrl(it.buktiDokumenUrl, '')) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition">Lihat Surat</a>'
+          : '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded text-[10.5px] bg-slate-100 text-slate-500 border border-slate-200">Belum Ada</span>';
+
+        const safeIdAttr = escapeNotifHtml(it.id || '');
+        let actionBtns = '<div class="flex flex-col items-stretch gap-1.5 w-[116px] mx-auto">';
+        actionBtns += '<button type="button" data-mid="' + safeIdAttr + '" onclick="openDetailSiswaMundur(this.getAttribute(\'data-mid\'))" class="w-full px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition whitespace-nowrap text-center">Detail Biodata</button>';
+        if (canManage) {
+          actionBtns += '<button type="button" data-mid="' + safeIdAttr + '" onclick="openModalSiswaMundur(\'edit\', this.getAttribute(\'data-mid\'))" class="w-full px-2 py-1 rounded-lg bg-navy hover:bg-navy-700 text-white text-[11px] font-bold transition whitespace-nowrap text-center">Edit Catatan</button>';
+        }
+        if (isAdmin) {
+          actionBtns += '<button type="button" data-mid="' + safeIdAttr + '" onclick="confirmRestoreSiswaMundur(this.getAttribute(\'data-mid\'))" class="w-full px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition whitespace-nowrap text-center">Aktifkan Lagi</button>';
+        }
+        actionBtns += '</div>';
+
+        const ortuStr = [it.ortuAyah, it.ortuIbu].filter(function (x) { return x && x !== '-'; }).join(' / ') || '-';
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML =
+          '<td class="py-2.5 px-3 align-top max-w-[195px] leading-snug">' +
+            '<div class="font-bold text-slate-900 break-words">' + escapeNotifHtml(it.nama || '-') + jkBadge + '</div>' +
+            '<div class="text-[11px] text-slate-500 mt-0.5"><span class="font-mono">' + escapeNotifHtml(it.nisn || '-') + '</span> &bull; <span class="text-navy font-semibold">' + escapeNotifHtml(it.noKamar || '-') + '</span></div>' +
+            '<div class="text-[10px] font-mono text-slate-400 mt-0.5">' + escapeNotifHtml(it.id || '') + '</div>' +
+          '</td>' +
+          '<td class="py-2.5 px-2.5 align-top max-w-[170px] text-xs leading-snug">' +
+            '<div class="font-bold text-rose-700">' + escapeNotifHtml(it.tanggalMundur || '-') + '</div>' +
+            (it.noSuratMundur ? ('<div class="font-mono text-[10.5px] text-slate-600 mt-1 break-words">No: ' + escapeNotifHtml(it.noSuratMundur) + '</div>') : '<div class="text-[10.5px] text-slate-400 mt-1">Tanpa No. Surat</div>') +
+            '<div class="text-[10px] text-slate-400 mt-0.5">Oleh: ' + escapeNotifHtml(it.petugas || '-') + '</div>' +
+          '</td>' +
+          '<td class="py-2.5 px-2.5 align-top max-w-[235px] text-xs leading-snug">' +
+            '<div>' + katBadge + '</div>' +
+            '<div class="text-slate-700 mt-1 break-words">' + escapeNotifHtml(it.alasanDetail || '-') + '</div>' +
+          '</td>' +
+          '<td class="py-2.5 px-2.5 align-top max-w-[185px] text-xs leading-snug">' +
+            '<div class="text-slate-800 font-semibold break-words"><span class="text-[10px] text-slate-400 uppercase mr-1">Asuh:</span>' + escapeNotifHtml(it.namaWaliAsuh || '-') + '</div>' +
+            (it.namaWaliAsrama ? ('<div class="text-indigo-600 text-[11px] font-medium mt-0.5 break-words"><span class="text-[10px] text-indigo-400 uppercase mr-1">Asrama:</span>' + escapeNotifHtml(it.namaWaliAsrama) + '</div>') : '') +
+            '<div class="text-[11px] text-slate-500 mt-1 break-words">Ortu: ' + escapeNotifHtml(ortuStr) + (it.noHpOrtu ? (' (' + escapeNotifHtml(it.noHpOrtu) + ')') : '') + '</div>' +
+          '</td>' +
+          '<td class="py-2.5 px-2 align-top text-center">' + buktiHtml + '</td>' +
+          '<td class="py-2.5 px-2.5 align-top text-center">' + actionBtns + '</td>';
+        tbody.appendChild(tr);
+      });
+
+      renderPaginationControls('paginationMundur', pag, 'changeMundurPage', 'changeMundurLimit');
+    }
+
+    function openModalMundurFromSiswaKey(sKey) {
+      const list = Array.isArray(appState.cache.siswa) ? appState.cache.siswa : [];
+      const found = list.find(function (s, idx) {
+        const k = s._id || (s.nisn && String(s.nisn).trim()) || ('sis_idx_' + (s._idx !== undefined ? s._idx : idx));
+        return String(k) === String(sKey) || String(s.nisn || '').trim() === String(sKey);
+      });
+      if (!found) {
+        showToast('Data siswa tidak ditemukan di daftar aktif.', 'error');
+        return;
+      }
+      openModalSiswaMundur('active', String(found.nisn || '').trim() || String(found.nama || ''));
+    }
+
+    function setMundurFormMode(mode) {
+      const m = (mode === 'manual' || mode === 'edit') ? mode : 'active';
+      const elMode = document.getElementById('mundurFormMode');
+      if (elMode) elMode.value = m;
+
+      const pActive = document.getElementById('panelMundurActivePicker');
+      const pManual = document.getElementById('panelMundurManualFields');
+      const bAct = document.getElementById('btnMundurModeActive');
+      const bMan = document.getElementById('btnMundurModeManual');
+
+      if (pActive) pActive.classList.toggle('hidden', m !== 'active');
+      if (pManual) pManual.classList.toggle('hidden', m === 'active');
+
+      if (bAct && bMan) {
+        if (m === 'active') {
+          bAct.className = 'px-3 py-2 rounded-lg font-bold text-xs bg-navy text-white shadow-sm transition';
+          bMan.className = 'px-3 py-2 rounded-lg font-bold text-xs text-slate-600 hover:bg-white transition';
+        } else {
+          bMan.className = 'px-3 py-2 rounded-lg font-bold text-xs bg-navy text-white shadow-sm transition';
+          bAct.className = 'px-3 py-2 rounded-lg font-bold text-xs text-slate-600 hover:bg-white transition';
+        }
+      }
+    }
+
+    function populateMundurActiveSelect(filterTxt, preselectKey) {
+      const sel = document.getElementById('mundurSelectSiswaAktif');
+      if (!sel) return;
+      const list = Array.isArray(appState.cache.siswa) ? appState.cache.siswa : [];
+      const q = String(filterTxt || '').trim().toLowerCase();
+      const filtered = list.filter(function (s) {
+        if (!q) return true;
+        const hay = (String(s.nama || '') + ' ' + String(s.nisn || '') + ' ' + String(s.noKamar || '')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      let html = '<option value="">-- Pilih Siswa Aktif (' + filtered.length + ' siswa) --</option>';
+      let matchedVal = '';
+      filtered.forEach(function (s) {
+        const val = String(s.nisn || '').trim() || ('NAMA::' + String(s.nama || '').trim());
+        const lbl = (s.nama || '-') + ' — NISN: ' + (s.nisn || '-') + ' (' + (s.noKamar || '-') + ')';
+        if (preselectKey && (String(s.nisn || '').trim() === preselectKey || String(s.nama || '').trim() === preselectKey)) {
+          matchedVal = val;
+        }
+        html += '<option value="' + escapeNotifHtml(val) + '">' + escapeNotifHtml(lbl) + '</option>';
+      });
+      sel.innerHTML = html;
+      if (matchedVal) sel.value = matchedVal;
+      onSelectMundurActiveSiswa();
+    }
+
+    function filterMundurActiveDropdown() {
+      const q = document.getElementById('mundurFilterActiveInput') ? document.getElementById('mundurFilterActiveInput').value : '';
+      populateMundurActiveSelect(q, '');
+    }
+
+    function onSelectMundurActiveSiswa() {
+      const sel = document.getElementById('mundurSelectSiswaAktif');
+      const prev = document.getElementById('mundurSelectedSiswaPreview');
+      if (!sel || !prev) return;
+      const val = sel.value;
+      if (!val) {
+        prev.classList.add('hidden');
+        prev.innerHTML = '';
+        return;
+      }
+      const list = Array.isArray(appState.cache.siswa) ? appState.cache.siswa : [];
+      const found = list.find(function (s) {
+        if (val.indexOf('NAMA::') === 0) return String(s.nama || '').trim() === val.substring(6);
+        return String(s.nisn || '').trim() === val;
+      });
+      if (!found) {
+        prev.classList.add('hidden');
+        return;
+      }
+      prev.innerHTML =
+        '<div class="font-bold text-slate-900">' + escapeNotifHtml(found.nama) + ' (' + escapeNotifHtml(found.jenisKelamin || '-') + ')</div>' +
+        '<div>NISN: <span class="font-mono font-semibold">' + escapeNotifHtml(found.nisn || '-') + '</span> &bull; Kamar: <strong>' + escapeNotifHtml(found.noKamar || '-') + '</strong></div>' +
+        '<div>Wali Asuh: <strong>' + escapeNotifHtml(found.namaWaliAsuh || '-') + '</strong>' + (found.namaWaliAsrama ? (' &bull; Wali Asrama: <strong>' + escapeNotifHtml(found.namaWaliAsrama) + '</strong>') : '') + '</div>';
+      prev.classList.remove('hidden');
+    }
+
+    function parseDdMmYyyyToIso(str) {
+      const s = String(str || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (m) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+      return getWitaDateIso();
+    }
+
+    function formatIsoToDdMmYyyy(iso) {
+      const s = String(iso || '').trim();
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return m[3] + '/' + m[2] + '/' + m[1];
+      return getWitaDateDisplay();
+    }
+
+    function openModalSiswaMundur(mode, idOrNisn) {
+      mundurPendingBuktiBase64 = '';
+      mundurClearBuktiFlag = false;
+      const modal = document.getElementById('modalFormSiswaMundur');
+      const titleEl = document.getElementById('modalMundurTitle');
+      const switcher = document.getElementById('mundurModeSwitcher');
+      const btnSub = document.getElementById('btnSubmitSiswaMundur');
+
+      if (document.getElementById('mundurBuktiFile')) document.getElementById('mundurBuktiFile').value = '';
+      if (document.getElementById('mundurBuktiExistingUrl')) document.getElementById('mundurBuktiExistingUrl').value = '';
+      if (document.getElementById('mundurBuktiPreviewWrap')) document.getElementById('mundurBuktiPreviewWrap').classList.add('hidden');
+      if (document.getElementById('btnClearMundurBukti')) document.getElementById('btnClearMundurBukti').classList.add('hidden');
+      if (document.getElementById('mundurFilterActiveInput')) document.getElementById('mundurFilterActiveInput').value = '';
+
+      if (mode === 'edit' && idOrNisn) {
+        const rec = (appState.cache.mundur || []).find(function (x) { return String(x.id) === String(idOrNisn); });
+        if (!rec) {
+          showToast('Data arsip tidak ditemukan.', 'error');
+          return;
+        }
+        if (titleEl) titleEl.innerText = 'Edit Catatan Pengunduran Diri (' + rec.id + ')';
+        if (switcher) switcher.classList.add('hidden');
+        if (btnSub) btnSub.innerText = 'Simpan Perubahan Arsip';
+        document.getElementById('mundurEditId').value = rec.id;
+        setMundurFormMode('edit');
+
+        document.getElementById('mundurManualNama').value = rec.nama || '';
+        document.getElementById('mundurManualNisn').value = rec.nisn || '';
+        document.getElementById('mundurManualJk').value = (rec.jenisKelamin && rec.jenisKelamin.toLowerCase().indexOf('perempuan') !== -1) ? 'Perempuan' : 'Laki-laki';
+        document.getElementById('mundurManualKamar').value = rec.noKamar || '';
+        document.getElementById('mundurManualWaliAsuh').value = rec.namaWaliAsuh || '';
+        document.getElementById('mundurManualWaliAsrama').value = rec.namaWaliAsrama || '';
+        document.getElementById('mundurManualAyah').value = rec.ortuAyah || '';
+        document.getElementById('mundurManualHpOrtu').value = rec.noHpOrtu || '';
+
+        document.getElementById('mundurTanggal').value = parseDdMmYyyyToIso(rec.tanggalMundur);
+        document.getElementById('mundurKategori').value = rec.kategoriAlasan || 'Faktor Keluarga';
+        document.getElementById('mundurNoSurat').value = rec.noSuratMundur || '';
+        document.getElementById('mundurAlasanDetail').value = rec.alasanDetail || '';
+
+        if (rec.buktiDokumenUrl) {
+          document.getElementById('mundurBuktiExistingUrl').value = rec.buktiDokumenUrl;
+          document.getElementById('mundurBuktiPreviewImg').src = formatImageUrl(rec.buktiDokumenUrl, '');
+          document.getElementById('mundurBuktiPreviewLabel').innerText = 'Lampiran surat pernyataan tersimpan di Google Drive.';
+          document.getElementById('mundurBuktiPreviewWrap').classList.remove('hidden');
+          document.getElementById('btnClearMundurBukti').classList.remove('hidden');
+        }
+      } else {
+        if (titleEl) titleEl.innerText = 'Catat Pengunduran Diri Siswa';
+        if (switcher) switcher.classList.remove('hidden');
+        if (btnSub) btnSub.innerText = 'Simpan Pengunduran Diri';
+        document.getElementById('mundurEditId').value = '';
+        document.getElementById('mundurManualNama').value = '';
+        document.getElementById('mundurManualNisn').value = '';
+        document.getElementById('mundurManualJk').value = 'Laki-laki';
+        document.getElementById('mundurManualKamar').value = '';
+        document.getElementById('mundurManualWaliAsuh').value = '';
+        document.getElementById('mundurManualWaliAsrama').value = '';
+        document.getElementById('mundurManualAyah').value = '';
+        document.getElementById('mundurManualHpOrtu').value = '';
+        document.getElementById('mundurTanggal').value = getWitaDateIso();
+        document.getElementById('mundurKategori').value = 'Faktor Keluarga';
+        document.getElementById('mundurNoSurat').value = '';
+        document.getElementById('mundurAlasanDetail').value = '';
+
+        setMundurFormMode(mode === 'manual' ? 'manual' : 'active');
+        if (!appState.cache.siswa) {
+          fetchSiswaData(function () { populateMundurActiveSelect('', idOrNisn || ''); }, false);
+        } else {
+          populateMundurActiveSelect('', idOrNisn || '');
+        }
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeModalSiswaMundur() {
+      const modal = document.getElementById('modalFormSiswaMundur');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function onMundurBuktiFileChange(inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      mundurClearBuktiFlag = false;
+      prepareRaporImageBase64(file, 1200, function (b64) {
+        mundurPendingBuktiBase64 = b64 || '';
+        if (b64) {
+          document.getElementById('mundurBuktiPreviewImg').src = b64;
+          document.getElementById('mundurBuktiPreviewLabel').innerText = 'File baru siap diunggah: ' + file.name;
+          document.getElementById('mundurBuktiPreviewWrap').classList.remove('hidden');
+          document.getElementById('btnClearMundurBukti').classList.remove('hidden');
+        }
+      });
+    }
+
+    function clearMundurBuktiUpload() {
+      mundurPendingBuktiBase64 = '';
+      mundurClearBuktiFlag = true;
+      if (document.getElementById('mundurBuktiFile')) document.getElementById('mundurBuktiFile').value = '';
+      if (document.getElementById('mundurBuktiExistingUrl')) document.getElementById('mundurBuktiExistingUrl').value = '';
+      if (document.getElementById('mundurBuktiPreviewWrap')) document.getElementById('mundurBuktiPreviewWrap').classList.add('hidden');
+      if (document.getElementById('btnClearMundurBukti')) document.getElementById('btnClearMundurBukti').classList.add('hidden');
+    }
+
+    function submitFormSiswaMundur() {
+      const mode = document.getElementById('mundurFormMode') ? document.getElementById('mundurFormMode').value : 'active';
+      const tglIso = document.getElementById('mundurTanggal').value;
+      const kategori = document.getElementById('mundurKategori').value;
+      const noSurat = document.getElementById('mundurNoSurat').value.trim();
+      const alasanDetail = document.getElementById('mundurAlasanDetail').value.trim();
+
+      if (!tglIso || !alasanDetail) {
+        showToast('Tanggal dan uraian alasan pengunduran diri wajib diisi.', 'warning');
+        return;
+      }
+
+      const payload = {
+        mode: mode,
+        idMundur: document.getElementById('mundurEditId').value.trim(),
+        tanggalMundur: formatIsoToDdMmYyyy(tglIso),
+        kategoriAlasan: kategori,
+        alasanDetail: alasanDetail,
+        noSuratMundur: noSurat,
+        buktiDokumenUrl: document.getElementById('mundurBuktiExistingUrl').value.trim(),
+        buktiBase64: mundurPendingBuktiBase64 || '',
+        clearBukti: mundurClearBuktiFlag,
+        petugas: appState.currentUser ? appState.currentUser.namaLengkap : 'Petugas'
+      };
+
+      if (mode === 'active') {
+        const selVal = document.getElementById('mundurSelectSiswaAktif').value;
+        if (!selVal) {
+          showToast('Silakan pilih siswa aktif yang mengundurkan diri terlebih dahulu.', 'warning');
+          return;
+        }
+        if (selVal.indexOf('NAMA::') === 0) {
+          payload.nama = selVal.substring(6);
+        } else {
+          payload.nisn = selVal;
+        }
+      } else {
+        const namaMan = document.getElementById('mundurManualNama').value.trim();
+        if (!namaMan) {
+          showToast('Nama lengkap siswa wajib diisi.', 'warning');
+          return;
+        }
+        payload.nama = namaMan;
+        payload.nisn = document.getElementById('mundurManualNisn').value.trim();
+        payload.jenisKelamin = document.getElementById('mundurManualJk').value;
+        payload.noKamar = document.getElementById('mundurManualKamar').value.trim();
+        payload.namaWaliAsuh = document.getElementById('mundurManualWaliAsuh').value.trim();
+        payload.namaWaliAsrama = document.getElementById('mundurManualWaliAsrama').value.trim();
+        payload.ortuAyah = document.getElementById('mundurManualAyah').value.trim();
+        payload.noHpOrtu = document.getElementById('mundurManualHpOrtu').value.trim();
+      }
+
+      const btn = document.getElementById('btnSubmitSiswaMundur');
+      const prevBtnText = btn ? btn.innerText : 'Simpan Pengunduran Diri';
+      if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan ke Arsip...'; }
+
+      const restoreBtn = function () {
+        if (btn) { btn.disabled = false; btn.innerText = prevBtnText; }
+      };
+
+      callBackend('apiProsesSiswaMundur', payload, function (res) {
+        restoreBtn();
+        if (res && res.success) {
+          closeModalSiswaMundur();
+          showToast(res.message || 'Data pengunduran diri berhasil disimpan!', 'success');
+          invalidateLocalCache('mundur');
+          invalidateLocalCache('siswa');
+          invalidateLocalCache('initialData');
+          invalidateLocalCache('izin');
+          invalidateLocalCache('sakit');
+          appState.cache.mundur = null;
+          appState.cache.siswa = null;
+          appState.cache.rapor = null;
+          fetchSiswaMundurData(true);
+          fetchSiswaData(null, true);
+          fetchInitialData(true);
+          if (appState.activeMenu !== 'mundur' && mode === 'active') {
+            navigateMenu('mundur');
+          }
+        } else {
+          showToast(res ? res.message : 'Gagal menyimpan pengunduran diri.', 'error');
+        }
+      }, function () {
+        restoreBtn();
+      });
+    }
+
+    function openDetailSiswaMundur(id) {
+      const rec = (appState.cache.mundur || []).find(function (x) { return String(x.id) === String(id); });
+      if (!rec) return;
+      const idLbl = document.getElementById('detailMundurIdLabel');
+      const body = document.getElementById('detailMundurBody');
+      if (idLbl) idLbl.innerText = (rec.id || '-') + ' • Dicatat: ' + (rec.waktuCatat || '-');
+
+      const defaultAvt = String(rec.jenisKelamin || '').toLowerCase().indexOf('perempuan') !== -1 ? DEFAULT_AVATAR_FEMALE : DEFAULT_AVATAR_MALE;
+      const fotoSrc = rec.fotoUrl ? formatImageUrl(rec.fotoUrl, defaultAvt) : defaultAvt;
+      const buktiSection = rec.buktiDokumenUrl
+        ? '<div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="font-bold text-emerald-900">Lampiran Surat Pernyataan Pengunduran Diri</span>' +
+              '<a href="' + escapeNotifHtml(formatImageUrl(rec.buktiDokumenUrl, '')) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Buka Ukuran Penuh</a>' +
+            '</div>' +
+            '<img src="' + escapeNotifHtml(formatImageUrl(rec.buktiDokumenUrl, '')) + '" alt="Bukti Surat" class="max-h-56 mx-auto rounded-lg border border-emerald-200 object-contain bg-white p-1">' +
+          '</div>'
+        : '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 italic">Belum ada foto/scan surat pernyataan yang dilampirkan.</div>';
+
+      const role = appState.currentUser ? (appState.currentUser.role || '').toLowerCase() : '';
+      const isAdmin = role === 'admin';
+      const adminDangerBar = isAdmin
+        ? '<div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">' +
+            '<span class="text-[11px] text-slate-500">Tindakan Khusus Admin:</span>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" data-mid="' + escapeNotifHtml(rec.id) + '" onclick="closeModalDetailSiswaMundur(); confirmRestoreSiswaMundur(this.getAttribute(\'data-mid\'))" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Aktifkan Kembali ke Siswa</button>' +
+              '<button type="button" data-mid="' + escapeNotifHtml(rec.id) + '" onclick="closeModalDetailSiswaMundur(); confirmDeleteSiswaMundur(this.getAttribute(\'data-mid\'))" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold text-[11px] transition">Hapus Arsip Permanen</button>' +
+            '</div>' +
+          '</div>'
+        : '';
+
+      if (body) {
+        body.innerHTML =
+          '<div class="flex items-start gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">' +
+            '<img src="' + escapeNotifHtml(fotoSrc) + '" class="w-16 h-20 object-cover rounded-xl border border-slate-300 flex-shrink-0" onerror="handleAvatarFallback(this, \'' + escapeNotifHtml(rec.jenisKelamin || '') + '\')">' +
+            '<div class="min-w-0 flex-1 space-y-1">' +
+              '<div class="font-extrabold text-sm text-slate-900">' + escapeNotifHtml(rec.nama || '-') + '</div>' +
+              '<div class="text-slate-600">NISN: <strong class="font-mono">' + escapeNotifHtml(rec.nisn || '-') + '</strong> &bull; NIK: <span class="font-mono">' + escapeNotifHtml(rec.nik || '-') + '</span></div>' +
+              '<div class="text-slate-600">Jenis Kelamin: <strong>' + escapeNotifHtml(rec.jenisKelamin || '-') + '</strong> &bull; Kamar Terakhir: <strong class="text-navy">' + escapeNotifHtml(rec.noKamar || '-') + '</strong></div>' +
+              '<div class="text-slate-600">TTL: ' + escapeNotifHtml((rec.tempatLahir || '-') + ', ' + (rec.tanggalLahir || '-')) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">' +
+            '<div class="font-extrabold text-rose-900 uppercase tracking-wider text-[10.5px]">Data Pengunduran Diri</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+              '<div><span class="text-slate-500">Tanggal Mundur:</span> <strong class="text-rose-800">' + escapeNotifHtml(rec.tanggalMundur || '-') + '</strong></div>' +
+              '<div><span class="text-slate-500">Kategori:</span> <strong>' + escapeNotifHtml(rec.kategoriAlasan || '-') + '</strong></div>' +
+              '<div><span class="text-slate-500">No. Surat:</span> <strong class="font-mono">' + escapeNotifHtml(rec.noSuratMundur || '-') + '</strong></div>' +
+              '<div><span class="text-slate-500">Diproses Oleh:</span> <strong>' + escapeNotifHtml(rec.petugas || '-') + '</strong></div>' +
+            '</div>' +
+            '<div class="pt-1 border-t border-rose-200/80"><span class="text-slate-500 block mb-0.5">Uraian &amp; Keterangan:</span><div class="text-slate-800 whitespace-pre-line">' + escapeNotifHtml(rec.alasanDetail || '-') + '</div></div>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-white border border-slate-200">' +
+            '<div><span class="text-slate-400 block">Wali Asuh Terakhir</span><strong class="text-slate-800">' + escapeNotifHtml(rec.namaWaliAsuh || '-') + '</strong></div>' +
+            '<div><span class="text-slate-400 block">Wali Asrama Terakhir</span><strong class="text-indigo-700">' + escapeNotifHtml(rec.namaWaliAsrama || '-') + '</strong></div>' +
+            '<div><span class="text-slate-400 block">Ayah / Ibu</span><strong class="text-slate-800">' + escapeNotifHtml((rec.ortuAyah || '-') + ' / ' + (rec.ortuIbu || '-')) + '</strong></div>' +
+            '<div><span class="text-slate-400 block">No. HP Orang Tua</span><strong class="font-mono text-slate-800">' + escapeNotifHtml(rec.noHpOrtu || '-') + '</strong></div>' +
+            '<div class="sm:col-span-2"><span class="text-slate-400 block">Alamat Asal</span><span class="text-slate-700">' + escapeNotifHtml(rec.alamat || '-') + '</span></div>' +
+            '<div><span class="text-slate-400 block">No. BPJS / Faskes</span><span class="text-slate-700 font-mono">' + escapeNotifHtml((rec.noBpjs || '-') + ' / ' + (rec.faskes || '-')) + '</span></div>' +
+            '<div><span class="text-slate-400 block">Prestasi / Ekskul</span><span class="text-slate-700">' + escapeNotifHtml((rec.prestasi || '-') + ' / ' + (rec.ekskul || '-')) + '</span></div>' +
+          '</div>' +
+          buktiSection +
+          adminDangerBar;
+      }
+      document.getElementById('modalDetailSiswaMundur').classList.remove('hidden');
+    }
+
+    function closeModalDetailSiswaMundur() {
+      document.getElementById('modalDetailSiswaMundur').classList.add('hidden');
+    }
+
+    function confirmRestoreSiswaMundur(id) {
+      const rec = (appState.cache.mundur || []).find(function (x) { return String(x.id) === String(id); });
+      if (!rec) return;
+      mundurConfirmAction = { type: 'restore', id: rec.id };
+      const hdr = document.getElementById('konfirmasiMundurHeader');
+      const ttl = document.getElementById('konfirmasiMundurTitle');
+      const desc = document.getElementById('konfirmasiMundurDesc');
+      const okBtn = document.getElementById('btnKonfirmasiMundurOk');
+      if (hdr) hdr.className = 'px-5 py-4 text-white bg-emerald-700 flex items-center justify-between';
+      if (ttl) ttl.innerText = 'Aktifkan Kembali Siswa ke Daftar Aktif?';
+      if (desc) desc.innerHTML = 'Seluruh 21 kolom biodata <strong>' + escapeNotifHtml(rec.nama) + '</strong> (NISN: <span class="font-mono">' + escapeNotifHtml(rec.nisn || '-') + '</span>) akan dikembalikan ke tab <strong>Siswa</strong> aktif dengan status <em>Hadir di Asrama</em>, dan dihapus dari daftar mengundurkan diri.';
+      if (okBtn) {
+        okBtn.className = 'px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition';
+        okBtn.innerText = 'Ya, Aktifkan Kembali';
+      }
+      document.getElementById('modalKonfirmasiMundur').classList.remove('hidden');
+    }
+
+    function confirmDeleteSiswaMundur(id) {
+      const rec = (appState.cache.mundur || []).find(function (x) { return String(x.id) === String(id); });
+      if (!rec) return;
+      mundurConfirmAction = { type: 'delete', id: rec.id };
+      const hdr = document.getElementById('konfirmasiMundurHeader');
+      const ttl = document.getElementById('konfirmasiMundurTitle');
+      const desc = document.getElementById('konfirmasiMundurDesc');
+      const okBtn = document.getElementById('btnKonfirmasiMundurOk');
+      if (hdr) hdr.className = 'px-5 py-4 text-white bg-rose-700 flex items-center justify-between';
+      if (ttl) ttl.innerText = 'Hapus Arsip Permanen?';
+      if (desc) desc.innerHTML = 'Baris arsip pengunduran diri milik <strong>' + escapeNotifHtml(rec.nama) + '</strong> (ID: <span class="font-mono">' + escapeNotifHtml(rec.id) + '</span>) akan <strong>dihapus permanen</strong> dari tab <code>SiswaMengundurkanDiri</code> dan tidak dapat dikembalikan.';
+      if (okBtn) {
+        okBtn.className = 'px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition';
+        okBtn.innerText = 'Ya, Hapus Permanen';
+      }
+      document.getElementById('modalKonfirmasiMundur').classList.remove('hidden');
+    }
+
+    function closeModalKonfirmasiMundur() {
+      document.getElementById('modalKonfirmasiMundur').classList.add('hidden');
+      mundurConfirmAction = { type: '', id: '' };
+    }
+
+    function executeKonfirmasiMundur() {
+      if (!mundurConfirmAction.id || !mundurConfirmAction.type) return;
+      const actType = mundurConfirmAction.type;
+      const actId = mundurConfirmAction.id;
+      const okBtn = document.getElementById('btnKonfirmasiMundurOk');
+      if (okBtn) { okBtn.disabled = true; okBtn.innerText = 'Memproses...'; }
+
+      const endpoint = (actType === 'restore') ? 'apiRestoreSiswaMundur' : 'apiDeleteSiswaMundur';
+      callBackend(endpoint, [actId], function (res) {
+        if (okBtn) okBtn.disabled = false;
+        closeModalKonfirmasiMundur();
+        if (res && res.success) {
+          showToast(res.message || 'Tindakan berhasil dilaksanakan!', 'success');
+          invalidateLocalCache('mundur');
+          appState.cache.mundur = null;
+          fetchSiswaMundurData(true);
+          if (actType === 'restore') {
+            invalidateLocalCache('siswa');
+            invalidateLocalCache('initialData');
+            appState.cache.siswa = null;
+            appState.cache.rapor = null;
+            fetchSiswaData(null, true);
+            fetchInitialData(true);
+          }
+        } else {
+          showToast(res ? res.message : 'Gagal memproses tindakan.', 'error');
+        }
+      }, function () {
+        if (okBtn) okBtn.disabled = false;
+        closeModalKonfirmasiMundur();
+      });
+    }
+
+    function printRekapSiswaMundur() {
+      const list = getFilteredSiswaMundurList();
+      if (list.length === 0) {
+        showToast('Tidak ada data siswa mengundurkan diri untuk dicetak.', 'warning');
+        return;
+      }
+      const cfg = getRaporMetaConfig();
+      const nowW = (typeof getWitaDateObj === 'function') ? getWitaDateObj() : new Date();
+      const bulanIndo = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const tglCetak = 'Sidenreng Rappang, ' + nowW.getDate() + ' ' + bulanIndo[nowW.getMonth()] + ' ' + nowW.getFullYear();
+      const fTahun = (document.getElementById('filterMundurTahun') ? document.getElementById('filterMundurTahun').value : '') || 'Semua Tahun';
+
+      let rowsHtml = '';
+      list.forEach(function (it, idx) {
+        rowsHtml += '<tr>' +
+          '<td style="text-align:center;">' + (idx + 1) + '</td>' +
+          '<td><strong>' + escapeNotifHtml(it.nama || '-') + '</strong><br><span style="font-size:7.5pt; color:#475569;">NISN: ' + escapeNotifHtml(it.nisn || '-') + '</span></td>' +
+          '<td style="text-align:center;">' + (String(it.jenisKelamin || '').toLowerCase().indexOf('perempuan') !== -1 ? 'P' : 'L') + '</td>' +
+          '<td>' + escapeNotifHtml(it.noKamar || '-') + '</td>' +
+          '<td style="text-align:center;">' + escapeNotifHtml(it.tanggalMundur || '-') + '</td>' +
+          '<td><strong>' + escapeNotifHtml(it.kategoriAlasan || '-') + '</strong><br>' + escapeNotifHtml(it.alasanDetail || '-') + '</td>' +
+          '<td>' + escapeNotifHtml(it.namaWaliAsuh || '-') + (it.noSuratMundur ? ('<br><span style="font-size:7pt;">No: ' + escapeNotifHtml(it.noSuratMundur) + '</span>') : '') + '</td>' +
+          '</tr>';
+      });
+
+      const oldPrint = document.getElementById('printArea');
+      if (oldPrint && oldPrint.parentNode) oldPrint.parentNode.removeChild(oldPrint);
+
+      const printArea = document.createElement('div');
+      printArea.id = 'printArea';
+      printArea.className = 'print-report-sheet';
+      printArea.innerHTML =
+        '<div style="text-align:center; border-bottom:2.5px solid #0f172a; padding-bottom:8px; margin-bottom:12px;">' +
+          '<div style="font-size:12pt; font-weight:800; text-transform:uppercase;">' + escapeNotifHtml(appState.settings.NAMA_INSTANSI || 'SEKOLAH RAKYAT KABUPATEN SIDENRENG RAPPANG') + '</div>' +
+          '<div style="font-size:9pt; font-weight:700; color:#334155;">JENJANG SRMA &bull; SISTEM DIGITAL KEASRAMAAN (e-SIWALI)</div>' +
+          '<div style="font-size:8pt; color:#475569;">' + escapeNotifHtml(cfg.alamatKop) + '</div>' +
+        '</div>' +
+        '<div style="text-align:center; margin-bottom:10px;">' +
+          '<div style="font-size:11pt; font-weight:800; text-transform:uppercase; text-decoration:underline;">REKAPITULASI SISWA(I) MENGUNDURKAN DIRI</div>' +
+          '<div style="font-size:8.5pt; color:#475569; margin-top:2px;">Periode Filter: <strong>' + escapeNotifHtml(fTahun) + '</strong> &bull; Total Tercatat: <strong>' + list.length + ' Siswa(i)</strong></div>' +
+        '</div>' +
+        '<table>' +
+          '<thead><tr>' +
+            '<th style="width:4%;">No</th>' +
+            '<th style="width:20%;">Nama Siswa(i) &amp; NISN</th>' +
+            '<th style="width:5%;">JK</th>' +
+            '<th style="width:12%;">Kamar Terakhir</th>' +
+            '<th style="width:11%;">Tgl Mundur</th>' +
+            '<th style="width:30%;">Kategori &amp; Uraian Alasan</th>' +
+            '<th style="width:18%;">Wali Asuh / No. Surat</th>' +
+          '</tr></thead>' +
+          '<tbody>' + rowsHtml + '</tbody>' +
+        '</table>' +
+        '<table style="margin-top:22px; border:none;">' +
+          '<tr>' +
+            '<td style="width:50%; border:none !important; text-align:center; vertical-align:top;">Mengetahui,<br>Kepala Sekolah<br><br><br><br><strong><u>' + escapeNotifHtml(cfg.kepsekNama) + '</u></strong><br>' + escapeNotifHtml(cfg.kepsekNip) + '</td>' +
+            '<td style="width:50%; border:none !important; text-align:center; vertical-align:top;">' + escapeNotifHtml(tglCetak) + '<br>Koordinator Keasramaan / Wali Asrama<br><br><br><br><strong><u>' + escapeNotifHtml(cfg.waliAsramaNama) + '</u></strong><br>' + escapeNotifHtml(cfg.waliAsramaNip) + '</td>' +
+          '</tr>' +
+        '</table>';
+
+      document.body.appendChild(printArea);
+      setTimeout(function () {
+        window.print();
+        setTimeout(function () {
+          if (printArea.parentNode) printArea.parentNode.removeChild(printArea);
+        }, 350);
+      }, 150);
     }
 
     // =====================================================================
