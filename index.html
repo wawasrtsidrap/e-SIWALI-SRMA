@@ -1502,11 +1502,16 @@
       filter: brightness(2.15) contrast(1.08);
     }
 
-    /* Tampilan Beranda di HP (Sebelum Login): Gradien Gelap Penuh Menyatu Sampai Bar Bawah */
+    /* Safe-Area Bar Navigasi Bawah HP Agar Tidak Mepet Garis Gesture Android/iOS */
+    #mobileBottomNav {
+      padding-bottom: max(0.55rem, env(safe-area-inset-bottom)) !important;
+    }
+
+    /* Tampilan Beranda di HP (Sebelum Login): Gradien Gelap Penuh Menyatu Proporsional Sampai Bar Bawah */
     @media (max-width: 1023px) {
       body.esi-beranda-guest-mobile main {
         padding: 0 !important;
-        padding-bottom: 56px !important;
+        padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
         max-width: 100% !important;
       }
 
@@ -1518,13 +1523,12 @@
 
       body.esi-beranda-guest-mobile #heroBerandaCard {
         flex: 1 1 auto !important;
-        min-height: calc(100dvh - 116px) !important;
         border-radius: 0 !important;
         border: none !important;
         box-shadow: none !important;
         display: flex !important;
         flex-direction: column !important;
-        justify-content: center !important;
+        justify-content: space-between !important;
       }
 
       body.esi-beranda-guest-mobile #appFooter {
@@ -1724,7 +1728,7 @@
   <!-- ===================================================================== -->
   <!-- AREA KANAN (HEADER ATAS + KONTEN UTAMA + FOOTER) -->
   <!-- ===================================================================== -->
-  <div class="flex-1 flex flex-col min-w-0 min-h-screen lg:pl-56 xl:pl-60">
+  <div class="flex-1 flex flex-col min-w-0 min-h-[100dvh] lg:pl-56 xl:pl-60">
     <!-- Topbar (Header Atas Ramping) -->
     <header
       class="sticky top-0 z-30 bg-gradient-to-r from-[#030B17]/95 via-[#061833]/95 to-[#030B17]/95 backdrop-blur-2xl text-white shadow-xl border-b border-cyan-500/20">
@@ -1752,7 +1756,7 @@
                   class="bg-gradient-to-r from-maroon to-red-700 text-white text-[9px] font-extrabold px-1.5 py-0.2 rounded-full uppercase">SRMA</span>
               </div>
               <p id="navInstansiName"
-                class="text-[11px] text-slate-200 font-semibold truncate max-w-[150px] sm:max-w-xs">
+                class="text-[11px] text-slate-200 font-semibold truncate max-w-[205px] sm:max-w-xs">
                 SEKOLAH RAKYAT KABUPATEN SIDENRENG RAPPANG
               </p>
             </div>
@@ -1936,14 +1940,14 @@
     <!-- ===================================================================== -->
     <!-- 2. KONTEN UTAMA APLIKASI (8 VIEW MENU TERINTEGRASI) -->
     <!-- ===================================================================== -->
-    <main class="relative z-[1] flex-1 flex flex-col max-w-7xl w-full mx-auto p-3 sm:p-4 lg:p-5 pb-20 lg:pb-6">
+    <main class="relative z-[1] flex-1 flex flex-col max-w-7xl w-full mx-auto p-3 sm:p-4 lg:p-5 pb-[74px] lg:pb-6">
 
       <!-- VIEW 1: BERANDA -->
       <section id="view-beranda" class="space-y-6">
         <!-- Jumbotron Sambutan Split Hero Modern Estetik (Ultra-Contrast Midnight Navy) -->
         <div id="heroBerandaCard" class="relative overflow-hidden rounded-2xl text-white shadow-2xl border border-white/15"
           style="background: linear-gradient(135deg, #030811 0%, #071728 35%, #180509 75%, #2D060F 100%);">
-          <!-- Motif Batik Pena Blur Halus di Latar Gelap Beranda -->
+          <!-- Motif Batik Pena Utuh Miring Diagonal di Latar Gelap Beranda -->
           <div class="esi-hero-batik-overlay" aria-hidden="true"></div>
           <!-- Ornamen Latar & Cahaya Ambien Mewah: Kombinasi Navy & Maroon Glow -->
           <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-navy-500/20 blur-3xl pointer-events-none">
@@ -1953,30 +1957,30 @@
           </div>
 
           <div
-            class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center min-h-[420px] sm:min-h-[460px] lg:min-h-[480px]">
-            <!-- Kolom Kiri: Teks & Aksi -->
+            class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 items-center content-start lg:content-center gap-1 lg:gap-0 lg:min-h-[480px]">
+            <!-- Kolom Kiri: Teks & Aksi (Rata Tengah Simetris di HP, Rata Kiri di Desktop) -->
             <div
-              class="px-5 pt-6 pb-3 sm:p-8 lg:py-10 lg:pl-8 lg:pr-4 lg:col-span-5 xl:col-span-5 space-y-3.5 flex flex-col justify-center">
+              class="px-4 pt-5 pb-2 sm:px-8 sm:pt-7 sm:pb-3 lg:py-10 lg:pl-8 lg:pr-4 lg:col-span-5 xl:col-span-5 space-y-3 flex flex-col justify-center items-center text-center lg:items-start lg:text-left">
               <div
                 class="inline-flex items-center space-x-2 bg-slate-900/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-semibold text-emerald-300 border border-emerald-400/30 shadow-md w-fit">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span>Sistem Digital Keasramaan & Pengasuhan</span>
               </div>
               <h1
-                class="text-2xl sm:text-3xl lg:text-3xl xl:text-[2.35rem] font-black tracking-tight leading-[1.18] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
+                class="text-[1.65rem] sm:text-3xl lg:text-3xl xl:text-[2.35rem] font-black tracking-tight leading-[1.18] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
                 Selamat Datang di <span
                   class="whitespace-nowrap inline-block bg-gradient-to-r from-amber-200 via-amber-300 to-cyan-200 bg-clip-text text-transparent">e&#8209;SIWALI</span>
               </h1>
               <p
-                class="text-slate-200/95 text-xs sm:text-sm leading-relaxed max-w-xl drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                class="text-slate-200/95 text-xs sm:text-sm leading-relaxed max-w-md lg:max-w-xl mx-auto lg:mx-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
                 Aplikasi resmi <strong id="heroInstansiName" class="text-white font-extrabold">SEKOLAH RAKYAT KABUPATEN
                   SIDENRENG RAPPANG (JENJANG SRMA)</strong>. Cerdas Bersama Tumbuh Setara, Bersaudara dan Saling
                 Menjaga.
               </p>
 
-              <div class="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <div class="pt-1.5 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 w-full">
                 <button onclick="navigateMenu('dashboard')"
-                  class="bg-white hover:bg-slate-100 text-[#071524] font-black text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2 border border-white">
+                  class="bg-white hover:bg-slate-100 text-[#071524] font-black text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 border border-white">
                   <span>Buka Dashboard Utama</span>
                   <svg class="w-4 h-4 text-maroon-700 font-bold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
@@ -1985,7 +1989,7 @@
                   </svg>
                 </button>
                 <button id="btnHeroDirektoriSiswa" onclick="navigateMenu('siswa')"
-                  class="hidden bg-gradient-to-r from-maroon-700 via-rose-800 to-red-800 hover:from-maroon-800 hover:to-red-900 text-white font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl transition-all border border-rose-500/40 shadow-lg shadow-maroon/30 transform hover:-translate-y-0.5">
+                  class="hidden bg-gradient-to-r from-maroon-700 via-rose-800 to-red-800 hover:from-maroon-800 hover:to-red-900 text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl transition-all border border-rose-500/40 shadow-lg shadow-maroon/30 transform hover:-translate-y-0.5">
                   Direktori Data Siswa
                 </button>
               </div>
@@ -1993,9 +1997,9 @@
 
             <!-- Kolom Kanan A: Kartu Form Login Inline (Tampil Saat Belum Login — Foto Disembunyikan Dulu) -->
             <div id="heroLoginCardWrap"
-              class="relative p-5 sm:p-8 lg:p-10 lg:col-span-7 xl:col-span-7 flex items-center justify-center">
+              class="relative px-4 pt-2 pb-3 sm:p-8 lg:p-10 lg:col-span-7 xl:col-span-7 flex items-center justify-center">
               <div
-                class="w-full max-w-md bg-white text-slate-900 rounded-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6)] border border-white/30 p-6 sm:p-7 space-y-4">
+                class="w-full max-w-md bg-white text-slate-900 rounded-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6)] border border-white/30 p-5 sm:p-7 space-y-3.5 sm:space-y-4">
                 <div class="pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
                   <div>
                     <h3 class="text-lg sm:text-xl font-black text-[#071524] tracking-tight">Masuk Sistem e-SIWALI</h3>
@@ -2045,7 +2049,7 @@
 
             <!-- Kolom Kanan B: Foto Showcase Utuh 100% Anti-Potong (Hanya Muncul Setelah Login — lg:col-span-7) -->
             <div id="heroPhotoWrap"
-              class="hidden relative p-3 sm:p-5 lg:p-6 lg:col-span-7 xl:col-span-7 flex items-center justify-center">
+              class="hidden relative px-3 pb-4 pt-1 sm:p-5 lg:p-6 lg:col-span-7 xl:col-span-7 flex items-center justify-center">
               <div class="relative w-full rounded-2xl overflow-hidden bg-slate-950/55 ring-1 ring-white/20 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.75)]">
                 <!-- Gambar Banner Utuh Tanpa Potong Orang (object-contain) -->
                 <img id="heroBannerImg"
@@ -2068,7 +2072,7 @@
             </div>
           </div>
           <!-- Footer Mini Terintegrasi di HP Saat Belum Login -->
-          <div id="heroMobileGuestFooter" class="relative z-10 lg:hidden text-center text-[10.5px] text-slate-300/75 px-4 pb-5 pt-1">
+          <div id="heroMobileGuestFooter" class="relative z-10 lg:hidden text-center text-[10.5px] text-slate-300/75 px-4 pb-3 pt-1">
             &copy; 2026 <strong class="text-slate-200">e&#8209;SIWALI</strong> &bull; Sekolah Rakyat Kab. Sidenreng Rappang
           </div>
         </div>
@@ -2233,7 +2237,7 @@
 
         <!-- Grid 8 Kartu Metrik L & P (Sentuhan Animasi Modern & Micro-Interactions) -->
         <!-- Grid 8 Kartu Metrik L & P (Ultra-Premium 3D Perspective Tilt & Diagonal Glare Shine) -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 perspective-grid">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 perspective-grid">
           <!-- 1. Wali Asuh (Royal Cobalt Blue) -->
           <div
             class="stat-card-3d bg-gradient-to-br from-[#1D4ED8] via-[#1E3A8A] to-[#0B1528] text-white p-4 sm:p-5 rounded-2xl border border-blue-400/50 shadow-xl shadow-blue-950/60 hover:shadow-2xl transition-all duration-300 relative group cursor-pointer"
