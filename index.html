@@ -606,7 +606,9 @@
         color: #111827 !important;
         background: #ffffff !important;
         position: relative !important;
-        padding: 4mm 6mm 0 6mm !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        padding: 0 11mm 0 11mm !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -617,6 +619,26 @@
 
       .rapor-doc-root {
         position: static !important;
+      }
+
+      .rapor-header-outer {
+        position: relative !important;
+        z-index: 2 !important;
+      }
+
+      .rapor-header-banner-wrap {
+        position: relative !important;
+        z-index: 2 !important;
+        width: 100% !important;
+        height: var(--rapor-header-h, 28mm) !important;
+        margin: 0 0 4mm 0 !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+      }
+
+      .rapor-header-banner-wrap.is-full-bleed {
+        margin: 0 -11mm 4mm -11mm !important;
+        width: calc(100% + 22mm) !important;
       }
 
       .rapor-wm-fixed {
@@ -633,9 +655,9 @@
 
       .rapor-footer-ornament {
         position: fixed !important;
-        left: 6mm !important;
-        right: 6mm !important;
-        bottom: 0 !important;
+        left: 11mm !important;
+        right: 11mm !important;
+        bottom: 3mm !important;
         height: var(--rapor-footer-h, 16mm) !important;
         z-index: 3 !important;
         background: #ffffff !important;
@@ -644,6 +666,12 @@
         display: flex !important;
         align-items: flex-end !important;
         justify-content: center !important;
+      }
+
+      .rapor-footer-ornament.is-full-bleed {
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
       }
 
       .rapor-page-shell {
@@ -673,14 +701,14 @@
       }
 
       .rapor-shell-footer-spacer {
-        height: calc(var(--rapor-footer-h, 16mm) + 6mm) !important;
+        height: calc(var(--rapor-footer-h, 16mm) + 7mm) !important;
         border: none !important;
         padding: 0 !important;
         background: transparent !important;
       }
 
       .rapor-shell-footer-spacer-box {
-        height: calc(var(--rapor-footer-h, 16mm) + 6mm) !important;
+        height: calc(var(--rapor-footer-h, 16mm) + 7mm) !important;
         width: 100% !important;
         display: block !important;
         font-size: 1pt !important;
@@ -790,6 +818,26 @@
       text-align: center;
     }
 
+    .rapor-paper-preview .rapor-header-outer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .rapor-paper-preview .rapor-header-banner-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: var(--rapor-header-h-screen, 98px);
+      margin: 0 0 12px 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .rapor-paper-preview .rapor-header-banner-wrap.is-full-bleed {
+      margin: -28px -34px 12px -34px;
+      width: calc(100% + 68px);
+    }
+
     .rapor-paper-preview .rapor-footer-ornament {
       position: absolute;
       left: 34px;
@@ -803,6 +851,12 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
+    }
+
+    .rapor-paper-preview .rapor-footer-ornament.is-full-bleed {
+      left: 0;
+      right: 0;
+      bottom: 0;
     }
 
     .rapor-paper-preview .rapor-print-body {
@@ -1649,22 +1703,8 @@
           </div>
         </div>
 
-        <!-- Sisi Kanan: Tombol Masuk / Profil Petugas Login & Hamburger Mobile -->
+        <!-- Sisi Kanan: Profil Petugas Login & Hamburger Mobile (Tombol Login Topbar diganti Form Inline Beranda) -->
         <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
-          <!-- Tombol Masuk Publik (Saat Belum Login) -->
-          <div id="userBadgeGuest" class="flex items-center">
-            <button onclick="openModalLogin()"
-              class="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl shadow-lg shadow-amber-500/25 ring-2 ring-amber-300/60 transition-all duration-200 flex items-center space-x-1.5 sm:space-x-2 active:scale-95 group hover:-translate-y-0.5">
-              <svg class="w-4 h-4 text-slate-900 group-hover:rotate-12 transition-transform" fill="none"
-                stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
-                </path>
-              </svg>
-              <span class="tracking-wide">Login</span>
-            </button>
-          </div>
-
           <!-- Chip Profil Petugas yang Login di Kanan Atas (Horizontal Flex Row Sempurna) -->
           <div id="userBadgeLoggedIn"
             class="hidden items-center space-x-1.5 sm:space-x-2.5 bg-white/10 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-2xl ring-1 ring-white/20 shadow-sm flex-shrink-0"
@@ -1931,9 +1971,61 @@
               </div>
             </div>
 
-            <!-- Kolom Kanan: Foto Showcase Luas & Utuh (lg:col-span-7) -->
-            <div
-              class="relative min-h-[300px] sm:min-h-[380px] lg:min-h-full lg:col-span-7 xl:col-span-7 overflow-hidden flex items-stretch">
+            <!-- Kolom Kanan A: Kartu Form Login Inline (Tampil Saat Belum Login — Foto Disembunyikan Dulu) -->
+            <div id="heroLoginCardWrap"
+              class="relative p-5 sm:p-8 lg:p-10 lg:col-span-7 xl:col-span-7 flex items-center justify-center">
+              <div
+                class="w-full max-w-md bg-white text-slate-900 rounded-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6)] border border-white/30 p-6 sm:p-7 space-y-4">
+                <div class="pb-3 border-b border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-black text-[#071524] tracking-tight">Masuk Sistem e-SIWALI</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Silakan login akun petugas untuk akses penuh &amp; melihat galeri asrama</p>
+                  </div>
+                  <div class="w-9 h-9 rounded-xl bg-navy/10 text-navy flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                      </path>
+                    </svg>
+                  </div>
+                </div>
+                <form onsubmit="event.preventDefault(); submitHeroLogin();" class="space-y-3.5 text-left">
+                  <div>
+                    <label for="heroLoginUsername" class="block text-xs font-bold text-slate-700 mb-1.5">Username Petugas</label>
+                    <input type="text" id="heroLoginUsername" required autocomplete="username"
+                      placeholder="Masukkan username petugas..."
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/80 text-sm text-slate-900 font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy transition">
+                  </div>
+                  <div>
+                    <label for="heroLoginPassword" class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+                    <div class="relative">
+                      <input type="password" id="heroLoginPassword" required autocomplete="current-password"
+                        placeholder="Masukkan password..."
+                        class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 bg-slate-50/80 text-sm text-slate-900 font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy transition">
+                      <button type="button" onclick="toggleHeroPasswordVis()" title="Tampilkan / Sembunyikan Password"
+                        class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 transition">
+                        <svg id="iconHeroPassEye" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                          </path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <button type="submit" id="btnHeroLoginSubmit"
+                    class="w-full py-2.5 sm:py-3 rounded-xl text-white font-extrabold text-sm shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:scale-[0.99]"
+                    style="background: linear-gradient(90deg, #071A30 0%, #162339 45%, #5C1220 100%);">
+                    Masuk Sekarang
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan B: Foto Showcase Luas & Utuh (Hanya Muncul Setelah Login — lg:col-span-7) -->
+            <div id="heroPhotoWrap"
+              class="hidden relative min-h-[300px] sm:min-h-[380px] lg:min-h-full lg:col-span-7 xl:col-span-7 overflow-hidden flex items-stretch">
               <!-- Gambar Banner -->
               <img id="heroBannerImg"
                 src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80"
@@ -6904,51 +6996,119 @@
           </div>
         </div>
 
-        <!-- BAGIAN 2: LOGO KOP KIRI & KANAN -->
+        <!-- BAGIAN 2: HEADER / KOP SURAT & LOGO RAPOR -->
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="font-extrabold text-navy uppercase tracking-wider text-[11px]">2. Logo Kop Surat Rapor (Upload
-            PNG/JPG/SVG atau URL)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <!-- Logo Kiri -->
-            <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-800">Logo Kop Kiri (Default: Kemensos)</span>
-                <button type="button" onclick="resetRaporAssetField('logoKiri')"
-                  class="text-[11px] font-semibold text-rose-600 hover:underline">Reset Default</button>
-              </div>
-              <div class="flex items-center gap-3">
-                <div id="prevRaporLogoKiri"
-                  class="w-14 h-14 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center p-1 overflow-hidden flex-shrink-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-navy uppercase tracking-wider text-[11px]">2. Kop / Header &amp; Logo Rapor (Bisa Full Kiri–Kanan Kertas)</div>
+            <div class="w-full sm:w-auto sm:min-w-[270px]">
+              <select id="setRaporHeaderMode" onchange="onRaporHeaderModeChange()"
+                class="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold text-xs text-slate-800">
+                <option value="standard">Kop Standar (Logo Kiri + Teks + Logo Kanan)</option>
+                <option value="custom_image">Upload Gambar Header / Kop Full Kiri–Kanan</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sub-Panel Mode Standar (Logo Kiri + Kanan + Ukuran Logo) -->
+          <div id="boxRaporHeaderStandard" class="space-y-3">
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <label class="flex items-center justify-between font-semibold text-slate-700 mb-1">
+                <span>Ukuran Logo Kop Kiri &amp; Kanan</span>
+                <span id="lblRaporLogoSize" class="font-mono text-navy font-bold">56 px</span>
+              </label>
+              <input type="range" id="setRaporLogoSize" min="36" max="84" step="2" value="56"
+                oninput="refreshRaporSettingsPreview()" class="w-full accent-navy cursor-pointer">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Logo Kiri -->
+              <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-800">Logo Kop Kiri (Default: Kemensos)</span>
+                  <button type="button" onclick="resetRaporAssetField('logoKiri')"
+                    class="text-[11px] font-semibold text-rose-600 hover:underline">Reset Default</button>
                 </div>
-                <div class="flex-1 min-w-0 space-y-1.5">
-                  <input type="file" id="setRaporLogoKiriFile" accept="image/*"
-                    onchange="onRaporAssetFileSelected('logoKiri', this)"
-                    class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-navy/10 file:text-navy file:font-semibold">
-                  <input type="text" id="setRaporLogoKiriUrl" oninput="refreshRaporSettingsPreview()"
-                    placeholder="Kosong = Logo Kemensos bawaan, atau paste URL..."
-                    class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-[11px]">
+                <div class="flex items-center gap-3">
+                  <div id="prevRaporLogoKiri"
+                    class="w-14 h-14 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center p-1 overflow-hidden flex-shrink-0">
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <input type="file" id="setRaporLogoKiriFile" accept="image/*"
+                      onchange="onRaporAssetFileSelected('logoKiri', this)"
+                      class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-navy/10 file:text-navy file:font-semibold">
+                    <input type="text" id="setRaporLogoKiriUrl" oninput="refreshRaporSettingsPreview()"
+                      placeholder="Kosong = Logo Kemensos bawaan, atau paste URL..."
+                      class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-[11px]">
+                  </div>
+                </div>
+              </div>
+              <!-- Logo Kanan -->
+              <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-slate-800">Logo Kop Kanan (Default: Sekolah Rakyat)</span>
+                  <button type="button" onclick="resetRaporAssetField('logoKanan')"
+                    class="text-[11px] font-semibold text-rose-600 hover:underline">Reset Default</button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div id="prevRaporLogoKanan"
+                    class="w-14 h-14 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center p-1 overflow-hidden flex-shrink-0">
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <input type="file" id="setRaporLogoKananFile" accept="image/*"
+                      onchange="onRaporAssetFileSelected('logoKanan', this)"
+                      class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-maroon/10 file:text-maroon file:font-semibold">
+                    <input type="text" id="setRaporLogoKananUrl" oninput="refreshRaporSettingsPreview()"
+                      placeholder="Kosong = Logo Sekolah Rakyat bawaan, atau paste URL..."
+                      class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-[11px]">
+                  </div>
                 </div>
               </div>
             </div>
-            <!-- Logo Kanan -->
-            <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-800">Logo Kop Kanan (Default: Sekolah Rakyat)</span>
-                <button type="button" onclick="resetRaporAssetField('logoKanan')"
-                  class="text-[11px] font-semibold text-rose-600 hover:underline">Reset Default</button>
+          </div>
+
+          <!-- Sub-Panel Mode Upload Gambar Header Full Kiri-Kanan -->
+          <div id="boxRaporHeaderCustom" class="hidden p-3 rounded-xl bg-white border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-800">Gambar Banner Header / Kop Rapor (PNG/JPG/SVG Horizontal)</span>
+              <button type="button" onclick="resetRaporAssetField('header')"
+                class="text-[11px] font-semibold text-rose-600 hover:underline">Bersihkan</button>
+            </div>
+            <div id="prevRaporHeaderBanner"
+              class="w-full h-16 rounded-lg border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center overflow-hidden text-[11px] text-slate-400">
+              Belum ada gambar header diupload
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="file" id="setRaporHeaderFile" accept="image/*"
+                onchange="onRaporAssetFileSelected('header', this)"
+                class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-navy/10 file:text-navy file:font-semibold">
+              <input type="text" id="setRaporHeaderUrl" oninput="refreshRaporSettingsPreview()"
+                placeholder="Atau paste URL gambar header/kop..."
+                class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-[11px]">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div>
+                <label class="flex items-center justify-between font-semibold text-slate-700 mb-1">
+                  <span>Tinggi Header Cetak</span>
+                  <span id="lblRaporHeaderHeight" class="font-mono text-navy font-bold">28 mm</span>
+                </label>
+                <input type="range" id="setRaporHeaderHeight" min="16" max="56" step="1" value="28"
+                  oninput="refreshRaporSettingsPreview()" class="w-full accent-navy cursor-pointer">
               </div>
-              <div class="flex items-center gap-3">
-                <div id="prevRaporLogoKanan"
-                  class="w-14 h-14 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center p-1 overflow-hidden flex-shrink-0">
-                </div>
-                <div class="flex-1 min-w-0 space-y-1.5">
-                  <input type="file" id="setRaporLogoKananFile" accept="image/*"
-                    onchange="onRaporAssetFileSelected('logoKanan', this)"
-                    class="w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-maroon/10 file:text-maroon file:font-semibold">
-                  <input type="text" id="setRaporLogoKananUrl" oninput="refreshRaporSettingsPreview()"
-                    placeholder="Kosong = Logo Sekolah Rakyat bawaan, atau paste URL..."
-                    class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-[11px]">
-                </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Lebar Header di Kertas</label>
+                <select id="setRaporHeaderWidthMode" onchange="refreshRaporSettingsPreview()"
+                  class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-xs">
+                  <option value="full">Full Kiri–Kanan Tepi Kertas (Rekomendasi)</option>
+                  <option value="table">Sejajar Margin Tabel Rapor</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Penyesuaian Gambar Header</label>
+                <select id="setRaporHeaderFit" onchange="refreshRaporSettingsPreview()"
+                  class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-xs">
+                  <option value="fill">Full Lebar 100% — Tarik Kiri ke Kanan</option>
+                  <option value="cover">Full Lebar Proporsional — Tanpa Melar</option>
+                  <option value="contain">Pas Utuh — Rasio Asli</option>
+                </select>
               </div>
             </div>
           </div>
@@ -7052,24 +7212,35 @@
                 class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             <div>
               <label class="flex items-center justify-between font-semibold text-slate-700 mb-1">
                 <span>Tinggi Area Footer Cetak</span>
-                <span id="lblRaporFooterHeight" class="text-navy font-bold">16 mm</span>
+                <span id="lblRaporFooterHeight" class="font-mono text-navy font-bold">16 mm</span>
               </label>
-              <input type="range" id="setRaporFooterHeight" min="10" max="26" step="1" value="16"
+              <input type="range" id="setRaporFooterHeight" min="8" max="32" step="1" value="16"
                 oninput="refreshRaporSettingsPreview()" class="w-full accent-navy cursor-pointer">
-              <p class="text-[10px] text-slate-500 mt-0.5">Otomatis menyisakan ruang aman putih (+6 mm) di atas footer di setiap halaman cetak A4.</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Otomatis menyisakan ruang aman putih (+7 mm) di atas footer di setiap halaman cetak A4.</p>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Lebar Footer di Kertas</label>
+              <select id="setRaporFooterWidthMode" onchange="refreshRaporSettingsPreview()"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium text-xs">
+                <option value="full">Full Kiri–Kanan Tepi Kertas (Rekomendasi)</option>
+                <option value="table">Sejajar Margin Tabel Rapor</option>
+              </select>
+              <p class="text-[10px] text-slate-500 mt-0.5">Pilih <strong>Full Kiri–Kanan</strong> agar motif footer membentang ujung ke ujung kertas.</p>
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Penyesuaian Gambar Footer Upload</label>
               <select id="setRaporFooterFit" onchange="refreshRaporSettingsPreview()"
                 class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-medium text-xs">
-                <option value="contain">Pas Utuh — Tidak Terpotong (Rekomendasi)</option>
-                <option value="fill">Lebar Penuh — Tarik Ujung ke Ujung</option>
+                <option value="fill">Full Lebar 100% — Tarik Kiri ke Kanan (Rekomendasi)</option>
+                <option value="cover">Full Lebar Proporsional — Tanpa Melar</option>
+                <option value="repeat">Ulang Pola Kiri–Kanan — Motif Bersambung</option>
+                <option value="contain">Pas Utuh — Rasio Asli (Tengah Bawah)</option>
               </select>
-              <p class="text-[10px] text-slate-500 mt-0.5">Gunakan <strong>Pas Utuh</strong> agar desain gambar yang diupload tampil 100% persis aslinya.</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Atur bersama slider tinggi di kiri agar proporsi motif pas penuh dari kiri sampai kanan.</p>
             </div>
           </div>
           <div id="boxRaporFooterCustom" class="hidden p-3 rounded-xl bg-white border border-slate-200 space-y-2">
@@ -8941,47 +9112,87 @@
     // =====================================================================
 
     function openModalLogin() {
-      document.getElementById('modalLogin').classList.remove('hidden');
+      // Arahkan langsung ke Form Login Inline di Beranda samping tulisan Selamat Datang
+      navigateMenu('beranda');
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      setTimeout(function () {
+        const uEl = document.getElementById('heroLoginUsername');
+        if (uEl) {
+          uEl.focus();
+          uEl.select();
+        }
+      }, 120);
     }
 
     function closeModalLogin() {
-      document.getElementById('modalLogin').classList.add('hidden');
+      const m = document.getElementById('modalLogin');
+      if (m) m.classList.add('hidden');
     }
 
-    function submitLogin() {
-      const u = document.getElementById('loginUsername').value;
-      const p = document.getElementById('loginPassword').value;
-      const btn = document.getElementById('btnLoginSubmit');
-      btn.disabled = true;
-      btn.innerText = 'Memverifikasi...';
+    function toggleHeroPasswordVis() {
+      const pEl = document.getElementById('heroLoginPassword');
+      if (!pEl) return;
+      pEl.type = (pEl.type === 'password') ? 'text' : 'password';
+    }
 
+    function executeLoginRequest(u, p, btnEl, onSuccessExtra) {
+      if (!u || !p) {
+        showToast('Username dan Password wajib diisi.', 'warning');
+        return;
+      }
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerText = 'Memverifikasi...';
+      }
       callBackend('apiLogin', [u, p], function (res) {
-        btn.disabled = false;
-        btn.innerText = 'Masuk Sekarang';
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerText = 'Masuk Sekarang';
+        }
         if (res && res.success) {
           appState.currentUser = res.user;
           localStorage.setItem('esowali_user', JSON.stringify(res.user));
           closeModalLogin();
+          if (onSuccessExtra) onSuccessExtra();
           updateAuthUI();
           showToast('Selamat datang, ' + res.user.namaLengkap + ' (' + res.user.role + ')!', 'success');
-          // Tampilkan pop-up notifikasi ucapan/pengumuman jika disetel aktif oleh Admin
           if (typeof checkAndShowCustomNotification === 'function') {
             checkAndShowCustomNotification('login');
           }
-          // Sinkronkan seluruh data live saat login agar semua menu menampilkan data asli dari spreadsheet
           refreshDashboardData();
         } else {
           showToast(res ? res.message : 'Login gagal.', 'error');
         }
       }, function () {
-        btn.disabled = false;
-        btn.innerText = 'Masuk Sekarang';
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerText = 'Masuk Sekarang';
+        }
       });
+    }
+
+    function submitHeroLogin() {
+      const u = (document.getElementById('heroLoginUsername') ? document.getElementById('heroLoginUsername').value : '').trim();
+      const p = document.getElementById('heroLoginPassword') ? document.getElementById('heroLoginPassword').value : '';
+      const btn = document.getElementById('btnHeroLoginSubmit');
+      executeLoginRequest(u, p, btn, function () {
+        const pEl = document.getElementById('heroLoginPassword');
+        if (pEl) pEl.value = '';
+      });
+    }
+
+    function submitLogin() {
+      const u = (document.getElementById('loginUsername') ? document.getElementById('loginUsername').value : '').trim();
+      const p = document.getElementById('loginPassword') ? document.getElementById('loginPassword').value : '';
+      const btn = document.getElementById('btnLoginSubmit');
+      executeLoginRequest(u, p, btn, null);
     }
 
     function doLogout() {
       appState.currentUser = null;
       localStorage.removeItem('esowali_user');
+      const hp = document.getElementById('heroLoginPassword');
+      if (hp) hp.value = '';
       updateAuthUI();
       navigateMenu('beranda');
       showToast('Anda telah keluar dari sesi petugas.', 'info');
@@ -8991,6 +9202,8 @@
     function updateAuthUI() {
       const guestBadge = document.getElementById('userBadgeGuest');
       const userBadge = document.getElementById('userBadgeLoggedIn');
+      const heroLoginWrap = document.getElementById('heroLoginCardWrap');
+      const heroPhotoWrap = document.getElementById('heroPhotoWrap');
       const nameDisp = document.getElementById('userNameDisplay');
       const roleDisp = document.getElementById('userRoleDisplay');
       const isLogged = !!appState.currentUser;
@@ -9000,15 +9213,18 @@
       const isAsuh = role.indexOf('asuh') !== -1;
       const isAsrama = role.indexOf('asrama') !== -1;
 
+      if (guestBadge) {
+        guestBadge.classList.add('hidden');
+        guestBadge.style.display = 'none';
+      }
+
       if (isLogged) {
-        if (guestBadge) {
-          guestBadge.classList.add('hidden');
-          guestBadge.style.display = 'none';
-        }
         if (userBadge) {
           userBadge.classList.remove('hidden');
           userBadge.style.display = 'flex';
         }
+        if (heroLoginWrap) heroLoginWrap.classList.add('hidden');
+        if (heroPhotoWrap) heroPhotoWrap.classList.remove('hidden');
         if (nameDisp) nameDisp.innerText = appState.currentUser.namaLengkap;
         if (roleDisp) roleDisp.innerText = appState.currentUser.role;
         const initialEl = document.getElementById('userInitialDisplay');
@@ -9016,14 +9232,12 @@
           initialEl.innerText = (appState.currentUser.namaLengkap || 'P').trim().charAt(0).toUpperCase();
         }
       } else {
-        if (guestBadge) {
-          guestBadge.classList.remove('hidden');
-          guestBadge.style.display = 'flex';
-        }
         if (userBadge) {
           userBadge.classList.add('hidden');
           userBadge.style.display = 'none';
         }
+        if (heroLoginWrap) heroLoginWrap.classList.remove('hidden');
+        if (heroPhotoWrap) heroPhotoWrap.classList.add('hidden');
       }
 
       // Pengaturan Visibilitas Menu (Public: Beranda, Dashboard, Wali, Siswa; Auth: Absensi, Izin, Penanganan, Kebutuhan, Rapor, Mundur)
@@ -14162,6 +14376,12 @@
       const parsedOp = parseFloat(s.RAPOR_WATERMARK_OPACITY);
       const parsedSize = parseInt(s.RAPOR_WATERMARK_SIZE, 10);
       const parsedFooterH = parseInt(s.RAPOR_FOOTER_HEIGHT, 10);
+      const parsedHeaderH = parseInt(s.RAPOR_HEADER_HEIGHT, 10);
+      const parsedLogoSz = parseInt(s.RAPOR_LOGO_SIZE, 10);
+      const rawFooterFit = String(s.RAPOR_FOOTER_FIT || 'fill').trim();
+      const validFooterFits = ['fill', 'cover', 'repeat', 'contain'];
+      const rawHeaderFit = String(s.RAPOR_HEADER_FIT || 'fill').trim();
+      const validHeaderFits = ['fill', 'cover', 'contain'];
       return {
         kopSekolah: s.RAPOR_KOP_SEKOLAH || 'Sekolah Rakyat Terintegrasi 66 Sidenreng Rappang',
         namaSekolah: s.RAPOR_NAMA_SEKOLAH || 'SRT 66 Sidenreng Rappang',
@@ -14172,6 +14392,12 @@
         kepsekNip: s.RAPOR_KEPSEK_NIP || 'NIP. 198608112011011003',
         waliAsramaNama: s.RAPOR_WALI_ASRAMA_NAMA || 'Fajri Husain, S.Pd',
         waliAsramaNip: s.RAPOR_WALI_ASRAMA_NIP || 'NI PPPK. 199208112026221001',
+        headerMode: String(s.RAPOR_HEADER_MODE || 'standard').trim() === 'custom_image' ? 'custom_image' : 'standard',
+        headerUrl: String(s.RAPOR_HEADER_URL || '').trim(),
+        headerHeightMm: (!isNaN(parsedHeaderH) && parsedHeaderH >= 16 && parsedHeaderH <= 56) ? parsedHeaderH : 28,
+        headerWidthMode: String(s.RAPOR_HEADER_WIDTH_MODE || 'full').trim() === 'table' ? 'table' : 'full',
+        headerFit: validHeaderFits.indexOf(rawHeaderFit) !== -1 ? rawHeaderFit : 'fill',
+        logoSizePx: (!isNaN(parsedLogoSz) && parsedLogoSz >= 36 && parsedLogoSz <= 84) ? parsedLogoSz : 56,
         logoKiriUrl: String(s.RAPOR_LOGO_KIRI_URL || '').trim(),
         logoKananUrl: String(s.RAPOR_LOGO_KANAN_URL || '').trim(),
         wmMode: String(s.RAPOR_WATERMARK_MODE || 'logo_kanan').trim(),
@@ -14183,8 +14409,9 @@
         footerColor: String(s.RAPOR_FOOTER_COLOR || '#C4C9D4').trim(),
         footerText: String(s.RAPOR_FOOTER_TEXT || '').trim(),
         footerUrl: String(s.RAPOR_FOOTER_URL || '').trim(),
-        footerHeightMm: (!isNaN(parsedFooterH) && parsedFooterH >= 10 && parsedFooterH <= 26) ? parsedFooterH : 16,
-        footerFit: String(s.RAPOR_FOOTER_FIT || 'contain').trim()
+        footerHeightMm: (!isNaN(parsedFooterH) && parsedFooterH >= 8 && parsedFooterH <= 32) ? parsedFooterH : 16,
+        footerWidthMode: String(s.RAPOR_FOOTER_WIDTH_MODE || 'full').trim() === 'table' ? 'table' : 'full',
+        footerFit: validFooterFits.indexOf(rawFooterFit) !== -1 ? rawFooterFit : 'fill'
       };
     }
 
@@ -15180,6 +15407,7 @@
     }
 
     const raporPendingUploads = {
+      header: '',
       logoKiri: '',
       logoKanan: '',
       watermark: '',
@@ -15225,10 +15453,16 @@
     function onRaporAssetFileSelected(slot, inputEl) {
       const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file) return;
-      const maxDim = (slot === 'footer') ? 1600 : 600;
+      const maxDim = (slot === 'footer' || slot === 'header') ? 1600 : 600;
       prepareRaporImageBase64(file, maxDim, function (b64) {
         raporPendingUploads[slot] = b64 || '';
-        if (slot === 'footer' && b64) {
+        if (slot === 'header' && b64) {
+          const selHeader = document.getElementById('setRaporHeaderMode');
+          if (selHeader && selHeader.value !== 'custom_image') {
+            selHeader.value = 'custom_image';
+            onRaporHeaderModeChange();
+          }
+        } else if (slot === 'footer' && b64) {
           const selStyle = document.getElementById('setRaporFooterStyle');
           if (selStyle && selStyle.value !== 'custom_image') {
             selStyle.value = 'custom_image';
@@ -15247,7 +15481,10 @@
 
     function resetRaporAssetField(slot) {
       raporPendingUploads[slot] = '';
-      if (slot === 'logoKiri') {
+      if (slot === 'header') {
+        if (document.getElementById('setRaporHeaderUrl')) document.getElementById('setRaporHeaderUrl').value = '';
+        if (document.getElementById('setRaporHeaderFile')) document.getElementById('setRaporHeaderFile').value = '';
+      } else if (slot === 'logoKiri') {
         if (document.getElementById('setRaporLogoKiriUrl')) document.getElementById('setRaporLogoKiriUrl').value = '';
         if (document.getElementById('setRaporLogoKiriFile')) document.getElementById('setRaporLogoKiriFile').value = '';
       } else if (slot === 'logoKanan') {
@@ -15260,6 +15497,15 @@
         if (document.getElementById('setRaporFooterUrl')) document.getElementById('setRaporFooterUrl').value = '';
         if (document.getElementById('setRaporFooterFile')) document.getElementById('setRaporFooterFile').value = '';
       }
+      refreshRaporSettingsPreview();
+    }
+
+    function onRaporHeaderModeChange() {
+      const mode = document.getElementById('setRaporHeaderMode') ? document.getElementById('setRaporHeaderMode').value : 'standard';
+      const boxStd = document.getElementById('boxRaporHeaderStandard');
+      const boxCust = document.getElementById('boxRaporHeaderCustom');
+      if (boxStd) boxStd.classList.toggle('hidden', mode === 'custom_image');
+      if (boxCust) boxCust.classList.toggle('hidden', mode !== 'custom_image');
       refreshRaporSettingsPreview();
     }
 
@@ -15290,10 +15536,18 @@
       const opVal = parseFloat(document.getElementById('setRaporWmOpacity') ? document.getElementById('setRaporWmOpacity').value : base.wmOpacity);
       const szVal = parseInt(document.getElementById('setRaporWmSize') ? document.getElementById('setRaporWmSize').value : base.wmSizeMm, 10);
       const fhVal = parseInt(document.getElementById('setRaporFooterHeight') ? document.getElementById('setRaporFooterHeight').value : base.footerHeightMm, 10);
+      const hhVal = parseInt(document.getElementById('setRaporHeaderHeight') ? document.getElementById('setRaporHeaderHeight').value : base.headerHeightMm, 10);
+      const lsVal = parseInt(document.getElementById('setRaporLogoSize') ? document.getElementById('setRaporLogoSize').value : base.logoSizePx, 10);
       return {
         kopSekolah: (document.getElementById('setRaporKopSekolah') ? document.getElementById('setRaporKopSekolah').value.trim() : '') || base.kopSekolah,
         namaSekolah: (document.getElementById('setRaporNamaSekolah') ? document.getElementById('setRaporNamaSekolah').value.trim() : '') || base.namaSekolah,
         alamatKop: (document.getElementById('setRaporAlamat') ? document.getElementById('setRaporAlamat').value.trim() : '') || base.alamatKop,
+        headerMode: document.getElementById('setRaporHeaderMode') ? document.getElementById('setRaporHeaderMode').value : base.headerMode,
+        headerUrl: raporPendingUploads.header || (document.getElementById('setRaporHeaderUrl') ? document.getElementById('setRaporHeaderUrl').value.trim() : ''),
+        headerHeightMm: (!isNaN(hhVal) && hhVal >= 16 && hhVal <= 56) ? hhVal : 28,
+        headerWidthMode: document.getElementById('setRaporHeaderWidthMode') ? document.getElementById('setRaporHeaderWidthMode').value : (base.headerWidthMode || 'full'),
+        headerFit: document.getElementById('setRaporHeaderFit') ? document.getElementById('setRaporHeaderFit').value : (base.headerFit || 'fill'),
+        logoSizePx: (!isNaN(lsVal) && lsVal >= 36 && lsVal <= 84) ? lsVal : 56,
         logoKiriUrl: raporPendingUploads.logoKiri || (document.getElementById('setRaporLogoKiriUrl') ? document.getElementById('setRaporLogoKiriUrl').value.trim() : ''),
         logoKananUrl: raporPendingUploads.logoKanan || (document.getElementById('setRaporLogoKananUrl') ? document.getElementById('setRaporLogoKananUrl').value.trim() : ''),
         wmMode: document.getElementById('setRaporWmMode') ? document.getElementById('setRaporWmMode').value : base.wmMode,
@@ -15305,8 +15559,9 @@
         footerColor: (document.getElementById('setRaporFooterColor') ? document.getElementById('setRaporFooterColor').value : '') || '#C4C9D4',
         footerText: document.getElementById('setRaporFooterText') ? document.getElementById('setRaporFooterText').value.trim() : '',
         footerUrl: raporPendingUploads.footer || (document.getElementById('setRaporFooterUrl') ? document.getElementById('setRaporFooterUrl').value.trim() : ''),
-        footerHeightMm: (!isNaN(fhVal) && fhVal >= 10 && fhVal <= 26) ? fhVal : 16,
-        footerFit: document.getElementById('setRaporFooterFit') ? document.getElementById('setRaporFooterFit').value : (base.footerFit || 'contain')
+        footerHeightMm: (!isNaN(fhVal) && fhVal >= 8 && fhVal <= 32) ? fhVal : 16,
+        footerWidthMode: document.getElementById('setRaporFooterWidthMode') ? document.getElementById('setRaporFooterWidthMode').value : (base.footerWidthMode || 'full'),
+        footerFit: document.getElementById('setRaporFooterFit') ? document.getElementById('setRaporFooterFit').value : (base.footerFit || 'fill')
       };
     }
 
@@ -15315,42 +15570,48 @@
       const lblOp = document.getElementById('lblRaporWmOpacity');
       const lblSz = document.getElementById('lblRaporWmSize');
       const lblFh = document.getElementById('lblRaporFooterHeight');
+      const lblHh = document.getElementById('lblRaporHeaderHeight');
+      const lblLs = document.getElementById('lblRaporLogoSize');
       if (lblOp) lblOp.innerText = Math.round(draft.wmOpacity * 100) + '%';
       if (lblSz) lblSz.innerText = draft.wmSizeMm + ' mm';
       if (lblFh) lblFh.innerText = draft.footerHeightMm + ' mm';
+      if (lblHh) lblHh.innerText = draft.headerHeightMm + ' mm';
+      if (lblLs) lblLs.innerText = draft.logoSizePx + ' px';
 
       const prevKiri = document.getElementById('prevRaporLogoKiri');
       const prevKanan = document.getElementById('prevRaporLogoKanan');
+      const prevHeader = document.getElementById('prevRaporHeaderBanner');
       if (prevKiri) prevKiri.innerHTML = renderRaporLogoKiriHtml(draft, 44);
       if (prevKanan) prevKanan.innerHTML = renderRaporLogoKananHtml(draft, 44);
+      if (prevHeader) {
+        if (draft.headerUrl) {
+          const hSrc = draft.headerUrl.indexOf('data:') === 0 ? draft.headerUrl : formatImageUrl(draft.headerUrl, '');
+          prevHeader.innerHTML = '<img src="' + escapeNotifHtml(hSrc) + '" alt="Preview Header" style="width:100%; height:100%; object-fit:contain; display:block;">';
+        } else {
+          prevHeader.innerHTML = '<span class="text-[11px] text-slate-400">Belum ada gambar header diupload — akan memakai Kop Standar</span>';
+        }
+      }
 
       const mini = document.getElementById('raporSettingsMiniPreview');
       if (!mini) return;
       const wmInner = renderRaporWatermarkHtml(draft, true);
       const footerInner = renderRaporFooterHtml(draft);
       const miniFooterH = footerInner ? Math.round(draft.footerHeightMm * 2.15) : 0;
+      const isFooterFull = (draft.footerWidthMode || 'full') !== 'table';
       mini.style.paddingBottom = (miniFooterH > 0 ? (miniFooterH + 18) : 16) + 'px';
       const wmBlock = wmInner
         ? ('<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:' + Math.round(draft.wmSizeMm * 1.1) + 'px; opacity:' + draft.wmOpacity + '; pointer-events:none; z-index:0; text-align:center;">' + wmInner + '</div>')
         : '';
+      const footerPosStyle = isFooterFull ? 'left:0; right:0; bottom:0;' : 'left:16px; right:16px; bottom:6px;';
       const footerBlock = footerInner
-        ? ('<div style="position:absolute; left:16px; right:16px; bottom:6px; height:' + miniFooterH + 'px; z-index:2; background:#ffffff; pointer-events:none; overflow:hidden; display:flex; align-items:flex-end; justify-content:center;">' + footerInner + '</div>')
+        ? ('<div style="position:absolute; ' + footerPosStyle + ' height:' + miniFooterH + 'px; z-index:2; background:#ffffff; pointer-events:none; overflow:hidden; display:flex; align-items:flex-end; justify-content:center;">' + footerInner + '</div>')
         : '';
 
       mini.innerHTML =
         wmBlock +
         footerBlock +
         '<div style="position:relative; z-index:2;">' +
-        '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:5px;">' +
-        '<div style="flex-shrink:0;">' + renderRaporLogoKiriHtml(draft, 38) + '</div>' +
-        '<div style="flex:1; text-align:center; line-height:1.25;">' +
-        '<div style="font-size:12px; font-weight:700; color:#111827;">Kementerian Sosial Republik Indonesia</div>' +
-        '<div style="font-size:10.5px; font-weight:700; color:#111827;">' + escapeNotifHtml(draft.kopSekolah) + '</div>' +
-        '<div style="font-size:8px; color:#374151; margin-top:2px;">' + escapeNotifHtml(draft.alamatKop) + '</div>' +
-        '</div>' +
-        '<div style="flex-shrink:0;">' + renderRaporLogoKananHtml(draft, 38) + '</div>' +
-        '</div>' +
-        '<div style="border-top:2px solid #111827; border-bottom:1px solid #111827; height:3px; margin-bottom:8px;"></div>' +
+        renderRaporHeaderBlockHtml(draft, true) +
         '<div style="text-align:center; font-size:10.5px; font-weight:700; letter-spacing:0.04em; color:#111827;">RAPOR KEASRAMAAN</div>' +
         '<div style="text-align:center; font-size:9px; color:#4B5563; margin-top:3px;">Contoh tipografi resmi menggunakan font <strong>Cambria</strong> pada kertas A4.</div>' +
         '</div>';
@@ -15358,6 +15619,7 @@
 
     function openModalRaporSettings() {
       const cfg = getRaporMetaConfig();
+      raporPendingUploads.header = '';
       raporPendingUploads.logoKiri = '';
       raporPendingUploads.logoKanan = '';
       raporPendingUploads.watermark = '';
@@ -15371,6 +15633,14 @@
       document.getElementById('setRaporKepsekNip').value = cfg.kepsekNip;
       document.getElementById('setRaporWaliAsramaNama').value = cfg.waliAsramaNama;
       document.getElementById('setRaporWaliAsramaNip').value = cfg.waliAsramaNip;
+
+      if (document.getElementById('setRaporHeaderMode')) document.getElementById('setRaporHeaderMode').value = cfg.headerMode;
+      if (document.getElementById('setRaporHeaderUrl')) document.getElementById('setRaporHeaderUrl').value = cfg.headerUrl;
+      if (document.getElementById('setRaporHeaderFile')) document.getElementById('setRaporHeaderFile').value = '';
+      if (document.getElementById('setRaporHeaderHeight')) document.getElementById('setRaporHeaderHeight').value = cfg.headerHeightMm;
+      if (document.getElementById('setRaporHeaderWidthMode')) document.getElementById('setRaporHeaderWidthMode').value = cfg.headerWidthMode;
+      if (document.getElementById('setRaporHeaderFit')) document.getElementById('setRaporHeaderFit').value = cfg.headerFit;
+      if (document.getElementById('setRaporLogoSize')) document.getElementById('setRaporLogoSize').value = cfg.logoSizePx;
 
       if (document.getElementById('setRaporLogoKiriUrl')) document.getElementById('setRaporLogoKiriUrl').value = cfg.logoKiriUrl;
       if (document.getElementById('setRaporLogoKananUrl')) document.getElementById('setRaporLogoKananUrl').value = cfg.logoKananUrl;
@@ -15390,8 +15660,10 @@
       if (document.getElementById('setRaporFooterUrl')) document.getElementById('setRaporFooterUrl').value = cfg.footerUrl;
       if (document.getElementById('setRaporFooterFile')) document.getElementById('setRaporFooterFile').value = '';
       if (document.getElementById('setRaporFooterHeight')) document.getElementById('setRaporFooterHeight').value = cfg.footerHeightMm;
+      if (document.getElementById('setRaporFooterWidthMode')) document.getElementById('setRaporFooterWidthMode').value = cfg.footerWidthMode;
       if (document.getElementById('setRaporFooterFit')) document.getElementById('setRaporFooterFit').value = cfg.footerFit;
 
+      onRaporHeaderModeChange();
       onRaporWmModeChange();
       onRaporFooterStyleChange();
       refreshRaporSettingsPreview();
@@ -15412,6 +15684,12 @@
         RAPOR_KEPSEK_NIP: document.getElementById('setRaporKepsekNip').value.trim(),
         RAPOR_WALI_ASRAMA_NAMA: document.getElementById('setRaporWaliAsramaNama').value.trim(),
         RAPOR_WALI_ASRAMA_NIP: document.getElementById('setRaporWaliAsramaNip').value.trim(),
+        RAPOR_HEADER_MODE: document.getElementById('setRaporHeaderMode') ? document.getElementById('setRaporHeaderMode').value : 'standard',
+        RAPOR_HEADER_URL: document.getElementById('setRaporHeaderUrl') ? document.getElementById('setRaporHeaderUrl').value.trim() : '',
+        RAPOR_HEADER_HEIGHT: document.getElementById('setRaporHeaderHeight') ? document.getElementById('setRaporHeaderHeight').value : '28',
+        RAPOR_HEADER_WIDTH_MODE: document.getElementById('setRaporHeaderWidthMode') ? document.getElementById('setRaporHeaderWidthMode').value : 'full',
+        RAPOR_HEADER_FIT: document.getElementById('setRaporHeaderFit') ? document.getElementById('setRaporHeaderFit').value : 'fill',
+        RAPOR_LOGO_SIZE: document.getElementById('setRaporLogoSize') ? document.getElementById('setRaporLogoSize').value : '56',
         RAPOR_LOGO_KIRI_URL: document.getElementById('setRaporLogoKiriUrl') ? document.getElementById('setRaporLogoKiriUrl').value.trim() : '',
         RAPOR_LOGO_KANAN_URL: document.getElementById('setRaporLogoKananUrl') ? document.getElementById('setRaporLogoKananUrl').value.trim() : '',
         RAPOR_WATERMARK_MODE: document.getElementById('setRaporWmMode') ? document.getElementById('setRaporWmMode').value : 'logo_kanan',
@@ -15424,9 +15702,11 @@
         RAPOR_FOOTER_TEXT: document.getElementById('setRaporFooterText') ? document.getElementById('setRaporFooterText').value.trim() : '',
         RAPOR_FOOTER_URL: document.getElementById('setRaporFooterUrl') ? document.getElementById('setRaporFooterUrl').value.trim() : '',
         RAPOR_FOOTER_HEIGHT: document.getElementById('setRaporFooterHeight') ? document.getElementById('setRaporFooterHeight').value : '16',
-        RAPOR_FOOTER_FIT: document.getElementById('setRaporFooterFit') ? document.getElementById('setRaporFooterFit').value : 'contain'
+        RAPOR_FOOTER_WIDTH_MODE: document.getElementById('setRaporFooterWidthMode') ? document.getElementById('setRaporFooterWidthMode').value : 'full',
+        RAPOR_FOOTER_FIT: document.getElementById('setRaporFooterFit') ? document.getElementById('setRaporFooterFit').value : 'fill'
       };
 
+      if (raporPendingUploads.header) patch.raporHeaderBase64 = raporPendingUploads.header;
       if (raporPendingUploads.logoKiri) patch.raporLogoKiriBase64 = raporPendingUploads.logoKiri;
       if (raporPendingUploads.logoKanan) patch.raporLogoKananBase64 = raporPendingUploads.logoKanan;
       if (raporPendingUploads.watermark) patch.raporWatermarkBase64 = raporPendingUploads.watermark;
@@ -15439,6 +15719,7 @@
         if (btn) { btn.disabled = false; btn.innerText = 'Simpan Pengaturan Rapor'; }
         if (res && res.success) {
           const cleanPatch = Object.assign({}, patch);
+          delete cleanPatch.raporHeaderBase64;
           delete cleanPatch.raporLogoKiriBase64;
           delete cleanPatch.raporLogoKananBase64;
           delete cleanPatch.raporWatermarkBase64;
@@ -15446,19 +15727,21 @@
           if (res.updatedSettings && typeof res.updatedSettings === 'object') {
             Object.assign(cleanPatch, res.updatedSettings);
           } else {
+            if (raporPendingUploads.header) cleanPatch.RAPOR_HEADER_URL = raporPendingUploads.header;
             if (raporPendingUploads.logoKiri) cleanPatch.RAPOR_LOGO_KIRI_URL = raporPendingUploads.logoKiri;
             if (raporPendingUploads.logoKanan) cleanPatch.RAPOR_LOGO_KANAN_URL = raporPendingUploads.logoKanan;
             if (raporPendingUploads.watermark) cleanPatch.RAPOR_WATERMARK_URL = raporPendingUploads.watermark;
             if (raporPendingUploads.footer) cleanPatch.RAPOR_FOOTER_URL = raporPendingUploads.footer;
           }
           appState.settings = Object.assign(appState.settings || {}, cleanPatch);
+          raporPendingUploads.header = '';
           raporPendingUploads.logoKiri = '';
           raporPendingUploads.logoKanan = '';
           raporPendingUploads.watermark = '';
           raporPendingUploads.footer = '';
           invalidateLocalCache('initialData');
           closeModalRaporSettings();
-          showToast('Pengaturan kop, logo, watermark & footer rapor berhasil disimpan!', 'success');
+          showToast('Pengaturan kop/header, logo, watermark & footer rapor berhasil disimpan!', 'success');
 
           // Jika modal pratinjau rapor sedang terbuka, perbarui tampilannya seketika
           const prevModal = document.getElementById('modalPreviewRapor');
@@ -15588,6 +15871,56 @@
         '</svg>';
     }
 
+    function renderRaporHeaderBlockHtml(cfg, isMini) {
+      const mode = (cfg && cfg.headerMode) ? cfg.headerMode : 'standard';
+      const headerUrl = (cfg && cfg.headerUrl) ? cfg.headerUrl : '';
+      if (mode === 'custom_image' && headerUrl) {
+        const src = headerUrl.indexOf('data:') === 0 ? headerUrl : formatImageUrl(headerUrl, '');
+        const isFull = (cfg.headerWidthMode || 'full') !== 'table';
+        const hMm = (cfg && cfg.headerHeightMm) ? cfg.headerHeightMm : 28;
+        const hScreenPx = isMini ? Math.round(hMm * 1.95) : Math.round(hMm * 3.55);
+        const fit = (cfg.headerFit === 'contain' || cfg.headerFit === 'cover') ? cfg.headerFit : 'fill';
+        const objPos = (fit === 'cover') ? 'object-position:center center;' : 'object-position:center top;';
+        const imgStyle = 'width:100%; height:100%; object-fit:' + fit + '; ' + objPos + ' display:block;';
+        if (isMini) {
+          const wrapStyle = isFull
+            ? ('margin:-16px -16px 8px -16px; width:calc(100% + 32px); height:' + hScreenPx + 'px; overflow:hidden; background:#ffffff;')
+            : ('margin:0 0 8px 0; width:100%; height:' + hScreenPx + 'px; overflow:hidden; background:#ffffff;');
+          return '<div style="' + wrapStyle + '"><img src="' + escapeNotifHtml(src) + '" alt="Header Rapor" style="' + imgStyle + '"></div>';
+        }
+        const wrapCls = isFull ? 'rapor-header-banner-wrap is-full-bleed' : 'rapor-header-banner-wrap';
+        return '<div class="' + wrapCls + '" style="--rapor-header-h:' + hMm + 'mm; --rapor-header-h-screen:' + hScreenPx + 'px;">' +
+          '<img src="' + escapeNotifHtml(src) + '" alt="Header Rapor" style="' + imgStyle + '">' +
+          '</div>';
+      }
+
+      const baseLogoPx = (cfg && cfg.logoSizePx) ? cfg.logoSizePx : 56;
+      const logoH = isMini ? Math.max(24, Math.round(baseLogoPx * 0.65)) : baseLogoPx;
+      const logoKananH = isMini ? logoH : Math.round(baseLogoPx * 1.03);
+      if (isMini) {
+        return '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:5px;">' +
+          '<div style="flex-shrink:0;">' + renderRaporLogoKiriHtml(cfg, logoH) + '</div>' +
+          '<div style="flex:1; text-align:center; line-height:1.25;">' +
+          '<div style="font-size:12px; font-weight:700; color:#111827;">Kementerian Sosial Republik Indonesia</div>' +
+          '<div style="font-size:10.5px; font-weight:700; color:#111827;">' + escapeNotifHtml(cfg.kopSekolah) + '</div>' +
+          '<div style="font-size:8px; color:#374151; margin-top:2px;">' + escapeNotifHtml(cfg.alamatKop) + '</div>' +
+          '</div>' +
+          '<div style="flex-shrink:0;">' + renderRaporLogoKananHtml(cfg, logoKananH) + '</div>' +
+          '</div>' +
+          '<div style="border-top:2px solid #111827; border-bottom:1px solid #111827; height:3px; margin-bottom:8px;"></div>';
+      }
+      return '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px;">' +
+        '<div style="flex-shrink:0;">' + renderRaporLogoKiriHtml(cfg, logoH) + '</div>' +
+        '<div style="flex:1; text-align:center; line-height:1.25;">' +
+        '<div style="font-size:15pt; font-weight:700; color:#111827;">Kementerian Sosial Republik Indonesia</div>' +
+        '<div style="font-size:13pt; font-weight:700; color:#111827; margin-top:2px;">' + escapeNotifHtml(cfg.kopSekolah) + '</div>' +
+        '<div style="font-size:8.5pt; color:#1F2937; margin-top:3px;">' + escapeNotifHtml(cfg.alamatKop) + '</div>' +
+        '</div>' +
+        '<div style="flex-shrink:0;">' + renderRaporLogoKananHtml(cfg, logoKananH) + '</div>' +
+        '</div>' +
+        '<div style="border-top:2.5px solid #111827; border-bottom:1px solid #111827; height:3px; margin:2px 0 12px 0;"></div>';
+    }
+
     function renderRaporFooterHtml(cfg) {
       const style = (cfg && cfg.footerStyle) ? cfg.footerStyle : 'batik';
       const color = (cfg && cfg.footerColor) ? cfg.footerColor : '#C4C9D4';
@@ -15605,11 +15938,17 @@
       let visualHtml = '';
       if (style === 'custom_image' && cfg && cfg.footerUrl) {
         const src = cfg.footerUrl.indexOf('data:') === 0 ? cfg.footerUrl : formatImageUrl(cfg.footerUrl, '');
-        const fitMode = (cfg && cfg.footerFit === 'fill') ? 'fill' : 'contain';
-        const imgStyle = (fitMode === 'fill')
-          ? 'width:100%; height:100%; object-fit:fill; display:block;'
-          : 'width:100%; height:100%; object-fit:contain; object-position:center bottom; display:block;';
-        visualHtml = '<img src="' + escapeNotifHtml(src) + '" alt="Footer Rapor" style="' + imgStyle + '">';
+        const fitMode = (cfg && cfg.footerFit) ? cfg.footerFit : 'fill';
+        if (fitMode === 'repeat') {
+          const safeBgUrl = escapeNotifHtml(src).replace(/'/g, '%27').replace(/"/g, '%22');
+          visualHtml = '<div role="img" aria-label="Footer Rapor" style="width:100%; height:100%; background-image:url(\'' + safeBgUrl + '\'); background-repeat:repeat-x; background-size:auto 100%; background-position:center bottom; -webkit-print-color-adjust:exact; print-color-adjust:exact;"></div>';
+        } else if (fitMode === 'cover') {
+          visualHtml = '<img src="' + escapeNotifHtml(src) + '" alt="Footer Rapor" style="width:100%; height:100%; object-fit:cover; object-position:center bottom; display:block;">';
+        } else if (fitMode === 'contain') {
+          visualHtml = '<img src="' + escapeNotifHtml(src) + '" alt="Footer Rapor" style="width:100%; height:100%; object-fit:contain; object-position:center bottom; display:block;">';
+        } else {
+          visualHtml = '<img src="' + escapeNotifHtml(src) + '" alt="Footer Rapor" style="width:100%; height:100%; object-fit:fill; display:block;">';
+        }
       } else if (style === 'gelombang') {
         visualHtml = getSvgWaveFooterOrnament(color);
       } else if (style === 'geometris') {
@@ -15718,30 +16057,22 @@
       const hasFooter = !!footerContent;
       const footerHeightMm = hasFooter ? (cfg.footerHeightMm || 16) : 0;
       const footerHeightPx = hasFooter ? Math.round(footerHeightMm * 3.55) : 0;
+      const footerBleedCls = (cfg.footerWidthMode || 'full') !== 'table' ? ' is-full-bleed' : '';
       const footerDivHtml = hasFooter
-        ? ('<div class="rapor-footer-ornament">' + footerContent + '</div>')
+        ? ('<div class="rapor-footer-ornament' + footerBleedCls + '">' + footerContent + '</div>')
         : '';
       const shellTfootHtml = hasFooter
         ? '<tfoot><tr><td class="rapor-shell-footer-spacer"><div class="rapor-shell-footer-spacer-box">&nbsp;</div></td></tr></tfoot>'
         : '';
+      const headerDivHtml = '<div class="rapor-header-outer">' + renderRaporHeaderBlockHtml(cfg, false) + '</div>';
 
       return '<div class="rapor-doc-root" style="--rapor-footer-h:' + footerHeightMm + 'mm; --rapor-footer-h-screen:' + footerHeightPx + 'px;">' +
         wmDivHtml +
         footerDivHtml +
+        headerDivHtml +
         '<table class="rapor-page-shell">' +
         '<tbody><tr><td class="rapor-shell-content">' +
         '<div class="rapor-print-body">' +
-        // KOP SURAT RESMI KEMENSOS + SEKOLAH RAKYAT (DINAMIS DARI PENGATURAN ADMIN)
-        '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:6px;">' +
-        '<div style="flex-shrink:0;">' + renderRaporLogoKiriHtml(cfg, 56) + '</div>' +
-        '<div style="flex:1; text-align:center; line-height:1.25;">' +
-        '<div style="font-size:15pt; font-weight:700; color:#111827;">Kementerian Sosial Republik Indonesia</div>' +
-        '<div style="font-size:13pt; font-weight:700; color:#111827; margin-top:2px;">' + escapeNotifHtml(cfg.kopSekolah) + '</div>' +
-        '<div style="font-size:8.5pt; color:#1F2937; margin-top:3px;">' + escapeNotifHtml(cfg.alamatKop) + '</div>' +
-        '</div>' +
-        '<div style="flex-shrink:0;">' + renderRaporLogoKananHtml(cfg, 58) + '</div>' +
-        '</div>' +
-        '<div style="border-top:2.5px solid #111827; border-bottom:1px solid #111827; height:3px; margin:2px 0 12px 0;"></div>' +
 
         // JUDUL RAPOR
         '<div style="text-align:center; font-size:12pt; font-weight:700; letter-spacing:0.04em; margin-bottom:12px;">RAPOR KEASRAMAAN</div>' +
@@ -15895,6 +16226,13 @@
       const oldPrint = document.getElementById('printArea');
       if (oldPrint && oldPrint.parentNode) oldPrint.parentNode.removeChild(oldPrint);
 
+      const oldPageStyle = document.getElementById('raporDynamicPageStyle');
+      if (oldPageStyle && oldPageStyle.parentNode) oldPageStyle.parentNode.removeChild(oldPageStyle);
+      const pageStyle = document.createElement('style');
+      pageStyle.id = 'raporDynamicPageStyle';
+      pageStyle.textContent = '@media print { @page { size: A4 portrait; margin: 6mm 0 0 0 !important; } }';
+      document.head.appendChild(pageStyle);
+
       const printArea = document.createElement('div');
       printArea.id = 'printArea';
       printArea.className = 'rapor-print-doc';
@@ -15913,6 +16251,8 @@
         setTimeout(function () {
           document.body.classList.remove('printing-rapor');
           if (printArea.parentNode) printArea.parentNode.removeChild(printArea);
+          const dynStyle = document.getElementById('raporDynamicPageStyle');
+          if (dynStyle && dynStyle.parentNode) dynStyle.parentNode.removeChild(dynStyle);
         }, 350);
       };
 
