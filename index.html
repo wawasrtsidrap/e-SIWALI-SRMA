@@ -1521,9 +1521,9 @@
         <span class="truncate">Dashboard</span>
       </button>
 
-      <!-- 3. Wali Asuh & Asrama -->
+      <!-- 3. Wali Asuh & Asrama (Tampil Setelah Login) -->
       <button onclick="navigateMenu('wali')" id="nav-wali"
-        class="nav-btn w-full px-3 py-2.5 rounded-xl transition-all duration-200 flex items-center space-x-3 text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 text-xs font-semibold">
+        class="nav-btn hidden w-full px-3 py-2.5 rounded-xl transition-all duration-200 items-center space-x-3 text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 text-xs font-semibold">
         <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
@@ -1532,9 +1532,9 @@
         <span class="truncate">Wali Asuh & Asrama</span>
       </button>
 
-      <!-- 4. Siswa & QR -->
+      <!-- 4. Siswa & QR (Tampil Setelah Login) -->
       <button onclick="navigateMenu('siswa')" id="nav-siswa"
-        class="nav-btn w-full px-3 py-2.5 rounded-xl transition-all duration-200 flex items-center space-x-3 text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 text-xs font-semibold">
+        class="nav-btn hidden w-full px-3 py-2.5 rounded-xl transition-all duration-200 items-center space-x-3 text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 text-xs font-semibold">
         <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2H9.17A3.001 3.001 0 0112 14z">
@@ -1614,32 +1614,17 @@
         <span class="truncate">Siswa Mundur</span>
       </button>
 
-      <!-- 9. Pengaturan Tema Website (Khusus Akun Admin) -->
-      <button onclick="openModalThemeSettings()" id="nav-tema-admin"
-        class="nav-btn hidden w-full px-3 py-2 rounded-xl transition-all duration-200 flex items-center space-x-2.5 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-bold border border-amber-400/30 mt-2 shadow-sm">
-        <span
-          class="w-5 h-5 rounded-lg bg-amber-500/25 flex items-center justify-center flex-shrink-0 shadow-sm text-amber-300">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
-            </path>
-          </svg>
-        </span>
-        <span class="truncate">Ganti Tema (Admin)</span>
-      </button>
-
-      <!-- 10. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin) -->
-      <button onclick="openModalNotifAdmin()" id="nav-notif-admin"
-        class="nav-btn hidden w-full px-3 py-2 rounded-xl transition-all duration-200 flex items-center space-x-2.5 text-cyan-200 hover:text-white hover:bg-cyan-500/20 text-xs font-bold border border-cyan-400/30 mt-1.5 shadow-sm">
-        <span
-          class="w-5 h-5 rounded-lg bg-cyan-500/25 flex items-center justify-center flex-shrink-0 shadow-sm text-cyan-300">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
-            </path>
-          </svg>
-        </span>
-        <span class="truncate">Atur Notifikasi (Admin)</span>
+      <!-- 11. Menu Pengaturan Sistem Terpadu (Khusus Akun Admin) -->
+      <button onclick="navigateMenu('pengaturan')" id="nav-pengaturan"
+        class="nav-btn hidden w-full px-3 py-2.5 rounded-xl transition-all duration-200 items-center space-x-3 text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 text-xs font-semibold">
+        <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+          </path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+        <span class="truncate">Pengaturan</span>
       </button>
     </div>
 
@@ -1722,28 +1707,6 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               </div>
             </div>
-            <!-- Tombol Ganti Tema Khusus Admin di Header -->
-            <button id="btnThemeAdminHeader" onclick="openModalThemeSettings()"
-              title="Pusat Pengaturan Tema Website (Khusus Admin)"
-              class="hidden bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-950 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl transition-all border border-amber-400/40 text-[10px] sm:text-[10.5px] font-bold items-center space-x-1 sm:space-x-1.5 flex-shrink-0 shadow-sm active:scale-95">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
-                </path>
-              </svg>
-              <span class="hidden sm:inline">Tema</span>
-            </button>
-            <!-- Tombol Atur Notifikasi Khusus Admin di Header -->
-            <button id="btnNotifAdminHeader" onclick="openModalNotifAdmin()"
-              title="Atur Notifikasi & Ucapan Pembuka (Khusus Admin)"
-              class="hidden bg-cyan-400/20 hover:bg-cyan-400 text-cyan-200 hover:text-slate-950 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl transition-all border border-cyan-400/40 text-[10px] sm:text-[10.5px] font-bold items-center space-x-1 sm:space-x-1.5 flex-shrink-0 shadow-sm active:scale-95">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
-                </path>
-              </svg>
-              <span class="hidden sm:inline">Notif</span>
-            </button>
             <button onclick="doLogout()" title="Keluar dari Sesi"
               class="bg-red-500/20 hover:bg-red-600 text-red-200 hover:text-white p-1 sm:p-1.5 rounded-xl transition-all ml-0.5 sm:ml-1 border border-red-500/30 flex items-center justify-center flex-shrink-0"
               aria-label="Logout">
@@ -1794,7 +1757,7 @@
         </button>
 
         <button onclick="navigateMenu('wali')" id="mobnav-wali"
-          class="w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-medium flex items-center space-x-3 hover:bg-white/10">
+          class="w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-medium hidden items-center space-x-3 hover:bg-white/10">
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
@@ -1804,7 +1767,7 @@
         </button>
 
         <button onclick="navigateMenu('siswa')" id="mobnav-siswa"
-          class="w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-medium flex items-center space-x-3 hover:bg-white/10">
+          class="w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-medium hidden items-center space-x-3 hover:bg-white/10">
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2H9.17A3.001 3.001 0 0112 14z">
@@ -1872,31 +1835,17 @@
           <span>10. Siswa Mengundurkan Diri</span>
         </button>
 
-        <!-- 11. Pengaturan Tema Website (Khusus Akun Admin di Mobile) -->
-        <button onclick="openModalThemeSettings()" id="mobnav-tema-admin"
-          class="w-full text-left px-3 py-2 rounded-xl text-amber-300 font-bold hidden items-center space-x-3 bg-amber-500/15 border border-amber-400/30 shadow-sm mt-2">
-          <span
-            class="w-6 h-6 rounded-lg bg-amber-500/25 flex items-center justify-center flex-shrink-0 text-amber-300">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
-              </path>
-            </svg>
-          </span>
-          <span>11. Ganti Tema Website (Admin)</span>
-        </button>
-
-        <!-- 12. Pengaturan Notifikasi & Ucapan (Khusus Akun Admin di Mobile) -->
-        <button onclick="openModalNotifAdmin()" id="mobnav-notif-admin"
-          class="w-full text-left px-3 py-2 rounded-xl text-cyan-200 font-bold hidden items-center space-x-3 bg-cyan-500/15 border border-cyan-400/30 shadow-sm mt-1">
-          <span class="w-6 h-6 rounded-lg bg-cyan-500/25 flex items-center justify-center flex-shrink-0 text-cyan-300">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
-              </path>
-            </svg>
-          </span>
-          <span>12. Atur Notifikasi & Ucapan (Admin)</span>
+        <!-- 11. Menu Pengaturan Sistem Terpadu (Khusus Akun Admin di Mobile) -->
+        <button onclick="navigateMenu('pengaturan')" id="mobnav-pengaturan"
+          class="w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:text-white font-medium hidden items-center space-x-3 hover:bg-white/10">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+            </path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          <span>11. Pengaturan (Admin)</span>
         </button>
       </div>
     </header>
@@ -1964,8 +1913,8 @@
                     </path>
                   </svg>
                 </button>
-                <button onclick="navigateMenu('siswa')"
-                  class="bg-gradient-to-r from-maroon-700 via-rose-800 to-red-800 hover:from-maroon-800 hover:to-red-900 text-white font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl transition-all border border-rose-500/40 shadow-lg shadow-maroon/30 transform hover:-translate-y-0.5">
+                <button id="btnHeroDirektoriSiswa" onclick="navigateMenu('siswa')"
+                  class="hidden bg-gradient-to-r from-maroon-700 via-rose-800 to-red-800 hover:from-maroon-800 hover:to-red-900 text-white font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl transition-all border border-rose-500/40 shadow-lg shadow-maroon/30 transform hover:-translate-y-0.5">
                   Direktori Data Siswa
                 </button>
               </div>
@@ -2055,8 +2004,8 @@
           </div>
         </div>
 
-        <!-- Quick Summary Row (4 Kartu Pintasan Modul Interaktif) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Quick Summary Row (4 Kartu Pintasan Modul Interaktif — Tampil Setelah Login) -->
+        <div id="berandaQuickCardsWrap" class="hidden grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
           <div class="esi-showcase-card" onclick="navigateMenu('wali')">
             <div class="esi-showcase-stripe bg-gradient-to-r from-rose-600 via-maroon to-rose-400"></div>
             <div class="p-3 bg-rose-50 text-maroon border border-rose-200/70 rounded-xl shadow-sm flex-shrink-0">
@@ -2171,35 +2120,6 @@
                 </path>
               </svg>
               <span>Segarkan Data</span>
-            </button>
-            <button id="btnSettingsAdmin" onclick="openModalSettings()"
-              class="esi-btn hidden bg-navy hover:bg-navy-700 text-white items-center space-x-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
-                </path>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              </svg>
-              <span>Pengaturan Logo & Instansi</span>
-            </button>
-            <button id="btnThemeAdmin" onclick="openModalThemeSettings()"
-              class="esi-btn hidden bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white items-center space-x-1.5 border border-amber-300/40">
-              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
-                </path>
-              </svg>
-              <span>Ganti Tema Sistem</span>
-            </button>
-            <button id="btnNotifAdmin" onclick="openModalNotifAdmin()"
-              class="esi-btn hidden bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white items-center space-x-1.5 border border-cyan-300/40">
-              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
-                </path>
-              </svg>
-              <span>Atur Notifikasi</span>
             </button>
           </div>
         </div>
@@ -4432,6 +4352,178 @@
         </div>
       </section>
 
+      <!-- VIEW 11: PENGATURAN SISTEM TERPADU (KHUSUS AKUN ADMINISTRATOR) -->
+      <section id="view-pengaturan" class="hidden space-y-5">
+        <div class="esi-page-header">
+          <div class="esi-header-main">
+            <div class="esi-header-icon bg-gradient-to-br from-[#0B2545] to-[#1E3A8A] text-amber-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                </path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="esi-header-title">Pusat Pengaturan Sistem</h2>
+              <p class="esi-header-subtitle">Kelola identitas instansi, tema tampilan website, notifikasi pembuka, format rapor A4, dan akun petugas dari satu tempat (Khusus Administrator).</p>
+            </div>
+          </div>
+          <div class="esi-header-actions">
+            <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+              <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                </path>
+              </svg>
+              <span>Akses Khusus Admin</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Kartu 1: Ganti Tema Website -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
+                    </path>
+                  </svg>
+                </div>
+                <span id="pengaturanTemaAktifBadge"
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Tema Aktif</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-800">Ganti Tema Website</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Ubah palet warna global aplikasi (5 tema profesional) secara serentak untuk seluruh perangkat dan pengguna.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModalThemeSettings()"
+              class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center space-x-2">
+              <span>Buka Pengaturan Tema</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Kartu 2: Atur Notifikasi & Ucapan -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+                    </path>
+                  </svg>
+                </div>
+                <span id="pengaturanNotifStatusBadge"
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">Nonaktif</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-800">Atur Notifikasi &amp; Ucapan</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Kelola popup ucapan pembuka harian, poster ucapan otomatis, jadwal tanggal tayang, serta target tampilan.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModalNotifAdmin()"
+              class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center space-x-2">
+              <span>Buka Pengaturan Notifikasi</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Kartu 3: Logo, Foto Banner & Identitas Instansi -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-200 text-navy flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                    </path>
+                  </svg>
+                </div>
+                <span id="pengaturanInstansiBadge"
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 max-w-[160px] truncate">Identitas Sekolah</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-800">Logo, Banner &amp; Identitas Instansi</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Perbarui nama sekolah, logo utama aplikasi, foto banner grup Beranda, alamat lengkap, dan kontak resmi.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModalSettings()"
+              class="w-full py-2.5 px-4 rounded-xl bg-navy hover:bg-navy-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center space-x-2">
+              <span>Ubah Identitas &amp; Logo</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Kartu 4: Kop, Header, Watermark & Footer Rapor A4 -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                    </path>
+                  </svg>
+                </div>
+                <span id="pengaturanRaporBadge"
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Cetak A4</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-800">Kop, Header &amp; Footer Rapor A4</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Atur kop surat atau upload header full kiri–kanan, ukuran logo, watermark halaman, ornamen footer, dan pejabat penandatangan.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModalRaporSettings()"
+              class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center space-x-2">
+              <span>Buka Pengaturan Rapor</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Kartu 5: Kelola Akun & Password Petugas -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-xl bg-rose-50 border border-rose-200 text-maroon flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                    </path>
+                  </svg>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Kredensial</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-800">Kelola Akun &amp; Password Petugas</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Tambah akun petugas baru (Admin, Kepala Sekolah, Wali Asuh, Wali Asrama) atau reset sandi login pengguna.</p>
+              </div>
+            </div>
+            <button type="button" onclick="openModalKelolaUser()"
+              class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-maroon to-rose-800 hover:from-maroon-800 hover:to-rose-900 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center space-x-2">
+              <span>Kelola Akun Petugas</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- ===================================================================== -->
@@ -4481,9 +4573,9 @@
       <span>Dashboard</span>
     </button>
 
-    <!-- 3. Wali Asuh & Asrama (Shift Piket) -->
+    <!-- 3. Wali Asuh & Asrama (Shift Piket — Tampil Setelah Login) -->
     <button onclick="navigateMenu('wali')" id="bnav-wali"
-      class="bnav-item flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
+      class="bnav-item hidden flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
       <svg class="w-5 h-5 mb-0.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
@@ -4492,9 +4584,9 @@
       <span>Wali & Shift</span>
     </button>
 
-    <!-- 4. Siswa & QR -->
+    <!-- 4. Siswa & QR (Tampil Setelah Login) -->
     <button onclick="navigateMenu('siswa')" id="bnav-siswa"
-      class="bnav-item flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
+      class="bnav-item hidden flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors">
       <svg class="w-5 h-5 mb-0.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
           d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2H9.17A3.001 3.001 0 0112 14z">
@@ -8903,31 +8995,71 @@
       });
     }
 
+    function refreshPengaturanAdminSummary() {
+      const s = appState.settings || {};
+      const temaBadge = document.getElementById('pengaturanTemaAktifBadge');
+      if (temaBadge && typeof getActiveTheme === 'function' && typeof SYSTEM_THEMES !== 'undefined') {
+        const curKey = getActiveTheme();
+        const curObj = SYSTEM_THEMES[curKey];
+        temaBadge.innerText = curObj ? curObj.name : curKey;
+      }
+      const notifBadge = document.getElementById('pengaturanNotifStatusBadge');
+      if (notifBadge) {
+        const isNotifOn = String(s.NOTIF_AKTIF || '').toUpperCase() === 'YA';
+        notifBadge.innerText = isNotifOn ? 'Aktif' : 'Nonaktif';
+        notifBadge.className = isNotifOn
+          ? 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'
+          : 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200';
+      }
+      const instBadge = document.getElementById('pengaturanInstansiBadge');
+      if (instBadge) {
+        instBadge.innerText = s.NAMA_INSTANSI || 'Identitas Sekolah';
+      }
+      const raporBadge = document.getElementById('pengaturanRaporBadge');
+      if (raporBadge && typeof getRaporMetaConfig === 'function') {
+        const cfg = getRaporMetaConfig();
+        const hLbl = cfg.headerMode === 'custom_image' ? 'Header Upload' : 'Kop Standar';
+        const fLbl = cfg.footerWidthMode === 'table' ? 'Footer Tabel' : 'Footer Full';
+        raporBadge.innerText = hLbl + ' • ' + fLbl;
+      }
+    }
+
     /**
      * Navigasi Menu Horizontal (0-Detik Response via In-Memory Cache)
      * Dilengkapi Transisi Halus, Active Pill Highlight & Ikon Reaktif
      */
     function navigateMenu(menuId) {
-      const authOnlyMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor', 'mundur'];
-      if (!appState.currentUser && authOnlyMenus.indexOf(menuId) !== -1) {
+      const authOnlyMenus = ['wali', 'siswa', 'absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor', 'mundur'];
+      const adminOnlyMenus = ['pengaturan'];
+      const isLogged = !!appState.currentUser;
+      const curRole = isLogged ? String(appState.currentUser.role || '').toLowerCase() : '';
+      const isAdmin = curRole === 'admin';
+
+      if (!isLogged && (authOnlyMenus.indexOf(menuId) !== -1 || adminOnlyMenus.indexOf(menuId) !== -1)) {
         showToast('Menu ini khusus untuk petugas terdaftar. Silakan login terlebih dahulu.', 'warning');
         openModalLogin();
+        return;
+      }
+      if (adminOnlyMenus.indexOf(menuId) !== -1 && !isAdmin) {
+        showToast('Akses ditolak: Menu Pengaturan hanya dapat diakses oleh Administrator.', 'error');
         return;
       }
 
       appState.activeMenu = menuId;
 
-      const views = ['beranda', 'dashboard', 'wali', 'siswa', 'absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor', 'mundur'];
+      const views = ['beranda', 'dashboard', 'wali', 'siswa', 'absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor', 'mundur', 'pengaturan'];
 
       views.forEach(function (v) {
         // Sembunyikan section view
         const sec = document.getElementById('view-' + v);
         if (sec) sec.classList.add('hidden');
 
-        // Reset tombol navigasi desktop
+        const shouldHideNav = (authOnlyMenus.indexOf(v) !== -1 && !isLogged) || (adminOnlyMenus.indexOf(v) !== -1 && !isAdmin);
+
+        // Reset tombol navigasi desktop (tetap pertahankan status hidden sesuai auth/role)
         const navBtn = document.getElementById('nav-' + v);
         if (navBtn) {
-          navBtn.className = 'nav-btn w-full px-3 py-2.5 rounded-xl transition-all duration-200 flex items-center space-x-3 text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 text-xs font-semibold';
+          navBtn.className = 'nav-btn w-full px-3 py-2.5 rounded-xl transition-all duration-200 ' + (shouldHideNav ? 'hidden' : 'flex') + ' items-center space-x-3 text-slate-300 hover:text-cyan-200 hover:bg-cyan-500/10 text-xs font-semibold';
           const svg = navBtn.querySelector('svg');
           if (svg) {
             svg.classList.remove('text-cyan-400', 'drop-shadow-[0_0_6px_rgba(34,211,238,0.8)]', 'text-rose-400', 'text-amber-300');
@@ -8935,10 +9067,10 @@
           }
         }
 
-        // Reset tombol navigasi mobile drawer
+        // Reset tombol navigasi mobile drawer (tetap pertahankan status hidden sesuai auth/role)
         const mobBtn = document.getElementById('mobnav-' + v);
         if (mobBtn) {
-          mobBtn.className = 'w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:text-cyan-200 font-medium flex items-center space-x-3 hover:bg-cyan-500/10 transition-all';
+          mobBtn.className = 'w-full text-left px-3 py-2.5 rounded-xl text-slate-300 hover:text-cyan-200 font-medium ' + (shouldHideNav ? 'hidden' : 'flex') + ' items-center space-x-3 hover:bg-cyan-500/10 transition-all';
           const mobSvg = mobBtn.querySelector('svg');
           if (mobSvg) {
             mobSvg.classList.remove('text-cyan-400', 'text-rose-400', 'text-amber-300');
@@ -8967,7 +9099,8 @@
         penanganan: 'Penanganan Khusus',
         kebutuhan: 'Kebutuhan & Inventaris',
         rapor: 'Rapor Keasramaan',
-        mundur: 'Siswa Mengundurkan Diri'
+        mundur: 'Siswa Mengundurkan Diri',
+        pengaturan: 'Pengaturan Sistem (Admin)'
       };
       const topbarLabelEl = document.getElementById('topbarActiveMenuLabel');
       if (topbarLabelEl) topbarLabelEl.innerText = menuLabels[menuId] || 'Beranda';
@@ -8994,20 +9127,22 @@
         }
       }
 
-      // Perbarui status aktif Bar Navigasi Bawah HP
+      // Perbarui status aktif Bar Navigasi Bawah HP (tetap pertahankan hidden sebelum login)
       const bnavItems = ['beranda', 'dashboard', 'wali', 'siswa'];
       bnavItems.forEach(function (m) {
         const btn = document.getElementById('bnav-' + m);
         if (btn) {
+          const shouldHideBnav = (authOnlyMenus.indexOf(m) !== -1 && !isLogged);
+          const dispCls = shouldHideBnav ? 'hidden' : 'flex';
           const svg = btn.querySelector('svg');
           if (m === menuId) {
-            btn.className = 'bnav-item is-bnav-active flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-bold text-cyan-400 transition-colors';
+            btn.className = 'bnav-item is-bnav-active ' + dispCls + ' flex-col items-center justify-center flex-1 py-1 text-[10px] font-bold text-cyan-400 transition-colors';
             if (svg) {
               svg.classList.remove('text-slate-400', 'text-rose-400', 'text-amber-300');
               svg.classList.add('text-cyan-400', 'drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]');
             }
           } else {
-            btn.className = 'bnav-item flex flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors';
+            btn.className = 'bnav-item ' + dispCls + ' flex-col items-center justify-center flex-1 py-1 text-[10px] font-medium text-slate-400 hover:text-cyan-200 transition-colors';
             if (svg) {
               svg.classList.remove('text-cyan-400', 'drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]', 'text-rose-400', 'text-amber-300');
               svg.classList.add('text-slate-400');
@@ -9072,6 +9207,8 @@
         initAndRenderRaporMenu();
       } else if (menuId === 'mundur') {
         initMundurMenu();
+      } else if (menuId === 'pengaturan') {
+        refreshPengaturanAdminSummary();
       }
     }
 
@@ -9240,37 +9377,51 @@
         if (heroPhotoWrap) heroPhotoWrap.classList.add('hidden');
       }
 
-      // Pengaturan Visibilitas Menu (Public: Beranda, Dashboard, Wali, Siswa; Auth: Absensi, Izin, Penanganan, Kebutuhan, Rapor, Mundur)
-      const authMenus = ['absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor', 'mundur'];
+      // Pengaturan Visibilitas Menu (Sebelum Login: Hanya Beranda & Dashboard; Setelah Login: Semua Menu Operasional; Admin: +Menu Pengaturan)
+      const authMenus = ['wali', 'siswa', 'absensi', 'izin', 'penanganan', 'kebutuhan', 'rapor', 'mundur'];
       authMenus.forEach(function (m) {
         const dBtn = document.getElementById('nav-' + m);
         const mBtn = document.getElementById('mobnav-' + m);
+        const bBtn = document.getElementById('bnav-' + m);
         if (dBtn) {
-          if (isLogged) {
-            dBtn.classList.remove('hidden');
-          } else {
-            dBtn.classList.add('hidden');
-          }
+          dBtn.classList.toggle('hidden', !isLogged);
+          dBtn.classList.toggle('flex', isLogged);
         }
         if (mBtn) {
-          if (isLogged) {
-            mBtn.classList.remove('hidden');
-          } else {
-            mBtn.classList.add('hidden');
-          }
+          mBtn.classList.toggle('hidden', !isLogged);
+          mBtn.classList.toggle('flex', isLogged);
+        }
+        if (bBtn) {
+          bBtn.classList.toggle('hidden', !isLogged);
+          bBtn.classList.toggle('flex', isLogged);
         }
       });
 
+      const authSecTitle = document.getElementById('sidebarAuthSectionTitle');
+      if (authSecTitle) authSecTitle.classList.toggle('hidden', !isLogged);
+
+      // Menu Pengaturan Sistem Terpadu (Khusus Akun Admin di Sidebar & Mobile Drawer)
+      const navPengaturan = document.getElementById('nav-pengaturan');
+      const mobNavPengaturan = document.getElementById('mobnav-pengaturan');
+      if (navPengaturan) {
+        navPengaturan.classList.toggle('hidden', !isAdmin);
+        navPengaturan.classList.toggle('flex', isAdmin);
+      }
+      if (mobNavPengaturan) {
+        mobNavPengaturan.classList.toggle('hidden', !isAdmin);
+        mobNavPengaturan.classList.toggle('flex', isAdmin);
+      }
+
+      // Pintasan modul pasca-login di Beranda (hanya tampil setelah login agar selaras)
+      const btnHeroSiswa = document.getElementById('btnHeroDirektoriSiswa');
+      if (btnHeroSiswa) btnHeroSiswa.classList.toggle('hidden', !isLogged);
+      const quickCardsWrap = document.getElementById('berandaQuickCardsWrap');
+      if (quickCardsWrap) {
+        quickCardsWrap.classList.toggle('hidden', !isLogged);
+        quickCardsWrap.classList.toggle('grid', isLogged);
+      }
+
       // Tampilkan tombol aksi sesuai role
-      toggleBtn('btnSettingsAdmin', isAdmin);
-      toggleBtn('btnThemeAdmin', isAdmin);
-      toggleBtn('btnThemeAdminHeader', isAdmin);
-      toggleBtn('btnNotifAdmin', isAdmin);
-      toggleBtn('btnNotifAdminHeader', isAdmin);
-      toggleBtn('nav-tema-admin', isAdmin);
-      toggleBtn('nav-notif-admin', isAdmin);
-      toggleBtn('mobnav-tema-admin', isAdmin);
-      toggleBtn('mobnav-notif-admin', isAdmin);
       toggleBtn('btnQuickChangeBanner', isAdmin);
       toggleBtn('btnKelolaUserAdmin', isAdmin);
       toggleBtn('btnTambahWali', isAdmin);
@@ -9283,6 +9434,8 @@
       toggleBtn('btnCatatAsesmen', isAdmin || isAsuh || isAsrama);
       toggleBtn('btnTambahKebutuhan', isAdmin || isAsrama);
       toggleBtn('btnCatatSiswaMundur', isAdmin || isAsuh || isAsrama);
+
+      if (isAdmin) refreshPengaturanAdminSummary();
 
       // Rekap Kolom Daftar Lengkap Shift (Hanya Ditampilkan Setelah Login)
       const rekapWrap = document.getElementById('rekapJadwalShiftWrapper');
@@ -15741,6 +15894,7 @@
           raporPendingUploads.footer = '';
           invalidateLocalCache('initialData');
           closeModalRaporSettings();
+          if (typeof refreshPengaturanAdminSummary === 'function') refreshPengaturanAdminSummary();
           showToast('Pengaturan kop/header, logo, watermark & footer rapor berhasil disimpan!', 'success');
 
           // Jika modal pratinjau rapor sedang terbuka, perbarui tampilannya seketika
@@ -17069,6 +17223,7 @@
         appState.settings.SISTEM_TEMA = themeId;
       }
       renderThemeOptions();
+      if (typeof refreshPengaturanAdminSummary === 'function') refreshPengaturanAdminSummary();
 
       if (saveToServer && appState.currentUser && (appState.currentUser.role || '').toLowerCase() === 'admin') {
         invalidateLocalCache('initialData');
@@ -17099,6 +17254,7 @@
         return;
       }
       renderThemeOptions();
+      if (typeof refreshPengaturanAdminSummary === 'function') refreshPengaturanAdminSummary();
       const modal = document.getElementById('modalPengaturanTema');
       if (modal) modal.classList.remove('hidden');
     }
@@ -17564,6 +17720,7 @@
           invalidateLocalCache('initialData');
           try { sessionStorage.removeItem('esiwali_notif_seen_open'); } catch (e) { }
           closeModalNotifAdmin();
+          if (typeof refreshPengaturanAdminSummary === 'function') refreshPengaturanAdminSummary();
           const sched = isWithinNotifSchedule(payload);
           if (payload.NOTIF_AKTIF !== 'YA') {
             showToast('Notifikasi ucapan dinonaktifkan.', 'info');
@@ -19743,6 +19900,7 @@
         if (res && res.success) {
           appState.settings = Object.assign(appState.settings, data);
           syncSettingsToUI();
+          if (typeof refreshPengaturanAdminSummary === 'function') refreshPengaturanAdminSummary();
           closeModalSettings();
           showToast(res.message, 'success');
         } else {
