@@ -15688,7 +15688,9 @@
         }
         subRowNum++;
         const entry = nilaiMap[r.id];
-        const pred = (entry && entry.predikat) ? entry.predikat : '-';
+        const skorNum = (entry && entry.skor !== undefined && entry.skor !== '' && entry.skor !== null) ? Number(entry.skor) : NaN;
+        const nilaiDisplay = (!isNaN(skorNum) && skorNum >= 1 && skorNum <= 100) ? String(skorNum) : '-';
+        const pred = (entry && entry.predikat) ? entry.predikat : ((!isNaN(skorNum) && skorNum >= 1) ? getRaporPredikatFromScore(skorNum) : '-');
         const desc = (entry && entry.deskripsi) ? entry.deskripsi : (pred !== '-' ? generateDeskripsiRaporById(r.id, pred) : 'Belum dinilai.');
 
         rowsHtml += '<tr>' +
@@ -15697,7 +15699,7 @@
           '<div>' + escapeNotifHtml(r.det) + '</div>' +
           '<div style="font-size:7.5pt; color:#64748B; margin-top:2px;">[' + escapeNotifHtml(r.id) + ']</div>' +
           '</td>' +
-          '<td style="text-align:center; font-weight:700; width:10%;">' + escapeNotifHtml(pred) + '</td>' +
+          '<td style="text-align:center; font-weight:700; width:10%;">' + escapeNotifHtml(nilaiDisplay) + '</td>' +
           '<td style="text-align:justify; width:51%;">' + escapeNotifHtml(desc) + '</td>' +
           '</tr>';
       });
@@ -15787,7 +15789,7 @@
         '<tr style="background-color:#F8FAFC;">' +
         '<th style="text-align:center; width:6%;">No</th>' +
         '<th style="text-align:center; width:33%;">Indikator</th>' +
-        '<th style="text-align:center; width:10%;">Predikat</th>' +
+        '<th style="text-align:center; width:10%;">Nilai</th>' +
         '<th style="text-align:center; width:51%;">Deskripsi</th>' +
         '</tr>' +
         '</thead>' +
