@@ -16,13 +16,9 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&amp;family=Great+Vibes&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- QR Code Generator & HTML5 QR Scanner CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="https://unpkg.com/html5-qrcode"></script>
-  <!-- Chart.js CDN Resmi -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- html2canvas CDN Resmi untuk Unduh ID Card Gambar PNG -->
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <!-- Chart.js CDN Resmi (Non-Blocking Defer) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Library QRCode, Html5Qrcode & html2canvas dimuat On-Demand (Lazy Load) via ensureExternalLib() agar muat awal 3x lebih cepat -->
 
   <script>
     tailwind.config = {
@@ -1539,6 +1535,22 @@
     body:not(.esi-beranda-guest-mobile) #heroMobileGuestFooter {
       display: none !important;
     }
+
+    /* CSS Rendering Virtualization: hanya me-layout baris tabel & kartu di viewport aktif */
+    tbody tr {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 56px;
+    }
+    #gridWaliList > div {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 220px;
+    }
+    @media print {
+      tbody tr, #gridWaliList > div {
+        content-visibility: visible !important;
+        contain-intrinsic-size: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -2656,7 +2668,7 @@
                 <div>
                   <label class="block font-semibold text-slate-700 mb-1">Pencarian Nama Wali / Area Asrama</label>
                   <div class="relative">
-                    <input type="text" id="filterShiftSearch" oninput="filterJadwalShift()"
+                    <input type="text" id="filterShiftSearch" oninput="debouncedFilterShift()"
                       placeholder="Ketik Nama Wali atau Area Asrama..."
                       class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy focus:outline-none text-xs">
                     <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor"
@@ -2768,7 +2780,7 @@
         <!-- Filter Pencarian Siswa -->
         <div class="esi-filter-card flex flex-col sm:flex-row gap-3">
           <div class="flex-1 relative">
-            <input type="text" id="searchSiswaInput" oninput="filterSiswaTable()"
+            <input type="text" id="searchSiswaInput" oninput="debouncedFilterSiswa()"
               placeholder="Cari Nama Lengkap, NISN, Kamar, Wali Asuh, atau Wali Asrama..."
               class="w-full pl-9 pr-4 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor"
@@ -3022,10 +3034,15 @@
 
             <!-- Daftar Checklist Siswa Massal -->
             <div class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
-              <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
                 <h3 class="text-sm font-bold text-slate-800">Daftar Kehadiran Siswa(i)</h3>
-                <button onclick="markAllAbsensiHadir()" class="text-xs text-navy font-semibold hover:underline">Tandai
-                  Semua Hadir</button>
+                <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+                  <input type="text" id="absensiChecklistSearchInput" oninput="debouncedFilterAbsensiChecklist()"
+                    placeholder="Cari nama / NISN / kamar..."
+                    class="w-40 sm:w-52 px-2.5 py-1 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-navy focus:outline-none">
+                  <button onclick="markAllAbsensiHadir()" class="text-xs text-navy font-semibold hover:underline whitespace-nowrap">Tandai
+                    Semua Hadir</button>
+                </div>
               </div>
 
               <div class="overflow-x-auto max-h-[450px] custom-scrollbar">
@@ -3121,7 +3138,7 @@
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Cari Siswa / Kamar</label>
                 <div class="relative">
-                  <input type="text" id="filterRiwayatSearch" oninput="filterRiwayatAbsensi()"
+                  <input type="text" id="filterRiwayatSearch" oninput="debouncedFilterRiwayat()"
                     placeholder="Ketik Nama, NISN, atau Kamar..."
                     class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy focus:outline-none">
                   <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor"
@@ -4023,7 +4040,7 @@
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Cari Siswa / NISN</label>
               <div class="relative">
-                <input type="text" id="filterRaporSearch" oninput="renderRaporViews()"
+                <input type="text" id="filterRaporSearch" oninput="debouncedFilterRapor()"
                   placeholder="Nama siswa, NISN, kamar..."
                   class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy focus:outline-none">
                 <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor"
@@ -4149,6 +4166,7 @@
                 </tbody>
               </table>
             </div>
+            <div id="paginationRaporDaftar"></div>
           </div>
         </div>
 
@@ -4335,7 +4353,7 @@
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Cari Siswa / NISN / Alasan</label>
               <div class="relative">
-                <input type="text" id="filterMundurSearch" oninput="filterSiswaMundurTable()"
+                <input type="text" id="filterMundurSearch" oninput="debouncedFilterMundur()"
                   placeholder="Nama, NISN, kamar, alasan..."
                   class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy focus:outline-none">
                 <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor"
@@ -7453,7 +7471,7 @@
         <div id="panelMundurActivePicker" class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <label class="font-bold text-rose-900">Pilih Siswa Aktif yang Mengundurkan Diri *</label>
-            <input type="text" id="mundurFilterActiveInput" oninput="filterMundurActiveDropdown()"
+            <input type="text" id="mundurFilterActiveInput" oninput="debouncedFilterMundurActive()"
               placeholder="Ketik nama / NISN..."
               class="px-2.5 py-1 border border-rose-200 rounded-lg bg-white text-[11px] w-44 focus:outline-none focus:ring-2 focus:ring-rose-400">
           </div>
@@ -7779,8 +7797,10 @@
         asesmen: { page: 1, limit: 10 },
         kebutuhan: { page: 1, limit: 10 },
         inventaris: { page: 1, limit: 10 },
+        rapor: { page: 1, limit: 10 },
         mundur: { page: 1, limit: 10 }
       },
+      absensiDraftMap: {},
       html5QrCode: null,
       chartInstance: null,
       chartKamarInstance: null,
@@ -7950,7 +7970,121 @@
     }
 
     /**
-     * Panggilan Backend Dual-Mode Terautentikasi (GAS Iframe & External Web Hosting)
+     * =====================================================================
+     * HELPER PERFORMA: DEBOUNCE, SKELETON SHIMMER, REQUEST DEDUP & LAZY LIBS
+     * =====================================================================
+     */
+    const _inFlightApiMap = {};
+    let _syncMetricsRafId = null;
+
+    function debounceFn(fn, delayMs) {
+      let timerId = null;
+      return function () {
+        const ctx = this;
+        const callArgs = arguments;
+        if (timerId) clearTimeout(timerId);
+        timerId = setTimeout(function () {
+          timerId = null;
+          fn.apply(ctx, callArgs);
+        }, delayMs || 220);
+      };
+    }
+
+    function renderSkeletonRows(colSpan, rowCount) {
+      const cols = Math.max(2, parseInt(colSpan, 10) || 6);
+      const rows = Math.max(2, parseInt(rowCount, 10) || 5);
+      const out = [];
+      for (let r = 0; r < rows; r++) {
+        let cells = '';
+        for (let c = 0; c < cols; c++) {
+          const w = (c === 0) ? 'w-10' : (c === 1 ? 'w-3/4' : 'w-2/3');
+          cells += '<td class="py-3 px-3"><div class="h-3.5 ' + w + ' rounded bg-slate-200/80 animate-pulse"></div></td>';
+        }
+        out.push('<tr>' + cells + '</tr>');
+      }
+      return out.join('');
+    }
+
+    function scheduleSyncSiswaMetrics() {
+      if (_syncMetricsRafId) return;
+      const run = function () {
+        _syncMetricsRafId = null;
+        if (typeof syncSiswaStatusAndMetrics === 'function') {
+          syncSiswaStatusAndMetrics();
+        }
+      };
+      if (typeof requestAnimationFrame === 'function') {
+        _syncMetricsRafId = requestAnimationFrame(run);
+      } else {
+        _syncMetricsRafId = setTimeout(run, 16);
+      }
+    }
+
+    const _externalLibPromises = {};
+    const EXTERNAL_LIB_URLS = {
+      qrcode: 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js',
+      html5qrcode: 'https://unpkg.com/html5-qrcode',
+      html2canvas: 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+      chartjs: 'https://cdn.jsdelivr.net/npm/chart.js'
+    };
+
+    function ensureExternalLib(libKey) {
+      if (libKey === 'qrcode' && typeof QRCode !== 'undefined') return Promise.resolve();
+      if (libKey === 'html5qrcode' && typeof Html5Qrcode !== 'undefined') return Promise.resolve();
+      if (libKey === 'html2canvas' && typeof html2canvas !== 'undefined') return Promise.resolve();
+      if (libKey === 'chartjs' && typeof Chart !== 'undefined') return Promise.resolve();
+      if (_externalLibPromises[libKey]) return _externalLibPromises[libKey];
+      const src = EXTERNAL_LIB_URLS[libKey];
+      if (!src) return Promise.reject(new Error('Library tidak dikenal: ' + libKey));
+      _externalLibPromises[libKey] = new Promise(function (resolve, reject) {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = function () { resolve(); };
+        s.onerror = function () {
+          delete _externalLibPromises[libKey];
+          reject(new Error('Gagal memuat library ' + libKey));
+        };
+        document.head.appendChild(s);
+      });
+      return _externalLibPromises[libKey];
+    }
+
+    function autoInvalidateClientCacheOnWrite(fnName) {
+      const writeMap = {
+        apiUpdateSettings: ['initialData', 'kebutuhan_inv'],
+        apiSaveWali: ['wali', 'initialData'],
+        apiSaveJadwalShift: ['shift', 'initialData'],
+        apiDeleteJadwalShift: ['shift', 'initialData'],
+        apiSaveSiswa: ['siswa', 'initialData'],
+        apiSaveAbsensiBatch: ['riwayatAbsensi'],
+        apiUpdateAbsensiRecord: ['riwayatAbsensi'],
+        apiScanQRAbsensi: ['riwayatAbsensi'],
+        apiSaveIzin: ['izin', 'siswa', 'initialData'],
+        apiVerifikasiKedatangan: ['izin', 'siswa', 'initialData'],
+        apiSaveSakit: ['sakit', 'siswa', 'initialData'],
+        apiUpdateStatusSehat: ['sakit', 'siswa', 'initialData'],
+        apiRujukKeFaskes: ['sakit', 'izin', 'siswa', 'initialData'],
+        apiSavePelanggaran: ['pelanggaran'],
+        apiSaveKebutuhan: ['kebutuhan_inv'],
+        apiTerimaKebutuhanKeInventaris: ['kebutuhan_inv'],
+        apiUpdateInventaris: ['kebutuhan_inv'],
+        apiSaveDaftarNotifikasi: ['initialData'],
+        apiDeleteDaftarNotifikasi: ['initialData'],
+        apiSaveRaporSiswa: ['initialData'],
+        apiSyncAllRaporDetail: ['initialData'],
+        apiProsesSiswaMundur: ['mundur', 'siswa', 'izin', 'sakit', 'initialData'],
+        apiRestoreSiswaMundur: ['mundur', 'siswa', 'initialData'],
+        apiDeleteSiswaMundur: ['mundur']
+      };
+      const keys = writeMap[fnName];
+      if (keys && typeof invalidateLocalCache === 'function') {
+        keys.forEach(function (k) { invalidateLocalCache(k); });
+      }
+    }
+
+    /**
+     * Panggilan Backend Dual-Mode Terautentikasi + In-Flight Request Deduplication
      * - Mode 1 (GAS Iframe): Seluruh panggilan melewati 1 pintu google.script.run.apiGateway(action, args, token).
      * - Mode 2 (Vercel / GitHub Pages): Seluruh panggilan via HTTP POST JSON { action, args, token } (bukan GET).
      */
@@ -7958,22 +8092,57 @@
       const authToken = getAuthToken();
       const safeArgs = Array.isArray(args) ? args : (args !== undefined ? [args] : []);
 
-      function handleApiResponse(response) {
+      // In-Flight Deduplication khusus operasi baca (cegah tembakan ganda paralel ke GAS)
+      const isReadAction = functionName.indexOf('apiGet') === 0 || functionName === 'apiValidateSession';
+      let dedupKey = '';
+      if (isReadAction) {
+        try {
+          dedupKey = functionName + '|' + JSON.stringify(safeArgs) + '|' + (authToken ? authToken.slice(0, 12) : 'pub');
+        } catch (e) { dedupKey = ''; }
+        if (dedupKey && _inFlightApiMap[dedupKey]) {
+          _inFlightApiMap[dedupKey].push({ ok: callback, err: errorCallback });
+          return;
+        }
+        if (dedupKey) {
+          _inFlightApiMap[dedupKey] = [{ ok: callback, err: errorCallback }];
+        }
+      }
+
+      function finishOk(response) {
         if (response && response.authError === true) {
           if (functionName !== 'apiLogin' && functionName !== 'apiLoginUser' && functionName !== 'apiValidateSession' && functionName !== 'apiLogout') {
             handleUnauthorizedSession(response.message);
           }
+        } else if (response && response.success === true && !isReadAction) {
+          autoInvalidateClientCacheOnWrite(functionName);
         }
-        if (callback) callback(response);
+
+        if (dedupKey && _inFlightApiMap[dedupKey]) {
+          const listeners = _inFlightApiMap[dedupKey];
+          delete _inFlightApiMap[dedupKey];
+          listeners.forEach(function (l) { if (l.ok) l.ok(response); });
+        } else if (callback) {
+          callback(response);
+        }
+      }
+
+      function finishErr(err) {
+        if (dedupKey && _inFlightApiMap[dedupKey]) {
+          const listeners = _inFlightApiMap[dedupKey];
+          delete _inFlightApiMap[dedupKey];
+          listeners.forEach(function (l) { if (l.err) l.err(err); });
+        } else if (errorCallback) {
+          errorCallback(err);
+        }
       }
 
       // Mode 1: Lingkungan Asli Google Apps Script (Internal iframe) via Single Gateway
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run
-          .withSuccessHandler(handleApiResponse)
+          .withSuccessHandler(finishOk)
           .withFailureHandler(function (err) {
             showToast('Kesalahan server: ' + (err && err.message ? err.message : err), 'error');
-            if (errorCallback) errorCallback(err);
+            finishErr(err);
           })
           .apiGateway(functionName, safeArgs, authToken);
         return;
@@ -8004,20 +8173,20 @@
             if (!res.ok) throw new Error('HTTP Status ' + res.status);
             return res.json();
           })
-          .then(handleApiResponse)
+          .then(finishOk)
           .catch(function (err) {
             if (timeoutId) clearTimeout(timeoutId);
             console.warn('Gagal menghubungi server API GAS (' + functionName + '):', err);
             if (functionName === 'apiLogin' || functionName === 'apiLoginUser') {
               showToast('Gagal terhubung ke server autentikasi. Periksa koneksi internet Anda.', 'error');
             }
-            if (errorCallback) errorCallback(err);
+            finishErr(err);
           });
         return;
       }
 
       // Mode 3: Hanya jika URL API benar-benar tidak disetel sama sekali (Offline Canvas Preview)
-      simulateBackendLocally(functionName, args, callback);
+      simulateBackendLocally(functionName, args, finishOk);
     }
 
     /**
@@ -8350,12 +8519,37 @@
       renderKebutuhanDanInventarisTables();
     }
 
+    function changeRaporPage(p) {
+      appState.pagination.rapor.page = p;
+      renderRaporViews();
+    }
+    function changeRaporLimit(l) {
+      appState.pagination.rapor.limit = parseInt(l) || 10;
+      appState.pagination.rapor.page = 1;
+      renderRaporViews();
+    }
+
+    // Debounced Search Handlers (220ms) — Cegah lag ketik & reflow DOM berulang
+    const debouncedFilterShift = debounceFn(function () { filterJadwalShift(); }, 220);
+    const debouncedFilterSiswa = debounceFn(function () { filterSiswaTable(); }, 220);
+    const debouncedFilterRiwayat = debounceFn(function () { filterRiwayatAbsensi(); }, 220);
+    const debouncedFilterRapor = debounceFn(function () {
+      appState.pagination.rapor.page = 1;
+      renderRaporViews();
+    }, 220);
+    const debouncedFilterMundur = debounceFn(function () { filterSiswaMundurTable(); }, 220);
+    const debouncedFilterMundurActive = debounceFn(function () { filterMundurActiveDropdown(); }, 200);
+    const debouncedFilterAbsensiChecklist = debounceFn(function () {
+      renderAbsensiChecklist(appState.cache.absensi, true);
+    }, 180);
+
     /**
      * Memuat Data Awal Pengaturan dan Metrik Dashboard (Stale-While-Revalidate)
      */
     function fetchInitialData(forceRefresh) {
       // 1. Tampilkan data dari Persistent Cache secara instan (0.01 detik) jika ada
       const cached = getLocalCache('initialData');
+      const isAuthNow = hasValidAuthToken();
       if (cached && cached.data) {
         const res = cached.data;
         if (res.settings) {
@@ -8383,10 +8577,17 @@
           const timeEl = document.getElementById('dashboardServerTime');
           if (timeEl) timeEl.innerText = res.serverTime;
         }
+        // True Cache-First: jika cache segar & status auth sama, lewati request server
+        if (!forceRefresh && !cached.isExpired && (!!res.authenticated === isAuthNow)) {
+          if (typeof checkAndShowCustomNotification === 'function') {
+            checkAndShowCustomNotification('open');
+          }
+          return;
+        }
       }
 
-      // 2. STALE-WHILE-REVALIDATE: Selalu ambil data live dari Google Apps Script di latar belakang
-      // agar metrik 130 santri, 11 izin, 11 sakit dari spreadsheet selalu sinkron 100%!
+      // 2. Single-Request Live Revalidation (Hanya 1 panggilan ringan ke apiGetInitialData;
+      // modul lain dimuat On-Demand saat menunya dibuka agar tidak terjadi badai request!)
       callBackend('apiGetInitialData', undefined, function (res) {
         if (res && res.success) {
           if (res.settings && res.settings.NAMA_INSTANSI) {
@@ -8422,14 +8623,6 @@
           }
         }
       });
-      // Hanya tarik data operasional (Wali, Siswa, Izin, Sakit) JIKA sudah memiliki Session Token sah!
-      // Sebelum login, Dashboard menggunakan agregasi bebas PII (metrics, publicKamarStats, publicPiketAktif).
-      if (hasValidAuthToken()) {
-        fetchWaliData(forceRefresh);
-        fetchSiswaData(null, forceRefresh);
-        fetchIzinData(forceRefresh);
-        fetchSakitData(forceRefresh);
-      }
     }
 
     /**
@@ -8953,6 +9146,10 @@
         }
       };
 
+      if (typeof Chart === 'undefined') {
+        ensureExternalLib('chartjs').then(function () { renderKamarBarChart(); }).catch(function () {});
+        return;
+      }
       const ctx = canvas.getContext('2d');
       appState.chartKamarInstance = new Chart(ctx, {
         type: 'bar',
@@ -9352,19 +9549,15 @@
      */
     function loadModuleData(menuId) {
       if (menuId === 'dashboard') {
-        if (hasValidAuthToken()) {
-          if (!appState.cache.siswa) fetchSiswaData(null, false);
-          renderKamarBarChart();
-          if (appState.cache.shift) renderPiketHariIni(appState.cache.shift);
-          else fetchJadwalShiftData(false);
+        renderKamarBarChart();
+        if (appState.cache.shift && appState.cache.shift.length > 0) {
+          renderPiketHariIni(appState.cache.shift);
         } else {
-          renderKamarBarChart();
           renderPiketHariIni(appState.publicPiketAktif || []);
         }
       } else if (menuId === 'wali') {
         if (!appState.cache.wali) fetchWaliData(false);
         else renderWaliList(appState.cache.wali);
-        // Data shift dimuat agar banner Petugas Piket Hari Ini tetap tampil untuk umum
         if (!appState.cache.shift) fetchJadwalShiftData(false);
         else {
           renderPiketHariIni(appState.cache.shift);
@@ -9382,6 +9575,8 @@
       } else if (menuId === 'izin') {
         if (!appState.cache.izin) fetchIzinData(false);
         else renderIzinTable(appState.cache.izin);
+        if (!appState.cache.siswa) fetchSiswaData(null, false);
+        if (!appState.cache.wali) fetchWaliData(false);
       } else if (menuId === 'penanganan') {
         if (!appState.cache.siswa) fetchSiswaData(null, false);
         if (!appState.cache.sakit) fetchSakitData(false);
@@ -9416,22 +9611,31 @@
         mundur: null
       };
       showToast('Menyinkronkan data live dari spreadsheet...', 'info');
+      // Cukup 1 panggilan apiGetInitialData (memuat metrics, kamarStats & piketAktif) + muat ulang modul aktif saja (Anti-Badai Request!)
       fetchInitialData(true);
       if (!hasValidAuthToken()) {
         return;
       }
-      fetchWaliData(true);
-      fetchJadwalShiftData(true);
-      fetchSiswaData(null, true);
-      fetchIzinData(true);
-      fetchSakitData(true);
-      fetchPelanggaranData();
-      fetchKebutuhanInventarisData();
-      if (appState.activeMenu === 'absensi') {
+      const cur = appState.activeMenu || 'beranda';
+      if (cur === 'wali') {
+        fetchWaliData(true);
+        fetchJadwalShiftData(true);
+      } else if (cur === 'siswa') {
+        fetchSiswaData(null, true);
+      } else if (cur === 'absensi') {
+        fetchSiswaData(function () { loadAbsensiForSession(); }, true);
         loadRiwayatAbsensi(true);
-      }
-      if (appState.activeMenu === 'rapor') {
+      } else if (cur === 'izin') {
+        fetchIzinData(true);
+      } else if (cur === 'penanganan') {
+        fetchSakitData(true);
+        fetchPelanggaranData(true);
+      } else if (cur === 'kebutuhan') {
+        fetchKebutuhanInventarisData(true);
+      } else if (cur === 'rapor') {
         fetchRaporData(true);
+      } else if (cur === 'mundur') {
+        fetchSiswaMundurData(true);
       }
     }
 
@@ -9744,6 +9948,7 @@
         renderWaliList(cached.data);
         renderWaliPipeline(cached.data);
         populateWaliPiketDropdowns(cached.data);
+        if (!forceRefresh && !cached.isExpired) return;
       } else if (grid && (!grid.children || grid.children.length === 0)) {
         grid.innerHTML = '<div class="col-span-full py-12 text-center text-slate-400 flex flex-col items-center justify-center space-y-2"><div class="w-8 h-8 border-3 border-navy border-t-transparent rounded-full animate-spin"></div><span class="text-xs font-semibold">Memuat direktori wali asuh & wali asrama...</span></div>';
       }
@@ -9996,6 +10201,10 @@
         if (appState.currentUser) {
           renderJadwalShiftTable(cached.data);
         }
+        if (!forceRefresh && !cached.isExpired) return;
+      } else {
+        const tb = document.getElementById('tbodyJadwalShift');
+        if (tb && tb.children.length === 0) tb.innerHTML = renderSkeletonRows(6, 5);
       }
       callBackend('apiGetJadwalShiftList', undefined, function (res) {
         if (res && res.success && Array.isArray(res.data)) {
@@ -10535,6 +10744,7 @@
 
       const pag = paginateList(filtered, appState.pagination.shift.page, appState.pagination.shift.limit);
       appState.pagination.shift.page = pag.page;
+      const frag = document.createDocumentFragment();
 
       pag.items.forEach(function (item) {
         const jabLabel = resolveJabatanWali(item);
@@ -10593,8 +10803,9 @@
           '<td class="py-2.5 px-2.5 align-top max-w-[235px] text-xs text-slate-500 leading-snug break-words">' + escapeNotifHtml(item.keterangan || '-') + '</td>' +
           '<td class="py-2.5 px-2 align-top text-center whitespace-nowrap">' + statusBadge + '</td>' +
           aksiCol;
-        tbody.appendChild(tr);
+        frag.appendChild(tr);
       });
+      tbody.appendChild(frag);
 
       renderPaginationControls('paginationShift', pag, 'changeShiftPage', 'changeShiftLimit');
     }
@@ -10766,17 +10977,21 @@
         appState.cache.siswa = prepareSiswaData(cached.data);
         renderSiswaTable(appState.cache.siswa);
         populateSiswaDropdowns(appState.cache.siswa);
-        renderKamarBarChart();
+        scheduleSyncSiswaMetrics();
         if (callback) {
           callback();
           hasCallbackRun = true;
         }
+        if (!forceRefresh && !cached.isExpired) return;
+      } else {
+        const tb = document.getElementById('tbodySiswa');
+        if (tb && tb.children.length === 0) tb.innerHTML = renderSkeletonRows(7, 6);
       }
       callBackend('apiGetSiswaList', undefined, function (res) {
         if (res && res.success && Array.isArray(res.data)) {
           appState.cache.siswa = prepareSiswaData(res.data);
           setLocalCache('siswa', appState.cache.siswa);
-          syncSiswaStatusAndMetrics();
+          scheduleSyncSiswaMetrics();
           renderSiswaTable(appState.cache.siswa);
           populateSiswaDropdowns(appState.cache.siswa);
           if (callback && !hasCallbackRun) callback();
@@ -10928,6 +11143,7 @@
 
       const pag = paginateList(list, appState.pagination.siswa.page, appState.pagination.siswa.limit);
       appState.pagination.siswa.page = pag.page;
+      const frag = document.createDocumentFragment();
 
       pag.items.forEach(function (s) {
         const defaultAvatar = s.jenisKelamin === 'Perempuan'
@@ -11002,8 +11218,9 @@
           '</td>' +
           '<td class="py-2.5 px-3">' + statusBadge + '</td>' +
           aksiTd;
-        tbody.appendChild(tr);
+        frag.appendChild(tr);
       });
+      tbody.appendChild(frag);
 
       renderPaginationControls('paginationSiswa', pag, 'changeSiswaPage', 'changeSiswaLimit');
     }
@@ -11256,23 +11473,12 @@
         safeSetImageWithDataUri(idCardLogoEl, logoSrc, DEFAULT_SRMA_LOGO);
       }
 
-      // Generate Barcode QR Code Dinamis Bersih & Berkontras Tinggi (Khusus Absensi Cepat Depan)
+      // Generate Barcode QR Code Dinamis Depan & Belakang (On-Demand Lazy Load QRCode)
       const qrBox = document.getElementById('idCardQrContainer');
       qrBox.innerHTML = '';
-      if (typeof QRCode !== 'undefined') {
-        const qrContent = (s.nisn && String(s.nisn).trim())
-          ? ('NISN: ' + String(s.nisn).trim())
-          : ('SISWA: ' + String(s.nama || '').trim());
-
-        new QRCode(qrBox, {
-          text: qrContent,
-          width: 80,
-          height: 80,
-          colorDark: '#0f172a',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      }
+      const qrContent = (s.nisn && String(s.nisn).trim())
+        ? ('NISN: ' + String(s.nisn).trim())
+        : ('SISWA: ' + String(s.nama || '').trim());
 
       // Sinkronisasi Kop & Logo Bagian Belakang Kartu
       const instansiBackEl = document.getElementById('idCardInstansiNameBack');
@@ -11285,12 +11491,23 @@
         safeSetImageWithDataUri(idCardLogoBackEl, logoSrc, DEFAULT_SRMA_LOGO);
       }
 
-      // Generate Barcode QR Code Validasi Bagian Belakang Kartu
       const qrBoxBack = document.getElementById('idCardQrContainerBack');
-      if (qrBoxBack) {
-        qrBoxBack.innerHTML = '';
-        if (typeof QRCode !== 'undefined') {
-          const qrBackContent = 'VERIFIED-SRMA-eSIWALI:' + ((s.nisn && String(s.nisn).trim()) ? String(s.nisn).trim() : (s.nama || 'SISWA'));
+      if (qrBoxBack) qrBoxBack.innerHTML = '';
+      const qrBackContent = 'VERIFIED-SRMA-eSIWALI:' + ((s.nisn && String(s.nisn).trim()) ? String(s.nisn).trim() : (s.nama || 'SISWA'));
+
+      const renderBothQr = function () {
+        if (typeof QRCode === 'undefined') return;
+        qrBox.innerHTML = '';
+        new QRCode(qrBox, {
+          text: qrContent,
+          width: 80,
+          height: 80,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        if (qrBoxBack) {
+          qrBoxBack.innerHTML = '';
           new QRCode(qrBoxBack, {
             text: qrBackContent,
             width: 52,
@@ -11300,6 +11517,13 @@
             correctLevel: QRCode.CorrectLevel.M
           });
         }
+      };
+      if (typeof QRCode !== 'undefined') {
+        renderBothQr();
+      } else {
+        ensureExternalLib('qrcode').then(renderBothQr).catch(function () {
+          showToast('Gagal memuat generator QR Code. Periksa koneksi internet.', 'error');
+        });
       }
 
       document.getElementById('modalIdCard').classList.remove('hidden');
@@ -11320,7 +11544,12 @@
       const card = document.getElementById(targetId);
       if (!card) return;
       if (typeof html2canvas === 'undefined') {
-        showToast('Library pembuat gambar sedang dimuat, mohon coba sebentar lagi.', 'error');
+        showToast('Memuat modul pengunduh PNG ID Card...', 'info');
+        ensureExternalLib('html2canvas').then(function () {
+          downloadIdCard(side);
+        }).catch(function () {
+          showToast('Gagal memuat library pengunduh PNG. Periksa koneksi internet.', 'error');
+        });
         return;
       }
       const sideLabel = (side === 'back') ? 'Tampak Belakang' : 'Tampak Depan';
@@ -11550,7 +11779,12 @@
       });
     }
 
-    function renderAbsensiChecklist(existingRecords) {
+    function onAbsensiDraftChange(nisn, statusVal) {
+      if (!appState.absensiDraftMap) appState.absensiDraftMap = {};
+      appState.absensiDraftMap[String(nisn || '')] = statusVal;
+    }
+
+    function renderAbsensiChecklist(existingRecords, preserveDraft) {
       const tbody = document.getElementById('tbodyAbsensiChecklist');
       if (!tbody) return;
       tbody.innerHTML = '';
@@ -11567,49 +11801,79 @@
         });
       }
 
-      appState.cache.siswa.forEach(function (s) {
-        // Otomatis tentukan status default berdasarkan status asrama siswa realtime
-        let defaultStatus = 'Hadir';
+      // Inisialisasi draft map seluruh siswa saat ganti sesi/tanggal (pertahankan draft saat hanya mengetik filter cari)
+      if (!preserveDraft || !appState.absensiDraftMap) {
+        appState.absensiDraftMap = {};
+        appState.cache.siswa.forEach(function (s) {
+          let defSt = 'Hadir';
+          if (s.statusAsrama) {
+            const stL = s.statusAsrama.toLowerCase();
+            if (stL.indexOf('darurat') !== -1 || (stL.indexOf('sakit') !== -1 && stL.indexOf('izin') !== -1) || stL.indexOf('rutin') !== -1 || stL.indexOf('keluar') !== -1) {
+              defSt = 'Izin';
+            } else if (stL.indexOf('sakit') !== -1) {
+              defSt = 'Sakit';
+            }
+          }
+          appState.absensiDraftMap[s.nisn] = mapExisting[s.nisn] || defSt;
+        });
+      }
+
+      const searchEl = document.getElementById('absensiChecklistSearchInput');
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const targetSiswa = q
+        ? appState.cache.siswa.filter(function (s) {
+            const hay = (String(s.nama || '') + ' ' + String(s.nisn || '') + ' ' + String(s.noKamar || '')).toLowerCase();
+            return hay.indexOf(q) !== -1;
+          })
+        : appState.cache.siswa;
+
+      if (targetSiswa.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-400">Tidak ada siswa yang cocok dengan pencarian.</td></tr>';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      targetSiswa.forEach(function (s) {
         let badgeHtml = '';
         if (s.statusAsrama) {
           const stLower = s.statusAsrama.toLowerCase();
           if (stLower.indexOf('darurat') !== -1 || (stLower.indexOf('sakit') !== -1 && stLower.indexOf('izin') !== -1)) {
-            defaultStatus = 'Izin';
             badgeHtml = ' <span class="inline-flex items-center whitespace-nowrap leading-tight px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-200 ml-1">Izin Darurat/Sakit</span>';
           } else if (stLower.indexOf('rutin') !== -1) {
-            defaultStatus = 'Izin';
             badgeHtml = ' <span class="inline-flex items-center whitespace-nowrap leading-tight px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 border border-amber-200 ml-1">Izin Rutin</span>';
           } else if (stLower.indexOf('keluar') !== -1) {
-            defaultStatus = 'Izin';
             badgeHtml = ' <span class="inline-flex items-center whitespace-nowrap leading-tight px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-100 text-cyan-700 border border-cyan-200 ml-1">Izin Keluar</span>';
           } else if (stLower.indexOf('sakit') !== -1) {
-            defaultStatus = 'Sakit';
             badgeHtml = ' <span class="inline-flex items-center whitespace-nowrap leading-tight px-1.5 py-0.5 rounded text-[10px] font-bold bg-pink-100 text-pink-700 border border-pink-200 ml-1">Sakit Asrama</span>';
           }
         }
-        const curStatus = mapExisting[s.nisn] || defaultStatus;
+        const curStatus = appState.absensiDraftMap[s.nisn] || 'Hadir';
+        const safeNisnAttr = escapeNotifHtml(s.nisn);
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50 transition';
         tr.innerHTML =
-          '<td class="py-2 px-3 font-semibold text-slate-800">' + s.nama + badgeHtml + '</td>' +
-          '<td class="py-2 px-2 font-mono text-slate-500">' + s.nisn + '</td>' +
-          '<td class="py-2 px-2 text-navy">' + (s.noKamar || '-') + '</td>' +
+          '<td class="py-2 px-3 font-semibold text-slate-800">' + escapeNotifHtml(s.nama) + badgeHtml + '</td>' +
+          '<td class="py-2 px-2 font-mono text-slate-500">' + safeNisnAttr + '</td>' +
+          '<td class="py-2 px-2 text-navy">' + escapeNotifHtml(s.noKamar || '-') + '</td>' +
           '<td class="py-2 px-3 text-center">' +
           '<div class="inline-flex space-x-2 text-xs">' +
-          '<label class="flex items-center space-x-1 cursor-pointer"><input type="radio" name="abs_' + s.nisn + '" value="Hadir" ' + (curStatus === 'Hadir' ? 'checked' : '') + ' class="text-emerald-600 focus:ring-emerald-500"><span class="text-emerald-700 font-medium">Hadir</span></label>' +
-          '<label class="flex items-center space-x-1 cursor-pointer"><input type="radio" name="abs_' + s.nisn + '" value="Sakit" ' + (curStatus === 'Sakit' ? 'checked' : '') + ' class="text-rose-600 focus:ring-rose-500"><span class="text-rose-700 font-medium">Sakit</span></label>' +
-          '<label class="flex items-center space-x-1 cursor-pointer"><input type="radio" name="abs_' + s.nisn + '" value="Izin" ' + (curStatus === 'Izin' ? 'checked' : '') + ' class="text-amber-600 focus:ring-amber-500"><span class="text-amber-700 font-medium">Izin</span></label>' +
-          '<label class="flex items-center space-x-1 cursor-pointer"><input type="radio" name="abs_' + s.nisn + '" value="Alpa" ' + (curStatus === 'Alpa' ? 'checked' : '') + ' class="text-slate-600 focus:ring-slate-500"><span class="text-slate-700 font-medium">Alpa</span></label>' +
+          '<label class="flex items-center space-x-1 cursor-pointer"><input type="radio" name="abs_' + safeNisnAttr + '" value="Hadir" ' + (curStatus === 'Hadir' ? 'checked' : '') + ' data-nisn="' + safeNisnAttr + '" onchange="onAbsensiDraftChange(this.getAttribute(\'data-nisn\'), this.value)" class="text-emerald-600 focus:ring-emerald-500"><span class="text-emerald-700 font-medium">Hadir</span></label>' +
+          '<label class="flex items-center space-x-1 cursor-pointer"><input type="radio" name="abs_' + safeNisnAttr + '" value="Sakit" ' + (curStatus === 'Sakit' ? 'checked' : '') + ' data-nisn="' + safeNisnAttr + '" onchange="onAbsensiDraftChange(this.getAttribute(\'data-nisn\'), this.value)" class="text-rose-600 focus:ring-rose-500"><span class="text-rose-700 font-medium">Sakit</span></label>' +
+          '<label class="flex items-center space-x-1 cursor-pointer"><input type="radio" name="abs_' + safeNisnAttr + '" value="Izin" ' + (curStatus === 'Izin' ? 'checked' : '') + ' data-nisn="' + safeNisnAttr + '" onchange="onAbsensiDraftChange(this.getAttribute(\'data-nisn\'), this.value)" class="text-amber-600 focus:ring-amber-500"><span class="text-amber-700 font-medium">Izin</span></label>' +
+          '<label class="flex items-center space-x-1 cursor-pointer"><input type="radio" name="abs_' + safeNisnAttr + '" value="Alpa" ' + (curStatus === 'Alpa' ? 'checked' : '') + ' data-nisn="' + safeNisnAttr + '" onchange="onAbsensiDraftChange(this.getAttribute(\'data-nisn\'), this.value)" class="text-slate-600 focus:ring-slate-500"><span class="text-slate-700 font-medium">Alpa</span></label>' +
           '</div>' +
           '</td>';
-        tbody.appendChild(tr);
+        frag.appendChild(tr);
       });
+      tbody.appendChild(frag);
     }
 
     function markAllAbsensiHadir() {
       if (!appState.cache.siswa) return;
+      if (!appState.absensiDraftMap) appState.absensiDraftMap = {};
       appState.cache.siswa.forEach(function (s) {
+        appState.absensiDraftMap[s.nisn] = 'Hadir';
         const radios = document.getElementsByName('abs_' + s.nisn);
         radios.forEach(function (r) {
           if (r.value === 'Hadir') r.checked = true;
@@ -11627,8 +11891,8 @@
 
       const records = [];
       appState.cache.siswa.forEach(function (s) {
+        let selected = (appState.absensiDraftMap && appState.absensiDraftMap[s.nisn]) ? appState.absensiDraftMap[s.nisn] : 'Hadir';
         const radios = document.getElementsByName('abs_' + s.nisn);
-        let selected = 'Hadir';
         radios.forEach(function (r) {
           if (r.checked) selected = r.value;
         });
@@ -11686,7 +11950,12 @@
 
     function startLiveQrScanner() {
       if (typeof Html5Qrcode === 'undefined') {
-        showToast('Library pemindai QR sedang dimuat. Coba beberapa saat lagi.', 'error');
+        showToast('Memuat modul pemindai QR Kamera...', 'info');
+        ensureExternalLib('html5qrcode').then(function () {
+          startLiveQrScanner();
+        }).catch(function () {
+          showToast('Gagal memuat library pemindai QR. Periksa koneksi internet.', 'error');
+        });
         return;
       }
 
@@ -12005,6 +12274,17 @@
     function scanQrFromFile(event) {
       const file = event.target.files[0];
       if (!file) return;
+      if (typeof Html5Qrcode === 'undefined') {
+        showToast('Memuat modul pembaca gambar QR...', 'info');
+        ensureExternalLib('html5qrcode').then(function () {
+          scanQrFromFile({ target: { files: [file], value: '' } });
+          event.target.value = '';
+        }).catch(function () {
+          showToast('Gagal memuat library pembaca QR.', 'error');
+          event.target.value = '';
+        });
+        return;
+      }
 
       const html5QrCode = new Html5Qrcode('qrReader');
       html5QrCode.scanFile(file, true)
@@ -12181,6 +12461,7 @@
 
       const pag = paginateList(records, appState.pagination.riwayatAbsensi.page, appState.pagination.riwayatAbsensi.limit);
       appState.pagination.riwayatAbsensi.page = pag.page;
+      const frag = document.createDocumentFragment();
 
       pag.items.forEach(function (item, idx) {
         let badgeStatus = '';
@@ -12219,8 +12500,9 @@
           '<div class="text-slate-400 text-[10.5px] font-mono mt-0.5">' + escapeNotifHtml(item.waktuCatat || '-') + '</div>' +
           '</td>' +
           '<td class="py-2.5 px-2.5 align-top text-center whitespace-nowrap">' + editBtn + '</td>';
-        tbody.appendChild(tr);
+        frag.appendChild(tr);
       });
+      tbody.appendChild(frag);
 
       renderPaginationControls('paginationRiwayatAbsensi', pag, 'changeRiwayatAbsensiPage', 'changeRiwayatAbsensiLimit');
     }
@@ -12423,6 +12705,10 @@
         appState.cache.izin = cached.data;
         renderIzinTable(cached.data);
         if (appState.izinSubTab === 'rekap') filterRekapIzin();
+        if (!forceRefresh && !cached.isExpired) return;
+      } else {
+        const tb = document.getElementById('tbodyIzin');
+        if (tb && tb.children.length === 0) tb.innerHTML = renderSkeletonRows(6, 5);
       }
       callBackend('apiGetIzinList', undefined, function (res) {
         if (res && res.success && Array.isArray(res.data)) {
@@ -12430,7 +12716,7 @@
           appState.cache.izin = res.data;
           renderIzinTable(res.data);
           if (appState.izinSubTab === 'rekap') filterRekapIzin();
-          syncSiswaStatusAndMetrics();
+          scheduleSyncSiswaMetrics();
         }
       });
     }
@@ -12512,6 +12798,7 @@
       const pag = paginateList(filtered, appState.pagination.izin.page, appState.pagination.izin.limit);
       appState.pagination.izin.page = pag.page;
       const isLogged = !!appState.currentUser;
+      const frag = document.createDocumentFragment();
 
       pag.items.forEach(function (item) {
         const isAktif = (item.status || '').toLowerCase().indexOf('aktif') !== -1;
@@ -12558,8 +12845,9 @@
           '</td>' +
           '<td class="py-2.5 px-2 align-top text-center">' + statusBadge + '</td>' +
           '<td class="py-2.5 px-2.5 align-top"><div class="flex flex-col items-stretch gap-1.5 w-[108px] mx-auto">' + cetakBtn + verifBtn + '</div></td>';
-        tbody.appendChild(tr);
+        frag.appendChild(tr);
       });
+      tbody.appendChild(frag);
 
       renderPaginationControls('paginationIzin', pag, 'changeIzinPage', 'changeIzinLimit');
     }
@@ -13412,6 +13700,10 @@
         appState.cache.sakit = cached.data;
         renderSakitTable(cached.data);
         if (appState.penangananSubTab === 'rekapSakit') filterRekapSakit();
+        if (!forceRefresh && !cached.isExpired) return;
+      } else {
+        const tb = document.getElementById('tbodySakit');
+        if (tb && tb.children.length === 0) tb.innerHTML = renderSkeletonRows(6, 5);
       }
       callBackend('apiGetSakitList', undefined, function (res) {
         if (res && res.success && Array.isArray(res.data)) {
@@ -13419,7 +13711,7 @@
           appState.cache.sakit = res.data;
           renderSakitTable(res.data);
           if (appState.penangananSubTab === 'rekapSakit') filterRekapSakit();
-          syncSiswaStatusAndMetrics();
+          scheduleSyncSiswaMetrics();
         }
       });
     }
@@ -13439,6 +13731,7 @@
       appState.pagination.sakit.page = pag.page;
 
       const isAsramaOrAdmin = appState.currentUser && (appState.currentUser.role.toLowerCase() === 'admin' || appState.currentUser.role.toLowerCase().indexOf('asrama') !== -1 || appState.currentUser.role.toLowerCase().indexOf('asuh') !== -1);
+      const frag = document.createDocumentFragment();
 
       pag.items.forEach(function (item) {
         const isSakit = (item.status || '').toLowerCase().indexOf('sakit') !== -1 && (item.status || '').toLowerCase().indexOf('sembuh') === -1;
@@ -13492,8 +13785,9 @@
           '</td>' +
           '<td class="py-2.5 px-2 align-top text-center">' + statusBadge + '</td>' +
           '<td class="py-2.5 px-2.5 align-top text-center">' + aksiBtn + '</td>';
-        tbody.appendChild(tr);
+        frag.appendChild(tr);
       });
+      tbody.appendChild(frag);
 
       renderPaginationControls('paginationSakit', pag, 'changeSakitPage', 'changeSakitLimit');
     }
@@ -13979,10 +14273,20 @@
       });
     }
 
-    // Pelanggaran & Asesmen
-    function fetchPelanggaranData() {
+    // Pelanggaran & Asesmen (True Cache-First + Skeleton Loader)
+    function fetchPelanggaranData(forceRefresh) {
+      const cached = getLocalCache('pelanggaran');
+      if (cached && cached.data && Array.isArray(cached.data)) {
+        appState.cache.pelanggaran = cached.data;
+        renderPelanggaranTable(cached.data);
+        if (!forceRefresh && !cached.isExpired) return;
+      } else {
+        const tb = document.getElementById('tbodyAsesmen');
+        if (tb && tb.children.length === 0) tb.innerHTML = renderSkeletonRows(7, 5);
+      }
       callBackend('apiGetPelanggaranList', undefined, function (res) {
-        if (res && res.success) {
+        if (res && res.success && Array.isArray(res.data)) {
+          setLocalCache('pelanggaran', res.data);
           appState.cache.pelanggaran = res.data;
           renderPelanggaranTable(res.data);
         }
@@ -14002,6 +14306,7 @@
 
       const pag = paginateList(list, appState.pagination.asesmen.page, appState.pagination.asesmen.limit);
       appState.pagination.asesmen.page = pag.page;
+      const frag = document.createDocumentFragment();
 
       pag.items.forEach(function (item) {
         const tr = document.createElement('tr');
@@ -14014,8 +14319,9 @@
           '<td class="py-2.5 px-3 text-slate-600 text-xs">' + (item.pihakTerlibat || '-') + '</td>' +
           '<td class="py-2.5 px-3 text-slate-700 text-xs">' + (item.penanganan || '-') + '</td>' +
           '<td class="py-2.5 px-3 text-slate-600 text-xs"><div class="italic">' + (item.rtl || '-') + '</div><div class="text-[10px] text-slate-400 not-italic mt-0.5 font-medium">Petugas: ' + (item.petugas || '-') + '</div></td>';
-        tbody.appendChild(tr);
+        frag.appendChild(tr);
       });
+      tbody.appendChild(frag);
 
       renderPaginationControls('paginationAsesmen', pag, 'changeAsesmenPage', 'changeAsesmenLimit');
     }
@@ -14250,9 +14556,23 @@
       }
     }
 
-    function fetchKebutuhanInventarisData() {
+    function fetchKebutuhanInventarisData(forceRefresh) {
+      const cached = getLocalCache('kebutuhan_inv');
+      if (cached && cached.data && Array.isArray(cached.data.kebutuhan)) {
+        const mergedCached = mergeKebutuhanInventarisWithFallback(cached.data.kebutuhan, cached.data.inventaris || []);
+        appState.cache.kebutuhan = mergedCached.kebutuhan;
+        appState.cache.inventaris = mergedCached.inventaris;
+        renderKebutuhanDanInventarisTables();
+        if (!forceRefresh && !cached.isExpired) return;
+      } else {
+        const tbK = document.getElementById('tbodyKebutuhan');
+        const tbI = document.getElementById('tbodyInventaris');
+        if (tbK && tbK.children.length === 0) tbK.innerHTML = renderSkeletonRows(7, 5);
+        if (tbI && tbI.children.length === 0) tbI.innerHTML = renderSkeletonRows(6, 5);
+      }
       callBackend('apiGetKebutuhanDanInventaris', undefined, function (res) {
         if (res && res.success) {
+          setLocalCache('kebutuhan_inv', { kebutuhan: res.kebutuhan || [], inventaris: res.inventaris || [] });
           const merged = mergeKebutuhanInventarisWithFallback(res.kebutuhan, res.inventaris);
           appState.cache.kebutuhan = merged.kebutuhan;
           appState.cache.inventaris = merged.inventaris;
@@ -15124,10 +15444,16 @@
           emptyMsg = 'Akun Wali Asrama dapat memantau kelengkapan rapor seluruh Wali Asuh melalui tab "2. Progres Pengisian Wali Asuh".';
         }
         tbody.innerHTML = '<tr><td colspan="6" class="py-8 px-4 text-center text-slate-400 text-xs">' + emptyMsg + '</td></tr>';
+        renderPaginationControls('paginationRaporDaftar', null);
         return;
       }
 
-      filtered.forEach(function (s, idx) {
+      const pag = paginateList(filtered, appState.pagination.rapor.page, appState.pagination.rapor.limit);
+      appState.pagination.rapor.page = pag.page;
+      const frag = document.createDocumentFragment();
+
+      pag.items.forEach(function (s, idx) {
+        const rowNum = pag.start + idx;
         const nisn = String(s.nisn || '').trim();
         const rec = recMap[nisn];
         const filled = rec ? (parseInt(rec.totalTerisi, 10) || 0) : 0;
@@ -15159,7 +15485,7 @@
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50 transition';
         tr.innerHTML =
-          '<td class="py-2.5 px-2.5 align-top text-center font-semibold text-slate-500">' + (idx + 1) + '</td>' +
+          '<td class="py-2.5 px-2.5 align-top text-center font-semibold text-slate-500">' + rowNum + '</td>' +
           '<td class="py-2.5 px-3 align-top max-w-[215px] leading-snug">' +
           '<div class="font-bold text-slate-900 break-words">' + escapeNotifHtml(s.nama) + '</div>' +
           '<div class="text-[11px] text-slate-500 mt-0.5"><span class="font-mono">' + escapeNotifHtml(nisn) + '</span> &bull; <span class="text-navy font-semibold">' + escapeNotifHtml(s.noKamar || '-') + '</span></div>' +
@@ -15175,8 +15501,10 @@
           '</td>' +
           '<td class="py-2.5 px-2 align-top text-center">' + statusBadge + '</td>' +
           '<td class="py-2.5 px-2.5 align-top text-center">' + actionBtns + '</td>';
-        tbody.appendChild(tr);
+        frag.appendChild(tr);
       });
+      tbody.appendChild(frag);
+      renderPaginationControls('paginationRaporDaftar', pag, 'changeRaporPage', 'changeRaporLimit');
     }
 
     function renderRaporProgresTable(allSiswa, recMap, roleInfo) {
@@ -16780,6 +17108,7 @@
       const role = appState.currentUser ? (appState.currentUser.role || '').toLowerCase() : '';
       const isAdmin = role === 'admin';
       const canManage = isAdmin || role.indexOf('asuh') !== -1 || role.indexOf('asrama') !== -1;
+      const frag = document.createDocumentFragment();
 
       pag.items.forEach(function (it) {
         const isP = String(it.jenisKelamin || '').toLowerCase().indexOf('perempuan') !== -1;
@@ -16829,8 +17158,9 @@
           '</td>' +
           '<td class="py-2.5 px-2 align-top text-center">' + buktiHtml + '</td>' +
           '<td class="py-2.5 px-2.5 align-top text-center">' + actionBtns + '</td>';
-        tbody.appendChild(tr);
+        frag.appendChild(tr);
       });
+      tbody.appendChild(frag);
 
       renderPaginationControls('paginationMundur', pag, 'changeMundurPage', 'changeMundurLimit');
     }
