@@ -7728,7 +7728,10 @@
      * Dilengkapi In-Memory Caching untuk perpindahan menu 0-detik (instant)
      */
     const appState = {
-      currentUser: null, // null (Publik) atau { username, role, namaLengkap, userId }
+      currentUser: null, // null (Publik) atau { username, role, namaLengkap, userId } — selalu terverifikasi token server
+      authToken: '',     // Session Token aktif yang diterbitkan CacheService GAS
+      publicKamarStats: [], // Agregasi jumlah siswa per kamar bebas PII untuk grafik Dashboard publik
+      publicPiketAktif: [], // Ringkasan piket aktif hari ini bebas NIP/WA untuk kartu Dashboard publik
       activeMenu: 'beranda',
       waliSubTab: 'profil',
       izinSubTab: 'aktif',
@@ -7810,19 +7813,30 @@
       updateWitaLiveClock();
       setInterval(updateWitaLiveClock, 1000);
 
-      // Cek sesi login tersimpan di localStorage
-      const savedUser = localStorage.getItem('esowali_user');
-      if (savedUser) {
-        try {
-          appState.currentUser = JSON.parse(savedUser);
-        } catch (e) {
-          appState.currentUser = null;
-        }
-      }
+      // Verifikasi Session Token tersimpan langsung ke server (CacheService GAS)
+      // Mencegah manipulasi localStorage / client-side bypass saat halaman dimuat
+      const savedToken = getAuthToken();
+      appState.currentUser = null;
       updateAuthUI();
 
-      // Ambil data awal dari backend (selalu revalidasi live data Google Sheets)
-      fetchInitialData(true);
+      if (savedToken) {
+        callBackend('apiValidateSession', undefined, function (vRes) {
+          if (vRes && vRes.success && vRes.valid && vRes.user) {
+            setAuthSession(savedToken, vRes.user);
+            updateAuthUI();
+            fetchInitialData(true);
+          } else {
+            clearAuthSession(true);
+            fetchInitialData(true);
+          }
+        }, function () {
+          clearAuthSession(true);
+          fetchInitialData(true);
+        });
+      } else {
+        clearAuthSession(true);
+        fetchInitialData(true);
+      }
       initCard3DTilt();
 
       // Timer Real-Time Otomatis untuk Status Petugas Piket Hari Ini, Jadwal Shift & Pergantian Hari Notifikasi WITA
@@ -7832,6 +7846,8 @@
           if (appState.currentUser && appState.activeMenu === 'wali' && appState.waliSubTab === 'shift') {
             renderJadwalShiftTable(appState.cache.shift);
           }
+        } else if (Array.isArray(appState.publicPiketAktif) && appState.publicPiketAktif.length > 0) {
+          renderPiketHariIni(appState.publicPiketAktif);
         }
         const curWitaDay = getWitaDateIso();
         if (window._lastNotifWitaDay && curWitaDay !== window._lastNotifWitaDay) {
@@ -7847,45 +7863,135 @@
     });
 
     /**
-     * Panggilan Backend Dual-Mode (Google Apps Script Web App & GitHub Pages API)
-     * Otomatis menggunakan google.script.run jika di dalam GAS,
-     * dan menggunakan fetch() HTTP POST jika dihosting di GitHub Pages / Server Mandiri.
+     * =====================================================================
+     * MANAJEMEN SESSION TOKEN TERAUTENTIKASI (ANTI CLIENT-SIDE BYPASS)
+     * =====================================================================
+     */
+    const AUTH_TOKEN_KEY = 'esowali_token';
+    let _authExpiryHandling = false;
+
+    function getAuthToken() {
+      if (appState.authToken) return appState.authToken;
+      try {
+        const sTok = sessionStorage.getItem(AUTH_TOKEN_KEY) || '';
+        if (sTok) {
+          appState.authToken = sTok;
+          return sTok;
+        }
+        const lTok = localStorage.getItem(AUTH_TOKEN_KEY) || '';
+        if (lTok) {
+          appState.authToken = lTok;
+          sessionStorage.setItem(AUTH_TOKEN_KEY, lTok);
+          return lTok;
+        }
+      } catch (e) { }
+      return '';
+    }
+
+    function hasValidAuthToken() {
+      return !!(appState.currentUser && getAuthToken());
+    }
+
+    function setAuthSession(token, userObj) {
+      const cleanTok = String(token || '').trim();
+      appState.authToken = cleanTok;
+      appState.currentUser = userObj || null;
+      try {
+        if (cleanTok) {
+          sessionStorage.setItem(AUTH_TOKEN_KEY, cleanTok);
+          localStorage.setItem(AUTH_TOKEN_KEY, cleanTok);
+        }
+        if (userObj) {
+          localStorage.setItem('esowali_user', JSON.stringify(userObj));
+        }
+      } catch (e) { }
+    }
+
+    function clearAuthSession(silent) {
+      appState.authToken = '';
+      appState.currentUser = null;
+      appState.cache = {
+        wali: null,
+        shift: null,
+        siswa: null,
+        absensi: null,
+        izin: null,
+        sakit: null,
+        pelanggaran: null,
+        kebutuhan: null,
+        inventaris: null,
+        rapor: null,
+        mundur: null
+      };
+      try {
+        sessionStorage.removeItem(AUTH_TOKEN_KEY);
+        localStorage.removeItem(AUTH_TOKEN_KEY);
+        localStorage.removeItem('esowali_user');
+      } catch (e) { }
+      // Hapus seluruh cache sensitif siswa/sakit/izin/rapor/wali di localStorage
+      if (typeof invalidateLocalCache === 'function') {
+        invalidateLocalCache();
+      }
+      if (!silent) {
+        updateAuthUI();
+      }
+    }
+
+    function handleUnauthorizedSession(serverMsg) {
+      if (_authExpiryHandling) return;
+      _authExpiryHandling = true;
+      try {
+        clearAuthSession(false);
+        navigateMenu('beranda');
+        showToast(serverMsg || 'Sesi login telah berakhir atau tidak valid. Silakan login kembali.', 'warning');
+      } finally {
+        setTimeout(function () { _authExpiryHandling = false; }, 1200);
+      }
+    }
+
+    /**
+     * Panggilan Backend Dual-Mode Terautentikasi (GAS Iframe & External Web Hosting)
+     * - Mode 1 (GAS Iframe): Seluruh panggilan melewati 1 pintu google.script.run.apiGateway(action, args, token).
+     * - Mode 2 (Vercel / GitHub Pages): Seluruh panggilan via HTTP POST JSON { action, args, token } (bukan GET).
      */
     function callBackend(functionName, args, callback, errorCallback) {
-      // Mode 1: Lingkungan Asli Google Apps Script (Internal iframe)
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        let runner = google.script.run
-          .withSuccessHandler(function (response) {
-            if (callback) callback(response);
-          })
-          .withFailureHandler(function (err) {
-            showToast('Kesalahan server: ' + err.message, 'error');
-            if (errorCallback) errorCallback(err);
-          });
+      const authToken = getAuthToken();
+      const safeArgs = Array.isArray(args) ? args : (args !== undefined ? [args] : []);
 
-        if (args && Array.isArray(args)) {
-          runner[functionName].apply(runner, args);
-        } else if (args !== undefined) {
-          runner[functionName](args);
-        } else {
-          runner[functionName]();
+      function handleApiResponse(response) {
+        if (response && response.authError === true) {
+          if (functionName !== 'apiLogin' && functionName !== 'apiLoginUser' && functionName !== 'apiValidateSession' && functionName !== 'apiLogout') {
+            handleUnauthorizedSession(response.message);
+          }
         }
+        if (callback) callback(response);
+      }
+
+      // Mode 1: Lingkungan Asli Google Apps Script (Internal iframe) via Single Gateway
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(handleApiResponse)
+          .withFailureHandler(function (err) {
+            showToast('Kesalahan server: ' + (err && err.message ? err.message : err), 'error');
+            if (errorCallback) errorCallback(err);
+          })
+          .apiGateway(functionName, safeArgs, authToken);
         return;
       }
 
-      // Mode 2: GitHub Pages / Eksternal Web Hosting (fetch HTTP POST ke GAS API)
+      // Mode 2: Vercel / GitHub Pages / Eksternal Web Hosting (fetch HTTP POST JSON murni)
       const apiUrl = localStorage.getItem('esowali_gas_api_url') || DEFAULT_GAS_API_URL;
       if (apiUrl && apiUrl.indexOf('http') === 0) {
-        const targetUrl = apiUrl + (apiUrl.indexOf('?') === -1 ? '?' : '&') + 'action=' + encodeURIComponent(functionName);
         const postPayload = JSON.stringify({
           action: functionName,
-          args: args
+          args: safeArgs,
+          token: authToken
         });
 
         const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+        const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
 
-        fetch(targetUrl, {
+        fetch(apiUrl, {
           method: 'POST',
           headers: {
             'Content-Type': 'text/plain;charset=utf-8'
@@ -7898,19 +8004,19 @@
             if (!res.ok) throw new Error('HTTP Status ' + res.status);
             return res.json();
           })
-          .then(function (response) {
-            if (callback) callback(response);
-          })
+          .then(handleApiResponse)
           .catch(function (err) {
             if (timeoutId) clearTimeout(timeoutId);
-            console.warn('Gagal memanggil API GAS (' + functionName + '), beralih ke simulasi lokal:', err);
-            simulateBackendLocally(functionName, args, callback);
+            console.warn('Gagal menghubungi server API GAS (' + functionName + '):', err);
+            if (functionName === 'apiLogin' || functionName === 'apiLoginUser') {
+              showToast('Gagal terhubung ke server autentikasi. Periksa koneksi internet Anda.', 'error');
+            }
             if (errorCallback) errorCallback(err);
           });
         return;
       }
 
-      // Mode 3: Fallback Offline / Simulasi Lokal jika URL belum disetel
+      // Mode 3: Hanya jika URL API benar-benar tidak disetel sama sekali (Offline Canvas Preview)
       simulateBackendLocally(functionName, args, callback);
     }
 
@@ -8262,6 +8368,13 @@
           syncSettingsToUI();
         }
         appState.notifQueue = resolveQueueFromInitialDataRes(res);
+        if (Array.isArray(res.publicKamarStats)) {
+          appState.publicKamarStats = res.publicKamarStats;
+        }
+        if (Array.isArray(res.publicPiketAktif)) {
+          appState.publicPiketAktif = res.publicPiketAktif;
+          if (!appState.cache.shift) renderPiketHariIni(res.publicPiketAktif);
+        }
         if (res.metrics) {
           appState.metrics = res.metrics;
           renderMetrics(res.metrics);
@@ -8290,6 +8403,15 @@
           if (typeof checkAndShowCustomNotification === 'function') {
             checkAndShowCustomNotification('open');
           }
+          if (Array.isArray(res.publicKamarStats)) {
+            appState.publicKamarStats = res.publicKamarStats;
+          }
+          if (Array.isArray(res.publicPiketAktif)) {
+            appState.publicPiketAktif = res.publicPiketAktif;
+            if (!appState.cache.shift) {
+              renderPiketHariIni(res.publicPiketAktif);
+            }
+          }
           if (res.metrics) {
             appState.metrics = res.metrics;
             renderMetrics(res.metrics);
@@ -8300,11 +8422,14 @@
           }
         }
       });
-      // Sinkronisasi data wali, siswa, izin, dan sakit di latar belakang agar metrik selalu tepat & sinkron
-      fetchWaliData(forceRefresh);
-      fetchSiswaData(null, forceRefresh);
-      fetchIzinData(forceRefresh);
-      fetchSakitData(forceRefresh);
+      // Hanya tarik data operasional (Wali, Siswa, Izin, Sakit) JIKA sudah memiliki Session Token sah!
+      // Sebelum login, Dashboard menggunakan agregasi bebas PII (metrics, publicKamarStats, publicPiketAktif).
+      if (hasValidAuthToken()) {
+        fetchWaliData(forceRefresh);
+        fetchSiswaData(null, forceRefresh);
+        fetchIzinData(forceRefresh);
+        fetchSakitData(forceRefresh);
+      }
     }
 
     /**
@@ -8648,6 +8773,11 @@
      */
     function buildKamarStatsFromCache() {
       const siswaList = appState.cache.siswa || [];
+      if (siswaList.length === 0 && Array.isArray(appState.publicKamarStats) && appState.publicKamarStats.length > 0) {
+        return appState.publicKamarStats.filter(function (r) {
+          return appState.kamarFilter === 'all' || r.asrama === appState.kamarFilter;
+        });
+      }
       const izinList = appState.cache.izin || [];
       const sakitList = appState.cache.sakit || [];
 
@@ -9222,10 +9352,15 @@
      */
     function loadModuleData(menuId) {
       if (menuId === 'dashboard') {
-        if (!appState.cache.siswa) fetchSiswaData(null, false);
-        renderKamarBarChart();
-        if (appState.cache.shift) renderPiketHariIni(appState.cache.shift);
-        else fetchJadwalShiftData(false);
+        if (hasValidAuthToken()) {
+          if (!appState.cache.siswa) fetchSiswaData(null, false);
+          renderKamarBarChart();
+          if (appState.cache.shift) renderPiketHariIni(appState.cache.shift);
+          else fetchJadwalShiftData(false);
+        } else {
+          renderKamarBarChart();
+          renderPiketHariIni(appState.publicPiketAktif || []);
+        }
       } else if (menuId === 'wali') {
         if (!appState.cache.wali) fetchWaliData(false);
         else renderWaliList(appState.cache.wali);
@@ -9282,6 +9417,9 @@
       };
       showToast('Menyinkronkan data live dari spreadsheet...', 'info');
       fetchInitialData(true);
+      if (!hasValidAuthToken()) {
+        return;
+      }
       fetchWaliData(true);
       fetchJadwalShiftData(true);
       fetchSiswaData(null, true);
@@ -9339,9 +9477,9 @@
           btnEl.disabled = false;
           btnEl.innerText = 'Masuk Sekarang';
         }
-        if (res && res.success) {
-          appState.currentUser = res.user;
-          localStorage.setItem('esowali_user', JSON.stringify(res.user));
+        if (res && res.success && res.token && res.user) {
+          invalidateLocalCache();
+          setAuthSession(res.token, res.user);
           closeModalLogin();
           if (onSuccessExtra) onSuccessExtra();
           updateAuthUI();
@@ -9351,7 +9489,7 @@
           }
           refreshDashboardData();
         } else {
-          showToast(res ? res.message : 'Login gagal.', 'error');
+          showToast(res && res.message ? res.message : 'Login gagal atau token sesi tidak diterima dari server.', 'error');
         }
       }, function () {
         if (btnEl) {
@@ -9379,14 +9517,16 @@
     }
 
     function doLogout() {
-      appState.currentUser = null;
-      localStorage.removeItem('esowali_user');
+      const oldToken = getAuthToken();
+      if (oldToken) {
+        callBackend('apiLogout', [oldToken], function () { }, function () { });
+      }
+      clearAuthSession(false);
       const hp = document.getElementById('heroLoginPassword');
       if (hp) hp.value = '';
-      updateAuthUI();
       navigateMenu('beranda');
-      showToast('Anda telah keluar dari sesi petugas.', 'info');
-      refreshDashboardData();
+      showToast('Anda telah keluar dan sesi server telah dicabut.', 'info');
+      fetchInitialData(true);
     }
 
     function updateAuthUI() {
@@ -20030,18 +20170,15 @@
             },
             serverTime: '20/11/2026 08:00:00'
           });
-        } else if (fn === 'apiLogin') {
-          const u = String((args && args[0]) || '').trim();
-          const uLow = u.toLowerCase();
-          let demoRole = 'Wali Asrama';
-          let demoName = 'Petugas Demo';
-          if (uLow === 'admin') { demoRole = 'Admin'; demoName = 'Drs. H. Rahman, M.Pd.'; }
-          else if (uLow.indexOf('kepsek') !== -1 || uLow.indexOf('kepala') !== -1) { demoRole = 'Kepala Sekolah'; demoName = 'Ridwan, S.S, M.Pd'; }
-          else if (uLow.indexOf('asuh') !== -1) { demoRole = 'Wali Asuh'; demoName = 'Ust. Abdullah, S.Pd.I'; }
+        } else if (fn === 'apiLogin' || fn === 'apiLoginUser') {
           cb({
-            success: true,
-            user: { userId: 'USR-001', username: u, namaLengkap: demoName, role: demoRole, status: 'Aktif' }
+            success: false,
+            message: 'Mode preview offline tidak mengizinkan autentikasi. Hubungkan ke server Google Apps Script.'
           });
+        } else if (fn === 'apiValidateSession') {
+          cb({ success: false, valid: false, authError: true, message: 'Sesi tidak dapat diverifikasi di mode offline.' });
+        } else if (fn === 'apiLogout') {
+          cb({ success: true });
         } else if (fn === 'apiGetWaliList') {
           cb({
             success: true,
