@@ -9633,7 +9633,7 @@
       } else if (cur === 'kebutuhan') {
         fetchKebutuhanInventarisData(true);
       } else if (cur === 'rapor') {
-        fetchRaporData(true);
+        fetchSiswaData(function () { fetchRaporData(true); }, true);
       } else if (cur === 'mundur') {
         fetchSiswaMundurData(true);
       }
@@ -10987,7 +10987,7 @@
         const tb = document.getElementById('tbodySiswa');
         if (tb && tb.children.length === 0) tb.innerHTML = renderSkeletonRows(7, 6);
       }
-      callBackend('apiGetSiswaList', undefined, function (res) {
+      callBackend('apiGetSiswaList', forceRefresh ? [true] : undefined, function (res) {
         if (res && res.success && Array.isArray(res.data)) {
           appState.cache.siswa = prepareSiswaData(res.data);
           setLocalCache('siswa', appState.cache.siswa);
@@ -10995,6 +10995,7 @@
           renderSiswaTable(appState.cache.siswa);
           populateSiswaDropdowns(appState.cache.siswa);
           if (callback && !hasCallbackRun) callback();
+          else if (appState.activeMenu === 'rapor' && typeof renderRaporViews === 'function') renderRaporViews();
         }
       });
     }
@@ -15231,16 +15232,45 @@
       return out;
     }
 
+    function normalizeRaporNisnKey(raw) {
+      const clean = String(raw === undefined || raw === null ? '' : raw).replace(/^'/, '').trim();
+      if (!clean) return '';
+      const digits = clean.replace(/[^0-9]/g, '');
+      if (digits && digits.length >= 4) {
+        return digits.replace(/^0+/, '') || '0';
+      }
+      return clean.toLowerCase();
+    }
+
+    function normalizeRaporStudentNameKey(raw) {
+      return String(raw || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function mergeRaporListWithFallback(nativeList, tahun, sem) {
       const map = {};
+      const keyFor = function (r) {
+        const nk = normalizeRaporNisnKey(r && r.nisn);
+        if (nk) return 'N:' + nk;
+        const nm = normalizeRaporStudentNameKey(r && r.namaSiswa);
+        return nm ? ('M:' + nm) : '';
+      };
       (Array.isArray(nativeList) ? nativeList : []).forEach(function (r) {
-        if (r && r.nisn) map[String(r.nisn).trim()] = r;
+        const k = keyFor(r);
+        if (!k) return;
+        const prev = map[k];
+        if (!prev || (parseInt(r.totalTerisi, 10) || 0) >= (parseInt(prev.totalTerisi, 10) || 0)) {
+          map[k] = r;
+        }
       });
       getRaporFallbackRecordsForPeriod(tahun, sem).forEach(function (fbRec) {
-        const key = String(fbRec.nisn || '').trim();
+        const key = keyFor(fbRec);
         if (!key) return;
         const cur = map[key];
-        if (!cur || (Number(fbRec.savedTs || 0) >= Number(cur.savedTs || 0) && fbRec.totalTerisi >= (cur.totalTerisi || 0))) {
+        if (!cur || (Number(fbRec.savedTs || 0) >= Number(cur.savedTs || 0) && (parseInt(fbRec.totalTerisi, 10) || 0) >= (parseInt(cur.totalTerisi, 10) || 0))) {
           map[key] = fbRec;
         }
       });
@@ -15324,7 +15354,12 @@
         return;
       }
 
-      callBackend('apiGetRaporList', [period.tahunAjaran, period.semester], function (res) {
+      if (forceRefresh) {
+        const tb = document.getElementById('tbodyRaporDaftar');
+        if (tb) tb.innerHTML = renderSkeletonRows(6, 6);
+      }
+
+      callBackend('apiGetRaporList', [period.tahunAjaran, period.semester, !!forceRefresh], function (res) {
         let nativeList = [];
         if (res && res.success && Array.isArray(res.data)) {
           nativeList = res.data;
@@ -15332,10 +15367,17 @@
             window._raporExtraYears = res.availableYears;
             initRaporPeriodSelectors(res.availableYears, true);
           }
+          window._raporAvailablePeriods = Array.isArray(res.availablePeriods) ? res.availablePeriods : [];
         }
         const merged = mergeRaporListWithFallback(nativeList, period.tahunAjaran, period.semester);
         appState.cache.rapor = { key: cacheKey, data: merged };
         renderRaporViews();
+        if (merged.length === 0 && Array.isArray(window._raporAvailablePeriods) && window._raporAvailablePeriods.length > 0) {
+          const hint = window._raporAvailablePeriods.map(function (p) {
+            return p.tahunAjaran + ' ' + p.semester + ' (' + p.count + ' siswa)';
+          }).join(', ');
+          showToast('Periode ' + period.tahunAjaran + ' ' + period.semester + ' belum berisi nilai. Data rapor tersimpan di: ' + hint, 'info');
+        }
       }, function () {
         const merged = mergeRaporListWithFallback([], period.tahunAjaran, period.semester);
         appState.cache.rapor = { key: cacheKey, data: merged };
@@ -15344,12 +15386,54 @@
     }
 
     function getRaporRecordMap() {
-      const map = {};
+      const byExact = {};
+      const byNormNisn = {};
+      const byNik = {};
+      const byName = {};
       const list = (appState.cache.rapor && Array.isArray(appState.cache.rapor.data)) ? appState.cache.rapor.data : [];
+      const setBest = function (bucket, key, rec) {
+        if (!key) return;
+        const prev = bucket[key];
+        if (!prev || (parseInt(rec.totalTerisi, 10) || 0) >= (parseInt(prev.totalTerisi, 10) || 0)) {
+          bucket[key] = rec;
+        }
+      };
       list.forEach(function (r) {
-        if (r && r.nisn) map[String(r.nisn).trim()] = r;
+        if (!r) return;
+        const exactNisn = String(r.nisn || '').replace(/^'/, '').trim();
+        const normNisn = r.nisnKey || normalizeRaporNisnKey(exactNisn);
+        const normNik = normalizeRaporNisnKey(r.nik);
+        const normName = normalizeRaporStudentNameKey(r.namaSiswa);
+        setBest(byExact, exactNisn, r);
+        setBest(byNormNisn, normNisn, r);
+        setBest(byNik, normNik, r);
+        setBest(byName, normName, r);
       });
-      return map;
+      return { byExact: byExact, byNormNisn: byNormNisn, byNik: byNik, byName: byName };
+    }
+
+    function findRaporRecordForSiswa(siswa, recMap) {
+      if (!siswa || !recMap) return null;
+      const exactNisn = String(siswa.nisn || '').replace(/^'/, '').trim();
+      if (exactNisn && recMap.byExact && recMap.byExact[exactNisn]) return recMap.byExact[exactNisn];
+      const normNisn = normalizeRaporNisnKey(exactNisn);
+      if (normNisn && recMap.byNormNisn && recMap.byNormNisn[normNisn]) return recMap.byNormNisn[normNisn];
+      const normNik = normalizeRaporNisnKey(siswa.nik);
+      if (normNik && recMap.byNik && recMap.byNik[normNik]) return recMap.byNik[normNik];
+      const normName = normalizeRaporStudentNameKey(siswa.nama);
+      if (normName && recMap.byName && recMap.byName[normName]) return recMap.byName[normName];
+      return null;
+    }
+
+    function findSiswaByNisnSmart(nisn) {
+      const cleanNisn = String(nisn || '').replace(/^'/, '').trim();
+      const normNisn = normalizeRaporNisnKey(cleanNisn);
+      const list = appState.cache.siswa || [];
+      let found = list.find(function (s) { return String(s.nisn || '').replace(/^'/, '').trim() === cleanNisn; });
+      if (!found && normNisn) {
+        found = list.find(function (s) { return normalizeRaporNisnKey(s.nisn) === normNisn; });
+      }
+      return found || null;
     }
 
     function populateRaporWaliFilterDropdown(allSiswa) {
@@ -15401,7 +15485,7 @@
       let cntSebagian = 0;
       let cntKosong = 0;
       scopedSiswa.forEach(function (s) {
-        const rec = recMap[String(s.nisn || '').trim()];
+        const rec = findRaporRecordForSiswa(s, recMap);
         const filled = rec ? (parseInt(rec.totalTerisi, 10) || 0) : 0;
         if (filled >= 56) cntLengkap++;
         else if (filled > 0) cntSebagian++;
@@ -15423,7 +15507,7 @@
       const fSearch = (document.getElementById('filterRaporSearch') ? document.getElementById('filterRaporSearch').value : '').trim().toLowerCase();
 
       const filtered = scopedSiswa.filter(function (s) {
-        const rec = recMap[String(s.nisn || '').trim()];
+        const rec = findRaporRecordForSiswa(s, recMap);
         const filled = rec ? (parseInt(rec.totalTerisi, 10) || 0) : 0;
         const statusStr = filled >= 56 ? 'Lengkap' : (filled > 0 ? 'Belum Lengkap' : 'Belum Diisi');
         if (roleInfo.canViewAll && fWali && String(s.namaWaliAsuh || '').trim().toLowerCase() !== fWali) return false;
@@ -15453,9 +15537,9 @@
       const frag = document.createDocumentFragment();
 
       pag.items.forEach(function (s, idx) {
-        const rowNum = pag.start + idx;
+        const rowNum = pag.startIndex + idx;
         const nisn = String(s.nisn || '').trim();
-        const rec = recMap[nisn];
+        const rec = findRaporRecordForSiswa(s, recMap);
         const filled = rec ? (parseInt(rec.totalTerisi, 10) || 0) : 0;
         const pct = Math.round((filled / 56) * 100);
         const avg = rec && rec.rataRataSkor ? Number(rec.rataRataSkor).toFixed(1) : '-';
@@ -15518,7 +15602,7 @@
           waliGroups[wName] = { nama: wName, total: 0, lengkap: 0, sebagian: 0, kosong: 0 };
         }
         waliGroups[wName].total++;
-        const rec = recMap[String(s.nisn || '').trim()];
+        const rec = findRaporRecordForSiswa(s, recMap);
         const filled = rec ? (parseInt(rec.totalTerisi, 10) || 0) : 0;
         if (filled >= 56) waliGroups[wName].lengkap++;
         else if (filled > 0) waliGroups[wName].sebagian++;
@@ -15627,7 +15711,7 @@
     }
 
     function autoFillKetidakhadiranRapor() {
-      const siswa = (appState.cache.siswa || []).find(function (s) { return String(s.nisn || '').trim() === appState.raporEditingNisn; });
+      const siswa = findSiswaByNisnSmart(appState.raporEditingNisn);
       if (!siswa) return;
       const calc = computeAutoKetidakhadiran(siswa);
       document.getElementById('raporInputSakit').value = calc.sakit;
@@ -15638,7 +15722,7 @@
 
     function openInputRaporByNisn(nisn) {
       const cleanNisn = String(nisn || '').trim();
-      const siswa = (appState.cache.siswa || []).find(function (s) { return String(s.nisn || '').trim() === cleanNisn; });
+      const siswa = findSiswaByNisnSmart(cleanNisn);
       if (!siswa) {
         showToast('Data siswa tidak ditemukan.', 'error');
         return;
@@ -15653,7 +15737,7 @@
 
       const period = getRaporActivePeriod();
       const recMap = getRaporRecordMap();
-      const existing = recMap[cleanNisn];
+      const existing = findRaporRecordForSiswa(siswa, recMap);
 
       appState.raporEditingNisn = cleanNisn;
       appState.raporActiveGroup = 'ALL';
@@ -15882,7 +15966,7 @@
 
     function buildRaporSavePayload() {
       const nisn = appState.raporEditingNisn;
-      const siswa = (appState.cache.siswa || []).find(function (s) { return String(s.nisn || '').trim() === nisn; }) || {};
+      const siswa = findSiswaByNisnSmart(nisn) || {};
       const period = getRaporActivePeriod();
       const cleanNilai = {};
       const detailItems = [];
@@ -15951,7 +16035,12 @@
         appState.cache.rapor = { key: cacheKey, data: [] };
       }
       const list = appState.cache.rapor.data;
-      const idx = list.findIndex(function (r) { return String(r.nisn || '').trim() === String(record.nisn || '').trim(); });
+      const recNorm = normalizeRaporNisnKey(record && record.nisn);
+      const idx = list.findIndex(function (r) {
+        if (!r) return false;
+        if (String(r.nisn || '').trim() === String(record.nisn || '').trim()) return true;
+        return !!(recNorm && normalizeRaporNisnKey(r.nisn) === recNorm);
+      });
       if (idx !== -1) list[idx] = record;
       else list.push(record);
     }
@@ -16701,7 +16790,7 @@
         const entry = nilaiMap[r.id];
         const skorNum = (entry && entry.skor !== undefined && entry.skor !== '' && entry.skor !== null) ? Number(entry.skor) : NaN;
         const nilaiDisplay = (!isNaN(skorNum) && skorNum >= 1 && skorNum <= 100) ? String(skorNum) : '-';
-        const pred = (entry && entry.predikat) ? entry.predikat : ((!isNaN(skorNum) && skorNum >= 1) ? getRaporPredikatFromScore(skorNum) : '-');
+        const pred = (entry && entry.predikat) ? entry.predikat : ((!isNaN(skorNum) && skorNum >= 1) ? getRaporPredikatFromScore(skorNum).predikat : '-');
         const desc = (entry && entry.deskripsi) ? entry.deskripsi : (pred !== '-' ? generateDeskripsiRaporById(r.id, pred) : 'Belum dinilai.');
 
         rowsHtml += '<tr>' +
@@ -16871,13 +16960,13 @@
 
     function openPreviewRaporByNisn(nisn) {
       const cleanNisn = String(nisn || '').trim();
-      const siswa = (appState.cache.siswa || []).find(function (s) { return String(s.nisn || '').trim() === cleanNisn; });
+      const siswa = findSiswaByNisnSmart(cleanNisn);
       if (!siswa) {
         showToast('Data siswa tidak ditemukan.', 'error');
         return;
       }
       const recMap = getRaporRecordMap();
-      const rec = recMap[cleanNisn] || null;
+      const rec = findRaporRecordForSiswa(siswa, recMap) || null;
       appState.raporPreviewNisn = cleanNisn;
 
       const wrap = document.getElementById('raporPrintContent');
