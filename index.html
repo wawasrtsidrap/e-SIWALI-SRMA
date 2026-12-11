@@ -15253,6 +15253,8 @@
     function mergeRaporListWithFallback(nativeList, tahun, sem) {
       const map = {};
       const keyFor = function (r) {
+        const ck = r && r.canonKey ? String(r.canonKey).trim() : '';
+        if (ck) return 'C:' + ck;
         const nk = normalizeRaporNisnKey(r && r.nisn);
         if (nk) return 'N:' + nk;
         const nm = normalizeRaporStudentNameKey(r && r.namaSiswa);
@@ -15266,11 +15268,15 @@
           map[k] = r;
         }
       });
+      // Spreadsheet (NilaiRaporSiswa) adalah sumber kebenaran mutlak:
+      // fallback lama Pengaturan hanya dipakai bila siswa belum ada nilai sama sekali di Spreadsheet.
       getRaporFallbackRecordsForPeriod(tahun, sem).forEach(function (fbRec) {
         const key = keyFor(fbRec);
         if (!key) return;
         const cur = map[key];
-        if (!cur || (Number(fbRec.savedTs || 0) >= Number(cur.savedTs || 0) && (parseInt(fbRec.totalTerisi, 10) || 0) >= (parseInt(cur.totalTerisi, 10) || 0))) {
+        const curFilled = cur ? (parseInt(cur.totalTerisi, 10) || 0) : 0;
+        const fbFilled = parseInt(fbRec.totalTerisi, 10) || 0;
+        if (!cur || (curFilled === 0 && fbFilled > 0)) {
           map[key] = fbRec;
         }
       });
@@ -15368,21 +15374,58 @@
             initRaporPeriodSelectors(res.availableYears, true);
           }
           window._raporAvailablePeriods = Array.isArray(res.availablePeriods) ? res.availablePeriods : [];
+          window._raporOtherPeriodHints = (res.otherPeriodHints && typeof res.otherPeriodHints === 'object') ? res.otherPeriodHints : {};
+        } else {
+          window._raporOtherPeriodHints = {};
         }
         const merged = mergeRaporListWithFallback(nativeList, period.tahunAjaran, period.semester);
         appState.cache.rapor = { key: cacheKey, data: merged };
         renderRaporViews();
-        if (merged.length === 0 && Array.isArray(window._raporAvailablePeriods) && window._raporAvailablePeriods.length > 0) {
+        const filledStudentCount = merged.filter(function (r) { return (parseInt(r.totalTerisi, 10) || 0) > 0; }).length;
+        if (filledStudentCount === 0 && Array.isArray(window._raporAvailablePeriods) && window._raporAvailablePeriods.length > 0) {
           const hint = window._raporAvailablePeriods.map(function (p) {
             return p.tahunAjaran + ' ' + p.semester + ' (' + p.count + ' siswa)';
           }).join(', ');
           showToast('Periode ' + period.tahunAjaran + ' ' + period.semester + ' belum berisi nilai. Data rapor tersimpan di: ' + hint, 'info');
+        } else if (forceRefresh && res && res.success) {
+          showToast('Data rapor disegarkan dari Spreadsheet (' + filledStudentCount + ' siswa terisi pada ' + period.tahunAjaran + ' ' + period.semester + ').', 'info');
         }
       }, function () {
         const merged = mergeRaporListWithFallback([], period.tahunAjaran, period.semester);
         appState.cache.rapor = { key: cacheKey, data: merged };
         renderRaporViews();
       });
+    }
+
+    function findOtherPeriodHintsForSiswa(siswa) {
+      const hintsMap = window._raporOtherPeriodHints;
+      if (!siswa || !hintsMap || typeof hintsMap !== 'object') return [];
+      const nNisn = normalizeRaporNisnKey(siswa.nisn);
+      if (nNisn && Array.isArray(hintsMap[nNisn]) && hintsMap[nNisn].length > 0) return hintsMap[nNisn];
+      const nNik = normalizeRaporNisnKey(siswa.nik);
+      if (nNik && Array.isArray(hintsMap['NIK:' + nNik]) && hintsMap['NIK:' + nNik].length > 0) return hintsMap['NIK:' + nNik];
+      const nName = normalizeRaporStudentNameKey(siswa.nama);
+      if (nName && Array.isArray(hintsMap['NAME:' + nName]) && hintsMap['NAME:' + nName].length > 0) return hintsMap['NAME:' + nName];
+      return [];
+    }
+
+    function jumpToRaporPeriod(th, sem) {
+      const thEl = document.getElementById('filterRaporTahun');
+      const smEl = document.getElementById('filterRaporSemester');
+      if (thEl && th) {
+        const hasOpt = Array.prototype.some.call(thEl.options, function (o) { return o.value === th; });
+        if (!hasOpt) {
+          const opt = document.createElement('option');
+          opt.value = th;
+          opt.text = th;
+          thEl.appendChild(opt);
+        }
+        thEl.value = th;
+      }
+      if (smEl && (sem === 'Ganjil' || sem === 'Genap')) {
+        smEl.value = sem;
+      }
+      onRaporPeriodChange();
     }
 
     function getRaporRecordMap() {
@@ -15425,13 +15468,17 @@
       return null;
     }
 
-    function findSiswaByNisnSmart(nisn) {
+    function findSiswaByNisnSmart(nisn, namaFallback) {
       const cleanNisn = String(nisn || '').replace(/^'/, '').trim();
       const normNisn = normalizeRaporNisnKey(cleanNisn);
+      const normName = normalizeRaporStudentNameKey(namaFallback);
       const list = appState.cache.siswa || [];
-      let found = list.find(function (s) { return String(s.nisn || '').replace(/^'/, '').trim() === cleanNisn; });
+      let found = cleanNisn ? list.find(function (s) { return String(s.nisn || '').replace(/^'/, '').trim() === cleanNisn; }) : null;
       if (!found && normNisn) {
         found = list.find(function (s) { return normalizeRaporNisnKey(s.nisn) === normNisn; });
+      }
+      if (!found && normName) {
+        found = list.find(function (s) { return normalizeRaporStudentNameKey(s.nama) === normName; });
       }
       return found || null;
     }
@@ -15554,6 +15601,12 @@
         } else if (filled > 0) {
           statusBadge = '<span class="inline-flex items-center whitespace-nowrap leading-tight px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Belum Lengkap</span>';
           barColor = 'bg-amber-500';
+        } else {
+          const otherHints = findOtherPeriodHintsForSiswa(s);
+          if (otherHints.length > 0) {
+            const firstH = otherHints[0];
+            statusBadge += '<div class="mt-1"><button type="button" data-th="' + escapeNotifHtml(firstH.tahunAjaran) + '" data-sem="' + escapeNotifHtml(firstH.semester) + '" onclick="jumpToRaporPeriod(this.getAttribute(\'data-th\'), this.getAttribute(\'data-sem\'))" class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold transition whitespace-nowrap" title="Klik untuk membuka periode tersebut">Ada di ' + escapeNotifHtml(firstH.tahunAjaran + ' ' + firstH.semester) + ' (' + firstH.totalTerisi + '/56)</button></div>';
+          }
         }
 
         const canEditRow = roleInfo.canEditAny || (roleInfo.canEditOwn && isSiswaOwnedByWaliAsuh(s, roleInfo.user ? roleInfo.user.namaLengkap : ''));
@@ -16036,10 +16089,15 @@
       }
       const list = appState.cache.rapor.data;
       const recNorm = normalizeRaporNisnKey(record && record.nisn);
+      const recNikNorm = normalizeRaporNisnKey(record && record.nik);
+      const recNameNorm = normalizeRaporStudentNameKey(record && record.namaSiswa);
       const idx = list.findIndex(function (r) {
         if (!r) return false;
-        if (String(r.nisn || '').trim() === String(record.nisn || '').trim()) return true;
-        return !!(recNorm && normalizeRaporNisnKey(r.nisn) === recNorm);
+        if (String(r.nisn || '').trim() && String(r.nisn || '').trim() === String(record.nisn || '').trim()) return true;
+        if (recNorm && normalizeRaporNisnKey(r.nisn) === recNorm) return true;
+        if (recNikNorm && normalizeRaporNisnKey(r.nik) === recNikNorm) return true;
+        if (recNameNorm && recNameNorm.length >= 4 && normalizeRaporStudentNameKey(r.namaSiswa) === recNameNorm) return true;
+        return false;
       });
       if (idx !== -1) list[idx] = record;
       else list.push(record);
